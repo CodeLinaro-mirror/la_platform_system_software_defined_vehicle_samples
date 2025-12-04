@@ -1,0 +1,26 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: [
+        "sdv_license",
+    ],
+}
+
+rust_binary {
+    name: "sdv_simple_service",
+    srcs: [
+        "srcs/hello/main.rs",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+    ],
+    rustlibs: [
+        "libsdv_log_rust",
+        "liblog_rust",
+    ],
+    apex_available: [
+        "com.sdv.google.sample.updatable_flags.apex.test",
+    ],
+    prefer_rlib: true,
+    min_sdk_version: "34",
+}

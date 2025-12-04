@@ -1,0 +1,11 @@
+<!-- Copyright 2024 Google LLC -->
+
+# APEX for discovery and update samples
+
+The APEX `com.sdv.google.sample.test1` contains a hello world service bundle which is triggered on boot. It has two versions v1 and v2 with differences
+
+- v1 has APEX version of 1 and v2 has APEX version of 2
+
+- v1 logs "Hello World" and v2 logs "Hello World 2"
+
+- v1 is preinstalled in /product partition and v2 is not included in the image

@@ -1,0 +1,23 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: [
+        "sdv_license",
+    ],
+}
+
+apex_test {
+    name: "com.sdv.google.sample.hello.brand_new.blocked",
+    defaults: [
+        "com.sdv.google.sample.hello.apex.defaults",
+    ],
+    manifest: "apex_manifest_v1.json",
+}
+
+apex_test {
+    name: "com.sdv.google.sample.hello.brand_new.allowed",
+    defaults: [
+        "com.sdv.google.sample.hello.apex.defaults",
+    ],
+    manifest: "apex_manifest_v2.json",
+}

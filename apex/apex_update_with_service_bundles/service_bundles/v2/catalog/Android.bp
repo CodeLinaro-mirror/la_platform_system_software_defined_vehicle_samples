@@ -1,0 +1,41 @@
+// Copyright 2025 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+filegroup {
+    name: "sdv_apex_update_sample_catalog_files_v2",
+    srcs: [
+        "*.proto",
+        "*.vsidl",
+        "Android.bp",
+    ],
+}
+
+rust_protobuf {
+    name: "libapex_sample_tire_proto_v2",
+    crate_name: "apex_sample_tire_proto_v2",
+    protos: [
+        "*.proto",
+    ],
+    source_stem: "apex_sample_tire_proto_source_v2",
+    rustlibs: [
+        "libvsidl_v1_stdlib_proto_rs",
+    ],
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+    vendor_available: true,
+    product_available: true,
+    apex_available: [
+        "com.sdv.google.sample.apex.provider.v2",
+        "com.sdv.google.sample.apex.consumer.v2",
+    ],
+    min_sdk_version: "35",
+}
+
+filegroup {
+    name: "apex_sample_tire_status_rpc_proto_v2",
+    srcs: ["rpc.proto"],
+}

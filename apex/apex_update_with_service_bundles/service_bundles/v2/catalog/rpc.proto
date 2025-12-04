@@ -1,0 +1,36 @@
+// Copyright 2025 Google LLC
+
+syntax = "proto3";
+
+package com.sdv.google.sample.apex.provider;
+
+import "google/protobuf/any.proto";
+
+enum TireLocation {
+  FRONT_LEFT = 0;
+  FRONT_RIGHT = 1;
+  REAR_LEFT = 2;
+  REAR_RIGHT = 3;
+}
+
+message GetTireStatusRequest {
+  TireLocation tire = 1;
+  int64 new_req_field = 2;
+}
+
+message GetTirePressureResponse {
+  TireLocation tire = 1;
+  uint32 pressure = 2;
+  string caller = 3;
+  int64 new_res_field = 4;
+}
+
+// It's an RPC interface definition (not SDV service bundle instance). Service
+// bundle instances are defined in *.vsidl files.
+service TireStatus {
+  rpc GetTirePressure(GetTireStatusRequest) returns (GetTirePressureResponse) {}
+
+  // Defines an RPC API that is compatible with what the Telemetry Service
+  // expects for retrieving messages from an RPC-based publisher.
+  rpc GetLatestMessage(.google.protobuf.Any) returns (GetTirePressureResponse) {}
+}
