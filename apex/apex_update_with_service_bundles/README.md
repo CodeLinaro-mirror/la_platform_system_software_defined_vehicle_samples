@@ -63,7 +63,7 @@ adb logcat -d | grep "Consumer reading subscribed data"
 
 ## Update of data provider APEX
 
-### Download the later versioned data provider APEX
+### Build the later versioned data provider APEX
 
 If you have access to the code, do
 
@@ -72,26 +72,12 @@ If you have access to the code, do
 1. Find the APEX file in
     `$OUT/product/apex/com.sdv.google.sample.apex.provider.v2.apex`
 
-If you don't have access to the code, do
-
-1. Find the ID of the last known good build (LKGB) in ab/git_main-swcar-dev.
-
-1. Find "com.sdv.google.sample.apex.provider.v2.apex" in its artifacts list
-    (replace [BUILD_ID] with real ID):
-    "<https://android-build.corp.google.com/build_explorer/artifacts_list/[BUILD_ID]/sdv_core_cf-next-userdebug/latest/>"
-    and download it.
-
-1. Copy the downloaded APEX file to the host machine of the VM via `scp`, e.g.
-    `scp /path/to/downloaded/apex/file
-    username@cloudtop_hostname:/path/to/host/destination`.
-
 ### Stage the later versioned data provider APEX
 
 ```bash
 adb shell mkdir -p /data/mydir/
 
-# Replace the '/path/to/com.sdv.google.sample.apex.provider.v2.apex' with real path of `com.sdv.google.sample.apex.provider.v2.apex` in host machine
-adb push /path/to/com.sdv.google.sample.apex.provider.v2.apex /data/mydir/
+adb push $OUT/product/apex/com.sdv.google.sample.apex.provider.v2.apex /data/mydir/
 
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.apex.provider.v2.apex
 
@@ -163,7 +149,7 @@ Repeat the traffic verification step (including reboot) again.
 
 ## Update of data consumer APEX
 
-### Download the later versioned data consumer APEX
+### Build the later versioned data consumer APEX
 
 If you have access to the code, do
 
@@ -172,24 +158,10 @@ If you have access to the code, do
 1. Find the APEX file in
     `$OUT/product/apex/com.sdv.google.sample.apex.consumer.v2.apex`.
 
-If you don't have access to the code, do
-
-1. Find the ID of the last known good build (LKGB) in ab/git_main-swcar-dev.
-
-1. Find "com.sdv.google.sample.apex.consumer.v2.apex" in its artifacts list
-    (replace [BUILD_ID] with real ID):
-    "<https://android-build.corp.google.com/build_explorer/artifacts_list/[BUILD_ID]/sdv_core_cf-next-userdebug/latest/>"
-    and download it.
-
-1. Copy the downloaded APEX file to the host machine of the VM via `scp`, e.g.
-    `scp /path/to/downloaded/apex/file
-    username@cloudtop_hostname:/path/to/host/destination`.
-
 ### Stage the later versioned data consumer APEX
 
 ```bash
-# Replace the '/path/to/com.sdv.google.sample.apex.consumer.v2.apex' with real path of `com.sdv.google.sample.apex.consumer.v2.apex` in host machine
-adb push /path/to/com.sdv.google.sample.apex.consumer.v2.apex /data/mydir/
+adb push $OUT/product/apex/com.sdv.google.sample.apex.consumer.v2.apex /data/mydir/
 
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.apex.consumer.v2.apex
 

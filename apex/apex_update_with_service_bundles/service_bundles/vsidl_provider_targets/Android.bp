@@ -27,7 +27,7 @@ genrule {
     ],
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
-        " --catalog-path system/software_defined_vehicle/core_services/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
+        " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
         " --output-path $(genDir) " +
         " --package-name com.sdv.google.sample.apex.consumer" +
         " --service-bundle-name Consumer",
@@ -58,7 +58,7 @@ genrule {
     ],
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
-        " --catalog-path system/software_defined_vehicle/core_services/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
+        " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
         " --output-path $(genDir) " +
         " --package-name com.sdv.google.sample.apex.consumer" +
         " --service-bundle-name Consumer",
@@ -89,7 +89,7 @@ genrule {
     ],
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
-        " --catalog-path system/software_defined_vehicle/core_services/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
+        " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
         " --output-path $(genDir) " +
         " --package-name com.sdv.google.sample.apex.provider" +
         " --service-bundle-name Provider",
@@ -120,7 +120,7 @@ genrule {
     ],
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
-        " --catalog-path system/software_defined_vehicle/core_services/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
+        " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
         " --output-path $(genDir) " +
         " --package-name com.sdv.google.sample.apex.provider" +
         " --service-bundle-name Provider",
@@ -151,7 +151,7 @@ genrule {
     ],
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
-        " --catalog-path system/software_defined_vehicle/core_services/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
+        " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
         " --output-path $(genDir) ",
     out: [
         "vsidl-config.binpb",

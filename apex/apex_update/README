@@ -22,23 +22,18 @@ If you have access to the code, do
 
 1. Find the APEX file in `$OUT/product/apex/com.sdv.google.sample.test1.v2.apex`.
 
-If you don't have access to the code, do
-
-1. Find the ID of the last known good build (LKGB) in ab/git_main-swcar-dev.
-
-1. Find "com.sdv.google.sample.test1.v2.apex" in its artifacts list (replace [BUILD_ID] with real ID): "<https://android-build.corp.google.com/build_explorer/artifacts_list/[BUILD_ID]/sdv_core_cf-next-userdebug/latest/>" and download it.
-
-1. Copy the downloaded APEX file to the host machine of the VM via `scp`, e.g. `scp /path/to/downloaded/apex/file username@cloudtop_hostname:/path/to/host/destination`.
-
 ### Stage the new APEX file
 
 The session ID needs to be a unique 32-bit integer and '123' is used in following commands.
 
 ```bash
-# Replace the '/path/to/com.sdv.google.sample.test1.v2.apex' with real path of `com.sdv.google.sample.test1.v2.apex` in host machine
-adb push /path/to/com.sdv.google.sample.test1.v2.apex /data/app-staging/session_123/com.sdv.google.sample.test1.apex
+adb shell mkdir -p /data/mydir/
 
-adb shell sdv.sample.apex.fake.update.manager 123
+adb push $OUT/product/apex/com.sdv.google.sample.test1.v2.apex /data/mydir/
+
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.test1.v2.apex
+
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
 
 ### Reboot and verify update
@@ -48,6 +43,7 @@ Repeat following operations twice to make sure the staged APEX file is installed
 ```bash
 adb reboot
 adb wait-for-device && adb root
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
 ```
 
 ```bash
@@ -57,9 +53,7 @@ adb shell ls /apex
 If APEX has been updated, the output should contain "com.sdv.google.sample.test1@2" but not "com.sdv.google.sample.test1@1".
 
 ```bash
-adb logcat -s sdv_apex_discovery_he.. | grep "Hello World 2!"
+adb logcat -s com_sdv_google_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World 2!"
 ```
 
-TODO: b/273505524 - Update README after truncated tag in log is fixed
-
-If the APEX and the service bundle have been updated, message containing "sdv_apex_discovery_he..: Hello World 2!" is expected.
+If the APEX and the service bundle have been updated, message containing "Hello World 2!" is expected.
