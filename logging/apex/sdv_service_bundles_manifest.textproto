@@ -1,0 +1,38 @@
+# Copyright 2025 Google LLC
+# proto-file:
+# //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-message: SdvServiceBundleManifestEntry
+
+# Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "LoggingSampleServiceBundle"
+  version_number: 1
+  version_name: "V1"
+  native_library_path: "lib64/libsdv_logging_sample_service_bundle.so"
+}
+
+# C++ Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "LoggingSampleServiceBundleCpp"
+  version_number: 1
+  version_name: "V1"
+  native_library_path: "lib64/sdv_logging_sample_service_bundle_cpp.so"
+}
+
+# Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "LoggingSampleServiceBundleWithCustomTag"
+  version_number: 1
+  version_name: "V1"
+  native_library_path: "lib64/libsdv_logging_sample_service_bundle_with_custom_tag.so"
+  log_tag: "logging_sample_service_bundle_with_custom_tag"
+}
+
+# C++ Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "LoggingSampleServiceBundleWithCustomTagCpp"
+  version_number: 1
+  version_name: "V1"
+  native_library_path: "lib64/sdv_logging_sample_service_bundle_with_custom_tag_cpp.so"
+  log_tag: "logging_sample_service_bundle_with_custom_tag_cpp"
+}
