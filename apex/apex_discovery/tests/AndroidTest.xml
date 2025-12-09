@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2024 Google LLC -->
+<configuration description="SDV CUJ-APEX-001 Verification Test">
+  <!--
+    Tests APEX Discovery on one SDV VM
+  -->
+  <target_preparer class="com.android.tradefed.targetprep.PythonVirtualenvPreparer">
+    <option name="disable" value="true" />
+    <option name="dep-module" value="mobly" />
+  </target_preparer>
+  <test class="com.android.tradefed.testtype.mobly.MoblyBinaryHostTest">
+    <!-- The mobly-par-file-name should match the module name -->
+    <option name="mobly-par-file-name" value="sdv_cuj_apex_001_apex_discovery_test" />
+    <!-- Timeout limit in milliseconds for all test cases of the python binary -->
+    <option name="mobly-test-timeout" value="180000" />
+    <!-- Testbed config file -->
+    <option name="mobly-config-file-name" value="sdv_cuj_apex_001_apex_discovery_test_config.yaml" />
+  </test>
+</configuration>

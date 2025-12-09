@@ -1,0 +1,13 @@
+# Copyright 2024 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-message: SdvServiceBundleManifestEntry
+
+# Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "Consumer"
+  version_number: 1
+  version_name: "V1"
+  native_library_path: "lib64/libsdv_apex_update_consumer_service_bundle.so"
+  orchestration_config_path: "etc/config/orchestration/orch_config_v1.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/Consumer-vsidl-config.binpb"
+}

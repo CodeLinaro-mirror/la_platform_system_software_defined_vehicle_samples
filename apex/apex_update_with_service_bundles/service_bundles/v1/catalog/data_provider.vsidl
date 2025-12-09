@@ -1,0 +1,21 @@
+# Copyright 2024 Google LLC
+# proto-file: system/software_defined_vehicle/core_services/vsidl/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+
+package: "com.sdv.google.sample.apex.provider"
+
+service_bundle {
+  name: "Provider"
+
+  publisher {
+    message: "TirePressure"
+    channel: "FRONT_LEFT"
+    channel: "FRONT_RIGHT"
+  }
+
+  server {
+    service: "TireStatus"
+  }
+
+  register_reflection_metadata: true
+}

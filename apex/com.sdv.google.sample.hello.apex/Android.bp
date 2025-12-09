@@ -1,0 +1,24 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: [
+        "sdv_license",
+    ],
+}
+
+rust_binary {
+    name: "sdv_hello_apex",
+    srcs: [
+        "srcs/hello/main.rs",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+    ],
+    apex_available: [
+        "com.sdv.google.sample.hello.apex", // name of our apex, see apex/Android.bp
+        "com.sdv.google.sample.hello.brand_new.allowed",
+        "com.sdv.google.sample.hello.brand_new.blocked",
+    ],
+    min_sdk_version: "33",
+    product_available: true,
+}

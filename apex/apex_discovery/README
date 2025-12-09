@@ -1,0 +1,35 @@
+<!-- Copyright 2024 Google LLC -->
+
+# CUJ-APEX-001: APEX Discovery Demonstration sample
+
+The sample demonstrates the discovery of a pre-installed APEX in /product partition which contains a hello world service bundle.
+
+## Run the sample
+
+Build image and start VM:
+
+```bash
+m installclean && m
+cvd start
+```
+
+### Discover APEX
+
+Execute the following command to verify log:
+
+```bash
+adb wait-for-device && adb logcat -s com_sdv_google_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World!"
+```
+
+If the service bundle in the APEX has been started on boot, message containing "Hello World!" is expected.
+
+### Reboot and discover APEX
+
+Execute the following command to reboot and wait for device to verify log:
+
+```bash
+adb reboot
+adb wait-for-device && adb logcat -s com_sdv_google_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World!"
+```
+
+If the service bundle in the APEX has been started after reboot, message containing "Hello World!" is expected.
