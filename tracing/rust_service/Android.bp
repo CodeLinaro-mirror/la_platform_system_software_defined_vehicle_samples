@@ -1,0 +1,48 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+rust_defaults {
+    name: "sdv_tracing_sample@rust_defaults",
+    product_specific: true,
+    apex_available: [
+        "com.sdv.google.sample.tracing",
+    ],
+    min_sdk_version: "35",
+}
+
+rust_binary {
+    name: "sdv_server_rust_tracing_sample",
+    srcs: ["server.rs"],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+    ],
+    // We cannot package this binary into the sample APEX due to AIDL limitations (b/313081822)
+    system_ext_specific: true,
+    rustlibs: [
+        "android.sdv.samples.tracing-rust",
+        "libbinder_rs",
+        "liblog_rust",
+        "libsdv_log_rust",
+        "librand",
+    ],
+}
+
+rust_binary {
+    name: "sdv_client_rust_tracing_sample",
+    srcs: ["client.rs"],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+        "sdv_tracing_sample@rust_defaults",
+    ],
+    rustlibs: [
+        "android.sdv.samples.tracing-rust",
+        "libbinder_rs",
+        "liblog_rust",
+        "libsdv_log_rust",
+    ],
+}
