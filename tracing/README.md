@@ -97,10 +97,8 @@ you can use a C++ client with a Rust server and vice versa.
 
 Use these binary names in the instrucitons:
 
-*   C++:
-    `/apex/com.sdv.google.sample.tracing/bin/sdv_server_cpp_tracing_sample`
-    and
-    `/apex/com.sdv.google.sample.tracing/bin/sdv_client_cpp_tracing_sample`
+*   C++: `/apex/com.sdv.google.sample.tracing/bin/sdv_server_cpp_tracing_sample`
+    and `/apex/com.sdv.google.sample.tracing/bin/sdv_client_cpp_tracing_sample`
 *   Rust: `sdv_server_rust_tracing_sample` and
     `/apex/com.sdv.google.sample.tracing/bin/sdv_client_rust_tracing_sample`
     *   Note that `sdv_server_rust_tracing_sample` is not in an APEX - this is
@@ -136,7 +134,7 @@ get the client output with logcat.
 *Terminal 4:* collect the trace from the server:
 
 ```bash
-external/perfetto/tools/record_android_trace --config system/software_defined_vehicle/core_services/samples/tracing/config/trace_cfg.pbtx
+external/perfetto/tools/record_android_trace --config system/software_defined_vehicle/samples/tracing/config/trace_cfg.pbtx
 ```
 
 After the trace is collected the tool will open a browser window with the trace.
