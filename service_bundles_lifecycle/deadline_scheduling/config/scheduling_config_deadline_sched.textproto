@@ -1,0 +1,42 @@
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: //system/software_defined_vehicle/core_services/lifecycle_management/proto/sdv_service_bundles_scheduling.proto
+# proto-message: DeadlineSchedulingConfiguration
+
+## Lifecycle Sample `LifecycleRustDeadlineSchedServiceBundle`scheduling configuration.
+
+## Service bundle `execution-thread` thread scheduling configuration.
+thread_scheduling_configuration {
+  key: "execution-thread"
+  value {
+    # Scheduling policy `6` is `SCHED_DEADLINE`.
+    # Ref:
+    # https://cs.android.com/android/platform/superproject/main/+/main:external/musl/include/sched.h;l=42
+    policy: 6
+    # SCHED_DEADLINE should receive “runtime” nanoseconds of execution time every
+    # “period” nanoseconds, and these “runtime” nanoseconds are available within
+    # “deadline” nanoseconds from the beginning of the period.
+    # Ref: https://docs.kernel.org/scheduler/sched-deadline.html
+    #
+    # Specifies the "Runtime" parameter for deadline scheduling (`SCHED_DEADLINE`).
+    # The value is expressed in nanoseconds.
+    runtime: 10000000
+    # Specifies the "Deadline" parameter for deadline scheduling (`SCHED_DEADLINE`).
+    # The value is expressed in nanoseconds.
+    deadline: 30000000
+    # Specifies the "Period" parameter for deadline scheduling (`SCHED_DEADLINE`).
+    # The value is expressed in nanoseconds.
+    period: 30000000
+  }
+}
