@@ -1,0 +1,19 @@
+# Copyright 2025 Google LLC
+# proto-file: system/software_defined_vehicle/core_services/vsidl/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+
+package: "com.sdv.google.sample.apex.consumer"
+
+service_bundle {
+  name: "Consumer"
+
+  subscriber {
+    message: "com.sdv.google.sample.apex.provider.TirePressure"
+    channel: "FRONT_LEFT"
+    channel: "FRONT_RIGHT"
+  }
+
+  client {
+    service: "com.sdv.google.sample.apex.provider.TireStatus"
+  }
+}

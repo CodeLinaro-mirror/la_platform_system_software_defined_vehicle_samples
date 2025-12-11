@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Copyright 2025 Google LLC
+
+# This script adds `_v2` suffix to all the vsidlc-generated Soong targets in `generated_rs`.
+# Please run this script after re-running `vsidlc` for v2 Service Bundles.
+
+generated_rs_dir="$ANDROID_BUILD_TOP/system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v2/generated_rs/"
+targets_to_suffix=(
+    "libsdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer"
+    "libcom_sdv_google_sample_apex_provider_tire_status_rpc_rs"
+    "libsdv_mw_rs_com_sdv_google_sample_apex_provider_provider"
+)
+
+find "$generated_rs_dir" -type f -name "Android.bp" -print0 | while IFS= read -r -d $'\0' file; do
+  for target in "${targets_to_suffix[@]}"; do
+    new_target="${target}_v2"
+    sed -i "s#${target}#${new_target}#g" "$file"
+    echo "Replaced all occurrences of '$target' with '$new_target' in '$file'"
+  done
+done
+
+echo "Finished processing the generated Android.bp files."

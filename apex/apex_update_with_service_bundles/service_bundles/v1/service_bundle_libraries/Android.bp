@@ -1,0 +1,70 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+    default_team: "trendy_team_automotive",
+}
+
+rust_defaults {
+    name: "sdv_apex_update_sample_defaults",
+    defaults: ["sdv@rust_defaults"],
+    rustlibs: [
+        "libprotobuf",
+        "liblog_rust",
+        "libsdv_rs",
+        "libtokio",
+    ],
+}
+
+rust_ffi_shared {
+    name: "libsdv_apex_update_consumer_service_bundle",
+    srcs: ["consumer.rs"],
+    crate_name: "sdv_apex_update_consumer_service_bundle",
+    defaults: ["sdv_apex_update_sample_defaults"],
+    product_specific: true,
+    rustlibs: [
+        "libtokio_util",
+        "libanyhow",
+        "libfutures",
+        "libfutures_util",
+        "libsdv_mw_rs_sdv_comms",
+        "libsdv_mw_rs_comms",
+        "libsdv_comms_rs",
+        "libsdv_lifecycle_client_rust",
+        "libsdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer",
+        "libcom_sdv_google_sample_apex_provider_tire_status_rpc_rs",
+        "libapex_sample_tire_proto",
+        "libsdv_status_rs",
+    ],
+    apex_available: [
+        "com.sdv.google.sample.apex.consumer",
+    ],
+    min_sdk_version: "35",
+}
+
+rust_ffi_shared {
+    name: "libsdv_apex_update_provider_service_bundle",
+    srcs: ["provider.rs"],
+    crate_name: "sdv_apex_update_provider_service_bundle",
+    defaults: ["sdv_apex_update_sample_defaults"],
+    product_specific: true,
+    rustlibs: [
+        "libtokio_util",
+        "libanyhow",
+        "libsdv_mw_rs_sdv_comms",
+        "libsdv_mw_rs_comms",
+        "libsdv_comms_rs",
+        "libsdv_lifecycle_client_rust",
+        "libsdv_mw_rs_com_sdv_google_sample_apex_provider_provider",
+        "libcom_sdv_google_sample_apex_provider_tire_status_rpc_rs",
+        "libapex_sample_tire_proto",
+        "libsdv_status_rs",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    apex_available: [
+        "com.sdv.google.sample.apex.provider",
+    ],
+    min_sdk_version: "35",
+}

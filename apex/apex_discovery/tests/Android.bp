@@ -1,0 +1,19 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_team: "trendy_team_automotive",
+    default_applicable_licenses: ["sdv_license"],
+}
+
+python_test_host {
+    name: "sdv_cuj_apex_001_apex_discovery_test",
+    main: "sdv_cuj_apex_001_apex_discovery_test.py",
+    srcs: ["sdv_cuj_apex_001_apex_discovery_test.py"],
+    libs: ["mobly"],
+    data: [
+        "sdv_cuj_apex_001_apex_discovery_test_config.yaml",
+    ],
+    test_options: {
+        unit_test: false,
+    },
+}
