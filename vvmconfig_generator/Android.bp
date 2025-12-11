@@ -1,0 +1,15 @@
+// Copyright 2024 Google LLC
+
+genrule {
+    name: "gen_vvmconfig.example",
+    tools: ["vvmconfig_generator"],
+    cmd: "$(location) --input $(in) --output $(out)",
+    srcs: ["vvmconfig.json"],
+    out: ["vvmconfig.example"],
+}
+
+prebuilt_etc {
+    name: "vvmconfig.example",
+    src: ":gen_vvmconfig.example",
+    product_specific: true,
+}
