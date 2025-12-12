@@ -1,0 +1,17 @@
+# Copyright 2024 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-message: SdvServiceBundleManifestEntry
+
+sdv_service_bundle_metadata {
+  name: "TracingProtoPerformanceServiceBundle"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  native_library_path: "lib64/libservice_bundle_proto_performance_rust_sample.so"
+}
+
+sdv_service_bundle_metadata {
+  name: "TracingPubsubPerformanceServiceBundle"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  native_library_path: "lib64/libservice_bundle_pubsub_performance_rust_sample.so"
+}

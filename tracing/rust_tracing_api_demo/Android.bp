@@ -1,0 +1,39 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+// A Rust library implementing a simple tracing Subscriber.
+rust_library {
+    name: "libtracing_subscriber_sdv_sample",
+    crate_name: "tracing_subscriber_sdv_sample",
+    srcs: [
+        "tracing_subscriber.rs",
+    ],
+    rustlibs: [
+        "libthread_local",
+        "libtracing_core",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+        "sdv_tracing_sample@rust_defaults",
+    ],
+}
+
+// A showcase of Rust tracing crate API.
+rust_binary {
+    name: "tracing_sdv_rust_sample",
+    srcs: [
+        "tracing.rs",
+    ],
+    rustlibs: [
+        "libtracing_subscriber_sdv_sample",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_tracing@rust_defaults",
+        "sdv_tracing_sample@rust_defaults",
+    ],
+}

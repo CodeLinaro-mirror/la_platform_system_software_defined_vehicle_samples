@@ -1,0 +1,62 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_defaults {
+    name: "sdv_tracing_sample@cc_defaults",
+    product_specific: true,
+    apex_available: [
+        "com.sdv.google.sample.tracing",
+    ],
+    min_sdk_version: "35",
+}
+
+cc_library_static {
+    name: "tracing_categories",
+    srcs: ["tracing_categories.cpp"],
+    defaults: [
+        "sdv@cc_defaults",
+        "sdv_tracing@cc_defaults",
+        "sdv_tracing_sample@cc_defaults",
+    ],
+}
+
+cc_binary {
+    name: "sdv_server_cpp_tracing_sample",
+    srcs: ["server.cpp"],
+    defaults: [
+        "sdv@cc_defaults",
+        "sdv_tracing@cc_defaults",
+        "sdv_tracing_sample@cc_defaults",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "libbase",
+        "libcutils", // Needed for gen_trace in AIDL.
+    ],
+    static_libs: [
+        "android.sdv.samples.tracing-ndk",
+        "tracing_categories",
+    ],
+}
+
+cc_binary {
+    name: "sdv_client_cpp_tracing_sample",
+    srcs: ["client.cpp"],
+    defaults: [
+        "sdv@cc_defaults",
+        "sdv_tracing@cc_defaults",
+        "sdv_tracing_sample@cc_defaults",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "libbase",
+        "libcutils", // Needed for gen_trace in AIDL.
+    ],
+    static_libs: [
+        "android.sdv.samples.tracing-ndk",
+        "tracing_categories",
+    ],
+}
