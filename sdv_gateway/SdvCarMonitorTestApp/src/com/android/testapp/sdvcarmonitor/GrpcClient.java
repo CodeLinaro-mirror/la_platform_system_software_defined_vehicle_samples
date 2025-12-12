@@ -1,4 +1,18 @@
-// Copyright 2025 Google LLC
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 package com.android.testapp.sdvcarmonitor;
 
@@ -58,12 +72,8 @@ class GrpcClient<T> {
   private AutoCloseable mServiceUnitListenerHandle = null;
   private ServiceUnitDefinition mServiceUnitDefinition = null;
 
-  public GrpcClient(
-      SdvGatewayClient gatewayClient,
-      Object processNetworkLock,
-      Executor executor,
-      StubFactory<T> stubFactory,
-      Listener<T> listener) {
+  public GrpcClient(SdvGatewayClient gatewayClient, Object processNetworkLock, Executor executor,
+      StubFactory<T> stubFactory, Listener<T> listener) {
     if (gatewayClient == null) {
       throw new IllegalArgumentException("gatewayClient is null");
     }
@@ -137,48 +147,38 @@ class GrpcClient<T> {
       String sdvPackageName, String serviceBundleName, String serviceUnitName) {
     close();
     synchronized (mLock) {
-      AutoCloseable handle =
-          mGatewayClient.addListenerForServiceUnitChangeByName(
-              new UnitNameDiscoveryArgs(
-                  "", // sdvVmName
-                  sdvPackageName,
-                  serviceBundleName,
-                  serviceUnitName),
-              new ServiceUnitChangeListener() {
-                public void onServiceUnitChanged(
-                    ServiceUnitChangeEventType eventType,
-                    ServiceUnitDefinition serviceUnitDefinition) {
-                  mExecutor.execute(
-                      () -> {
-                        Log.d(
-                            TAG,
-                            "onServiceUnitChanged eventType: "
-                                + eventType
-                                + " , sud: "
-                                + serviceUnitDefinition);
-                        synchronized (mLock) {
-                          clearStubInternal();
-                          mServiceUnitDefinition = serviceUnitDefinition;
-                          if (eventType == ServiceUnitChangeEventType.Registered) {
-                            T clientStub = createStubInternal();
-                            if (mListener != null) {
-                              if (clientStub != null) {
-                                final ServiceFqin fqin =
-                                    mServiceUnitDefinition.serviceUnitIdentifier.fqin;
-                                mListener.onServerRegistered(clientStub, fqin.sdvVmName);
-                              } else {
-                                mListener.onServerRegisteredWithError();
-                              }
-                            }
-                          } else {
-                            if (mListener != null) {
-                              mListener.onServerUnregistered();
-                            }
-                          }
-                        }
-                      });
+      AutoCloseable handle = mGatewayClient.addListenerForServiceUnitChangeByName(
+          new UnitNameDiscoveryArgs("", // sdvVmName
+              sdvPackageName, serviceBundleName, serviceUnitName),
+          new ServiceUnitChangeListener() {
+            public void onServiceUnitChanged(
+                ServiceUnitChangeEventType eventType, ServiceUnitDefinition serviceUnitDefinition) {
+              mExecutor.execute(() -> {
+                Log.d(TAG,
+                    "onServiceUnitChanged eventType: " + eventType
+                        + " , sud: " + serviceUnitDefinition);
+                synchronized (mLock) {
+                  clearStubInternal();
+                  mServiceUnitDefinition = serviceUnitDefinition;
+                  if (eventType == ServiceUnitChangeEventType.Registered) {
+                    T clientStub = createStubInternal();
+                    if (mListener != null) {
+                      if (clientStub != null) {
+                        final ServiceFqin fqin = mServiceUnitDefinition.serviceUnitIdentifier.fqin;
+                        mListener.onServerRegistered(clientStub, fqin.sdvVmName);
+                      } else {
+                        mListener.onServerRegisteredWithError();
+                      }
+                    }
+                  } else {
+                    if (mListener != null) {
+                      mListener.onServerUnregistered();
+                    }
+                  }
                 }
               });
+            }
+          });
 
       mServiceUnitListenerHandle = handle;
     }
@@ -198,32 +198,20 @@ class GrpcClient<T> {
       final String serviceUnitName = mServiceUnitDefinition.serviceUnitIdentifier.serviceUnitName;
       try {
         synchronized (mProcessNetworkLock) {
-          mManagedChannel =
-              mGatewayClient.connectToRpcServerByName(
-                  fqin.sdvVmName, fqin.sdvPackageName, fqin.serviceBundleName, serviceUnitName);
+          mManagedChannel = mGatewayClient.connectToRpcServerByName(
+              fqin.sdvVmName, fqin.sdvPackageName, fqin.serviceBundleName, serviceUnitName);
         }
       } catch (IOException e) {
-        Log.e(
-            TAG,
-            "Could not create a communication managed channel for: " + fqin.serviceBundleName,
-            e);
+        Log.e(TAG,
+            "Could not create a communication managed channel for: " + fqin.serviceBundleName, e);
       } catch (SdvGatewayRuntimeException e) {
-        Log.e(
-            TAG,
-            fqin.sdvPackageName
-                + "."
-                + fqin.serviceBundleName
-                + "#"
-                + serviceUnitName
-                + " is not available, error code: "
-                + e.getSdvGatewayStatusCode()
-                + " and msg: "
-                + e.getMessage()
-                + ", cannot create channel",
+        Log.e(TAG,
+            fqin.sdvPackageName + "." + fqin.serviceBundleName + "#" + serviceUnitName
+                + " is not available, error code: " + e.getSdvGatewayStatusCode()
+                + " and msg: " + e.getMessage() + ", cannot create channel",
             e);
       } catch (RemoteException e) {
-        Log.e(
-            TAG,
+        Log.e(TAG,
             "Binder call to create a communication managed channel failed for: "
                 + fqin.serviceBundleName,
             e);
