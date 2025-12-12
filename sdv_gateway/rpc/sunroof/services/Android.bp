@@ -1,0 +1,32 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+rust_binary {
+    name: "sdv_mw_sunroof_client",
+    crate_name: "sdv_sunroof_client",
+    srcs: ["sunroof_client.rs"],
+    rustlibs: [
+        "google.sdv.service_discovery.discovery-V2-rust",
+        "google.sdv.service_discovery.common-V2-rust",
+        "libandroid_sdv_samples_gateway_sunroof_sunroof_rpc_rs",
+        "libbinder_rs",
+        "libbinder_tokio_rs",
+        "liblog_rust",
+        "libprotobuf",
+        "libsdv_comms_rs",
+        "libsdv_log_rust",
+        "libsdv_mw_rs_android_sdv_samples_gateway_sunroof_client",
+        "libsdv_rs",
+        "libsdv_status_rs",
+        "libstable_sample_sunroof_proto",
+        "libtokio",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    product_specific: true,
+    vendor_available: true,
+}

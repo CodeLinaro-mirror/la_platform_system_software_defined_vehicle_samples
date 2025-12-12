@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2024 Google LLC -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingLeft="10dp"
+        android:paddingRight="10dp" android:paddingTop="200dp"
+        android:paddingBottom="150dp">
+
+        <Button
+            android:id="@+id/toggle_sdv_gateway_client"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/start_sdv_gateway_client" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/content_text" />
+
+        <TextView
+            android:id="@+id/version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sdv_not_connected" />
+
+        <TextView
+            android:id="@+id/driving_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sdv_not_connected" />
+
+        <TextView
+            android:id="@+id/tpms_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sdv_not_implemented" />
+
+        <TextView
+            android:id="@+id/tpms_tires_low"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sdv_not_implemented" />
+
+        <Button
+            android:id="@+id/dt_toggle_subscription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dt_subscriber_start" />
+
+        <TextView
+            android:id="@+id/dt_notification_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dt_not_connected" />
+
+        <TextView
+            android:id="@+id/tire_pressure_last_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dt_no_message_received" />
+
+        <TextView
+            android:id="@+id/mirror_adjust_last_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dt_no_message_received" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FooMessage Subscription Mode" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/foo_message_observer_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Observer" />
+
+            <Button
+                android:id="@+id/foo_message_polling_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Polling" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/foo_message_display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dt_no_message_received" />
+
+        <Button
+            android:id="@+id/toggle_car_seat_position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/toggle_car_seat_position_text" />
+
+        <TextView
+            android:id="@+id/car_seat_position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/car_seat_position_not_available" />
+
+        <Button
+            android:id="@+id/increase_hvac_temperature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/increase_hvac_temperature_text" />
+        <Button
+            android:id="@+id/decrease_hvac_temperature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/decrease_hvac_temperature_text" />
+
+        <TextView
+            android:id="@+id/hvac_temperature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hvac_temperature_not_available" />
+
+        <Button
+            android:id="@+id/perform_health_check"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perform_health_check_text" />
+
+        <TextView
+            android:id="@+id/health_check_result"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/health_check_placeholder" />
+
+        <Button
+            android:id="@+id/toggle_publishers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/start_publishers" />
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:weightSum="6">
+           <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="2"
+                    android:weightSum="2">
+           <EditText
+                android:id="@+id/tire_pressure_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                 android:inputType="number" />
+           <Button
+                android:id="@+id/publish_tire_pressure"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/publish_tire_pressure_text" />
+
+          </LinearLayout>
+          <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="2"
+                    android:weightSum="2">
+             <EditText
+                android:id="@+id/mirror_adjust_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:inputType="numberDecimal" />
+            <Button
+                android:id="@+id/publish_mirror_adjust"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/publish_mirror_adjust_text" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:weightSum="2">
+            <EditText
+                android:id="@+id/foo_message_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:inputType="number" />
+            <Button
+                android:id="@+id/publish_foo_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/publish_foo_message_text" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,48 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_defaults {
+    name: "sdv_gateway_dt_sample@defaults",
+    header_libs: [
+        "libsdv_comms_ctx_hdrs",
+        "libsdv_comms_dt_hdrs",
+        "libsdv_comms_id_hdrs",
+        "libsdv_comms_sd_hdrs",
+        "libsdv_status_hdrs",
+    ],
+    shared_libs: [
+        "libbase",
+        "libprotobuf-cpp-full",
+        "libsdv_comms_ctx_stub",
+        "libsdv_comms_dt_stub",
+        "libsdv_comms_id_stub",
+        "libsdv_comms_sd_stub",
+        "libsdv_status",
+    ],
+    static_libs: [
+        "libgtest",
+        "libsdv_comms_cpp",
+        "libsdv_status_cpp",
+        "tire_protos",
+        "mirror_protos",
+    ],
+}
+
+cc_binary {
+    name: "sdv_dt_publisher_cpp",
+    srcs: ["dt_publisher.cpp"],
+    defaults: ["sdv_gateway_dt_sample@defaults"],
+    cpp_std: "c++2b", // Mandatory since libsdv_status_cpp needs it to succeed compilation
+    vendor: true,
+}
+
+cc_binary {
+    name: "sdv_dt_subscriber_cpp",
+    srcs: ["dt_subscriber.cpp"],
+    cpp_std: "c++2b", // Mandatory since libsdv_status_cpp needs it to succeed compilation
+    defaults: ["sdv_gateway_dt_sample@defaults"],
+    vendor: true,
+}

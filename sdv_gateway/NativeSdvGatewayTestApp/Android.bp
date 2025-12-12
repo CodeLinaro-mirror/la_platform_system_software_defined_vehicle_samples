@@ -1,0 +1,96 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_binary {
+    name: "native_sdv_gateway_test_app",
+    srcs: ["main.cpp"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libbinder_ndk",
+        "libcrypto",
+        "libsdv_log",
+        "libgrpc++",
+        "libprotobuf-cpp-full",
+        "libsdvgatewayclient",
+    ],
+    static_libs: [
+        "libgrpc_tls_credentials_manager",
+        "libsdv_proto_reflection_cc",
+        "tire_protos",
+        "mirror_protos",
+        "cluster_protos",
+        "sunroof_protos",
+        "libnative_sdv_gateway_test_app",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    apex_available: [
+        "com.google.sdv.comms_samples",
+        "//apex_available:platform",
+    ],
+    init_rc: ["sdv_gateway_client_native_test_service.rc"],
+    visibility: [
+        "//system/software_defined_vehicle/sdv_gateway/sdv_comms_for_ivi/samples_apex",
+        "//device/google/sdv",
+    ],
+    vendor: true,
+    min_sdk_version: "35",
+}
+
+cc_library_static {
+    name: "libnative_sdv_gateway_test_app",
+    srcs: ["NativeSdvGatewayTestApp.cpp"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libbinder_ndk",
+        "libcrypto",
+        "libsdv_log",
+        "libgrpc++",
+        "libprotobuf-cpp-full",
+        "libsdvgatewayclient",
+    ],
+    static_libs: [
+        "libgrpc_tls_credentials_manager",
+        "tire_protos",
+        "mirror_protos",
+        "cluster_protos",
+        "libsdv_proto_reflection_cc",
+        "sunroof_protos",
+    ],
+    export_include_dirs: ["."],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    vendor: true,
+    min_sdk_version: "35",
+}
+
+prebuilt_etc {
+    name: "sunroof_server_acl_policy",
+    sub_dir: "sdv_authz_acls/android.sdv.samples.gateway",
+    src: "SunroofServer.textproto",
+    filename_from_src: true,
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "native_test_app_acl_policy",
+    sub_dir: "sdv_authz_acls/android.sdv.samples.gateway",
+    src: "NativeTestApp.textproto",
+    filename_from_src: true,
+    vendor: true,
+}

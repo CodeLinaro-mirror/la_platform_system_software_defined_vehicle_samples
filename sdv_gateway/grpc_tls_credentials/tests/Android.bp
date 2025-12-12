@@ -1,0 +1,26 @@
+// Copyright 2025 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_test {
+    name: "grpc_tls_credentials_unit_tests",
+    srcs: [
+        "grpc_tls_credentials_test.cpp",
+    ],
+    static_libs: [
+        "libgmock",
+        "libgrpc_tls_credentials_manager",
+    ],
+    test_suites: [
+        "automotive-sdv-tests",
+    ],
+    shared_libs: [
+        "libgrpc++",
+        "libbase",
+        "libcrypto",
+        "libbinder_ndk",
+        "libsdvgatewayclient",
+    ],
+}

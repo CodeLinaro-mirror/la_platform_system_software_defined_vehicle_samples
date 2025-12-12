@@ -1,0 +1,38 @@
+// Copyright 2024 Google LLC
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.android.sdv.sdvgrpclibrary";
+option java_outer_classname = "TpmsProto";
+option objc_class_prefix = "Tpms";
+
+package android.sdv.samples.gateway.tpms;
+import "google/protobuf/empty.proto";
+
+service Tpms {
+  rpc GetTpmsState(.google.protobuf.Empty) returns (TpmsStateResponse) {}
+  rpc GetLowTires(.google.protobuf.Empty) returns (LowTiresResponse) {}
+}
+
+enum TpmsState {
+  TPMS_STATE_GOOD = 0;
+  TPMS_STATE_LOW = 1;
+  TPMS_STATE_UNKNOWN = 2;
+}
+
+enum TirePosition {
+  TIRE_POSITION_FL = 0;
+  TIRE_POSITION_FR = 1;
+  TIRE_POSITION_RL = 2;
+  TIRE_POSITION_RR = 3;
+  TIRE_POSITION_UNKNOWN = 4;
+}
+
+message TpmsStateResponse {
+  TpmsState tpms_state = 1;
+}
+
+message LowTiresResponse {
+  repeated TirePosition tires = 1;
+}

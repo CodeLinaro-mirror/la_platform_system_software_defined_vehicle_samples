@@ -1,0 +1,37 @@
+# Copyright 2024 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "Readers"
+    include: "android.sdv.samples.gateway.DtSubscriber"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+}
+
+acls {
+    name: "Writers"
+    include: "android.sdv.samples.gateway.DtPublisher"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+}
+
+unit_types {
+    name: "MirrorPositionAdjust"
+    acl_names: "Writers"
+}
+
+unit_types {
+    name: "TirePressure"
+    acl_names: "Writers"
+}
+
+service_units {
+    name: "mirror"
+    acl_names: "Readers"
+}
+
+service_units {
+    name: "tire"
+    acl_names: "Readers"
+}

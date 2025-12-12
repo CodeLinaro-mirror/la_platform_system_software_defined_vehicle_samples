@@ -1,0 +1,14 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "SunroofServer"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+}
+
+unit_types {
+    name: "sunroof.Sunroof"
+    acl_names: "SunroofServer"
+}

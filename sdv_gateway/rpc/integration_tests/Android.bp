@@ -1,0 +1,45 @@
+// Copyright 2024 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_defaults {
+    name: "sdv_gateway_grpc_sample@defaults",
+    shared_libs: [
+        "google.sdv.rpc-V2-ndk",
+        "google.sdv.service_discovery.discovery-V2-ndk",
+        "google.sdv.identity-V2-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libgrpc++",
+        "libprotobuf-cpp-full",
+        "libsdv_log",
+    ],
+    cpp_std: "c++2b", // TODO: change to c++23 once it becomes a standard
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+        "com.google.sdv.comms",
+    ],
+    product_specific: true,
+    vendor_available: true,
+}
+
+cc_binary {
+    name: "sdv_user_preferences_client_cpp",
+    srcs: ["user_preferences_client.cpp"],
+    static_libs: [
+        "user_preferences_grpc_stubs",
+        "user_preferences_protos",
+    ],
+    shared_libs: [
+        "google.sdv.ca-V1-ndk",
+        "libcrypto",
+    ],
+    defaults: ["sdv_gateway_grpc_sample@defaults"],
+}

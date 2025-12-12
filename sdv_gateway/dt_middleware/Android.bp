@@ -1,0 +1,49 @@
+// Copyright 2025 Google LLC
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+// Publisher service bundle
+rust_binary {
+    name: "sdv_dt_mw_publisher_rs",
+    srcs: ["publisher/src/main.rs"],
+    rustlibs: [
+        "libsdv_gateway_dt_samples_proto",
+        "libsdv_mw_rs_android_sdv_samples_gateway_dt_publisher",
+        // Common SDV modules
+        "libsdv_rs",
+        "libsdv_log_rust",
+        // Other utility modules
+        "libprotobuf",
+        "liblog_rust",
+        "libtokio",
+        "libtokio_util",
+        "libfutures",
+        "librand",
+        "libanyhow",
+    ],
+    vendor: true,
+}
+
+// Subscriber service bundle
+rust_binary {
+    name: "sdv_dt_mw_subscriber_rs",
+    srcs: ["subscriber/src/main.rs"],
+    rustlibs: [
+        "libsdv_gateway_dt_samples_proto",
+        "libsdv_mw_rs_android_sdv_samples_gateway_dt_subscriber",
+        // Common SDV modules
+        "libsdv_rs",
+        "libsdv_log_rust",
+        "libbinder_rs",
+        // Other utility modules
+        "libprotobuf",
+        "liblog_rust",
+        "libtokio",
+        "libtokio_util",
+        "libfutures",
+        "librand",
+        "libanyhow",
+    ],
+    vendor: true,
+}

@@ -1,0 +1,24 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/vsidl/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+
+package: "android.sdv.samples.gateway"
+
+service_bundle {
+    # Service bundle name.
+    #
+    # This name should be used in the service bundle metadata file.
+    # Ref: https://docs.partner.android.com/automotive/sdv/workstreams/core/service-bundle-metadata
+    name: "DtSubscriber"
+
+    subscriber {
+        message: "android.sdv.samples.gateway.MirrorPositionAdjust"
+        channel: "MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP"
+        channel: "MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP"
+    }
+
+    subscriber {
+        message: "android.sdv.samples.gateway.TirePressure"
+        channel: "TIRE_PRESSURE_INSTANCES_CAR_MONITOR_APP"
+    }
+}

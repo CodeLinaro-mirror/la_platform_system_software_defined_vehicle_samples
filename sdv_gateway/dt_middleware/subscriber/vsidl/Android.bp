@@ -1,0 +1,14 @@
+// Copyright 2025 Google LLC
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+filegroup {
+    name: "sdv_gateway_dt_middleware_subscriber_catalog",
+    srcs: ["**/*"],
+}
+
+// This file is to make vsidlc accept the vsidl file.
+// The proto file and rust_protobuf target is located in ../../proto
+// To re-generate the code, run:
+// vsidlc -c '.' -d '../../../proto' -o '../'

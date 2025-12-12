@@ -1,0 +1,47 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "SunroofClients"
+    include: "android.sdv.samples.gateway.SunroofClient"
+}
+
+acls {
+    name: "DTReaders"
+    include: "android.sdv.samples.gateway.DtSubscriber"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.sdv.google.sample.bar.ServiceBundleBar"
+    include: "com.sdv.google.sample.baz.ServiceBundleBaz"
+    include: "com.sdv.google.sample.qux.ServiceBundleQux"
+}
+
+acls {
+    name: "UserPreferencesPackagePublic"
+    include: "com.sdv.oem.user_preferences.*"
+}
+
+service_units {
+    name: "android-sdv-samples-gateway-sunroof-sunroof"
+    acl_names: "SunroofClients"
+}
+
+service_units {
+    name: "com-sdv-google-user-preferences-view-change-notifier"
+    acl_names: "UserPreferencesPackagePublic"
+}
+
+service_units {
+    name: "mirror-position-adjust"
+    acl_names: "DTReaders"
+}
+
+service_units {
+    name: "tire-pressure"
+    acl_names: "DTReaders"
+}
+
+service_units {
+    name: "com-sdv-google-sample-foo-foo-message-ivi"
+    acl_names: "DTReaders"
+}

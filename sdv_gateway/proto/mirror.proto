@@ -1,0 +1,44 @@
+// Copyright 2023 Google LLC
+
+syntax = "proto3";
+
+import "sdv/vsidl/v1/annotations.proto";
+
+option java_multiple_files = true;
+option java_package = "com.android.sdv.sdvgrpclibrary";
+option java_outer_classname = "SideMirrorProto";
+option objc_class_prefix = "SideMirror";
+
+package android.sdv.samples.gateway;
+
+enum MirrorPositionAdjustInstances {
+  MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP = 0;
+  MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP = 1;
+};
+
+message MirrorPositionAdjust {
+  option (.sdv.vsidl.v1.publication) = {
+    model: SINGLE_PUB
+    message_count: 50
+    instances_enum: "MirrorPositionAdjustInstances"
+  };
+
+  enum Position {
+    POSITION_LEFT = 0;
+    POSITION_RIGHT = 1;
+  }
+
+  enum Axis {
+    UNKNOWN =
+        0;  // as per
+            // https://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/dos-donts.md?cl=head#unspecified-enum
+    AXIS_X = 1;
+    AXIS_Y = 2;
+    AXIS_Z = 3;
+  }
+
+  Axis axis = 1;
+  // In range of [-1; 1]
+  float intensity = 2;
+  Position position = 3;
+}

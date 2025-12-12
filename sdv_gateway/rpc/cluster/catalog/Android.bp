@@ -1,0 +1,33 @@
+// Copyright 2024 Google LLC
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+rust_protobuf {
+    name: "libstable_sample_cluster_proto",
+    crate_name: "stable_sample_cluster_proto",
+    protos: [":stable_sample_cluster_proto_files"],
+    source_stem: "stable_sample_cluster_proto_source",
+    rustlibs: [
+        "libvsidl_v1_stdlib_proto_rs",
+    ],
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+    vendor_available: true,
+    product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+}
+
+filegroup {
+    name: "stable_sample_cluster_catalog",
+    srcs: ["**/*"],
+}
+
+filegroup {
+    name: "stable_sample_cluster_proto_files",
+    srcs: ["**/*.proto"],
+}

@@ -1,0 +1,24 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "TpmsServers"
+    include: "android.sdv.samples.gateway.TpmsServer"
+}
+
+acls {
+    name: "TpmsClients"
+    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+    include: "android.sdv.samples.gateway.TpmsClient"
+}
+
+unit_types {
+    name: "tpms.Tpms"
+    acl_names: "TpmsServers"
+}
+
+service_units {
+    name: "android-sdv-samples-gateway-tpms-tpms"
+    acl_names: "TpmsClients"
+}

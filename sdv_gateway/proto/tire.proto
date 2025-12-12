@@ -1,0 +1,37 @@
+// Copyright 2023 Google LLC
+
+syntax = "proto3";
+
+import "sdv/vsidl/v1/annotations.proto";
+
+option java_multiple_files = true;
+option java_package = "com.android.sdv.sdvgrpclibrary";
+option java_outer_classname = "TireProto";
+option objc_class_prefix = "Tire";
+
+package android.sdv.samples.gateway;
+
+enum TirePressureInstances {
+  TIRE_PRESSURE_INSTANCES_CAR_MONITOR_APP = 0;
+  TIRE_PRESSURE_INSTANCES_NATIVE_TEST_APP = 1;
+};
+
+message TirePressure {
+  option (.sdv.vsidl.v1.publication) = {
+    model: SINGLE_PUB
+    message_count: 50
+    instances_enum: "TirePressureInstances"
+  };
+
+  enum Location {
+    UNKNOWN =
+        0;  // as per
+            // https://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/dos-donts.md?cl=head#unspecified-enum
+    FRONT_LEFT = 1;
+    FRONT_RIGHT = 2;
+    REAR_LEFT = 3;
+    REAR_RIGHT = 4;
+  }
+  uint32 pressure = 1;
+  Location location = 2;
+}

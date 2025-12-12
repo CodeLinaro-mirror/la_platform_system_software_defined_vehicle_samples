@@ -1,0 +1,25 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "ClusterServers"
+    include: "android.sdv.samples.gateway.ClusterServer"
+}
+
+acls {
+    name: "ClusterClients"
+    include: "android.sdv.samples.gateway.ClusterClient"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+}
+
+unit_types {
+    name: "cluster.Cluster"
+    acl_names: "ClusterServers"
+}
+
+service_units {
+    name: "android-sdv-samples-gateway-cluster-cluster"
+    acl_names: "ClusterClients"
+}

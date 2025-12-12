@@ -1,0 +1,10 @@
+# Copyright 2024 Google LLC
+#
+# init.rc file for SDV sample services on IVI.
+
+service native_sdv_gateway_test_app /vendor/bin/native_sdv_gateway_test_app
+    class core
+    disabled
+    user vendor_sdv_sample
+    group inet # Running as inet group is necessary for setprocnetwork.
+    oneshot

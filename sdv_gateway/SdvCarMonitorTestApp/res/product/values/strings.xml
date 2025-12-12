@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2024 Google LLC -->
+
+<resources>
+    <string name="app_name">SDVCarMonitorProductTestApp</string>
+    <string name="service_bundle_name">SdvCarMonitorTestApp</string>
+    <string name="empty_activity">SDV Car Monitor Product</string>
+    <string name="content_text">This is a car monitor product app that connects to SDV and runs and/or monitors various car functions</string>
+    <string name="sdv_not_connected">Waiting for a connection to SDV</string>
+    <string name="sdv_not_implemented">This SDV connection is not yet implemented</string>
+    <string name="perform_health_check_text">Perform health check request</string>
+    <string name="toggle_car_seat_position_text">Toggle car seat position</string>
+    <string name="increase_hvac_temperature_text">Increase HVAC Temperature</string>
+    <string name="decrease_hvac_temperature_text">Decrease HVAC Temperature</string>
+    <string name="health_check_placeholder">The result of health check will be shown here</string>
+    <string name="dt_subscriber_start">Start data tunnel subscriptions</string>
+    <string name="dt_subscriber_stop">Stop data tunnel subscriptions</string>
+    <string name="dt_not_connected">The car monitor product app is not subscribed to any data tunnel topic</string>
+    <string name="dt_no_message_received">No message received from data tunnel topic yet</string>
+    <string name="car_seat_position_not_available">Car seat position not available</string>
+    <string name="hvac_temperature_not_available">Hvac Temperature not available</string>
+    <string name="car_seat_position_prefix">Car seat position:</string>
+    <string name="hvac_temperature_prefix">Hvac temperature:</string>
+    <string name="start_publishers">Start Publishers</string>
+    <string name="stop_publishers">Stop Publishers</string>
+    <string name="publish_tire_pressure_text">publish tire pressure</string>
+    <string name="publish_mirror_adjust_text">publish mirror adjust</string>
+    <string name="publish_foo_message_text">publish foo message</string>
+    <string name="start_sdv_gateway_client">Start SDV Gateway Client</string>
+    <string name="stop_sdv_gateway_client">Stop SDV Gateway Client</string>
+    <string name="partition">product</string>
+</resources>

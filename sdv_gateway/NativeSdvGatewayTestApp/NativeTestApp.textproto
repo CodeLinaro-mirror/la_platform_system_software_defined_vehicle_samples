@@ -1,0 +1,23 @@
+# Copyright 2025 Google LLC
+# proto-file: //system/software_defined_vehicle/core_services/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "MirrorPositionAdjustReaders"
+    include: "android.sdv.samples.gateway.DtSubscriber"
+}
+
+acls {
+    name: "SunroofClients"
+    include: "android.sdv.samples.gateway.SunroofClient"
+}
+
+service_units {
+    name: "android-sdv-samples-gateway-sunroof-sunroof"
+    acl_names: "SunroofClients"
+}
+
+service_units {
+    name: "mirror-position-adjust-impl-1"
+    acl_names: "MirrorPositionAdjustReaders"
+}

@@ -1,0 +1,25 @@
+// Copyright 2025 Google LLC
+
+package {
+    default_applicable_licenses: ["sdv_license"],
+}
+
+cc_library {
+    name: "libgrpc_tls_credentials_manager",
+    defaults: [
+        "libsdvgatewayclient@cc_defaults",
+    ],
+    export_include_dirs: ["include"],
+    srcs: [
+        "grpc_tls_credentials_manager.cpp",
+    ],
+    shared_libs: [
+        "libgrpc++",
+        "libcrypto",
+        "libsdv_log",
+        "libsdvgatewayclient",
+    ],
+    vendor_available: true,
+    product_available: true,
+    min_sdk_version: "35",
+}
