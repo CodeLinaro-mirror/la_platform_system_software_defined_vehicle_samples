@@ -4,7 +4,7 @@
 //! WARNING: Changes will be overwritten when the file is regenerated.
 
 package {
-    default_applicable_licenses: ["sdv_license"],
+    default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
 genrule {
