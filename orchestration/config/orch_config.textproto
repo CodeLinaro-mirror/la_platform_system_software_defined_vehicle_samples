@@ -1,0 +1,82 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: system/software_defined_vehicle/orchestration/src/distributed_config/protos/vm_config.proto
+# proto-message: VmConfig
+
+service_bundle_config {
+  instance: "sample-main"
+  instance: "crashed-restarted"
+  instance: "recover-custom-mode"
+  instance: "recover-power-mode"
+  instance: "recover-vehicle-mode"
+  instance: "crashed-notification"
+  service_bundle_name: "LifecycleCppSampleServiceBundle"
+  package_name: "com.sdv.google.sample.lifecycle.apex"
+  custom_mode: "CHARGING"
+  custom_mode: "E2E-TESTS"
+
+  state {
+    condition {
+      or {
+        vehicle_state: "VEHICLE_ON"
+        vehicle_state: "LIFE_ON_BOARD"
+        power_state: "ON"
+        custom_state { mode: "CHARGING" state: "ON" }
+      }
+    }
+    instances_states { started: "sample-main" }
+  }
+
+  # Modes are used in E2E tests. Do not change nor remove.
+  state {
+    condition { custom_state { mode: "E2E-TESTS" state: "crashed-restarted" } }
+    instances_states { started: "crashed-restarted" }
+  }
+
+  state {
+    condition { custom_state { mode: "E2E-TESTS" state: "recover-custom-mode" } }
+    instances_states { started: "recover-custom-mode" }
+  }
+
+  state {
+    condition { power_state: "ON" }
+    instances_states { started: "recover-power-mode" }
+  }
+
+  state {
+    condition { vehicle_state: "PARK" }
+    instances_states { started: "recover-vehicle-mode" }
+  }
+
+  state {
+    condition { custom_state { mode: "E2E-TESTS" state: "crash-notify" } }
+    instances_states { started: "crashed-notification" }
+  }
+}
+
+service_bundle_config {
+  instance: "sample-main-rust"
+  service_bundle_name: "LifecycleRustSampleServiceBundle"
+  package_name: "com.sdv.google.sample.lifecycle.apex"
+
+  state { instances_states { started: "sample-main-rust" } }
+}
+
+service_bundle_config {
+  instance: "instance-1"
+  service_bundle_name: "ApexDiscoveryHelloWorld"
+  package_name: "com.sdv.google.sample.test1"
+
+  state { instances_states { started: "instance-1" } }
+}
