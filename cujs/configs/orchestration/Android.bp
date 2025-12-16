@@ -1,0 +1,90 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Orchestration configuration for Foo service bundle.
+prebuilt_etc {
+    name: "com.sdv.google.sample.foo.orch.config",
+    src: "foo_config.textproto",
+    // Subdirectory under which the file(s) to be installed into.
+    sub_dir: "orch",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "foo.config",
+    // Disable direct installation of the configuration to one of the partitions.
+    // The configuration will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Orchestration configuration for Bar service bundle.
+prebuilt_etc {
+    name: "com.sdv.google.sample.bar.orch.config",
+    src: "bar_config.textproto",
+    // Subdirectory under which the file(s) to be installed into.
+    sub_dir: "orch",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "bar.config",
+    // Disable direct installation of the configuration to one of the partitions.
+    // The configuration will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Orchestration configuration for Baz service bundle.
+prebuilt_etc {
+    name: "com.sdv.google.sample.baz.orch.config",
+    src: "baz_config.textproto",
+    // Subdirectory under which the file(s) to be installed into.
+    sub_dir: "orch",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "baz.config",
+    // Disable direct installation of the configuration to one of the partitions.
+    // The configuration will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Orchestration configuration for Qux service bundle.
+prebuilt_etc {
+    name: "com.sdv.google.sample.qux.orch.config",
+    src: "qux_config.textproto",
+    // Subdirectory under which the file(s) to be installed into.
+    sub_dir: "orch",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "qux.config",
+    // Disable direct installation of the configuration to one of the partitions.
+    // The configuration will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Global (SDV VM instance) orchestration configurations.
+// One or another are to be set with `persist.sdv.orchestrator_config_path` property.
+prebuilt_etc {
+    name: "cujs_orchestration_configurations",
+    srcs: [
+        // Configuration to start Foo service bundle on boot.
+        "vm_foo_orch_config.textproto",
+        // Configuration to start Bar service bundle on boot.
+        "vm_bar_orch_config.textproto",
+        // Configuration to start Baz service bundle on boot.
+        "vm_baz_orch_config.textproto",
+        // Configuration to start Qux service bundle on boot.
+        "vm_qux_orch_config.textproto",
+        // Configuration to start Foo and Bar service bundles on boot.
+        "vm_foo_bar_orch_config.textproto",
+        // Configuration to start Foo and Baz service bundles on boot.
+        "vm_foo_baz_orch_config.textproto",
+    ],
+    // Subdirectory under which the file(s) to be installed into.
+    sub_dir: "orch",
+}
