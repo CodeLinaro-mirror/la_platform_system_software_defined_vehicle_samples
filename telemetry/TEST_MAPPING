@@ -1,0 +1,27 @@
+{
+  "imports": [
+    // keep-sorted start block=yes
+    // keep-sorted end
+  ],
+  "sdv_telemetry_tests_presubmit": [
+    // keep-sorted start block=yes
+    {
+      "name": "sdv_mt_telemetry_unit_sample_utils_test"
+    },
+    {
+      "name": "sdv_telemetry_sample_getter_publisher_unit_tests"
+    },
+    {
+      "name": "sdv_telemetry_sample_publisher_unit_tests"
+    }
+    // keep-sorted end
+  ],
+  "sdv_telemetry_tests_postsubmit": [
+    // keep-sorted start block=yes
+    // keep-sorted end
+  ],
+  "sdv_telemetry_integration_tests_presubmit": [
+    // keep-sorted start block=yes
+    // keep-sorted end
+  ]
+}
