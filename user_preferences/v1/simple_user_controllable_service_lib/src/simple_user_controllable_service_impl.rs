@@ -33,7 +33,7 @@ use user_preferences_api::{
 
 /// Definition of the settings group a service provides to users of a vehicle.
 /// Examples of the SettingGRoupDefinition usage can be found in the car seats
-/// service bundle automotive_services/samples/user_preferences/v1/car_seats_service/src/main.rs
+/// service bundle samples/user_preferences/v1/car_seats_service/src/main.rs
 #[derive(Clone)]
 pub struct SettingGroupDefinition {
     /// Name of the settings group.

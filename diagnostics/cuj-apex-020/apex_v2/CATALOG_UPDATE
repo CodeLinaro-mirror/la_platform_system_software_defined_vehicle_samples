@@ -17,7 +17,7 @@
 # proto-message: Catalog
 
 output_path: "."
-dependency_catalog_paths: "../../../../diagnostics/vsidl/v1"
+dependency_catalog_paths: "../../../../automotive_services/diagnostics/vsidl/v1"
 dependency_catalog_paths: "../common/proto"
 vsidlc_gen_args: "--genrule"
 

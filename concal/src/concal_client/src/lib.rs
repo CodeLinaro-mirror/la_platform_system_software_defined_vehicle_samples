@@ -202,7 +202,7 @@ async fn sample_oem_concal_client_service_bundle_main(
 
     info!("Sample ConCal RPC Client started.");
 
-    // using the prebuilt_etc build rule within automotive_services/samples/concal/proto/Android.bp,
+    // using the prebuilt_etc build rule within samples/concal/proto/Android.bp,
     // a sample proto rear_view_camera.proto has been placed within the /etc/protos directory for this demo
     let protos_path = String::from("/apex/com.sdv.oem.sample.concal/etc/protos/");
     let config = test_config();
