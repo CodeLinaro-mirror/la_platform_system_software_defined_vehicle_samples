@@ -7,5 +7,110 @@ package {
 
 filegroup {
     name: "sdv_telemetry_config_without_service_publishers_proto",
-    srcs: ["config_without_service_publishers.textproto"],
+    srcs: ["config_without_service_publishers.txtpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_average_speed_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["average_speed.txtpb"],
+    out: ["average_speed.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_average_speed_vector_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["average_speed_vector.txtpb"],
+    out: ["average_speed_vector.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_config_without_service_publishers_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["config_without_service_publishers.txtpb"],
+    out: ["config_without_service_publishers.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_configurable_publisher_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["configurable_publisher.txtpb"],
+    out: ["configurable_publisher.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_configurable_publisher_getter_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["configurable_publisher_getter.txtpb"],
+    out: ["configurable_publisher_getter.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_crash_reports_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["crash_reports.txtpb"],
+    out: ["crash_reports.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_data_tunnel_publisher_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["data_tunnel_publisher.txtpb"],
+    out: ["data_tunnel_publisher.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_data_tunnel_publisher_aggregation_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["data_tunnel_publisher_aggregation.txtpb"],
+    out: ["data_tunnel_publisher_aggregation.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_error_publisher_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["error_publisher.txtpb"],
+    out: ["error_publisher.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_error_publisher_java_sdk_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["error_publisher_java_sdk.txtpb"],
+    out: ["error_publisher_java_sdk.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_frequent_reports_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["frequent_reports.txtpb"],
+    out: ["frequent_reports.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_journey_summary_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["journey_summary.txtpb"],
+    out: ["journey_summary.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_processing_frequent_data_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["processing_frequent_data.txtpb"],
+    out: ["processing_frequent_data.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_sdv_configurable_publisher_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["sdv_configurable_publisher.txtpb"],
+    out: ["sdv_configurable_publisher.binpb"],
+}
+
+genrule {
+    name: "sdv_telemetry_sample_data_sudden_tire_pressure_drop_binpb",
+    defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
+    srcs: ["sudden_tire_pressure_drop.txtpb"],
+    out: ["sudden_tire_pressure_drop.binpb"],
 }

@@ -16,8 +16,8 @@ adb shell sdv_ivi_telemetry_service_agent
 adb shell am startservice -n google.sdv.telemetry.java.JavaSampleIviPublisher/.JavaSampleIviPublisher
 
 # Push Configuration and run sample client
-adb push samples/sample_protos/error_publisher.textproto /tmp/
-adb shell telemetry_rust_c_client --write-reports-to=/tmp/ /tmp/error_publisher.textproto
+adb push telemetry/client/sample_protos/error_publisher.txtpb /tmp/
+adb shell telemetry_rust_c_client --write-reports-to=/tmp/ /tmp/error_publisher.txtpb
 ```
 
 ## Running Sample on product partition
