@@ -89,7 +89,7 @@ complex examples.
     # Expected "libservice_bundle_rust_for_service_bundles_registry.so"
     ```
 
-4.  Check that Service Bundles Registry Agents is registered as Binder service.
+4.  Check that the Service Bundles Registry Agent is registered as a Binder service.
 
     ```bash
     # Checks that IRegistry is available in the system.

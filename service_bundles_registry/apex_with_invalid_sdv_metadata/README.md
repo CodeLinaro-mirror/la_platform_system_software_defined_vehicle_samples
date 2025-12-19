@@ -16,4 +16,4 @@
 
 # Invalid metadata sample
 
-This folder contains a sample apex for verification wrong fields.
+This folder contains a sample apex for verification of wrong fields.
