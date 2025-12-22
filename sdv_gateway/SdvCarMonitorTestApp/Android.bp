@@ -1,0 +1,218 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+JAVA_LITE_PROTO_CMD = "mkdir -p $(genDir)/gen && " +
+    "$(location aprotoc) --java_opt=annotate_code=false " +
+    "-Iexternal/protobuf/src " +
+    "-Isystem/software_defined_vehicle/core_services/vsidl/protos " +
+    "-Isystem/software_defined_vehicle/samples/sdv_gateway/proto " +
+    "-Isystem/software_defined_vehicle/samples/sdv_gateway/rpc/cluster/catalog " +
+    "-Isystem/software_defined_vehicle/samples/sdv_gateway/rpc/sunroof/catalog " +
+    "-Isystem/software_defined_vehicle/samples/sdv_gateway/rpc/tpms/catalog " +
+    "-Isystem/software_defined_vehicle/samples/cujs/catalog " +
+    "--plugin=protoc-gen-grpc-java=$(location protoc-gen-grpc-java-plugin) " +
+    "--grpc-java_out=lite:$(genDir)/gen $(in) && " +
+    "$(location soong_zip) -o $(out) -C $(genDir)/gen -D $(genDir)/gen"
+
+java_genrule {
+    name: "sdv-grpc-java-stub-lite",
+    tools: [
+        "aprotoc",
+        "protoc-gen-grpc-java-plugin",
+        "soong_zip",
+    ],
+    cmd: JAVA_LITE_PROTO_CMD,
+    srcs: [
+        ":libprotobuf-internal-protos",
+        ":sdv_vsidl_v1_stdlib_protos",
+        ":MirrorProto",
+        ":stable_sample_cluster_proto_files",
+        ":stable_sample_sunroof_proto_files",
+        ":stable_sample_tpms_proto_files",
+        ":TireProto",
+        ":cuj_sample_catalog_proto_files",
+    ],
+    out: [
+        "protos.srcjar",
+    ],
+}
+
+java_library {
+    name: "sdv-grpc-java-proto-lite",
+    defaults: ["libvsidl_v1_stdlib_proto@java_defaults"],
+    proto: {
+        type: "lite",
+        include_dirs: [
+            "external/protobuf/src",
+            "external/protobuf/java",
+            "system/software_defined_vehicle/samples/sdv_gateway/proto",
+            "system/software_defined_vehicle/samples/sdv_gateway/rpc/cluster/catalog",
+            "system/software_defined_vehicle/samples/sdv_gateway/rpc/sunroof/catalog",
+            "system/software_defined_vehicle/samples/sdv_gateway/rpc/tpms/catalog",
+            "system/software_defined_vehicle/automotive_services/user_preferences/vsidl",
+            "system/software_defined_vehicle/samples/cujs/catalog",
+        ],
+    },
+    srcs: [
+        ":libprotobuf-internal-protos",
+        ":MirrorProto",
+        ":sdv-grpc-java-stub-lite",
+        ":stable_sample_cluster_proto_files",
+        ":stable_sample_sunroof_proto_files",
+        ":stable_sample_tpms_proto_files",
+        ":TireProto",
+        ":cuj_sample_catalog_proto_files",
+    ],
+    libs: ["javax_annotation-api_1.3.2"],
+    static_libs: [
+        "libprotobuf-java-lite",
+        "grpc-java-core-android",
+        "grpc-java-okhttp-client-lite",
+        "guava",
+    ],
+    sdk_version: "current",
+    compile_dex: true,
+    min_sdk_version: "35",
+}
+
+java_defaults {
+    name: "SdvCarMonitorTestApp@java_defaults",
+
+    srcs: ["src/**/*.java"],
+
+    asset_dirs: ["assets"],
+
+    static_libs: [
+        "androidx.annotation_annotation",
+        "grpc-java-core-android",
+        "grpc-java-okhttp-client-lite",
+        "guava",
+        "libprotobuf-java-lite",
+        "sdv-grpc-java-proto-lite",
+        "user-preferences-grpc-java-proto-lite",
+    ],
+    libs: [
+        "libsdvgatewayclient-java-sdk.stubs",
+    ],
+    uses_libs: [
+        "libsdvgatewayclient-java-sdk",
+    ],
+    required: [
+        "com.sdv.google.gateway.client",
+    ],
+
+    privileged: true,
+    certificate: "shared",
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+        enabled: false,
+    },
+
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app {
+    name: "SdvCarMonitorTestApp",
+    defaults: ["SdvCarMonitorTestApp@java_defaults"],
+
+    resource_dirs: ["res/system"],
+
+    platform_apis: true,
+
+    // Privileged permission needs to be granted for
+    // `android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS`
+    required: [
+        "allowed_privapp_com.android.testapp.sdvcarmonitor",
+        "allowed_dangerous_permissions_com.android.testapp.sdvcarmonitor",
+    ],
+}
+
+android_app {
+    name: "SdvCarMonitorTestApp_vendor",
+    defaults: ["SdvCarMonitorTestApp@java_defaults"],
+
+    resource_dirs: ["res/vendor"],
+    manifest: "AndroidManifest_vendor.xml",
+
+    vendor: true,
+    min_sdk_version: "35",
+    sdk_version: "current",
+    target_sdk_version: "35",
+
+    // Privileged permission needs to be granted for
+    // `android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS`
+    required: [
+        "allowed_privapp_com.android.testapp.sdvcarmonitor_vendor",
+        "allowed_dangerous_permissions_com.android.testapp.sdvcarmonitor_vendor",
+    ],
+    // Permission android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS requires
+    // the app to be either privileged or signed with platform key.
+    // 'privileged' doesn't work here because the permission is not a
+    // vendorPrivileged permission and cannot be granted to privileged vendor apps.
+    certificate: "platform",
+}
+
+android_app {
+    name: "SdvCarMonitorTestApp_product",
+    defaults: ["SdvCarMonitorTestApp@java_defaults"],
+
+    resource_dirs: ["res/product"],
+
+    product_specific: true,
+    sdk_version: "module_current",
+
+    // If PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE is not true, product apps
+    // may use unstable APIs. jni_uses_platform_apis must set to use the
+    // non-SDK jni libs in this case.
+    // This is not required if PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE is
+    // set to true.
+    jni_uses_platform_apis: true,
+
+    // Privileged permission needs to be granted for
+    // `android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS`
+    required: [
+        "allowed_privapp_com.android.testapp.sdvcarmonitor_product",
+        "allowed_dangerous_permissions_com.android.testapp.sdvcarmonitor_product",
+    ],
+}
+
+prebuilt_etc {
+    name: "sdv_car_monitor_test_app_acl_policy_product",
+    sub_dir: "sdv_authz_acls/com.android.testapp.sdvcarmonitor",
+    src: "SdvCarMonitorTestApp.textproto",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "sdv_car_monitor_test_app_acl_policy_system",
+    sub_dir: "sdv_authz_acls/com.android.testapp.sdvcarmonitor",
+    src: "SdvCarMonitorTestApp.textproto",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "sdv_car_monitor_test_app_acl_policy_vendor",
+    sub_dir: "sdv_authz_acls/com.android.testapp.sdvcarmonitor",
+    src: "SdvCarMonitorTestApp.textproto",
+    filename_from_src: true,
+    vendor: true,
+}

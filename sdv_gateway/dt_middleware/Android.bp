@@ -1,0 +1,61 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Publisher service bundle
+rust_binary {
+    name: "sdv_dt_mw_publisher_rs",
+    srcs: ["publisher/src/main.rs"],
+    rustlibs: [
+        "libsdv_gateway_dt_samples_proto",
+        "libsdv_mw_rs_android_sdv_samples_gateway_dt_publisher",
+        // Common SDV modules
+        "libsdv_rs",
+        "libsdv_log_rust",
+        // Other utility modules
+        "libprotobuf",
+        "liblog_rust",
+        "libtokio",
+        "libtokio_util",
+        "libfutures",
+        "librand",
+        "libanyhow",
+    ],
+    vendor: true,
+}
+
+// Subscriber service bundle
+rust_binary {
+    name: "sdv_dt_mw_subscriber_rs",
+    srcs: ["subscriber/src/main.rs"],
+    rustlibs: [
+        "libsdv_gateway_dt_samples_proto",
+        "libsdv_mw_rs_android_sdv_samples_gateway_dt_subscriber",
+        // Common SDV modules
+        "libsdv_rs",
+        "libsdv_log_rust",
+        "libbinder_rs",
+        // Other utility modules
+        "libprotobuf",
+        "liblog_rust",
+        "libtokio",
+        "libtokio_util",
+        "libfutures",
+        "librand",
+        "libanyhow",
+    ],
+    vendor: true,
+}
