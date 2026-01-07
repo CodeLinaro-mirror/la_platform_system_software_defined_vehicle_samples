@@ -21,5 +21,5 @@ packed in APEX and be available for lifecycle management events.
 
 ## General files Overview
 
-See `core_services/samples/apex/README.md` for the detailed instruction on each
-file in these filer.
+See `samples/apex/README.md` for the detailed instruction on each
+file in this folder.
