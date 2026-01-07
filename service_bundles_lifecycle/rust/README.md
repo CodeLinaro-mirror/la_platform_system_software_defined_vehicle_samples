@@ -108,14 +108,3 @@ sdv_service_bundle destroy local-vm:com.sdv.google.sample.lifecycle.apex.Lifecyc
 // If the command executed successfully, you should see no error messages
 // If you use adb logcat, then you should see "lifecycle_manager: main::lifecycle_manager::agent: shutdown_service() called" message printed
 ```
-
-## Known issues
-
-### Service bundle Instance
-
-For now, we does not support instances for service bundles.
-
-### Same name service bundles
-
-We do allow starting several service bundles with the same name (binary path),
-but only the first one will be stopped.

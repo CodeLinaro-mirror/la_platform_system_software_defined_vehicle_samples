@@ -124,13 +124,3 @@ complex examples.
     adb logcat -d | grep lifecycle_manager: | grep SampleRustForServiceBundlesRegistry
     # Expected "Executing 'SampleRustForServiceBundlesRegistry' [with ServiceFqin { sdvVmName: "local-vm", sdvPackageName: "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust", serviceBundleName: "SampleRustForServiceBundlesRegistry", serviceInstanceName: "instance-1" }] as library from /apex/com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust/lib64/libservice_bundle_rust_for_service_bundles_registry.so"
     ```
-
-## Known issues
-
-### Service bundle Instance
-
-For now, we do not support instances for service bundles.
-
-### Custom OEM data
-
-For now, we do not support any custom OEM metadata for service bundles.
