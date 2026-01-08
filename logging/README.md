@@ -1,4 +1,18 @@
-<!-- Copyright 2024 Google LLC -->
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 
 # AAOS SDV logging API sample
 
@@ -7,9 +21,9 @@ testing compile-time and run-time behavior.
 
 The APIs used here are standard Android logging APIs. For more information, see:
 
-*   <https://developer.android.com/studio/command-line/logcat>
-*   <https://developer.android.com/ndk/reference/group/logging>
-*   <https://source.android.com/docs/core/tests/debug/understanding-logging>
+* <https://developer.android.com/studio/command-line/logcat>
+* <https://developer.android.com/ndk/reference/group/logging>
+* <https://source.android.com/docs/core/tests/debug/understanding-logging>
 
 ## Example usage
 
@@ -22,7 +36,7 @@ for more info on Android log buffers.
 The sample contains an example of assert-like `CHECK(condition)` log, that logs
 a FATAL-level message if the condition is false.
 
-*   Setup environment:
+* Setup environment:
 
     ```bash
     source build/envsetup.sh
@@ -30,26 +44,26 @@ a FATAL-level message if the condition is false.
     m
     ```
 
-*   Launch SDV device:
+* Launch SDV device:
 
     ```bash
     cvd start
     # Expect tons of logs finishing by "Virtual device booted successfully"
     ```
 
-*   Start a new terminal and shell:
+* Start a new terminal and shell:
 
     ```bash
     adb shell
     ```
 
-*   Run the sample:
+* Run the sample:
 
     ```bash
     /apex/com.sdv.google.sample.logging/bin/logging_sdv_sample
     ```
 
-*   To run the sample, making the `CHECK()` fail, simply pass any command line
+* To run the sample, making the `CHECK()` fail, simply pass any command line
     arguments:
 
     ```bash
@@ -58,18 +72,18 @@ a FATAL-level message if the condition is false.
 
 This sample also:
 
-*   Uses a function defined in `library_logging.cpp`, which shows an example of
+* Uses a function defined in `library_logging.cpp`, which shows an example of
     overriding the log tag (filtering name) for logs emitted from a library (or
     just a particular `.cpp` file) using the `LOG_TAG` macro,
 
-*   Performs an FFI call into a Rust function defined in
+* Performs an FFI call into a Rust function defined in
     `library_logging_ffi.rs` that uses Rust logging APIs. The logging
     initialization on the C++ side takes care of initializing the Rust logger as
     well.
 
 ### Structured logging sample: `structured_logging.cpp` and `structured_logging.rs`
 
-*   Run the sample, logging to the `events` log buffer:
+* Run the sample, logging to the `events` log buffer:
 
     ```bash
     /apex/com.sdv.google.sample.logging/bin/structured_logging_sdv_sample       # C++ sample
@@ -116,7 +130,7 @@ for details.
 
 ### Log filtering sample: `log_filtering.cpp`
 
-*   Run the sample, setting the minimum log priority to `WARN`:
+* Run the sample, setting the minimum log priority to `WARN`:
 
     ```bash
     LOGLEVEL=WARNING /apex/com.sdv.google.sample.logging/bin/log_filtering_sdv_sample
@@ -124,15 +138,15 @@ for details.
 
 Log filtering is also affected by system properties:
 
-*   For all logs with tag `<tag>`:
+* For all logs with tag `<tag>`:
 
-    *   `log.tag.<tag>`
-    *   `persist.log.tag.<tag>`
+  * `log.tag.<tag>`
+  * `persist.log.tag.<tag>`
 
-*   For all logs in the system:
+* For all logs in the system:
 
-    *   `log.tag`
-    *   `persist.log.tag`
+  * `log.tag`
+  * `persist.log.tag`
 
 Each of those can be set to V/D/I/W/E to select desired log level, and they are
 checked in order.
@@ -146,7 +160,7 @@ For more details, see
 [logging system overview](https://developer.android.com/studio/command-line/logcat#Overview)
 in Android documentation.
 
-*   Run the sample, setting the default log tag to `example_tag`:
+* Run the sample, setting the default log tag to `example_tag`:
 
     ```bash
     LOGTAG=example_tag /apex/com.sdv.google.sample.logging/bin/log_filtering_sdv_sample
@@ -168,10 +182,10 @@ logs will be dropped.
 
 The sample also:
 
-*   Calls into a Rust library function. Rust libraries can use the same `log`
+* Calls into a Rust library function. Rust libraries can use the same `log`
     crate macros, but should not initialize the logger themselves.
 
-*   Calls a C++ library function, which uses C++ interfaces for logging.
+* Calls a C++ library function, which uses C++ interfaces for logging.
     `sdv_log::init_logger` Rust call takes care of initializing the C++ logger.
 
 ### Basic sample of logging in Rust Service Bundle: `logging_in_service_bundle.rs`
@@ -183,14 +197,14 @@ subsequent logger initialization in the Service Bundle will fail. After the
 logger is intialized, the Service Bundle relies on `log` crate to write log
 records to the Android log buffer. To try out the sample:
 
-*   Run the VM
+* Run the VM
 
 ```bash
 cvd create
 adb wait-for-device && adb root
 ```
 
-*   Create the Service Bundle
+* Create the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundle/instance
@@ -199,7 +213,7 @@ adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.Loggi
 adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundle_instance | grep "Logging sample service bundle successfully created!"
 ```
 
-*   Start the Service Bundle
+* Start the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundle/instance
@@ -212,7 +226,7 @@ adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundle_instance 
 # adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundle_instance | grep "INFO log from C++ library"
 ```
 
-*   Stop the Service Bundle
+* Stop the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle stop local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundle/instance
@@ -230,14 +244,14 @@ subsequent logger initialization in the Service Bundle cannot overwrite the tag.
 After the logger is intialized, the Service Bundle can write log records to the
 corresponding log buffer. To try out the sample:
 
-*   Run the VM
+* Run the VM
 
 ```bash
 cvd create
 adb wait-for-device && adb root
 ```
 
-*   Create the Service Bundle
+* Create the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleCpp/instance
@@ -246,7 +260,7 @@ adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.Loggi
 adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundleCpp_instance | grep "Logging sample service bundle CPP successfully created!"
 ```
 
-*   Start the Service Bundle
+* Start the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleCpp/instance
@@ -259,7 +273,7 @@ adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundleCpp_instan
 # adb logcat -s com_sdv_google_sample_logging_LoggingSampleServiceBundleCpp_instance | grep "INFO log from Rust library"
 ```
 
-*   Stop the Service Bundle
+* Stop the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle stop local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleCpp/instance
@@ -276,14 +290,14 @@ textproto. Any subsequent logger initialization in the Service Bundle will fail.
 After the logger is intialized, the Service Bundle relies on `log` crate to
 write log records to the Android log buffer. To try out the sample:
 
-*   Run the VM
+* Run the VM
 
 ```bash
 cvd create
 adb wait-for-device && adb root
 ```
 
-*   Create the Service Bundle
+* Create the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTag/instance
@@ -292,7 +306,7 @@ adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.Loggi
 adb logcat -s logging_sample_service_bundle_with_custom_tag | grep "Logging with custom log tag sample service bundle successfully created!"
 ```
 
-*   Start the Service Bundle
+* Start the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTag/instance
@@ -301,7 +315,7 @@ adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.Loggin
 adb logcat -s logging_sample_service_bundle_with_custom_tag | grep "Logging with custom log tag sample service bundle successfully started!"
 ```
 
-*   Stop the Service Bundle
+* Stop the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle stop local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTag/instance
@@ -318,14 +332,14 @@ logger initialization in the Service Bundle cannot overwrite the tag. After the
 logger is intialized, the Service Bundle can write log records to the
 corresponding log buffer. To try out the sample:
 
-*   Run the VM
+* Run the VM
 
 ```bash
 cvd create
 adb wait-for-device && adb root
 ```
 
-*   Create the Service Bundle
+* Create the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTagCpp/instance
@@ -334,7 +348,7 @@ adb shell sdv_service_bundle create local-vm:com.sdv.google.sample.logging.Loggi
 adb logcat -s logging_sample_service_bundle_with_custom_tag_cpp | grep "Logging with custom log tag sample service bundle CPP successfully created!"
 ```
 
-*   Start the Service Bundle
+* Start the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTagCpp/instance
@@ -343,7 +357,7 @@ adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.logging.Loggin
 adb logcat -s logging_sample_service_bundle_with_custom_tag_cpp | grep "Logging with custom log tag sample service bundle CPP successfully started!"
 ```
 
-*   Stop the Service Bundle
+* Stop the Service Bundle
 
 ```bash
 adb shell sdv_service_bundle stop local-vm:com.sdv.google.sample.logging.LoggingSampleServiceBundleWithCustomTagCpp/instance
