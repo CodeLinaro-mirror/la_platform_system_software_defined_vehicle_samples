@@ -3,10 +3,12 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
+    default_visibility: ["//visibility:private"],
 }
 
 rust_binary {
     name: "telemetry_sample_data_tunnel_publisher_tire_pressure",
+    visibility: ["//device/google/sdv"],
     defaults: ["sdv_telemetry@rust_defaults"],
     srcs: ["tire_pressure_publisher.rs"],
     rustlibs: [

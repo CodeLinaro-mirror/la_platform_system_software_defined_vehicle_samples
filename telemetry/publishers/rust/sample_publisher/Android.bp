@@ -3,10 +3,12 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
+    default_visibility: ["//visibility:private"],
 }
 
 rust_protobuf {
     name: "libsample_publisher_proto",
+    visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers:__subpackages__"],
     crate_name: "sample_publisher_proto",
     protos: [
         "sample_publisher.proto",
@@ -46,6 +48,7 @@ rust_defaults {
 
 rust_binary {
     name: "telemetry_sample_publisher",
+    visibility: ["//device/google/sdv"],
     defaults: ["telemetry_sample_publisher_defaults"],
 }
 

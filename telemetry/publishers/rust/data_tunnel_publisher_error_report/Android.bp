@@ -3,10 +3,12 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
+    default_visibility: ["//visibility:private"],
 }
 
 rust_binary {
     name: "telemetry_sample_data_tunnel_publisher_error_report",
+    visibility: ["//device/google/sdv"],
     srcs: ["error_report_publisher.rs"],
     rustlibs: [
         // keep-sorted start
@@ -44,5 +46,6 @@ rust_protobuf {
 
 filegroup {
     name: "sdv_telemetry_error_report_publisher_proto",
+    visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers/java:__subpackages__"],
     srcs: ["error_report_publisher.proto"],
 }
