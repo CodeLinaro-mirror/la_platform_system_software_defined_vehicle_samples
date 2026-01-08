@@ -1,0 +1,72 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# proto-file:
+# //system/software_defined_vehicle/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-message: SdvServiceBundleManifestEntry
+
+sdv_service_bundle_metadata {
+  name: "DiagService"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  diagnostics_config_path: "etc/vsidl_provider/DiagService-diag-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/DiagService-vsidl-config.binpb"
+}
+
+sdv_service_bundle_metadata {
+  name: "HelloService"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/HelloService-vsidl-config.binpb"
+}
+
+sdv_service_bundle_metadata {
+  name: "Manager"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/Manager-vsidl-config.binpb"
+}
+
+sdv_service_bundle_metadata {
+  name: "Monitor"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/Monitor-vsidl-config.binpb"
+}
+
+sdv_service_bundle_metadata {
+  name: "OtherManager"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/OtherManager-vsidl-config.binpb"
+}
+
+sdv_service_bundle_metadata {
+  name: "OtherMonitor"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  # Reference the manifest itself to mark the metadata as an external.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/OtherMonitor-vsidl-config.binpb"
+}
