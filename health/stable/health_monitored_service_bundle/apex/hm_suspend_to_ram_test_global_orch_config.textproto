@@ -1,0 +1,44 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file:
+# system/software_defined_vehicle/orchestration/distributed_config/src/protos/vm_config.proto
+# proto-message: VmConfig
+
+# By default, HM monitored bundle is not orchestrated (no orchestration set in the bundle manifest),
+# and some tests just start it on demand(`sdv_service_bundle start`).
+
+# This is a global Orchestration VM configuration, used only in a specific test via system
+# property setting at test runtime.
+
+service_bundle_config {
+  package_name: "com.sdv.sample_oem.health.monitored"
+  service_bundle_name: "SampleHMBundle"
+  instance: "instance1"
+  instance: "instance2"
+  instance: "instance3"
+  instance: "instance4"
+  instance: "instance5"
+  instance: "instance6"
+
+  state {
+    instances_states {
+      started: "instance1"
+      started: "instance2"
+      started: "instance3"
+      started: "instance4"
+      started: "instance5"
+      started: "instance6"
+    }
+  }
+}
