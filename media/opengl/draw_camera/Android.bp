@@ -36,7 +36,7 @@ rust_bindgen {
         "liblog",
         "libv4l2utils_cpp",
     ],
-    visibility: ["//system/software_defined_vehicle/platform/samples/media/opengl:__subpackages__"],
+    visibility: ["//system/software_defined_vehicle/samples/media/opengl:__subpackages__"],
 }
 
 rust_binary {

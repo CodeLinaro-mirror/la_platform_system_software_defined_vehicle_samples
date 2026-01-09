@@ -26,7 +26,7 @@ rust_bindgen {
         "libEGL",
         "libGLESv2",
     ],
-    visibility: ["//system/software_defined_vehicle/platform/media/samples/opengl:__subpackages__"],
+    visibility: ["//system/software_defined_vehicle/samples/media/opengl:__subpackages__"],
 }
 
 rust_library {
@@ -41,7 +41,7 @@ rust_library {
         "liblog_rust",
         "librustix",
     ],
-    visibility: ["//system/software_defined_vehicle/platform/media/samples/opengl:__subpackages__"],
+    visibility: ["//system/software_defined_vehicle/samples/media/opengl:__subpackages__"],
 }
 
 rust_library {
@@ -58,12 +58,12 @@ rust_library {
         "libsamplelibgl",
         "libframecounter",
     ],
-    visibility: ["//system/software_defined_vehicle/platform/media/samples/opengl:__subpackages__"],
+    visibility: ["//system/software_defined_vehicle/samples/media/opengl:__subpackages__"],
 }
 
 rust_library {
     name: "libframecounter",
     srcs: ["framecounter.rs"],
     crate_name: "framecounter",
-    visibility: ["//system/software_defined_vehicle/platform/media/samples/opengl:__subpackages__"],
+    visibility: ["//system/software_defined_vehicle/samples/media/opengl:__subpackages__"],
 }
