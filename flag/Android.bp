@@ -1,0 +1,35 @@
+// Copyright 2025 Google LLC
+package {
+    default_team: "trendy_team_automotive",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+
+}
+
+rust_binary {
+    name: "sdv_flag_example",
+    srcs: [
+        "main.rs",
+    ],
+    rustlibs: [
+        "libsdv_core_services_flags",
+    ],
+    ld_flags: ["-Wl,--no-as-needed"],
+}
+
+rust_test {
+    name: "sdv_flag_example_test",
+    srcs: [
+        "main.rs",
+    ],
+    rustlibs: [
+        "libsdv_core_services_flags",
+    ],
+    test_options: {
+        unit_test: true,
+    },
+    ld_flags: ["-Wl,--no-as-needed"],
+
+    test_suites: [
+        // Intentionally blank to not block the pipeline with this simple test
+    ],
+}
