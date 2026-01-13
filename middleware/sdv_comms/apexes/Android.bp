@@ -1,0 +1,45 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// SDV comm stack samples apexes defaults.
+apex_defaults {
+    name: "sample_sdv_comms_apex@defaults",
+    // Json manifest file describes the metadata of the APEX package.
+    // WARN: The 'name' filed from the provided json is used as the mounting point.
+    manifest: "apex_manifest.json",
+    // Setting the security contexts to files in this APEX package.
+    file_contexts: "apex_contexts",
+    // Name of the `apex_key` module that provides the private key to sign the APEX package.
+    key: "com.android.sdv.samples.key",
+    // Linker configuration to enable loading library from apex.
+    prebuilts: ["com.google.sdv.samples.sdv_comms.linker_config"],
+    // APEXes are supposed to be updatable through service bundle/apex update.
+    updatable: true,
+    // SDK version when the apexes were introduced.
+    min_sdk_version: "35",
+    // Comm stack samples service bundle packages are to be installed into /product partition.
+    product_specific: true,
+}
+
+// The linker config to allow SDV service bundle libraries to be linkable from apex.
+linker_config {
+    name: "com.google.sdv.samples.sdv_comms.linker_config",
+    src: "linker.config.json",
+    // Disable direct installation of the linker config to one of the partitions.
+    // The linker configuration will be used only inside of service bundles registry apexes.
+    installable: false,
+}
