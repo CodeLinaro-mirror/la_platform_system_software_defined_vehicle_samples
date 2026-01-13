@@ -1,0 +1,6 @@
+# Copyright 2024 Google LLC
+
+service vendor.sdv-vehicle-hal-emulator /vendor/bin/hw/android.hardware.automotive.vehicle@V1-sdv-emulator-service
+    class early_hal
+    user vehicle_network
+    group system inet
