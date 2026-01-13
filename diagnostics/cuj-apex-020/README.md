@@ -155,7 +155,7 @@ Build output, the built apex, should reside in:
 
 For additional information and debugging tips, see update manager sample, and
 the detailed
-[README](../../../../core_services/samples/update_manager/README.md)
+[README](../../../../samples/update_manager/README.md)
 
 Run:
 
