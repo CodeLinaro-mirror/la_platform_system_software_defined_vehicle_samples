@@ -1,4 +1,18 @@
-<!-- Copyright 2024 Google LLC -->
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 
 # [APEX](https://source.android.com/docs/core/ota/apex) sample
 
@@ -8,10 +22,10 @@ this
 
 ## Files Overview
 
--   `Android.bp`: configuration file, used by soong build, contains description
+- `Android.bp`: configuration file, used by soong build, contains description
     of modules to be build.
--   `srcs/`: source files
--   `apex/`: APEX build rules, manifest, keys & SELinux security contexts
+- `srcs/`: source files
+- `apex/`: APEX build rules, manifest, keys & SELinux security contexts
 
 ## Details
 
@@ -26,19 +40,19 @@ specify on which APEXes these binaries will be included.
 
 It contains the `apex` and `apex_key` modules.
 
--   `apex` module:
-    -   `binaries`: List of native executables that are embedded inside this
+- `apex` module:
+  - `binaries`: List of native executables that are embedded inside this
         APEX.
-    -   `manifest`: Json manifest file describing meta info of this APEX bundle.
-    -   `compile_multilib`: control whether this module compiles for 32-bit,
+  - `manifest`: Json manifest file describing meta info of this APEX bundle.
+  - `compile_multilib`: control whether this module compiles for 32-bit,
         64-bit, or both.
-    -   `product_specific`: specify that this module extends system, and is
+  - `product_specific`: specify that this module extends system, and is
         installed onto the `product` partition.
-    -   `file_contexts`: Determines the file contexts file for setting the
+  - `file_contexts`: Determines the file contexts file for setting the
         security contexts to files in this APEX bundle.
-    -   `updatable`: specify if this APEX is updatable or not.
-    -   `min_sdk_version`: should be set when updatable is `true`.
--   `apex_key` module: private and public keys to sign this APEX bundle.
+  - `updatable`: specify if this APEX is updatable or not.
+  - `min_sdk_version`: should be set when updatable is `true`.
+- `apex_key` module: private and public keys to sign this APEX bundle.
 
 #### apex/apex_manifest.json
 
@@ -57,10 +71,10 @@ The paths are relative to the APEX's directory.
 
 The labels are in the format `user:role:type:sensitivity`. Where, in Android:
 
--   `user` is always `u`,
--   `role` can be `object_r` or `r`,
--   `type` must be defined and used in SELinux policy files,
--   `sensitivity` is always `s0`.
+- `user` is always `u`,
+- `role` can be `object_r` or `r`,
+- `type` must be defined and used in SELinux policy files,
+- `sensitivity` is always `s0`.
 
 For more details see the
 [Android SELinux - documentation](https://source.android.com/docs/security/features/selinux/concepts#security_contexts).
@@ -88,14 +102,14 @@ m
 
 ## Test
 
-1.  Launch SDV device
+1. Launch SDV device
 
     ```bash
     cvd start
     # Expect tons of logs finishing by "Virtual device booted successfully"
     ```
 
-2.  Start a new terminal and root the device
+2. Start a new terminal and root the device
 
     ```bash
     adb root
@@ -103,14 +117,14 @@ m
     adb shell
     ```
 
-3.  Check sample APEX
+3. Check sample APEX
 
     ```bash
     ls /product/apex/ | grep hello
     # Expected "product/apex/com.sdv.google.sample.hello.apex.apex"
     ```
 
-4.  Run sample APEX binary
+4. Run sample APEX binary
 
     ```bash
     apex/com.sdv.google.sample.hello.apex/bin/sdv_hello_apex
