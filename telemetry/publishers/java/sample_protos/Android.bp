@@ -2,6 +2,7 @@
 
 gensrcs {
     name: "error_report_publisher_schema_gen",
+    visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers/java:__subpackages__"],
     tools: [
         "sdv_telemetry_descriptor_generator",
         "aprotoc",

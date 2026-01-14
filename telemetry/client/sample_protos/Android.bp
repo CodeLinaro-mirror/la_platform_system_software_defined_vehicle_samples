@@ -3,11 +3,7 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
-}
-
-filegroup {
-    name: "sdv_telemetry_config_without_service_publishers_proto",
-    srcs: ["config_without_service_publishers.txtpb"],
+    default_visibility: ["//visibility:private"],
 }
 
 genrule {
