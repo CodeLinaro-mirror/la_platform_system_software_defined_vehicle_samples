@@ -44,7 +44,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -76,7 +76,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -120,7 +120,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -166,7 +166,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -212,7 +212,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -258,7 +258,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -292,7 +292,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -325,7 +325,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -358,7 +358,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -391,7 +391,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -436,7 +436,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -482,7 +482,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -516,7 +516,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
@@ -548,7 +548,7 @@ genrule {
         ":libdiagnostics_v1_sample_catalog_files",
     ],
     cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/core_services/vsidl/protos" +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --output-path $(genDir) ",
