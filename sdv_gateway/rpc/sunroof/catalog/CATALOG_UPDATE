@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 # proto-file: //system/software_defined_vehicle/tools/regenerator/proto/catalog.proto
 # proto-message: Catalog
 # This is the catalog update file for the SDV Gateway sunroof sample
