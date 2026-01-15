@@ -3,10 +3,12 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
+    default_visibility: ["//visibility:private"],
 }
 
 rust_binary {
     name: "dt_telemetry_sample_publisher",
+    visibility: ["//device/google/sdv"],
     defaults: ["sdv_telemetry@rust_defaults"],
     srcs: ["publish_sample.rs"],
     rustlibs: [

@@ -3,10 +3,12 @@
 package {
     default_team: "trendy_team_connectivity_telemetry",
     default_applicable_licenses: ["sdv_license"],
+    default_visibility: ["//visibility:private"],
 }
 
 android_app {
     name: "telemetry_java_sample_ivi_publisher",
+    visibility: ["//device/google/sdv"],
     vendor: true,
     sdk_version: "system_current",
     srcs: [
@@ -38,6 +40,7 @@ android_app {
 
 android_app {
     name: "telemetry_java_sample_ivi_publisher_prod",
+    visibility: ["//device/google/sdv"],
     product_specific: true,
     sdk_version: "system_current",
     srcs: [
@@ -69,6 +72,7 @@ android_app {
 
 android_app {
     name: "telemetry_java_sdk_sample_ivi_publisher",
+    visibility: ["//device/google/sdv"],
     sdk_version: "system_current",
     srcs: [
         "sample_ivi_sdk_publisher/*.java",
