@@ -1,0 +1,86 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_etc {
+    name: "Prebuilt_VhalProxySampleConfig_JSON",
+    filename_from_src: true,
+    src: "VhalProxySampleConfig.json",
+    sub_dir: "automotive/sdv_vhal_proxy_config/sample",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "vhal_service_acl_policy",
+    filename_from_src: true,
+    src: "VehicleService.textproto",
+    sub_dir: "sdv_authz_acls/com.google.sdv.vhal_proxy_emulated",
+    vendor: true,
+}
+
+cc_defaults {
+    name: "sdv_vehicle_emulator@cc_defaults",
+    vendor: true,
+    cflags: ["-DENABLE_VENDOR_CLUSTER_PROPERTY_FOR_TESTING"],
+    defaults: [
+        "FakeVehicleHardwareDefaults",
+        "vhal_proxy@cc_defaults",
+        "device.generic.car.emulator-aidl-latest-ndk-defaults",
+    ],
+    static_libs: [
+        "android.hardware.automotive.vehicle@2.0-libproto-native",
+        "EmulatorCommConn",
+        "EmulatorPipeComm",
+        "EmulatorSocketComm",
+        "FakeVehicleHardware",
+        "VehicleHalProtos",
+        "VehicleEmulator",
+    ],
+    shared_libs: [
+        "libvhal_proxy",
+    ],
+}
+
+cc_library {
+    name: "SdvVehicleEmulator",
+    srcs: ["src/*.cpp"],
+    local_include_dirs: ["include"],
+    export_include_dirs: ["include"],
+    defaults: [
+        "sdv_vehicle_emulator@cc_defaults",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.automotive.vehicle@V1-sdv-emulator-service",
+    srcs: ["sdv_emulated_vehicle_service.cpp"],
+    vintf_fragments: ["sdv-vhal-emulator-service.xml"],
+    init_rc: [
+        "sdv-vhal-emulator-service.rc",
+    ],
+    relative_install_path: "hw",
+    defaults: [
+        "sdv_vehicle_emulator@cc_defaults",
+    ],
+    static_libs: [
+        "DefaultVehicleHal",
+        "SdvVehicleEmulator",
+    ],
+    required: [
+        "Prebuilt_VhalProxySampleConfig_JSON",
+    ],
+}
