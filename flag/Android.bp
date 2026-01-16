@@ -24,7 +24,7 @@ rust_binary {
         "main.rs",
     ],
     rustlibs: [
-        "libsdv_core_services_flags",
+        "libsdv_sample_flags",
     ],
     ld_flags: ["-Wl,--no-as-needed"],
 }
@@ -35,7 +35,7 @@ rust_test {
         "main.rs",
     ],
     rustlibs: [
-        "libsdv_core_services_flags",
+        "libsdv_sample_flags",
     ],
     test_options: {
         unit_test: true,
