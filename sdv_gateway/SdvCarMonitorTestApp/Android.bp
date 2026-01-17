@@ -19,7 +19,7 @@ package {
 JAVA_LITE_PROTO_CMD = "mkdir -p $(genDir)/gen && " +
     "$(location aprotoc) --java_opt=annotate_code=false " +
     "-Iexternal/protobuf/src " +
-    "-Isystem/software_defined_vehicle/core_services/vsidl/protos " +
+    "-Isystem/software_defined_vehicle/vsidl/language/src/protos " +
     "-Isystem/software_defined_vehicle/samples/sdv_gateway/proto " +
     "-Isystem/software_defined_vehicle/samples/sdv_gateway/rpc/cluster/catalog " +
     "-Isystem/software_defined_vehicle/samples/sdv_gateway/rpc/sunroof/catalog " +

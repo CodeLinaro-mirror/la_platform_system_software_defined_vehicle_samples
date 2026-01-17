@@ -20,7 +20,7 @@ service_bundle {
   name: "Manager"
 
   publisher {
-    message: "TirePressure"
+    message: "com.sdv.tm.TirePressure"
   }
 }
 
