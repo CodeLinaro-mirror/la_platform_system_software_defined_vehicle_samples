@@ -1,4 +1,17 @@
-// Copyright 2025 Google LLC
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 //! A simple example to demonstrate how to use a feature flag.
 //!
 //! This crate shows how to use the `sdv_core_services_flags_crate` to
@@ -15,7 +28,38 @@ use sdv_core_services_flags::code_flag_blueprint;
 /// status of the `code_flag_blueprint`.
 fn main() {
     println!("SDV flag check:");
-    println!("Code Flag status: {}", code_flag_blueprint());
+    compute_result();
+}
+
+fn compute_result() {
+    if code_flag_blueprint() {
+        // this is a placeholder for the actual new algorithm that we activate
+        // by enabling the flag
+        println!("The flag is enabled!");
+    } else {
+        // this is the "old" code
+        println!("The flag is disabled");
+    }
+    println!("Algorithm result: {}", algorithm());
+}
+
+fn algorithm() -> String {
+    if code_flag_blueprint() {
+        // this is a placeholder for the actual new algorithm that we activate
+        // by enabling the flag
+        new_algorithm()
+    } else {
+        // this is the "old" code
+        old_algorithm()
+    }
+}
+
+fn new_algorithm() -> String {
+    "This is the new algorithm computing the result".to_string()
+}
+
+fn old_algorithm() -> String {
+    "This is the old algorithm".to_string()
 }
 
 #[cfg(test)]
@@ -23,8 +67,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_code_flag_blueprint_is_disabled() {
-        let flag_status = code_flag_blueprint();
-        assert!(!flag_status);
+    fn the_algorithm_returns_the_correct_result_based_on_flag_state() {
+        let actual_result = algorithm();
+        let expected_result = if code_flag_blueprint() {
+            "This is the new algorithm computing the result".to_string()
+        } else {
+            "This is the old algorithm".to_string()
+        };
+        assert_eq!(actual_result, expected_result);
     }
 }
