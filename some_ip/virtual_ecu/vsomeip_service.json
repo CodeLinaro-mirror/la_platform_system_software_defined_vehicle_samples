@@ -1,0 +1,106 @@
+{
+  "unicast": "100.105.24.172",
+  "logging": {
+    "level": "trace",
+    "console": "true",
+    "file": {
+      "enable": "true",
+      "path": "/tmp/vsomeip.log"
+    },
+    "dlt": "false",
+    "version": {
+      "enable": false
+    }
+  },
+  "tracing": {
+    "enable": true,
+    "sd_enable": true
+  },
+  "applications": [
+    {
+      "name": "virtual_ecu",
+      "id": "0x1000"
+    },
+    {
+      "name": "hello_tester",
+      "id": "0x3500"
+    },
+    {
+      "name": "hello_tester",
+      "id": "0x3600"
+    },
+    {
+      "name": "hello_tester",
+      "id": "0x3700"
+    }
+  ],
+  "services": [
+    {
+      "service": "0x3500",
+      "instance": "0x1000",
+      "reliable": {
+        "port": "30500",
+        "magic-cookies": "false"
+      }
+    },
+    {
+      "service": "0x3600",
+      "instance": "0x1000",
+      "reliable": {
+        "port": "30600",
+        "magic-cookies": "false"
+      }
+    },
+    {
+      "service": "0x3700",
+      "instance": "0x1000",
+      "reliable": {
+        "port": "30700",
+        "magic-cookies": "false"
+      },
+      "events": [
+        {
+          "event": "0x8370",
+          "is_field": "false",
+          "is_reliable": "true",
+          "update-cycle": "1000"
+        },
+        {
+          "event": "0x8371",
+          "is_field": "false",
+          "is_reliable": "true",
+          "update-cycle": "0"
+        }
+      ],
+      "eventgroups": [
+        {
+          "eventgroup": "0x9370",
+          "events": [
+            "0x8370",
+            "0x8371"
+          ]
+        },
+        {
+          "eventgroup": "0x9371",
+          "events": [
+            "0x8371"
+          ]
+        }
+      ]
+    }
+  ],
+  "routing": "virtual_ecu",
+  "service-discovery": {
+    "enable": "true",
+    "multicast": "224.0.0.0",
+    "port": "30490",
+    "protocol": "udp",
+    "initial_delay_min": "10",
+    "initial_delay_max": "100",
+    "repetitions_base_delay": "200",
+    "repetitions_max": "3",
+    "ttl": "3",
+    "cyclic_offer_delay": "2000",
+    "request_response_delay": "1500"
+  }
+}
