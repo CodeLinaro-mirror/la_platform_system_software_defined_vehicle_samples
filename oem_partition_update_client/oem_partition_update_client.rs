@@ -52,7 +52,7 @@ enum Commands {
         #[clap(value_parser)]
         file_path: PathBuf,
     },
-    /// Read the update data from /oem.
+    /// Read the update data from /oem_ab.
     ReadUpdatePayload {
         #[clap(value_parser)]
         file_path: PathBuf,
