@@ -36,15 +36,15 @@
 
 // Validates status of API calls
 enum V4L2_RESULT {
-  FAILURE = 0,
-  SUCCESS = 1,
+    FAILURE = 0,
+    SUCCESS = 1,
 };
 
 // Indicates how to read from v4l2 device
 enum V4L2_IO_METHOD {
-  READ,    // Use the 'file read' method (slowest, but broad support)
-  MMAP,    // Use driver memory mapped buffers, if supported (fast, recommended)
-  USERPTR, // Deprecated, do not use
+    READ,     // Use the 'file read' method (slowest, but broad support)
+    MMAP,     // Use driver memory mapped buffers, if supported (fast, recommended)
+    USERPTR,  // Deprecated, do not use
 };
 
 /*
@@ -73,9 +73,8 @@ enum V4L2_IO_METHOD {
  *      simultaneously.
  *
  */
-unsigned long v4l2_init_capture(const char *device_name,
-                                enum V4L2_IO_METHOD io_method, int *width,
-                                int *height);
+unsigned long v4l2_init_capture(const char* device_name, enum V4L2_IO_METHOD io_method, int* width,
+                                int* height);
 
 /*
  * v4l2_stop_capture
@@ -113,5 +112,4 @@ enum V4L2_RESULT v4l2_stop_capture(unsigned long session_handle);
  *      V4L2_RESULT::SUCCESS: if the capture session was successfully stopped
  *
  */
-enum V4L2_RESULT v4l2_read_frame(unsigned long session_handle,
-                                 void **frame_data, int *frame_size);
+enum V4L2_RESULT v4l2_read_frame(unsigned long session_handle, void** frame_data, int* frame_size);

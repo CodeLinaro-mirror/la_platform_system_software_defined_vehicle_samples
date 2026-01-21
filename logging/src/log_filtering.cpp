@@ -18,91 +18,90 @@
 //
 // A showcase of log filtering options provided by the AAOS SDV PDK.
 
+#include <sdv/logging.h>
+
+#include <unistd.h>
+
 #include <iostream>
 #include <string>
 #include <string_view>
-#include <unistd.h>
-
-#include <sdv/logging.h>
 
 // Helper function for overriding application-defined log level for testing.
 android::base::LogSeverity parse_log_severity(std::string_view level_name) {
-  static constexpr struct {
-    std::string_view name;
-    android::base::LogSeverity severity;
-  } LEVELS[] = {
-      {"VERBOSE", android::base::VERBOSE}, {"DEBUG", android::base::DEBUG},
-      {"INFO", android::base::INFO},       {"WARNING", android::base::WARNING},
-      {"ERROR", android::base::ERROR},     {"FATAL", android::base::FATAL},
-  };
+    static constexpr struct {
+        std::string_view name;
+        android::base::LogSeverity severity;
+    } LEVELS[] = {
+            {"VERBOSE", android::base::VERBOSE}, {"DEBUG", android::base::DEBUG},
+            {"INFO", android::base::INFO},       {"WARNING", android::base::WARNING},
+            {"ERROR", android::base::ERROR},     {"FATAL", android::base::FATAL},
+    };
 
-  for (const auto &[name, severity] : LEVELS) {
-    if (name == level_name) {
-      return severity;
+    for (const auto& [name, severity] : LEVELS) {
+        if (name == level_name) {
+            return severity;
+        }
     }
-  }
 
-  std::cerr << "Invalid severity name: " << level_name << ", expected one of:";
-  for (const auto &[name, _] : LEVELS) {
-    std::cerr << " " << name;
-  }
-  std::cerr << ", using VERBOSE\n";
-  return android::base::VERBOSE;
+    std::cerr << "Invalid severity name: " << level_name << ", expected one of:";
+    for (const auto& [name, _] : LEVELS) {
+        std::cerr << " " << name;
+    }
+    std::cerr << ", using VERBOSE\n";
+    return android::base::VERBOSE;
 }
 
-int main(int argc, const char *const *argv) {
-  if (argc > 1) {
-    std::cerr
-        << "Usage: [LOGLEVEL=...] [LOGTAG=...] " << argv[0] << "\n"
-        << "  LOGLEVEL = VERBOSE | DEBUG | INFO | WARNING | ERROR | FATAL\n"
-        << "\n"
-        << "LOGLEVEL affects the default log level configured by the "
-           "application.\n"
-        << "\n"
-        << "Following system properties can also be used to affect the log\n"
-        << "level, when set to V/D/I/W/E (for example, with setprop CLI):\n"
-        << "* log.tag.<tag> - log level for <tag>, for example: "
-           "log.tag.logging_sample\n"
-        << "* persist.log.tag.<tag> - log level for <tag>, persistent across "
-           "reboots\n"
-        << "* log.tag - global log level (regardless of the log tag)\n"
-        << "* persist.log.tag - global log level, persistent across reboots\n";
-    return -1;
-  }
+int main(int argc, const char* const* argv) {
+    if (argc > 1) {
+        std::cerr << "Usage: [LOGLEVEL=...] [LOGTAG=...] " << argv[0] << "\n"
+                  << "  LOGLEVEL = VERBOSE | DEBUG | INFO | WARNING | ERROR | FATAL\n"
+                  << "\n"
+                  << "LOGLEVEL affects the default log level configured by the "
+                     "application.\n"
+                  << "\n"
+                  << "Following system properties can also be used to affect the log\n"
+                  << "level, when set to V/D/I/W/E (for example, with setprop CLI):\n"
+                  << "* log.tag.<tag> - log level for <tag>, for example: "
+                     "log.tag.logging_sample\n"
+                  << "* persist.log.tag.<tag> - log level for <tag>, persistent across "
+                     "reboots\n"
+                  << "* log.tag - global log level (regardless of the log tag)\n"
+                  << "* persist.log.tag - global log level, persistent across reboots\n";
+        return -1;
+    }
 
-  // Helper environment variables for trying out application-defined log
-  // filtering in this sample.
-  const char *app_log_level = getenv("LOGLEVEL");
-  const char *tag = getenv("LOGTAG");
-  std::cerr << "LOGLEVEL = " << (app_log_level ? app_log_level : "(default)")
-            << "\n";
-  std::cerr << "LOGTAG = " << (tag ? tag : "(default)") << "\n";
+    // Helper environment variables for trying out application-defined log
+    // filtering in this sample.
+    const char* app_log_level = getenv("LOGLEVEL");
+    const char* tag = getenv("LOGTAG");
+    std::cerr << "LOGLEVEL = " << (app_log_level ? app_log_level : "(default)") << "\n";
+    std::cerr << "LOGTAG = " << (tag ? tag : "(default)") << "\n";
 
-  if (app_log_level) {
-    std::cerr << "setting severity to " << app_log_level << "\n";
-    // Set the log level. Logged messages with lower severity will be dropped.
-    //
-    // Log messages disabled with this are still compiled into the executable.
-    //
-    // Runtime log filtering is also affected by system properties. See the
-    // README.md file for details.
-    android::sdv::SetMinimumLogSeverity(parse_log_severity(app_log_level));
-  }
+    if (app_log_level) {
+        std::cerr << "setting severity to " << app_log_level << "\n";
+        // Set the log level. Logged messages with lower severity will be dropped.
+        //
+        // Log messages disabled with this are still compiled into the executable.
+        //
+        // Runtime log filtering is also affected by system properties. See the
+        // README.md file for details.
+        android::sdv::SetMinimumLogSeverity(parse_log_severity(app_log_level));
+    }
 
-  if (tag) {
-    std::cerr << "setting tag to " << tag << "\n";
-    // Set the tag attached to each log message.
-    // If not called, the default tag is the result of getprogname().
-    android::sdv::SetDefaultTag(tag);
-  }
+    if (tag) {
+        std::cerr << "setting tag to " << tag << "\n";
+        // Set the tag attached to each log message.
+        // If not called, the default tag is the result of getprogname().
+        android::sdv::SetDefaultTag(tag);
+    }
 
-  // If a logged value is generated by a function that has side effects, the
-  // side effects will happen even if the log message is filtered out.
-  LOG(VERBOSE) << "test VERBOSE log";
-  LOG(DEBUG) << "test DEBUG log";
-  LOG(INFO) << "test INFO log";
-  LOG(WARNING) << "test WARNING log";
-  LOG(ERROR) << "test ERROR log";
+    // If a logged value is generated by a function that has side effects, the
+    // side effects will happen even if the log message is filtered out.
+    LOG(VERBOSE) << "test VERBOSE log";
+    LOG(DEBUG) << "test DEBUG log";
+    LOG(INFO) << "test INFO log";
+    LOG(WARNING) << "test WARNING log";
+    LOG(ERROR) << "test ERROR log";
 
-  // LOG(FATAL) terminates the application and can't be filtered out.
+    // LOG(FATAL) terminates the application and can't be filtered out.
 }
