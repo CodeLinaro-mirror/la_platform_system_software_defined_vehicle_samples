@@ -1,0 +1,151 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+
+package: "com.sdv.someip"
+
+service_bundle {
+    name: "SomeIpBroker"
+
+    publisher {
+      message: "SideMirrorPosition"
+    }
+
+    publisher {
+      message: "FirstPart"
+    }
+
+    publisher {
+      message: "SecondPart"
+    }
+
+    publisher {
+      message: "com.sdv.google.sample.someip.CounterLoad"
+      channel: "LOAD"
+    }
+
+    publisher {
+      message: "com.sdv.google.sample.someip.Overflow"
+    }
+
+    publisher {
+      message: "com.sdv.google.sample.someip.SomeIpTirePressure"
+      channel: "REAR_RIGHT"
+    }
+
+    publisher {
+      message: "com.sdv.google.sample.someip.SomeIpCompositeTirePressure"
+      channel: "REAR_RIGHT"
+    }
+
+    publisher {
+      message: "com.sdv.google.sample.someip.Cuj26SomeIpPayload"
+    }
+
+    publisher {
+      message: "Cuj23SomeIpPayload"
+    }
+
+    publisher {
+      message: "SeveralPrimitiveFields"
+    }
+
+    publisher {
+      message: "MultiplePrimitiveFields"
+    }
+
+    publisher {
+      message: "MixedFieldsSmall"
+    }
+
+    publisher {
+      message: "MixedFieldsMedium"
+    }
+
+    publisher {
+      message: "MixedFieldsLarge"
+    }
+
+    publisher {
+      message: "MixedFieldsHuge"
+    }
+
+    publisher {
+      message: "RawBytesPayload"
+    }
+
+    publisher {
+      message: "SinglePrimitiveField"
+    }
+
+    publisher {
+      message: "ObjectSensor"
+    }
+
+    publisher {
+      message: "DeepNestedStruct"
+    }
+
+    publisher {
+      message: "MessageOne"
+    }
+
+    publisher {
+      message: "WheelDirectionTimestamped"
+    }
+
+    publisher {
+      message: "WheelSpeedTimestamped"
+    }
+
+    publisher {
+      message: "WheelTopTimestamped"
+    }
+
+    publisher {
+      message: "CombinedWheelMessage"
+    }
+
+    publisher {
+      type: "com.sdv.google.sample.foo.FooMessage"
+      instance: "SOMEIP"
+    }
+
+    publisher {
+      type: "com.sdv.google.display_safety.CurrentGear"
+      instance: "CURRENT_GEAR_EXT"
+    }
+
+    publisher {
+      type: "com.sdv.google.display_safety.VehicleSpeed"
+      instance: "VEHICLE_SPEED_EXT"
+    }
+
+    server {
+      service: "BenchmarkInterface"
+    }
+
+    server {
+      service: "Cuj23SomeIpInterface"
+    }
+
+    server {
+      service: "HeyInterface"
+    }
+
+    server {
+      service: "HelloInterface"
+    }
+}
