@@ -1,0 +1,56 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+apex {
+    name: "com.sdv.google.sample.multivd.ipv4",
+    manifest: "apex_manifest.json",
+    key: "com.sdv.google.sample.multivd.ipv4.key",
+    certificate: ":com.sdv.google.sample.multivd.ipv4.certificate",
+
+    binaries: [
+        "sdv_sample_multivd_ipv4_client",
+        "sdv_sample_multivd_ipv4_server",
+    ],
+    compile_multilib: "both",
+    updatable: false,
+    platform_apis: true,
+    product_specific: true,
+    // The SELinux security contexts (or labels) assigned the executable and other files within the
+    // APEX. It allows the definition of SELinux policies for these files.
+    file_contexts: "file_contexts",
+    // The init .rc script for the APEX package. It is automatically parsed by the init process
+    // after the APEX package had been mounted.
+    prebuilts: ["sdv.google.sample.multivd.ipv4.init.rc"],
+}
+
+apex_key {
+    name: "com.sdv.google.sample.multivd.ipv4.key",
+    public_key: "com.sdv.google.sample.multivd.ipv4.avbpubkey",
+    private_key: "com.sdv.google.sample.multivd.ipv4.pem",
+}
+
+android_app_certificate {
+    name: "com.sdv.google.sample.multivd.ipv4.certificate",
+    certificate: "com.sdv.google.sample.multivd.ipv4",
+}
+
+prebuilt_etc {
+    name: "sdv.google.sample.multivd.ipv4.init.rc",
+    src: "multivd_ipv4_sample.rc",
+    installable: false,
+}
