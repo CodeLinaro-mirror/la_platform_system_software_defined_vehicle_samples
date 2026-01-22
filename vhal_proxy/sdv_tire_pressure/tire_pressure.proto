@@ -18,4 +18,6 @@ syntax = "proto3";
 
 package com.sdv.google.sample.vsidl_vhal_proxy_integration;
 
-message TirePressure { optional float pressure = 1; }
+message TirePressure {
+  optional float pressure = 1;
+}
