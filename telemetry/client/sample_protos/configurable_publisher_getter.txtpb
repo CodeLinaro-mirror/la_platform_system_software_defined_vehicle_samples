@@ -33,12 +33,12 @@ descriptor_protos {
   }
 }
 
-publishers {
+sources {
   name: "TestPublisher"
-  service_publisher { connection_type: GETTER service_name: "SampleService" }
+  data_source { connection_type: ON_DEMAND source_identifier: "SampleService" }
 }
 
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher" field_names: "sample_data" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher" field_names: "sample_data" } }
 
 triggers {
   name: "start_trigger"
