@@ -1,7 +1,7 @@
 // Copyright 2024 Google LLC
 package {
     default_team: "trendy_team_connectivity_telemetry",
-    default_applicable_licenses: ["sdv_license"],
+    default_applicable_licenses: ["Android-Apache-2.0"],
     // TODO: b/468291273 - The generated targets in the
     // `vsidl_provider_targets` folder do not yet allow to specify their
     // visibility. This leads to the following error:
