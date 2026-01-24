@@ -32,18 +32,18 @@
 #include <sdv/logging.h>
 
 int call_with_side_effects() {
-  std::cout << "Hello!\n";
-  return 42;
+    std::cout << "Hello!\n";
+    return 42;
 }
 
 int main() {
-  // Side effects for logs disabled this way will *not* run.
-  LOG(VERBOSE) << "test VERBOSE log " << call_with_side_effects();
-  LOG(DEBUG) << "test DEBUG log";
-  LOG(INFO) << "test INFO log";
-  LOG(WARNING) << "test WARNING log";
-  LOG(ERROR) << "test ERROR log";
+    // Side effects for logs disabled this way will *not* run.
+    LOG(VERBOSE) << "test VERBOSE log " << call_with_side_effects();
+    LOG(DEBUG) << "test DEBUG log";
+    LOG(INFO) << "test INFO log";
+    LOG(WARNING) << "test WARNING log";
+    LOG(ERROR) << "test ERROR log";
 
-  // LOG(FATAL) terminates the application and can't be filtered out.
-  LOG(FATAL) << "test FATAL log";
+    // LOG(FATAL) terminates the application and can't be filtered out.
+    LOG(FATAL) << "test FATAL log";
 }

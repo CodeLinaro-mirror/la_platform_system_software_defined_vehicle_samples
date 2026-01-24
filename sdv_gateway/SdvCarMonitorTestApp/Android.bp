@@ -103,6 +103,7 @@ java_defaults {
         "grpc-java-okhttp-client-lite",
         "guava",
         "libprotobuf-java-lite",
+        "libsdvgatewayclient-java",
         "sdv-grpc-java-proto-lite",
         "user-preferences-grpc-java-proto-lite",
     ],

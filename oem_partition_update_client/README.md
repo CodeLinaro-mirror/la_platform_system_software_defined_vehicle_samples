@@ -16,12 +16,12 @@
 
 # SDV OEM Partition Update Client
 
-This sample client code demonstrates how to manage updates of the `/oem`
+This sample client code demonstrates how to manage updates of the `/oem_ab`
 partition via the OemUpdater.
 
 ## How to utilize the client
 
-1. Open a terminal, build, and start the VM:
+1.  Open a terminal, build, and start the VM:
 
     ```bash
     source build/envsetup.sh
@@ -31,17 +31,17 @@ partition via the OemUpdater.
     # Follow 'Pre-requisites' section to start VM with the custom images
     ```
 
-2. Run the following to use the client:
+2.  Run the following to use the client:
 
 The following options are available:
 
-- Prepare: prepare the OEM Partition Updater to perform an update.
-- Activate: activate an update.
-- Commit: confirm that an update was successful.
-- Rollback: revert back to the previous update.
-- Get Current Slot: retrieve the current slot.
-- Get Active Slot: retrieve the active slot.
-- Get Current State: retrieve the current update state of the OemUpdater.
+-   Prepare: prepare the OEM Partition Updater to perform an update.
+-   Activate: activate an update.
+-   Commit: confirm that an update was successful.
+-   Rollback: revert back to the previous update.
+-   Get Current Slot: retrieve the current slot.
+-   Get Active Slot: retrieve the active slot.
+-   Get Current State: retrieve the current update state of the OemUpdater.
 
 Example Usage:
 
@@ -60,20 +60,16 @@ Current slot: "A"
 
 The `OemUpdater` requires several custom images to be supplied.
 
-The custom images are defined within `device/google/sdv/sdv_core_cf/oem/oem.mk`
-and `device/google/sdv/sdv_core_cf/oem/oem_metadata.mk`.
+The custom images are defined within
+`device/google/sdv/sdv_core_base/oem/oem_ab.mk` and
+`device/google/sdv/sdv_core_base/oem/oem_metadata.mk`.
 
-Run the following to build the custom image:
-
-```bash
-m custom_images
-```
-
-Run the following to determine if the image was created successfully. `$OUT`
-represents the out directory where build artifacts reside.
+Run the following to determine if the image was created successfully during the
+build (with `m`). `$OUT` represents the out directory where build artifacts
+reside.
 
 ```bash
-ls $OUT/oem.img
+ls $OUT/oem_ab.img
 ls $OUT/oem_metadata.img
 ```
 
@@ -94,26 +90,26 @@ After ensuring that the block devices are correctly mapped, run the following to
 create a new VM with the 3 custom images:
 
 ```bash
-cvd create --custom_partition_path="$OUT/oem.img;$OUT/oem.img;$OUT/oem_metadata.img"
+cvd create --custom_partition_path="$OUT/oem_ab.img;$OUT/oem_ab.img;$OUT/oem_metadata.img"
 ```
 
-Run the following to observe that the `/oem` partition has been successfully
+Run the following to observe that the `/oem_ab` partition has been successfully
 mounted.
 
 ```bash
 adb root
-adb shell df | grep -i /oem
+adb shell df | grep -i /oem_ab
 ```
 
 Example output:
 
 ```bash
-/dev/block/vda15     653312  67636    585676  11% /oem
+/dev/block/vda15     653312  67636    585676  11% /oem_ab
 ```
 
 ## How to perform an update
 
-1. Prepare an update.
+1.  Prepare an update.
 
     ```bash
     adb root
@@ -125,9 +121,9 @@ Example output:
     This will return a writable path `/oem_updates` that can be used to write
     data. There is also a `/oem_metadata` directory that should not be touched
     as it is used in the event that the data partition is cleared. After an
-    update, any payload data written in this directory will appear in `/oem`.
+    update, any payload data written in this directory will appear in `/oem_ab`.
 
-2. Activate an update.
+2.  Activate an update.
 
     ```bash
     adb shell /product/bin/sdv_oem_partition_update_client activate
@@ -136,11 +132,11 @@ Example output:
 
     Activating an update means that the active slot will be switched after
     reboot. The contents of `/oem_updates` will be swapped and remounted under
-    `/oem`. After activation, the `/oem_updates` partition will be remounted as
-    read-only. One must reboot the device before proceeding to either commit or
-    rollback an update.
+    `/oem_ab`. After activation, the `/oem_updates` partition will be remounted
+    as read-only. One must reboot the device before proceeding to either commit
+    or rollback an update.
 
-3. Commit or rollback an update.
+3.  Commit or rollback an update.
 
     ```bash
     adb shell /product/bin/sdv_oem_partition_update_client commit

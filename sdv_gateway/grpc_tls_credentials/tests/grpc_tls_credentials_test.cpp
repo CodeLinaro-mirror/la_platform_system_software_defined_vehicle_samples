@@ -69,8 +69,7 @@ TEST(RootCertificateCache, updateTrustStore) {
 
     cache.updateTrustStore(kRootCert1);
 
-    EXPECT_EQ(cache.verify(kLeafCert0).error_code(),
-              grpc::StatusCode::UNAUTHENTICATED)
+    EXPECT_EQ(cache.verify(kLeafCert0).error_code(), grpc::StatusCode::UNAUTHENTICATED)
             << "Certificate signed with the root cert should be rejected";
     EXPECT_TRUE(cache.verify(kLeafCert1).ok())
             << "Certificate signed with the root cert should be accepted";
