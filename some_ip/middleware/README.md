@@ -67,6 +67,13 @@ expected when running on Cuttlefish:
 
 ### Start sample
 
+Launch an SDV image with SOME/IP broker, stack agents enabled. To do this
+locally, if you haven't already:
+
+```bash
+cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+```
+
 Restart `adbd` with root permissions, if you haven't already:
 
 ```
