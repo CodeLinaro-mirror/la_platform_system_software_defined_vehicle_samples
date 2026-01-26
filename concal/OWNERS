@@ -1,2 +1,1 @@
-mhue@google.com
-velena@google.com
+include platform/system/software_defined_vehicle/automotive_services:main:/concal/OWNERS
