@@ -41,12 +41,12 @@ descriptor_protos {
 
 triggers {
   name: "new_tire_pressure_data"
-  data_trigger { publisher_name: "tire_pressure_publisher" }
+  data_trigger { source_name: "tire_pressure_publisher" }
 }
 
 triggers {
   name: "new_tire_pressure_change_aggregation"
-  data_trigger { publisher_name: "tire_pressure_change_aggregation" }
+  data_trigger { source_name: "tire_pressure_change_aggregation" }
 }
 
 triggers {
@@ -87,16 +87,16 @@ triggers {
 
 # ----------------------------- PUBLISHERS -------------------------------------
 
-publishers {
+sources {
   name: "tire_pressure_publisher"
-  service_publisher {
-    service_name: "com.google.sdv.telemetry.samples.DataTunnelPublisherTirePressure#TirePressure"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherTirePressure#TirePressure"
   }
 }
 
-publishers {
+sources {
   name: "tire_pressure_change_aggregation"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_tire_pressure_data"
     reset_on_get: false
     message_builder {
@@ -137,13 +137,13 @@ expression_nodes { constant_leaf_node { float_value: 0.09 } }
 # index 2
 # value
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_publisher" field_names: "front_left" }
+  field_leaf_node { source_name: "tire_pressure_publisher" field_names: "front_left" }
 }
 
 # index 3
 # delta
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_change_aggregation" field_names: "front_left" }
+  field_leaf_node { source_name: "tire_pressure_change_aggregation" field_names: "front_left" }
 }
 
 # index 4
@@ -163,13 +163,13 @@ expression_nodes { combination_node { relational_operator: GT left_index: 3 righ
 # index 7
 # value
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_publisher" field_names: "front_right" }
+  field_leaf_node { source_name: "tire_pressure_publisher" field_names: "front_right" }
 }
 
 # index 8
 # delta
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_change_aggregation" field_names: "front_right" }
+  field_leaf_node { source_name: "tire_pressure_change_aggregation" field_names: "front_right" }
 }
 
 # index 9
@@ -189,13 +189,13 @@ expression_nodes { combination_node { relational_operator: GT left_index: 8 righ
 # index 12
 # value
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_publisher" field_names: "rear_left" }
+  field_leaf_node { source_name: "tire_pressure_publisher" field_names: "rear_left" }
 }
 
 # index 13
 # delta
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_change_aggregation" field_names: "rear_left" }
+  field_leaf_node { source_name: "tire_pressure_change_aggregation" field_names: "rear_left" }
 }
 
 # index 14
@@ -215,13 +215,13 @@ expression_nodes { combination_node { relational_operator: GT left_index: 13 rig
 # index 17
 # value
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_publisher" field_names: "rear_right" }
+  field_leaf_node { source_name: "tire_pressure_publisher" field_names: "rear_right" }
 }
 
 # index 18
 # delta
 expression_nodes {
-  field_leaf_node { publisher_name: "tire_pressure_change_aggregation" field_names: "rear_right" }
+  field_leaf_node { source_name: "tire_pressure_change_aggregation" field_names: "rear_right" }
 }
 
 # index 19

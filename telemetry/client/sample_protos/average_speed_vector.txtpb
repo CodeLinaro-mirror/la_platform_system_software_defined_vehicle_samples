@@ -33,7 +33,7 @@ descriptor_protos {
 
 triggers {
   name: "new_speed_data"
-  data_trigger { publisher_name: "speed_publisher" }
+  data_trigger { source_name: "speed_publisher" }
 }
 
 triggers {
@@ -48,16 +48,16 @@ triggers {
 
 # ----------------------------- PUBLISHERS -------------------------------------
 
-publishers {
+sources {
   name: "speed_publisher"
-  service_publisher {
-    service_name: "com.google.sdv.telemetry.samples.DataTunnelPublisherSpeed#Speed"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherSpeed#Speed"
   }
 }
 
-publishers {
+sources {
   name: "average_speed_aggregation"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_speed_data"
     reset_on_get: true
     message_builder {
@@ -70,9 +70,9 @@ publishers {
   }
 }
 
-publishers {
+sources {
   name: "average_speed_list_aggregation"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "every_second"
     reset_on_get: true
     message_builder {
@@ -88,16 +88,16 @@ publishers {
 # -------------------------- EXPRESSION NODES ----------------------------------
 
 # index 0
-expression_nodes { field_leaf_node { publisher_name: "speed_publisher" field_names: "speed" } }
+expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
 
 # index 1
 expression_nodes {
-  field_leaf_node { publisher_name: "average_speed_aggregation" field_names: "average_speed" }
+  field_leaf_node { source_name: "average_speed_aggregation" field_names: "average_speed" }
 }
 
 # index 2
 expression_nodes {
-  field_leaf_node { publisher_name: "average_speed_list_aggregation" field_names: "average_speed" }
+  field_leaf_node { source_name: "average_speed_list_aggregation" field_names: "average_speed" }
 }
 
 # ------------------------ METRIC REPORT CONFIGS -------------------------------

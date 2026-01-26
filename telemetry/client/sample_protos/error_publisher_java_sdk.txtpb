@@ -78,14 +78,14 @@ descriptor_protos {
 
 triggers {
   name: "new_error_report"
-  data_trigger { publisher_name: "error_report_publisher" }
+  data_trigger { source_name: "error_report_publisher" }
 }
 
 # ----------------------------- PUBLISHERS -------------------------------------
 
-publishers {
+sources {
   name: "error_report_publisher"
-  service_publisher { service_name: "java_sdk_sample_ivi_publisher" }
+  data_source { source_identifier: "java_sdk_sample_ivi_publisher" }
 }
 
 # -------------------------- EXPRESSION NODES ----------------------------------
@@ -93,7 +93,7 @@ publishers {
 # index 0
 expression_nodes {
   field_leaf_node {
-    publisher_name: "error_report_publisher"
+    source_name: "error_report_publisher"
     field_names: "error_info"
     field_names: "title"
   }
@@ -102,7 +102,7 @@ expression_nodes {
 # index 1
 expression_nodes {
   field_leaf_node {
-    publisher_name: "error_report_publisher"
+    source_name: "error_report_publisher"
     field_names: "error_info"
     field_names: "description"
   }
@@ -111,7 +111,7 @@ expression_nodes {
 # index 2
 expression_nodes {
   field_leaf_node {
-    publisher_name: "error_report_publisher"
+    source_name: "error_report_publisher"
     field_names: "error_info"
     field_names: "severity"
   }
@@ -119,13 +119,13 @@ expression_nodes {
 
 # index 3
 expression_nodes {
-  field_leaf_node { publisher_name: "error_report_publisher" field_names: "timestamp" }
+  field_leaf_node { source_name: "error_report_publisher" field_names: "timestamp" }
 }
 
 # index 4
 expression_nodes {
   field_leaf_node {
-    publisher_name: "error_report_publisher"
+    source_name: "error_report_publisher"
     field_names: "error_info"
     field_names: "memory_dump"
   }

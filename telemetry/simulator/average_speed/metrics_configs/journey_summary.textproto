@@ -41,12 +41,12 @@ descriptor_protos {
 
 triggers {
   name: "new_speed_data"
-  data_trigger { publisher_name: "speed_publisher" }
+  data_trigger { source_name: "speed_publisher" }
 }
 
 triggers {
   name: "new_error_report_publisher_data"
-  data_trigger { publisher_name: "error_report_publisher" }
+  data_trigger { source_name: "error_report_publisher" }
 }
 
 triggers {
@@ -54,19 +54,19 @@ triggers {
   periodic_trigger { interval { seconds: 60 nanos: 0 } }
 }
 
-publishers {
+sources {
   name: "speed_publisher"
-  service_publisher { service_name: "SimulationSpeedPublisher" }
+  data_source { source_identifier: "SimulationSpeedPublisher" }
 }
 
-publishers {
+sources {
   name: "error_report_publisher"
-  service_publisher { service_name: "SimulationErrorPublisher" }
+  data_source { source_identifier: "SimulationErrorPublisher" }
 }
 
-publishers {
+sources {
   name: "max_speed_publisher"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_speed_data"
     reset_on_get: false
     message_builder {
@@ -79,9 +79,9 @@ publishers {
   }
 }
 
-publishers {
+sources {
   name: "avg_speed_publisher"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_speed_data"
     reset_on_get: false
     message_builder {
@@ -94,9 +94,9 @@ publishers {
   }
 }
 
-publishers {
+sources {
   name: "error_count_publisher"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_error_report_publisher_data"
     reset_on_get: false
     message_builder {
@@ -110,21 +110,21 @@ publishers {
 }
 
 # index 0
-expression_nodes { field_leaf_node { publisher_name: "speed_publisher" field_names: "speed" } }
+expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
 
 # index 1
 expression_nodes {
-  field_leaf_node { publisher_name: "max_speed_publisher" field_names: "max_speed" }
+  field_leaf_node { source_name: "max_speed_publisher" field_names: "max_speed" }
 }
 
 # index 2
 expression_nodes {
-  field_leaf_node { publisher_name: "avg_speed_publisher" field_names: "avg_speed" }
+  field_leaf_node { source_name: "avg_speed_publisher" field_names: "avg_speed" }
 }
 
 # index 3
 expression_nodes {
-  field_leaf_node { publisher_name: "error_count_publisher" field_names: "error_count" }
+  field_leaf_node { source_name: "error_count_publisher" field_names: "error_count" }
 }
 
 metrics_report_configs {

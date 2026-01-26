@@ -33,14 +33,14 @@ descriptor_protos {
   }
 }
 
-publishers {
+sources {
   name: "TestPublisher"
-  service_publisher {
-    service_name: "com.google.sdv.telemetry.samples.DataTunnelPublisherSample#Sample|default"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherSample#Sample|default"
   }
 }
 
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher" field_names: "sample_data" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher" field_names: "sample_data" } }
 
 triggers {
   name: "start_trigger"
