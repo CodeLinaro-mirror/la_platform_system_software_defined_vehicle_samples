@@ -23,6 +23,7 @@ sdv_service_bundle_metadata {
   version_name: "0.1 Alpha"
   authorization_policy_path: "etc/permissions/com.google.sdv.sample.qos_scheduling.PerformanceTesterNormal.permissions"
   orchestration_config_path: "etc/orch/performance_tester_normal.config"
+  scheduling_config_path: "etc/scheduling/performance_tester_normal.textproto"
   native_library_path: "lib64/libsdv_lm_performance_tester_normal.so"
 }
 sdv_service_bundle_metadata {
@@ -31,6 +32,7 @@ sdv_service_bundle_metadata {
   version_name: "0.1 Alpha"
   authorization_policy_path: "etc/permissions/com.google.sdv.sample.qos_scheduling.PerformanceTesterElevated.permissions"
   orchestration_config_path: "etc/orch/performance_tester_elevated.config"
+  scheduling_config_path: "etc/scheduling/performance_tester_elevated.textproto"
   native_library_path: "lib64/libsdv_lm_performance_tester_elevated.so"
 }
 sdv_service_bundle_metadata {

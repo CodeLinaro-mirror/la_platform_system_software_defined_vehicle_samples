@@ -100,21 +100,22 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    if let Some(client) =
+    let client_normal =
         create_scheduling_performance_tester_qos_scheduling_tester_normal_rpc_client_with_retry(
             comms.as_ref(),
         )
-        .await
-    {
-        futures_join_set.spawn(handle_scheduling_performance_tester_client(client));
-    }
-    if let Some(client) =
+        .await;
+
+    let client_elevated =
         create_scheduling_performance_tester_qos_scheduling_tester_elevated_rpc_client_with_retry(
             comms.as_ref(),
         )
-        .await
-    {
-        futures_join_set.spawn(handle_scheduling_performance_tester_client(client));
+        .await;
+
+    if let (Some(client_normal), Some(client_elevated)) = (client_normal, client_elevated) {
+        futures_join_set.spawn(async move {
+            handle_scheduling_performance_tester_client(client_normal, client_elevated).await;
+        });
     }
 
     while let Some(e) = futures_join_set.join_next().await {
@@ -157,27 +158,63 @@ async fn create_scheduling_performance_tester_qos_scheduling_tester_normal_rpc_c
     }
 }
 
+fn format_count(count: i32) -> String {
+    let count = count as f64;
+    if count >= 1_000_000.0 {
+        format!("{:.1}M", count / 1_000_000.0)
+    } else if count >= 1_000.0 {
+        format!("{:.1}K", count / 1_000.0)
+    } else {
+        format!("{}", count)
+    }
+}
+
 async fn handle_scheduling_performance_tester_client(
-    client: com_google_sdv_sample_qos_scheduling_scheduling_performance_tester_rpc::Client,
+    client_normal: com_google_sdv_sample_qos_scheduling_scheduling_performance_tester_rpc::Client,
+    client_elevated: com_google_sdv_sample_qos_scheduling_scheduling_performance_tester_rpc::Client,
 ) {
     loop {
-        // TODO: Modify the frequency of sending requests here.
         sleep(Duration::from_secs(1)).await;
-        // TODO: Modify the request content here.
         let request = SchedulingPerformanceTestRequest::default();
-        info!("Sending request on PerformanceTester/SchedulingPerformanceTester");
-        // TODO: Implement your logic to handle the response here.
-        match client.StartSchedulingPerformanceTest(&request).await {
-            Ok(response) => info!(
-                "Received response on PerformanceTester/SchedulingPerformanceTester: {:?}",
-                response
-            ),
-            Err(e) => error!(
-                "Failed to send request on PerformanceTester/SchedulingPerformanceTester: {e:?}"
-            ),
+        info!("Sending requests on PerformanceTester/SchedulingPerformanceTester in parallel");
+
+        let request_normal = request.clone();
+        let request_elevated = request;
+
+        let (res_normal, res_elevated) = tokio::join!(
+            client_normal.StartSchedulingPerformanceTest(&request_normal),
+            client_elevated.StartSchedulingPerformanceTest(&request_elevated)
+        );
+
+        match (res_normal, res_elevated) {
+            (Ok(n), Ok(e)) => {
+                let n_count = n.counter as f64;
+                let e_count = e.counter as f64;
+                let ratio = e_count / n_count;
+                let comparison = if ratio > 1.0 {
+                    format!("Elevated is {:.2}x faster", ratio)
+                } else {
+                    format!("Normal is {:.2}x faster", 1.0 / ratio)
+                };
+                info!(
+                    "Normal: {}, Elevated: {} ({})",
+                    format_count(n.counter),
+                    format_count(e.counter),
+                    comparison
+                );
+            }
+            (res_n, res_e) => {
+                if let Err(err) = res_n {
+                    error!("Error from Normal: {:?}", err);
+                }
+                if let Err(err) = res_e {
+                    error!("Error from Elevated: {:?}", err);
+                }
+            }
         }
     }
 }
+
 async fn create_scheduling_performance_tester_qos_scheduling_tester_elevated_rpc_client_with_retry(
     comms: &dyn sdv::mw::Communicate,
 ) -> Option<com_google_sdv_sample_qos_scheduling_scheduling_performance_tester_rpc::Client> {

@@ -125,8 +125,13 @@ impl com_google_sdv_sample_qos_scheduling_scheduling_performance_tester_rpc::Int
             "Received request on PerformanceTesterElevated/SchedulingPerformanceTester: {:?}",
             request
         );
-        // TODO: Implement your RPC logic here.
-        let response = SchedulingPerformanceTestResponse::default();
+
+        let counter =
+            tokio::task::spawn_blocking(sdv_sample_qos_common::run_scheduling_performance_test)
+                .await
+                .unwrap();
+
+        let response = SchedulingPerformanceTestResponse { counter, ..Default::default() };
         Ok(response)
     }
 }

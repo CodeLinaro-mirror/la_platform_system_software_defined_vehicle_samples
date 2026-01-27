@@ -45,6 +45,9 @@ apex {
         "com.google.sdv.sample.performance_tester_normal.orch.config",
         "com.google.sdv.sample.performance_tester_elevated.orch.config",
         "com.google.sdv.sample.performance_tester.orch.config",
+        // Scheduling configuration.
+        "com.google.sdv.sample.performance_tester_normal.scheduling.config",
+        "com.google.sdv.sample.performance_tester_elevated.scheduling.config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.google.sdv.sample.qos_scheduling.apex_key",
