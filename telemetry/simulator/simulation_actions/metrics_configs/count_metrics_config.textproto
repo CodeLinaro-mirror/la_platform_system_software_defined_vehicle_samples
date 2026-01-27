@@ -31,9 +31,9 @@ triggers {
   name: "periodic_1s"
   periodic_trigger { interval { seconds: 1 } }
 }
-publishers {
+sources {
   name: "count_publisher"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "periodic_1s"
     message_builder {
       message_type: ".aaos.sdv.telemetry.adhoc.count_publisher"
@@ -45,7 +45,7 @@ publishers {
   }
 }
 # Expression Node 0
-expression_nodes { field_leaf_node { publisher_name: "count_publisher" field_names: "value" } }
+expression_nodes { field_leaf_node { source_name: "count_publisher" field_names: "value" } }
 metrics_report_configs {
   name: "report"
   trigger_names: "periodic_1s"

@@ -26,7 +26,7 @@ descriptor_protos {
 
 triggers {
   name: "new_speed_data"
-  data_trigger { publisher_name: "speed_publisher" }
+  data_trigger { source_name: "speed_publisher" }
 }
 
 triggers {
@@ -34,14 +34,14 @@ triggers {
   periodic_trigger { interval { seconds: 60 nanos: 0 } }
 }
 
-publishers {
+sources {
   name: "speed_publisher"
-  service_publisher { service_name: "SimulationSpeedPublisher" }
+  data_source { source_identifier: "SimulationSpeedPublisher" }
 }
 
-publishers {
+sources {
   name: "average_speed_aggregation"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "new_speed_data"
     reset_on_get: true
     message_builder {
@@ -55,11 +55,11 @@ publishers {
 }
 
 # index 0
-expression_nodes { field_leaf_node { publisher_name: "speed_publisher" field_names: "speed" } }
+expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
 
 # index 1
 expression_nodes {
-  field_leaf_node { publisher_name: "average_speed_aggregation" field_names: "average_speed" }
+  field_leaf_node { source_name: "average_speed_aggregation" field_names: "average_speed" }
 }
 
 metrics_report_configs {

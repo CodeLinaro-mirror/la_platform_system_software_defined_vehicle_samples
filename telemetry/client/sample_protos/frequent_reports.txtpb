@@ -38,17 +38,17 @@ triggers {
 
 # ----------------------------- PUBLISHERS -------------------------------------
 
-publishers {
+sources {
   name: "speed_publisher"
-  service_publisher {
-    service_name: "com.google.sdv.telemetry.samples.DataTunnelPublisherSpeed#Speed"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherSpeed#Speed"
   }
 }
 
 # -------------------------- EXPRESSION NODES ----------------------------------
 
 # index 0
-expression_nodes { field_leaf_node { publisher_name: "speed_publisher" field_names: "speed" } }
+expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
 
 # ------------------------ METRIC REPORT CONFIGS -------------------------------
 
@@ -65,4 +65,4 @@ metrics_report_configs {
   }
 }
 
-finish_trigger_name: "finish_trigger"
+deactivate_trigger_name: "finish_trigger"

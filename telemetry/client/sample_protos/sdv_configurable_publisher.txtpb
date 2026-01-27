@@ -33,12 +33,12 @@ descriptor_protos {
   }
 }
 
-publishers {
+sources {
   name: "TestPublisher"
-  service_publisher { service_name: "com.google.sdv.telemetry.samples.RpcTestPublisher#Test" }
+  data_source { source_identifier: "com.google.sdv.telemetry.samples.RpcTestPublisher#Test" }
 }
 
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher" field_names: "sample_data" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher" field_names: "sample_data" } }
 
 triggers {
   name: "StartTrigger"
@@ -46,7 +46,7 @@ triggers {
 }
 triggers {
   name: "TestPublisherTrigger"
-  data_trigger { publisher_name: "TestPublisher" }
+  data_trigger { source_name: "TestPublisher" }
 }
 
 start_trigger_name: "StartTrigger"

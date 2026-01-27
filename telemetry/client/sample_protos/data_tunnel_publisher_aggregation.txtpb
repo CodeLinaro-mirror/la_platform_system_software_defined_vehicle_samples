@@ -35,15 +35,15 @@ descriptor_protos {
   }
 }
 
-publishers {
+sources {
   name: "TestPublisher"
-  service_publisher {
-    service_name: "com.google.sdv.telemetry.samples.DataTunnelPublisherSample#Sample|default"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherSample#Sample|default"
   }
 }
-publishers {
+sources {
   name: "TestPublisher2"
-  aggregation_publisher {
+  aggregator {
     trigger_names: "period_2s"
     message_builder {
       message_type: ".android.automotive.telemetry.messages.VehicleConnectivityReport"
@@ -67,15 +67,15 @@ publishers {
   }
 }
 
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher" field_names: "sample_data" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher" field_names: "sample_data" } }
 expression_nodes {
-  field_leaf_node { publisher_name: "TestPublisher2" field_names: "sample_vector" }
+  field_leaf_node { source_name: "TestPublisher2" field_names: "sample_vector" }
 }
 expression_nodes {
-  field_leaf_node { publisher_name: "TestPublisher2" field_names: "sample_std_dev" }
+  field_leaf_node { source_name: "TestPublisher2" field_names: "sample_std_dev" }
 }
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher2" field_names: "sample_min" } }
-expression_nodes { field_leaf_node { publisher_name: "TestPublisher2" field_names: "sample_max" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_min" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_max" } }
 
 triggers {
   name: "start_trigger"
@@ -95,7 +95,7 @@ triggers {
 }
 
 start_trigger_name: "start_trigger"
-finish_trigger_name: "end_trigger"
+deactivate_trigger_name: "end_trigger"
 metrics_report_configs {
   name: "SampleReport"
   trigger_names: "end_trigger"
