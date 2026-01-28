@@ -14,7 +14,7 @@
   limitations under the License.
 -->
 
-# SDV OEM Partition Update Client
+# SDV OEM AB Partition Update Client
 
 This sample client code demonstrates how to manage updates of the `/oem_ab`
 partition via the OemUpdater.
@@ -35,7 +35,7 @@ partition via the OemUpdater.
 
 The following options are available:
 
--   Prepare: prepare the OEM Partition Updater to perform an update.
+-   Prepare: prepare the OEM AB Partition Updater to perform an update.
 -   Activate: activate an update.
 -   Commit: confirm that an update was successful.
 -   Rollback: revert back to the previous update.
@@ -61,8 +61,8 @@ Current slot: "A"
 The `OemUpdater` requires several custom images to be supplied.
 
 The custom images are defined within
-`device/google/sdv/sdv_core_base/oem/oem_ab.mk` and
-`device/google/sdv/sdv_core_base/oem/oem_metadata.mk`.
+`device/google/sdv/sdv_core_base/oem_ab/oem_ab.mk` and
+`device/google/sdv/sdv_core_base/oem_ab/oem_ab_metadata.mk`.
 
 Run the following to determine if the image was created successfully during the
 build (with `m`). `$OUT` represents the out directory where build artifacts
@@ -70,7 +70,7 @@ reside.
 
 ```bash
 ls $OUT/oem_ab.img
-ls $OUT/oem_metadata.img
+ls $OUT/oem_ab_metadata.img
 ```
 
 **Important Note:** By default cuttlefish will map the custom partition paths
@@ -90,7 +90,7 @@ After ensuring that the block devices are correctly mapped, run the following to
 create a new VM with the 3 custom images:
 
 ```bash
-cvd create --custom_partition_path="$OUT/oem_ab.img;$OUT/oem_ab.img;$OUT/oem_metadata.img"
+cvd create --custom_partition_path="$OUT/oem_ab.img;$OUT/oem_ab.img;$OUT/oem_ab_metadata.img"
 ```
 
 Run the following to observe that the `/oem_ab` partition has been successfully
@@ -114,14 +114,15 @@ Example output:
     ```bash
     adb root
     adb shell /product/bin/sdv_oem_partition_update_client prepare
-    adb shell /product/bin/sdv_oem_partition_update_client write-update-payload test-data /oem_updates/test-payload
-    adb shell /product/bin/sdv_oem_partition_update_client read-update-payload /oem_updates/test-payload
+    adb shell /product/bin/sdv_oem_partition_update_client write-update-payload test-data /oem_ab_updates/test-payload
+    adb shell /product/bin/sdv_oem_partition_update_client read-update-payload /oem_ab_updates/test-payload
     ```
 
-    This will return a writable path `/oem_updates` that can be used to write
-    data. There is also a `/oem_metadata` directory that should not be touched
-    as it is used in the event that the data partition is cleared. After an
-    update, any payload data written in this directory will appear in `/oem_ab`.
+    This will return a writable path `/oem_ab_updates` that can be used to write
+    data. There is also a `/oem_ab_metadata` directory that should not be
+    touched as it is used in the event that the data partition is cleared. After
+    an update, any payload data written in this directory will appear in
+    `/oem_ab`.
 
 2.  Activate an update.
 
@@ -131,10 +132,10 @@ Example output:
     ```
 
     Activating an update means that the active slot will be switched after
-    reboot. The contents of `/oem_updates` will be swapped and remounted under
-    `/oem_ab`. After activation, the `/oem_updates` partition will be remounted
-    as read-only. One must reboot the device before proceeding to either commit
-    or rollback an update.
+    reboot. The contents of `/oem_ab_updates` will be swapped and remounted
+    under `/oem_ab`. After activation, the `/oem_ab_updates` partition will be
+    remounted as read-only. One must reboot the device before proceeding to
+    either commit or rollback an update.
 
 3.  Commit or rollback an update.
 
@@ -165,11 +166,11 @@ accordingly. In the script the following is specified, but will need to change
 if the service is utilizing the library under another group:
 
 ```bash
-chown root shell /oem_updates
+chown root shell /oem_ab_updates
 ```
 
-Similarly, the following will also need to be changed for `/oem_metadata`
+Similarly, the following will also need to be changed for `/oem_ab_metadata`
 
 ```bash
-chown root shell /oem_metadata
+chown root shell /oem_ab_metadata
 ```
