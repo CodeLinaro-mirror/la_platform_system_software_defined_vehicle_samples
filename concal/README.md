@@ -44,7 +44,7 @@ implements Lifecycle Manager interface. To run the demo, follow the steps below:
 
 3.  Once executed the client will register the following configuration and you
     will see the output as in
-    [expected client stdout file](../../concal/tests/client_stdout.txt)
+    [expected client stdout file](`cat ./client_stdout.txt`)
 
 ## SDV ConCal Sample Code Generation
 
