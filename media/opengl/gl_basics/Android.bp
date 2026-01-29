@@ -30,3 +30,22 @@ rust_binary {
         "libsamplelibgl",
     ],
 }
+
+cc_binary {
+    name: "sdv_gl_dyn_texture",
+    srcs: ["dyn_texture.cpp"],
+    strip: {
+        none: true,
+    },
+    cflags: [
+        "-DEGL_EGLEXT_PROTOTYPES",
+        "-DGL_GLEXT_PROTOTYPES",
+    ],
+    shared_libs: [
+        "liblog",
+        "libdrm",
+        "libEGL",
+        "libgbm",
+        "libGLESv2",
+    ],
+}

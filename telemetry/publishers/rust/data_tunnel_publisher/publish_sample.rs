@@ -16,8 +16,8 @@
 use sample_publisher_proto::sample_publisher;
 use sample_publisher_proto::sample_publisher::SampleMessage;
 use sdv_proto_reflection_rs::message_metadata::MessageMetadata;
+use sdv_telemetry_comms_stack_wrapper::data_tunnel_publisher::DataTunnelPublisher;
 use sdv_telemetry_comms_utils::wait_for_sdv_agents_and_create_context;
-use sdv_telemetry_dt_wrapper::data_tunnel_publisher::DataTunnelPublisher;
 use sdv_telemetry_utils::logging::{init_logger_for_samples_or_tests, validated_log_tag};
 
 use anyhow::Context;
