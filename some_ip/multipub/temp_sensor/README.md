@@ -47,6 +47,12 @@ number (0-9).
 The payload message contains a `publisher_id` field, which matches the value of
 `NUM`.
 
+Sample should be run on a SDV instance, with SOME/IP stack and broker enabled:
+
+```bash
+cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+```
+
 The sample is included as part of the SOME/IP sample APEX. To start running
 instances of this bundle, ensure you have root access:
 

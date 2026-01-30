@@ -61,6 +61,13 @@ expected when running on Cuttlefish:
 
 ### Start sample
 
+-   SDV image should be deployed with SOME/IP agents enabled. To start such
+    image locally:
+
+```bash
+cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+```
+
 -   Restart `adb` with root permissions, if you haven't already: `adb root`
 
 -   Set the appropriate orchestrator config for the sample and restart the VM:

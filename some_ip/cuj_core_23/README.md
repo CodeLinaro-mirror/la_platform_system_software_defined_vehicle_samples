@@ -54,33 +54,40 @@ the SDV service bundle).
 ***Note*** Make sure that network is properly configured. Following setup is
 expected when running on Cuttlefish:
 
--   In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.3`
+-  In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.3`
     and output of `ip route` should contain `224.0.0.0/4 dev eth1 scope link`.
--   On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
+-  On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
     and output of `ip route` should contain `224.0.0.0/4 dev cvd-ebr scope
     link`.
 
 ### Start sample
 
--   Start 2 VMs. Make sure that one of the VMs has VSOCK CID set to 3. This can
-    be achieved with the property `-vsock_guest_cid=3` when launching a VM.
+-  Start 2 VMs. Make sure that one of the VMs is running SOME/IP stack and
+    broker agents. This can be achieved with the system property setting
+    `androidboot.sdv.someip.enable=true` when launching the VM. To start SOME/IP
+    enabled VM locally:
 
-    -   The VM with CID=3 is the one running the SOME/IP broker. For the purpose
-        of this README, this will be referred to as the "broker VM".
+    ```bash
+    cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+    ```
+
+    -   The VM with `androidboot.sdv.someip.enable=true` is the one running the
+        SOME/IP broker. For the purpose of this README, this will be referred to
+        as the "broker VM".
     -   The second VM will run the 2 SDV sample services. For the purpose of
         this README, this will be referred to as the "samples VM".
 
--   Restart `adb` on the samples VM with root permissions on , if you haven't
+-  Restart `adb` on the samples VM with root permissions on , if you haven't
     already: `adb -s 0.0.0.0:6521 root`
 
--   Set the appropriate orchestrator config for the sample and restart the VM:
+-  Set the appropriate orchestrator config for the sample and restart the VM:
     `adb -s 0.0.0.0:6521 shell setprop persist.sdv.orchestrator_config_path
     "etc/orch/cuj23_vm_orch.config" adb reboot`
 
--   `ServiceBundleCuj23Foo` and `ServiceBundleCuj23Bar` should now both be
+-  `ServiceBundleCuj23Foo` and `ServiceBundleCuj23Bar` should now both be
     started on the samples VM.
 
--   For `ServiceBundleCuj23Foo`, you can verify this by checking the logs via
+-  For `ServiceBundleCuj23Foo`, you can verify this by checking the logs via
     `logcat | grep sample_foo_cuj_23`. The output should resemble the following:
 
 ```
@@ -92,7 +99,7 @@ expected when running on Cuttlefish:
 ...
 ```
 
--   For `ServiceBundleCuj23Bar`, you can verify this by checking the logs via
+-  For `ServiceBundleCuj23Bar`, you can verify this by checking the logs via
     `logcat | grep sample_bar_cuj_23`. The output should resemble the following:
 
 ```
@@ -106,7 +113,7 @@ expected when running on Cuttlefish:
 
 ### Expected Logs
 
--   After starting the external counterpart
+-  After starting the external counterpart
     (`samples/virtual_ecu/src/samples/cuj-core-023/README.md`), the expected
     logs can be verified on each VM.
 
