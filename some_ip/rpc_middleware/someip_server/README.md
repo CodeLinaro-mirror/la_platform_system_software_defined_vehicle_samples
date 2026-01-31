@@ -45,8 +45,14 @@ library.
 
 ### Prerequisites
 
+First, start an SDV instance, with SOME/IP stack and broker enabled:
+
+```bash
+cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+```
+
 See `samples/virtual_ecu/src/samples/hello/README.md` for instructions to start
-SOME/IP server first.
+SOME/IP server.
 
 Next, make sure that agents that support SOME/IP integration are running:
 
