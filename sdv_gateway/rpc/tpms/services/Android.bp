@@ -1,0 +1,60 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_binary {
+    name: "sdv_mw_tpms_server",
+    crate_name: "sdv_tpms_server",
+    srcs: ["tpms_server.rs"],
+    rustlibs: [
+        "libandroid_sdv_samples_gateway_tpms_tpms_rpc_rs",
+        "liblog_rust",
+        "libprotobuf",
+        "librand",
+        "libsdv_log_rust",
+        "libsdv_mw_rs_android_sdv_samples_gateway_tpms_server",
+        "libsdv_rs",
+        "libstable_sample_tpms_proto",
+        "libtokio",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    product_specific: true,
+    vendor_available: true,
+}
+
+rust_binary {
+    name: "sdv_mw_tpms_client",
+    crate_name: "sdv_tpms_client",
+    srcs: ["tpms_client.rs"],
+    rustlibs: [
+        "libsdv_mw_rs_android_sdv_samples_gateway_tpms_client",
+        "libandroid_sdv_samples_gateway_tpms_tpms_rpc_rs",
+        "libsdv_rs",
+        "libstable_sample_tpms_proto",
+        "libtokio",
+        "liblog_rust",
+        "libsdv_log_rust",
+        "libprotobuf",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    product_specific: true,
+    vendor_available: true,
+}

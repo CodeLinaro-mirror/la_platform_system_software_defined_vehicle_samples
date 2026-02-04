@@ -1,0 +1,45 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Sample of the service bundle shared library.
+// Note: Service Bundles registry does not know anything about the language the service bundle is implemented, and we can use just one binary for all the apexes by providing different names/paths.
+// TODO(b/339430303): Migrate to rust when fixed the soong issue.
+cc_library_shared {
+    name: "libservice_bundle_cpp_for_service_bundles_registry",
+    srcs: ["src/sample_service.cpp"],
+    shared_libs: [
+        // SDV Service bundle lifecycle API.
+        "libsdv_lifecycle_client_cpp",
+        // SDV logging.
+        "libsdv_log",
+        // SDV communication stack.
+        "libsdv_comms_cpp",
+        // --- 3rd parties --
+        // An android system collection of convenience functions.
+        "libbase",
+        // Binder library.
+        "libbinder_ndk",
+        // Android Logging system interface(s) for NDK (Native) applications and libraries.
+        "liblog",
+    ],
+    apex_available: ["//apex_available:anyapex"],
+    product_specific: true,
+    // Reduce visibility to service bundles registry samples.
+    visibility: ["//system/software_defined_vehicle/samples/service_bundles_registry:__subpackages__"],
+}

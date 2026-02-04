@@ -1,0 +1,73 @@
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+
+# CUJ-APEX-003/004: APEX Update Demonstration sample
+
+The sample is based on [APEX discovery sample](../apex_discovery/README) and demonstrates the update of the APEX `com.sdv.google.sample.test1`.
+
+## Update APEX
+
+### Build image and start VM
+
+```bash
+m installclean && m
+cvd start
+adb wait-for-device && adb root
+```
+
+### Download the new versioned APEX file
+
+If you have access to the code, do
+
+1. Build the APEX by `m com.sdv.google.sample.test1.v2`
+
+1. Find the APEX file in `$OUT/product/apex/com.sdv.google.sample.test1.v2.apex`.
+
+### Stage the new APEX file
+
+The session ID needs to be a unique 32-bit integer and '123' is used in following commands.
+
+```bash
+adb shell mkdir -p /data/mydir/
+
+adb push $OUT/product/apex/com.sdv.google.sample.test1.v2.apex /data/mydir/
+
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.test1.v2.apex
+
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+```
+
+### Reboot and verify update
+
+Repeat following operations twice to make sure the staged APEX file is installed and persists on further reboots.
+
+```bash
+adb reboot
+adb wait-for-device && adb root
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+```
+
+```bash
+adb shell ls /apex
+```
+
+If APEX has been updated, the output should contain "com.sdv.google.sample.test1@2" but not "com.sdv.google.sample.test1@1".
+
+```bash
+adb logcat -s com_sdv_google_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World 2!"
+```
+
+If the APEX and the service bundle have been updated, message containing "Hello World 2!" is expected.

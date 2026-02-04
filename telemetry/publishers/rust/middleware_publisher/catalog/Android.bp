@@ -1,0 +1,75 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_team: "trendy_team_connectivity_telemetry",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+    // TODO: b/468291273 - The generated targets in the
+    // `vsidl_provider_targets` folder do not yet allow to specify their
+    // visibility. This leads to the following error:
+    // > error: device/google/sdv/Android.bp:21:1: module "sdv-binary-pdk"
+    // > variant "android_common": depends on
+    // > //system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher/catalog/vsidl_provider_targets:telemetry_catalog_protos_with_bp_file-vsidl-config.binpb
+    // > which is not visible to this module You may need to add
+    // > "//device/google/sdv" to its visibility
+    //
+    // Thus, for now, we set the default visibility of this package, which
+    // includes the `vsidl_provider_targets` subfolder, to
+    // `"//device/google/sdv"` instead of `"//visibility:private"`.
+    default_visibility: ["//device/google/sdv"],
+}
+
+rust_protobuf {
+    name: "libsdv_telemetry_sample_middleware_proto",
+    visibility: [
+        // keep-sorted start
+        "//system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher:__subpackages__",
+        "//system/software_defined_vehicle/telemetry/tests:__subpackages__",
+        // keep-sorted end
+    ],
+    crate_name: "sdv_telemetry_sample_middleware_proto",
+    protos: [
+        "**/*.proto",
+    ],
+    source_stem: "sdv_telemetry_sample_middleware_proto_source",
+    rustlibs: [
+        "libvsidl_v1_proto_rs",
+    ],
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+    vendor_available: true,
+    product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+}
+
+filegroup {
+    name: "telemetry_catalog_protos_with_bp_file",
+    visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher:__subpackages__"],
+    srcs: [
+        ":telemetry_catalog_protos",
+        "Android.bp",
+    ],
+}
+
+filegroup {
+    name: "telemetry_catalog_protos",
+    visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher:__subpackages__"],
+    srcs: [
+        "**/*.proto",
+        "**/*.vsidl",
+    ],
+}

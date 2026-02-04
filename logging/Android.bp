@@ -1,0 +1,311 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "sdv_logging_samples@cc_defaults",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    product_specific: true,
+    min_sdk_version: "35",
+}
+
+rust_defaults {
+    name: "sdv_logging_samples@rust_defaults",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    product_specific: true,
+    min_sdk_version: "35",
+}
+
+// An example of logging from a C++ library, and overriding the log tag with
+// LOG_TAG macro.
+cc_library {
+    name: "liblogging_sdv_library_sample",
+    srcs: [
+        "src/library_logging.cpp",
+    ],
+    // Uncomment to apply the log tag to all cc_library sources.
+    // cppflags: ["-DLOG_TAG=\"sdv_library\""],
+    shared_libs: [
+        "libsdv_log",
+        "liblog",
+        "libbase",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+}
+
+// A showcase of logging using C++ APIs.
+cc_binary {
+    name: "logging_sdv_sample",
+    srcs: [
+        "src/logging.cpp",
+    ],
+    shared_libs: [
+        "libsdv_log",
+        "liblog",
+        "libbase",
+        "liblogging_sdv_library_sample",
+        "liblog_sdv_rust_ffi_sample",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+}
+
+// A showcase of the structured logging API.
+cc_binary {
+    name: "structured_logging_sdv_sample",
+    srcs: [
+        "src/structured_logging.cpp",
+    ],
+    shared_libs: [
+        "libsdv_log",
+        "liblog",
+        "libbase",
+    ],
+    // File that defines mapping of numeric log tag ID to log tag names, for IDs
+    // used by this binary. For more details, see the README.md file.
+    logtags: [
+        "event.logtags",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+}
+
+// An example of disabling log statements at compile time, so that they are
+// removed from the final executable.
+cc_binary {
+    name: "compile_time_log_filtering_sdv_sample",
+    srcs: [
+        "src/compile_time_log_filtering.cpp",
+    ],
+    // Uncomment to apply the compile-time log severity to all cc_binary sources.
+    // cppflags: ["-DSDV_LOG_MINIMUM_COMPILE_TIME_SEVERITY=INFO"],
+    shared_libs: [
+        "libsdv_log",
+        "liblog",
+        "libbase",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+}
+
+// An example of setting log filtering name and level at runtime.
+cc_binary {
+    name: "log_filtering_sdv_sample",
+    srcs: [
+        "src/log_filtering.cpp",
+    ],
+    shared_libs: [
+        "libsdv_log",
+        "liblog",
+        "libbase",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+}
+
+// A sample service bundle in C++ to demonstrate logging.
+cc_library_shared {
+    name: "sdv_logging_sample_service_bundle_cpp",
+    srcs: [
+        "src/logging_in_service_bundle.cpp",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "liblog_sdv_rust_ffi_sample",
+        "libsdv_comms_cpp",
+        "libsdv_lifecycle_client_cpp",
+        "libsdv_log",
+    ],
+}
+
+// An example of logging from a Rust library.
+rust_library {
+    name: "liblog_sdv_rust_lib_sample",
+    // The crate name should be <= 23 characters long.
+    //
+    // Unless the log tag is overridden by Rust code, android_logger uses crate
+    // name as log tag, truncates it to 23 characters and suffixes it with "..".
+    // ".." is not allowed in property names, so this makes it impossible to
+    // adjust log level using system properties.
+    //
+    // TODO(b/273505524): remove or increase the 23-character limit.
+    crate_name: "log_sdv_rust_lib_sample",
+    srcs: [
+        "src/library_logging.rs",
+    ],
+    rustlibs: [
+        "liblog_rust",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+}
+
+// A Rust library with a function callable from C++, that uses Rust APIs for
+// logging.
+rust_ffi {
+    name: "liblog_sdv_rust_ffi_sample",
+    crate_name: "log_sdv_rust_ffi_sample",
+    srcs: [
+        "src/library_logging_ffi.rs",
+    ],
+    rustlibs: [
+        "liblog_sdv_rust_lib_sample",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+
+    // TODO(b/250854486): remove this workaround for failing presubmit builds
+    // when the issue is fixed
+    sanitize: {
+        hwaddress: false,
+    },
+}
+
+// A showcase of Rust logging APIs.
+rust_binary {
+    name: "logging_sdv_rust_sample",
+    srcs: [
+        "src/logging.rs",
+    ],
+    shared_libs: [
+        "liblogging_sdv_library_sample",
+    ],
+    rustlibs: [
+        "liblog_sdv_rust_lib_sample",
+        "libsdv_log_rust",
+        "liblog_rust",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+}
+
+// A showcase of Rust structured logging API.
+rust_binary {
+    name: "structured_logging_sdv_rust_sample",
+    srcs: [
+        "src/structured_logging.rs",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+        "structured_log_rust_defaults",
+    ],
+}
+
+rust_defaults {
+    name: "sdv_compile_time_log_filtering@rust_defaults",
+}
+
+// A showcase of disabling Rust logs at compile time.
+rust_binary {
+    name: "compile_time_log_filtering_sdv_rust_sample",
+    srcs: [
+        "src/compile_time_log_filtering.rs",
+    ],
+    prefer_rlib: true,
+    rustlibs: [
+        "libsdv_log_rust_max_level_info",
+        // Adjust the dependent crate to select the compile-time level.
+        // Use liblog_rust_max_level_off to disable all logs.
+        // FATAL logs (crashes) are still logged even in the "off" case.
+        "liblog_rust_max_level_info",
+    ],
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+}
+
+// A sample service bundle to demonstrate logging.
+rust_ffi_shared {
+    name: "libsdv_logging_sample_service_bundle",
+    srcs: ["src/logging_in_service_bundle.rs"],
+    crate_name: "sdv_logging_sample_service_bundle",
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+    rustlibs: [
+        "libsdv_lifecycle_client_rust",
+        "liblog_rust",
+    ],
+    shared_libs: [
+        "liblogging_sdv_library_sample",
+    ],
+}
+
+// A sample service bundle to demonstrate logging with custom log tag configured
+// in Service Bundle metadata.
+rust_ffi_shared {
+    name: "libsdv_logging_sample_service_bundle_with_custom_tag",
+    srcs: ["src/logging_with_custom_log_tag_lib.rs"],
+    crate_name: "sdv_logging_sample_service_bundle_with_custom_tag",
+    defaults: [
+        "sdv@rust_defaults",
+        "sdv_logging_samples@rust_defaults",
+    ],
+    rustlibs: [
+        "libsdv_lifecycle_client_rust",
+        "liblog_rust",
+    ],
+    shared_libs: [
+        "liblogging_sdv_library_sample",
+    ],
+}
+
+// A sample service bundle in C++ to demonstrate logging with custom tag.
+cc_library_shared {
+    name: "sdv_logging_sample_service_bundle_with_custom_tag_cpp",
+    srcs: [
+        "src/logging_with_custom_log_tag.cpp",
+        "src/logging_with_custom_log_tag_lib.cpp",
+    ],
+    defaults: [
+        "sdv_logging_samples@cc_defaults",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "libsdv_comms_cpp",
+        "libsdv_lifecycle_client_cpp",
+        "libsdv_log",
+    ],
+}

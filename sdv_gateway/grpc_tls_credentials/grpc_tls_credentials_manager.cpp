@@ -1,0 +1,228 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "grpc_tls_credentials_manager.h"
+
+#include <openssl/base.h>
+#include <openssl/base64.h>
+#include <openssl/obj_mac.h>
+#include <openssl/pem.h>
+#include <openssl/pki/verify.h>
+#include <openssl/x509.h>
+#include <sdv/logging.h>
+
+using bssl::UniquePtr;
+
+namespace android::sdv::grpc_tls_credentials {
+
+namespace {
+
+std::string base32DnsSec(const std::string& input) {
+    // The alphabet is the same as one used in Rust.
+    // https://doc.servo.org/data_encoding/constant.BASE32_DNSSEC.html
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuv";
+
+    std::string result;
+    int bitsLeft = 0;
+    uint32_t buffer = 0;
+
+    for (uint8_t c : input) {
+        buffer = (buffer << 8) | static_cast<uint8_t>(c);
+        bitsLeft += 8;
+
+        while (bitsLeft >= 5) {
+            int i = (buffer >> (bitsLeft - 5)) & 31;
+            result += alphabet[i];
+            bitsLeft -= 5;
+        }
+    }
+
+    if (bitsLeft > 0) {
+        int i = (buffer << (5 - bitsLeft)) & 31;
+        result += alphabet[i];
+    }
+
+    return result;
+}
+}  // namespace
+
+// RootCertificateCache
+grpc::Status RootCertificateCache::verify(std::string_view pemFullChain) {
+    // When verify is called, the TLS handshare should be finished, thus pemFullChain must be a
+    // valid certificate chain of the client.
+    UniquePtr<BIO> bio(BIO_new_mem_buf(pemFullChain.data(), pemFullChain.size()));
+    if (!bio) {
+        LOG(ERROR) << "Failed to create BIO (size = " << pemFullChain.size() << ")";
+        return grpc::Status(grpc::StatusCode::INTERNAL,
+                            "Failed to create structure for certificate verification");
+    }
+    UniquePtr<STACK_OF(X509)> chain(sk_X509_new_null());
+    if (!chain) {
+        LOG(ERROR) << "Failed to create X509 chain";
+        return grpc::Status(grpc::StatusCode::INTERNAL,
+                            "Failed to create certificate chain for certificate verification");
+    }
+
+    bool hasCert = false;
+    for (X509* cert = nullptr; (cert = PEM_read_bio_X509(bio.get(), nullptr, nullptr, nullptr));) {
+        // sk_X509_push "takes" the ownership of cert.
+        sk_X509_push(chain.get(), cert);
+        hasCert = true;
+    }
+    if (!hasCert) {
+        return grpc::Status(grpc::StatusCode::UNAUTHENTICATED, "No valid cert chain received");
+    }
+
+    return verifyCertificateChain(std::move(chain));
+}
+
+grpc::Status RootCertificateCache::verifyCertificateChain(UniquePtr<STACK_OF(X509)> chain) {
+    std::lock_guard lock(mTrustStoreMutex);
+
+    UniquePtr<X509_STORE_CTX> ctx(X509_STORE_CTX_new());
+    if (!ctx) {
+        LOG(ERROR) << "Failed to create X509_STORE_CTX";
+        return grpc::Status(grpc::StatusCode::INTERNAL,
+                            "Failed to create context for certificate verification.");
+    }
+
+    X509* leafCert = sk_X509_value(chain.get(), 0);
+    if (X509_STORE_CTX_init(ctx.get(), mTrustStore.get(), leafCert, chain.get()) != 1) {
+        LOG(ERROR) << "Failed to initialize X509_STORE_CTX";
+        return grpc::Status(grpc::StatusCode::INTERNAL,
+                            "Failed to init context for certificate verification.");
+    }
+
+    if (X509_verify_cert(ctx.get()) != 1) {
+        auto error = X509_STORE_CTX_get_error(ctx.get());
+        LOG(ERROR) << "Certificate verification failed with error: "
+                   << X509_verify_cert_error_string(error) << " (" << error << ")";
+        return grpc::Status(grpc::StatusCode::UNAUTHENTICATED,
+                            "Certification verification failed.");
+    }
+
+    return grpc::Status::OK;
+}
+
+void RootCertificateCache::updateTrustStore(const std::string& rootCerts) {
+    LOG(INFO) << "UpdateTrustStore";
+    UniquePtr<X509_STORE> newTrustStore;
+    UniquePtr<BIO> bio(BIO_new_mem_buf(rootCerts.data(), rootCerts.size()));
+    if (!bio) {
+        LOG(ERROR) << "UpdateTrustStore: Failed to create BIO (size = " << rootCerts.size() << ")";
+        return;
+    }
+
+    newTrustStore.reset(X509_STORE_new());
+    if (!newTrustStore) {
+        LOG(ERROR) << "UpdateTrustStore: Failed to create X509_STORE";
+        return;
+    }
+
+    UniquePtr<X509> cert;
+    while ((cert = UniquePtr<X509>(PEM_read_bio_X509(bio.get(), nullptr, nullptr, nullptr)))) {
+        // X509_STORE_add_cert does not take the ownership of cert.
+        if (X509_STORE_add_cert(newTrustStore.get(), cert.get()) == 1) {
+            char nameBuffer[128];
+            // X509_get_subject_name returns an internal pointer, and should not be freed.
+            X509_NAME* name = X509_get_subject_name(cert.get());
+            if (name != nullptr &&
+                X509_NAME_get_text_by_NID(name, NID_commonName, nameBuffer, sizeof(nameBuffer)) >
+                        0) {
+                LOG(INFO) << "UpdateTrustStore: Added cert CN=" << nameBuffer << " to trust store";
+            } else {
+                LOG(INFO) << "UpdateTrustStore: Added cert to trust store (failed to get CN)";
+            }
+        } else {
+            LOG(ERROR) << "UpdateTrustStore: Failed to add cert to trust store";
+        }
+        cert = nullptr;
+    }
+
+    std::lock_guard lock(mTrustStoreMutex);
+    mTrustStore = std::move(newTrustStore);
+
+    LOG(INFO) << "UpdateTrustStore: RootCertificateCache updated";
+}
+
+grpc::Status ClientAuthProcessor::Process(
+        const grpc::AuthMetadataProcessor::InputMetadata& requestHeaders,
+        grpc::AuthContext* authContext, grpc::AuthMetadataProcessor::OutputMetadata*,
+        grpc::AuthMetadataProcessor::OutputMetadata*) {
+    // Certificate check
+    auto leafCerts = authContext->FindPropertyValues(GRPC_X509_PEM_CERT_PROPERTY_NAME);
+    grpc::Status trustedStatus;
+    for (grpc::string_ref cert : leafCerts) {
+        if ((trustedStatus = mRootCertCache->verify(std::string_view(cert.data(), cert.length())))
+                    .ok()) {
+            break;
+        }
+    }
+    if (!trustedStatus.ok()) {
+        return trustedStatus;
+    }
+
+    // ACL check
+    auto sanProperties = authContext->FindPropertyValues(GRPC_X509_SAN_PROPERTY_NAME);
+    if (sanProperties.size() == 0) {
+        return grpc::Status(grpc::StatusCode::PERMISSION_DENIED, "Client cert has no SAN field");
+    }
+    auto san = sanProperties[0];
+
+    auto fqinItem = requestHeaders.find(kFqinHeaderKey);
+    if (fqinItem == requestHeaders.end()) {
+        return grpc::Status(grpc::StatusCode::PERMISSION_DENIED, "Missing x-sdv-fqin header");
+    }
+    auto fqin = fqinItem->second;
+    LOG(DEBUG) << "ClientAuthProcessor: SAN: " << san << " FQIN: " << fqin
+               << " ServiceUnit: " << mUnitName;
+    ASDVGateway_StatusCode_t statusCode =
+            verifyRpcClientAuthorization(san.data(), san.size(), fqin.data(), fqin.size(),
+                                         mUnitName.data(), mUnitName.size(), nullptr);
+
+    return statusCode == ASDVGateway_StatusCode_OK
+            ? grpc::Status::OK
+            : grpc::Status(grpc::StatusCode::PERMISSION_DENIED, "Client is not authorized");
+}
+
+IssuerCommonNameVerifier::IssuerCommonNameVerifier(const std::string& expectedIssuer) {
+    mExpectedIssuerValue = "CN=" + base32DnsSec(expectedIssuer);
+}
+
+bool IssuerCommonNameVerifier::Verify(
+        grpc::experimental::TlsCustomVerificationCheckRequest* request,
+        std::function<void(grpc::Status)>, grpc::Status* sync_status) {
+    if (request == nullptr) {
+        *sync_status = grpc::Status(grpc::StatusCode::INVALID_ARGUMENT, "Request cannot be null");
+        return true;
+    }
+
+    grpc::string_ref common_name = request->verified_root_cert_subject();
+    if (common_name != grpc::string_ref(mExpectedIssuerValue)) {
+        LOG(INFO) << "Verification error: Certificate issuer " << common_name << " is not equal to "
+                  << mExpectedIssuerValue;
+        *sync_status =
+                grpc::Status(grpc::StatusCode::UNAUTHENTICATED,
+                             "Custom verification failed: Issuer name is missing or incorrect.");
+        return true;
+    }
+    *sync_status = grpc::Status();
+    return true;
+}
+
+void IssuerCommonNameVerifier::Cancel(grpc::experimental::TlsCustomVerificationCheckRequest*) {}
+
+}  // namespace android::sdv::grpc_tls_credentials

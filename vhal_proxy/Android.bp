@@ -1,0 +1,67 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_etc {
+    name: "Prebuilt_SamplePublisher_JSON",
+    filename_from_src: true,
+    src: "vhal_proxy_publisher/TestVhalProxyPublisher.json",
+    sub_dir: "automotive/sample_vhal_configs/publisher",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "Prebuilt_SampleSubscriber_JSON",
+    filename_from_src: true,
+    src: "vhal_proxy_subscriber/TestVhalProxySubscriber.json",
+    sub_dir: "automotive/sample_vhal_configs/subscriber",
+    vendor: true,
+}
+
+cc_binary {
+    name: "sdv_vhal_proxy_publisher",
+    vendor: true,
+    srcs: [
+        "vhal_proxy_publisher/vhal_proxy_publisher.cpp",
+    ],
+    defaults: [
+        "vhal_proxy@cc_defaults",
+    ],
+    required: [
+        "Prebuilt_SamplePublisher_JSON",
+    ],
+    shared_libs: [
+        "libvhal_proxy",
+    ],
+}
+
+cc_binary {
+    name: "sdv_vhal_proxy_subscriber",
+    vendor: true,
+    srcs: [
+        "vhal_proxy_subscriber/vhal_proxy_subscriber.cpp",
+    ],
+    defaults: [
+        "vhal_proxy@cc_defaults",
+    ],
+    required: [
+        "Prebuilt_SampleSubscriber_JSON",
+    ],
+    shared_libs: [
+        "libvhal_proxy",
+    ],
+}
