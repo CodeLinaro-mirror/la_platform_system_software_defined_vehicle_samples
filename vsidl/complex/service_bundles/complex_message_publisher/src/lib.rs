@@ -34,8 +34,8 @@ use complex_message_sample_catalog_proto::complex_message::{ComplexMessage, MyEn
 use complex_message_sample_catalog_proto::complex_message_rpc::{
     GetComplexMessageRequest, GetComplexMessageResponse,
 };
-use sdv_mw_rs_com_sdv_google_sample_complex_complex_message_publisher::publisher::Variant as MWComplexMessagePublisherVariant;
-use sdv_mw_rs_com_sdv_google_sample_complex_complex_message_publisher::ComplexMessagePublisher as MwComplexMessagePublisher;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher::publisher::Variant as MWComplexMessagePublisherVariant;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher::ComplexMessagePublisher as MwComplexMessagePublisher;
 
 /// ComplexMessagePublisher service bundle.
 pub struct ComplexMessagePublisher {
@@ -250,7 +250,7 @@ impl ComplexMessageRPCImpl {
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_sample_complex_complex_message_rpc_rpc::Interface for ComplexMessageRPCImpl {
+impl com_android_sdv_sample_complex_complex_message_rpc_rpc::Interface for ComplexMessageRPCImpl {
     async fn GetComplexMessage(
         &self,
         _caller_id: ServiceFqin,
