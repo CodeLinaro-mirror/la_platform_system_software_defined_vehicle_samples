@@ -1,0 +1,68 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+uuid: "c39571a5-ecb7-482a-a6aa-26d3509bb3cb"
+version: 1
+
+# ------------------------ DESCRIPTOR PROTOS -----------------------------------
+
+descriptor_protos {
+  message_type {
+    name: "Report"
+    field { label: LABEL_REQUIRED type: TYPE_INT32 name: "current_speed" number: 1 }
+  }
+}
+
+# ----------------------------- TRIGGERS ---------------------------------------
+
+triggers {
+  name: "frequent_trigger"
+  periodic_trigger { interval { seconds: 0 nanos: 10000000 } }
+}
+
+triggers {
+  name: "finish_trigger"
+  periodic_trigger { interval { seconds: 2 nanos: 0 } }
+}
+
+# ----------------------------- PUBLISHERS -------------------------------------
+
+sources {
+  name: "speed_publisher"
+  data_source {
+    source_identifier: "com.google.sdv.telemetry.samples.DataTunnelPublisherSpeed#Speed"
+  }
+}
+
+# -------------------------- EXPRESSION NODES ----------------------------------
+
+# index 0
+expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
+
+# ------------------------ METRIC REPORT CONFIGS -------------------------------
+
+metrics_report_configs {
+  name: "frequently_generated_report"
+  trigger_names: "frequent_trigger"
+  report_incomplete: false
+  message_builder {
+    message_type: ".Report"
+    field_assignments {
+      field_name: "current_speed"
+      no_aggregation { expression_node_index: 0 }
+    }
+  }
+}
+
+deactivate_trigger_name: "finish_trigger"

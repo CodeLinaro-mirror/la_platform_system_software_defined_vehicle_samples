@@ -1,0 +1,48 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+# Unit Type ACL Policy - Only allow ServiceBundleCuj23Foo on "instance2" to
+# publish and service the unit type
+acls {
+  name : "SdvUnitType"
+  include : "instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo"
+}
+
+# Service Unit ACL Policy - Only allow subscribers and clients for this service
+# unit from SOME/IP broker on "instance1"
+acls {
+  name : "SomeIpBrokerInstance1"
+  include : "instance1:com.sdv.someip.SomeIpBroker"
+}
+
+# ACL for DT Unit Type owned by ServiceBundleCuj23Foo
+unit_types {name : "Cuj23SdvPayload" acl_names : "SdvUnitType"}
+
+# ACL for RPC Unit Type owned by ServiceBundleCuj23Foo
+unit_types {name : "Cuj23SdvInterface" acl_names : "SdvUnitType"}
+
+# ACL for DT service unit registered by ServiceBundleCuj23Foo
+service_units {
+  name : "com-sdv-google-sample-someip-cuj23-sdv-payload-unique"
+  acl_names : "SomeIpBrokerInstance1"
+}
+
+# ACL for RPC service unit registered by ServiceBundleCuj23Foo
+service_units {
+  name : "com-sdv-google-sample-someip-cuj23-sdv-interface"
+  acl_names : "SomeIpBrokerInstance1"
+}

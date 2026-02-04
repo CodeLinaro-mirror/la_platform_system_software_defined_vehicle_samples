@@ -1,0 +1,120 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_team: "trendy_team_connectivity_telemetry",
+    default_applicable_licenses: ["Android-Apache-2.0"],
+    default_visibility: ["//visibility:private"],
+}
+
+android_app {
+    name: "telemetry_java_sample_ivi_publisher",
+    visibility: ["//device/google/sdv"],
+    vendor: true,
+    sdk_version: "system_current",
+    srcs: [
+        "sample_ivi_publisher/IPublisherImpl.java",
+        "sample_ivi_publisher/IPublisherSubscriptionImpl.java",
+        "sample_ivi_publisher/JavaSampleIviPublisher.java",
+        ":sdv_telemetry_error_report_publisher_proto",
+    ],
+    manifest: "sample_ivi_publisher/AndroidManifest.xml",
+    static_libs: [
+        "google.sdv.telemetry.configurable_publisher-V2-java",
+        "libprotobuf-java-lite",
+        "telemetry_binder_accessor",
+    ],
+    proto: {
+        type: "lite",
+        local_include_dirs: [
+            ":sdv_telemetry_error_report_publisher_proto",
+        ],
+    },
+    optimize: {
+        enabled: false,
+    },
+    privileged: true,
+    jni_libs: ["libbinder_accessor"],
+    use_embedded_native_libs: true,
+    jni_uses_platform_apis: true,
+}
+
+android_app {
+    name: "telemetry_java_sample_ivi_publisher_prod",
+    visibility: ["//device/google/sdv"],
+    product_specific: true,
+    sdk_version: "system_current",
+    srcs: [
+        "sample_ivi_publisher/IPublisherImpl.java",
+        "sample_ivi_publisher/IPublisherSubscriptionImpl.java",
+        "sample_ivi_publisher/JavaSampleIviPublisherProd.java",
+        ":sdv_telemetry_error_report_publisher_proto",
+    ],
+    manifest: "sample_ivi_publisher/AndroidManifestProd.xml",
+    static_libs: [
+        "google.sdv.telemetry.configurable_publisher-V2-java",
+        "libprotobuf-java-lite",
+        "telemetry_binder_accessor",
+    ],
+    proto: {
+        type: "lite",
+        local_include_dirs: [
+            ":sdv_telemetry_error_report_publisher_proto",
+        ],
+    },
+    optimize: {
+        enabled: false,
+    },
+    privileged: true,
+    jni_libs: ["libbinder_accessor"],
+    use_embedded_native_libs: true,
+    jni_uses_platform_apis: true,
+}
+
+android_app {
+    name: "telemetry_java_sdk_sample_ivi_publisher",
+    visibility: ["//device/google/sdv"],
+    sdk_version: "system_current",
+    srcs: [
+        "sample_ivi_sdk_publisher/*.java",
+        ":sdv_telemetry_error_report_publisher_proto",
+    ],
+    manifest: "sample_ivi_sdk_publisher/AndroidManifest.xml",
+    static_libs: [
+        "libsdvconfigurablepublisher-java",
+        "error_report_publisher_schema",
+        "libprotobuf-java-lite",
+    ],
+    proto: {
+        type: "lite",
+        local_include_dirs: [
+            ":sdv_telemetry_error_report_publisher_proto",
+        ],
+    },
+    optimize: {
+        enabled: false,
+    },
+    privileged: true,
+    vendor: true,
+    jni_libs: ["libbinder_accessor"],
+    use_embedded_native_libs: true,
+    jni_uses_platform_apis: true,
+}
+
+java_library {
+    name: "error_report_publisher_schema",
+    srcs: [":error_report_publisher_schema_gen"],
+    vendor: true,
+    sdk_version: "system_current",
+}

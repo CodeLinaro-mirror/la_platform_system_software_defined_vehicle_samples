@@ -1,0 +1,148 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+uuid: "32e75e77-041b-4e22-b4a0-83d7de2ec000"
+version: 1
+
+# ------------------------ DESCRIPTOR PROTOS -----------------------------------
+descriptor_protos {
+  name: "samples/rust/data_tunnel_publisher_error_report/error_report_publisher.proto"
+  package: "com.google.sdv.telemetry.samples"
+  message_type {
+    name: "ErrorReportData"
+    field {
+      name: "timestamp"
+      number: 1
+      label: LABEL_OPTIONAL
+      type: TYPE_UINT64
+      json_name: "timestamp"
+    }
+    field {
+      name: "error_info"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".com.google.sdv.telemetry.samples.ErrorInfo"
+      json_name: "errorInfo"
+    }
+  }
+  message_type {
+    name: "ErrorInfo"
+    field { name: "code" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 json_name: "code" }
+    field {
+      name: "severity"
+      number: 2
+      label: LABEL_OPTIONAL
+      type: TYPE_ENUM
+      type_name: ".com.google.sdv.telemetry.samples.Severity"
+      json_name: "severity"
+    }
+    field { name: "title" number: 3 label: LABEL_OPTIONAL type: TYPE_STRING json_name: "title" }
+    field {
+      name: "description"
+      number: 4
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      json_name: "description"
+    }
+    field {
+      name: "memory_dump"
+      number: 5
+      label: LABEL_OPTIONAL
+      type: TYPE_BYTES
+      json_name: "memoryDump"
+    }
+  }
+  enum_type {
+    name: "Severity"
+    value { name: "UNSPECIFIED" number: 0 }
+    value { name: "FATAL" number: 1 }
+    value { name: "ERROR" number: 2 }
+    value { name: "WARN" number: 3 }
+    value { name: "INFO" number: 4 }
+    value { name: "TRACE" number: 5 }
+  }
+  syntax: "proto3"
+}
+# ----------------------------- TRIGGERS ---------------------------------------
+
+triggers {
+  name: "new_error_report"
+  data_trigger { source_name: "error_report_publisher" }
+}
+
+# ----------------------------- PUBLISHERS -------------------------------------
+
+sources {
+  name: "error_report_publisher"
+  data_source { source_identifier: "java_sample_ivi_publisher" }
+}
+
+# -------------------------- EXPRESSION NODES ----------------------------------
+
+# index 0
+expression_nodes {
+  field_leaf_node {
+    source_name: "error_report_publisher"
+    field_names: "error_info"
+    field_names: "title"
+  }
+}
+
+# index 1
+expression_nodes {
+  field_leaf_node {
+    source_name: "error_report_publisher"
+    field_names: "error_info"
+    field_names: "description"
+  }
+}
+
+# index 2
+expression_nodes {
+  field_leaf_node {
+    source_name: "error_report_publisher"
+    field_names: "error_info"
+    field_names: "severity"
+  }
+}
+
+# index 3
+expression_nodes {
+  field_leaf_node { source_name: "error_report_publisher" field_names: "timestamp" }
+}
+
+# index 4
+expression_nodes {
+  field_leaf_node {
+    source_name: "error_report_publisher"
+    field_names: "error_info"
+    field_names: "memory_dump"
+  }
+}
+
+# ------------------------ METRIC REPORT CONFIGS -------------------------------
+
+metrics_report_configs {
+  name: "error_report"
+  trigger_names: "new_error_report"
+  report_incomplete: false
+
+  message_builder {
+    message_type: ".com.google.sdv.telemetry.samples.ErrorReportData"
+    field_assignments {
+      field_name: "timestamp"
+      no_aggregation { expression_node_index: 3 }
+    }
+  }
+}

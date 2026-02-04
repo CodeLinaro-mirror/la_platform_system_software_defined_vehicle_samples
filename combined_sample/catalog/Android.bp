@@ -1,0 +1,55 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_protobuf {
+    name: "libcombined_sample_v1_catalog",
+    crate_name: "combined_sample_v1_catalog",
+    protos: [
+        ":combined_sample_v1_protos",
+    ],
+    source_stem: "combined_sample_v1_catalog",
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+    rustlibs: [
+        "libconcal_api",
+        "libdiagnostics_v1_api",
+        "libuser_preferences_api_stable",
+        "libsdv_vpm_api",
+        "libhealth_api",
+        "libsdv_orch_api_stable",
+        "libupdate_manager_api",
+        "libvsidl_v1_stdlib_proto_rs",
+    ],
+    vendor_available: true,
+    product_available: true,
+}
+
+filegroup {
+    name: "combined_sample_v1_protos",
+    srcs: ["*.proto"],
+}
+
+filegroup {
+    name: "combined_sample_v1_catalog_files",
+    srcs: [
+        ":combined_sample_v1_protos",
+        "*.vsidl",
+        "Android.bp",
+    ],
+}

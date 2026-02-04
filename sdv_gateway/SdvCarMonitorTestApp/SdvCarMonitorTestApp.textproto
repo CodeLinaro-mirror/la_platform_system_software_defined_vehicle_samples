@@ -1,0 +1,60 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
+# proto-message: AclPolicy
+
+acls {
+    name: "SunroofClients"
+    include: "android.sdv.samples.gateway.SunroofClient"
+}
+
+acls {
+    name: "DTReaders"
+    include: "android.sdv.samples.gateway.DtSubscriber"
+    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.sdv.google.sample.bar.ServiceBundleBar"
+    include: "com.sdv.google.sample.baz.ServiceBundleBaz"
+    include: "com.sdv.google.sample.qux.ServiceBundleQux"
+}
+
+acls {
+    name: "UserPreferencesPackagePublic"
+    include: "com.sdv.oem.user_preferences.*"
+}
+
+service_units {
+    name: "android-sdv-samples-gateway-sunroof-sunroof"
+    acl_names: "SunroofClients"
+}
+
+service_units {
+    name: "com-sdv-google-user-preferences-view-change-notifier"
+    acl_names: "UserPreferencesPackagePublic"
+}
+
+service_units {
+    name: "mirror-position-adjust"
+    acl_names: "DTReaders"
+}
+
+service_units {
+    name: "tire-pressure"
+    acl_names: "DTReaders"
+}
+
+service_units {
+    name: "com-sdv-google-sample-foo-foo-message-ivi"
+    acl_names: "DTReaders"
+}

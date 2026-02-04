@@ -1,0 +1,64 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// binary
+cc_binary {
+    name: "sdv_vsomeip_sdv_hello_tester",
+    host_supported: false,
+    defaults: [
+        "sdv_vsomeip_bin_defaults",
+    ],
+    srcs: [
+        "src/sdv_hello_tester.cpp",
+    ],
+    required: [
+        "sdv_vsomeip_conf_sdv_hello_tester_target",
+    ],
+    host_required: [
+        "sdv_vsomeip_conf_sdv_hello_tester_host",
+    ],
+}
+
+// vsomeip configuration...
+genrule_defaults {
+    name: "sdv_vsomeip_conf_gen_sdv_hello_tester_default",
+    tool_files: [":vsomeip_config_generator"],
+    out: ["sdv_hello_tester.json"],
+}
+
+// ...for host
+genrule {
+    name: "sdv_vsomeip_conf_genrule_sdv_hello_tester_host",
+    defaults: ["sdv_vsomeip_conf_gen_sdv_hello_tester_default"],
+    cmd: cmd_gen_vsomeip_conf_host,
+}
+
+prebuilt_etc_host {
+    name: "sdv_vsomeip_conf_sdv_hello_tester_host",
+    defaults: ["sdv_vsomeip_conf_etc_defaults"],
+    src: ":sdv_vsomeip_conf_genrule_sdv_hello_tester_host",
+}
+
+// ...for target
+genrule {
+    name: "sdv_vsomeip_conf_genrule_sdv_hello_tester_target",
+    defaults: ["sdv_vsomeip_conf_gen_sdv_hello_tester_default"],
+    cmd: cmd_gen_vsomeip_conf_target,
+}
+
+prebuilt_etc {
+    name: "sdv_vsomeip_conf_sdv_hello_tester_target",
+    defaults: ["sdv_vsomeip_conf_etc_defaults"],
+    src: ":sdv_vsomeip_conf_genrule_sdv_hello_tester_target",
+}

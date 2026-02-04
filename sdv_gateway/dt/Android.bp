@@ -1,0 +1,60 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "sdv_gateway_dt_sample@defaults",
+    header_libs: [
+        "libsdv_comms_ctx_hdrs",
+        "libsdv_comms_dt_hdrs",
+        "libsdv_comms_id_hdrs",
+        "libsdv_comms_sd_hdrs",
+        "libsdv_status_hdrs",
+    ],
+    shared_libs: [
+        "libbase",
+        "libprotobuf-cpp-full",
+        "libsdv_comms_ctx_stub",
+        "libsdv_comms_dt_stub",
+        "libsdv_comms_id_stub",
+        "libsdv_comms_sd_stub",
+        "libsdv_status",
+    ],
+    static_libs: [
+        "libgtest",
+        "libsdv_comms_cpp",
+        "libsdv_status_cpp",
+        "tire_protos",
+        "mirror_protos",
+    ],
+}
+
+cc_binary {
+    name: "sdv_dt_publisher_cpp",
+    srcs: ["dt_publisher.cpp"],
+    defaults: ["sdv_gateway_dt_sample@defaults"],
+    cpp_std: "c++2b", // Mandatory since libsdv_status_cpp needs it to succeed compilation
+    vendor: true,
+}
+
+cc_binary {
+    name: "sdv_dt_subscriber_cpp",
+    srcs: ["dt_subscriber.cpp"],
+    cpp_std: "c++2b", // Mandatory since libsdv_status_cpp needs it to succeed compilation
+    defaults: ["sdv_gateway_dt_sample@defaults"],
+    vendor: true,
+}

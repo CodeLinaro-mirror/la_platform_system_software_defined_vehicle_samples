@@ -1,0 +1,40 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+rust_ffi_shared {
+    name: "libupdatable_diagnostics_bundle_v2",
+    srcs: ["updatable_diagnostics_bundle.rs"],
+    crate_name: "updatable_diagnostics_bundle_v2",
+    rustlibs: [
+        "libsdv_rs",
+        "libanyhow",
+        "libprotobuf",
+        "liblog_rust",
+        "libsdv_mw_rs_com_sdv_google_sample_diagnostics_update_updatable_diagnostics_bundle_v2",
+        "libdiagnostics_update_sample_catalog",
+        // Tokio coroutines,async.
+        "libtokio",
+        "libtokio_util",
+    ],
+    proc_macros: [
+        "libasync_trait",
+    ],
+    // Allows the library to be available inside APEX.
+    apex_available: [
+        "com.sdv.google.sample.diagnostics_update.v2",
+    ],
+    // Service bundle package is packed into /product apexes.
+    product_specific: true,
+    min_sdk_version: "35",
+}

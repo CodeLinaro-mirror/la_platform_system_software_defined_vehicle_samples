@@ -1,0 +1,184 @@
+{
+  "udsCaPub": {
+    "kty": "EC",
+    "use": "sig",
+    "crv": "P-256",
+    "x": "JbJvE-smSA4Uvm7IPQgp2icUJa0FnGDMRoT3ALouWgU",
+    "y": "O0nw8_WbOY_zOeSG-xA_DHTeAAm45mw-0pkIyEtBFbQ"
+  },
+  "udsCaRevList": [],
+  "policies": [
+    [
+      [],
+      [],
+      [
+        {
+          "ExactMatch": {
+            "key_spec": [
+              -4670545
+            ],
+            "value": {
+              "Bytes": "FkjyVVMj3RUugzjDZDhjJg_PW9E600A-I_g0TG2iviUcsCnow_u4gNyx0rORTdP7AQ_k6UaiwCZXWrow9xWYFA"
+            }
+          }
+        },
+        {
+          "ExactMatch": {
+            "key_spec": [
+              -4670548,
+              -70002
+            ],
+            "value": {
+              "Text": "ABL"
+            }
+          }
+        }
+      ],
+      [
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -70005
+            ],
+            "value": 2
+          }
+        },
+        {
+          "ExactMatch": {
+            "key_spec": [
+              -4670548,
+              -70002
+            ],
+            "value": {
+              "Text": "AVB"
+            }
+          }
+        }
+      ],
+      [
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -70003
+            ],
+            "value": 15
+          }
+        },
+        {
+          "ExactMatch": {
+            "key_spec": [
+              -4670548,
+              -70002
+            ],
+            "value": {
+              "Text": "Android"
+            }
+          }
+        },
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -70005
+            ],
+            "value": 20241105
+          }
+        },
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -71002
+            ],
+            "value": 20241105
+          }
+        },
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -71003
+            ],
+            "value": 20241105
+          }
+        },
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -71004
+            ],
+            "value": 20241105
+          }
+        },
+        {
+          "Ge": {
+            "key_spec": [
+              -4670548,
+              -71005
+            ],
+            "value": 20241105
+          }
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "ExactMatch": {
+            "key_spec": [
+              1
+            ],
+            "value": {
+              "Text": "Issuer"
+            }
+          }
+        },
+        {
+          "ExactMatch": {
+            "key_spec": [
+              2
+            ],
+            "value": {
+              "Text": "Subject"
+            }
+          }
+        }
+      ]
+    ]
+  ],
+  "vmConfigs": {
+    "instance1": {
+      "ips": [
+        {
+          "ip": "192.168.99.3",
+          "port": 2001
+        }
+      ],
+      "android": 0,
+      "secureWorld": 1
+    },
+    "instance2": {
+      "ips": [
+        {
+          "ip": "192.168.99.4"
+        }
+      ],
+      "android": 0,
+      "secureWorld": 1
+    },
+    "instance3": {
+      "ips": [
+        {
+          "ip": "192.168.99.5"
+        }
+      ],
+      "android": 0,
+      "secureWorld": 1
+    }
+  }
+}

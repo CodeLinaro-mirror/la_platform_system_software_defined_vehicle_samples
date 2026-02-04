@@ -1,0 +1,77 @@
+<!--Copyright (C) 2026 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License. -->
+
+# VPM (Vehicle Mode and Power Management) Samples
+
+This folder contains code samples for SDV VPM.
+
+## VePSM (Vehicle Power State Manager)
+
+*   [VePSM](./vepsm/)
+
+Provides a sample binary that the OEM should implement in order to set
+vehicle/power states in the SDV VM and receive power state reports.
+
+## Vehicle State Client
+
+Provides a sample SDV application that receives vehicle state updates from the
+VPM (Vehicle Mode and Power Management) agent.
+
+*   [Sample Vehicle State Listener](./vehicle_state_client/)
+
+## Power State Client
+
+Provides a sample SDV application that receives power state callbacks from the
+VPM (Vehicle Mode and Power Management) agent. This is only intended for SDV
+agents and not for OEM usage.
+
+*   [Sample Power State Listener](./power_state_client/)
+
+## Usage
+
+1.  Launch Cuttlefish if not launched yet.
+
+    ```bash
+    cvd start
+    ```
+
+2.  The VPM agent starts with the init.rc in the SDV VM.
+
+3.  Start the vehicle state client to start receiving updates for vehicle states
+
+    ```bash
+    adb shell
+
+    vpm_vehicle_state_client
+
+    or
+
+    vpm_power_state_client
+    ```
+
+4.  Send new vehicle/power states using the VePSM binary.
+
+    ```bash
+
+    $adb shell
+
+    $vepsm
+
+    $vepsm vehicle-state low-power
+
+    or
+
+    $vepsm power-state power-on
+
+    ```
