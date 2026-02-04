@@ -47,8 +47,8 @@ as defined in `someip_messages_catalog::simulated_distribution` and is orchestra
 The group message benchmark mode, orchestrated by `group_message_benchmark.rs`, is triggered via the `StartGroupMessageBenchmark` RPC.
 It can operate in two sub-modes:
 
-1. **Split Messages**: It utilizes `WheelDirectionTimestamped`, `WheelSpeedTimestamped`, and `WheelTopTimestamped` messages. The benchmark subscribes to 12 different event groups.
-2. **Combined Message**: It utilizes the `CombinedWheelMessage`, which aggregates all the information from the split messages into a single message.
+1.  **Split Messages**: It utilizes `WheelDirectionTimestamped`, `WheelSpeedTimestamped`, and `WheelTopTimestamped` messages. The benchmark subscribes to 12 different event groups.
+2.  **Combined Message**: It utilizes the `CombinedWheelMessage`, which aggregates all the information from the split messages into a single message.
 
 In both sub-modes, it measures and logs the time to the first message and the total time to receive all messages.
 
@@ -59,6 +59,13 @@ payload itself and the service, method and event IDs to be used when
 communicating over SOME/IP.
 
 ## Running the benchmark
+
+Make sure the SDV instance runs the SOME/IP stack and broker. To run such
+instance locally:
+
+```bash
+cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
+```
 
 Make sure to run commands in root:
 
