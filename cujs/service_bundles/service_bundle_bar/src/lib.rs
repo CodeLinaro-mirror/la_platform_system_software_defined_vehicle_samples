@@ -37,7 +37,7 @@ use sdv::mw::{ClientOptions, RpcClient, SdvComms, UnitName};
 use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
-use com_sdv_google_sample_foo_foo_rpc_rpc::Client as FooRpcClient;
+use com_android_sdv_sample_foo_foo_rpc_rpc::Client as FooRpcClient;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
 use sdv_mw_rs_com_sdv_google_sample_bar_service_bundle_bar::subscriber::Variant as MwSubscriberVariant;
@@ -219,7 +219,7 @@ async fn monitor_server_availability_and_rpc(
     let vm_name: String = get_communication_partner_vm_name(SYS_PROP_VM_NAME_VAR);
     let unit_name = UnitName::builder()
         .vm_name(&vm_name)
-        .package_name("com.sdv.google.sample.foo")
+        .package_name("com.android.sdv.sample.foo")
         .bundle_name("ServiceBundleFoo")
         .service_unit_name(FooRpcClient::DEFAULT_UNIT_NAME)
         .build()

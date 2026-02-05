@@ -24,7 +24,7 @@ service_bundle {
     # Ref: https://docs.partner.android.com/automotive/sdv/workstreams/core/service-bundle-metadata
     name: "ServiceBundleBaz"
 
-    subscriber { message: "com.sdv.google.sample.foo.FooMessage" }
+    subscriber { message: "com.android.sdv.sample.foo.FooMessage" }
 
-    client { service: "com.sdv.google.sample.foo.FooRPC" }
+    client { service: "com.android.sdv.sample.foo.FooRPC" }
 }

@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.foo"
+package: "com.android.sdv.sample.foo"
 
 # This is a stand-in for system/software_defined_vehicle/samples/cujs/catalog/foo.vsidl.
 # The purpose is to force VSIDL code generator to produce matching names for unit type and service

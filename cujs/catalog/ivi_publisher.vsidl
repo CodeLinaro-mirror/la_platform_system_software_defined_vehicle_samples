@@ -25,7 +25,7 @@ service_bundle {
     name: "SdvCarMonitorTestApp"
 
     publisher {
-        message: "com.sdv.google.sample.foo.FooMessage"
+        message: "com.android.sdv.sample.foo.FooMessage"
         channel: "IVI"
     }
 
