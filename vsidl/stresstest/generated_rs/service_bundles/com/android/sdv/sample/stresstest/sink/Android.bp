@@ -20,25 +20,32 @@ package {
 }
 
 genrule {
-    name: "libcom_sdv_google_sample_stresstest_small_message_rpc_rpc_rs_src",
+    name: "libsdv_mw_rs_com_android_sdv_sample_stresstest_sink_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_system_software_defined_vehicle_core_services_samples_vsidl_stresstest_catalog"],
-    out: ["lib.rs"],
-    cmd: "$(location extract_catalog_zip) $(in) --rpc com.sdv.google.sample.stresstest SmallMessageRPC",
+    out: [
+        "service_bundle.rs",
+    ],
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.stresstest Sink",
 }
 
 rust_library {
-    name: "libcom_sdv_google_sample_stresstest_small_message_rpc_rpc_rs",
-    crate_name: "com_sdv_google_sample_stresstest_small_message_rpc_rpc",
+    name: "libsdv_mw_rs_com_android_sdv_sample_stresstest_sink",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_stresstest_sink",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_stresstest_sink_rs{service_bundle.rs}",
     srcs: [
-        ":libcom_sdv_google_sample_stresstest_small_message_rpc_rpc_rs_src",
+        ":libsdv_mw_rs_com_android_sdv_sample_stresstest_sink_rs",
     ],
+    use_expansive_default_srcs: false,
     rustlibs: [
+        "libprotobuf",
+        "liblog_rust",
         "libsdv_rs",
+        "libfutures",
         "libstresstest_catalog_proto",
-    ],
-    proc_macros: [
-        "libasync_trait",
+        "libvsidl_v1_stdlib_proto_rs",
+        "libcom_android_sdv_sample_stresstest_small_message_rpc_rpc_rs",
+        "libcom_android_sdv_sample_stresstest_large_message_rpc_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",

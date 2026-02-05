@@ -22,10 +22,10 @@ rust_ffi_shared {
     srcs: ["src/lib.rs"],
     rustlibs: [
         // SDV generated middleware for CUJ service bundle.
-        "libsdv_mw_rs_com_sdv_google_sample_complex_complex_message_publisher",
-        "libcom_sdv_google_sample_complex_complex_message_rpc_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher",
+        "libcom_android_sdv_sample_complex_complex_message_rpc_rpc_rs",
         // The rest of dependencies are included with `complex_message_service_bundle@defaults`.
     ],
     // Allows the library to be available inside of the related APEX.
-    apex_available: ["com.sdv.google.sample.complex"],
+    apex_available: ["com.android.sdv.sample.complex"],
 }

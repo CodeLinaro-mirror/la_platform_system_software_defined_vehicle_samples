@@ -18,65 +18,47 @@
 # ------------------------- ACL --------------------------
 
 # Source may access
-acls {
-  name: "source-access-acl"
-  include: "*:com.sdv.google.sample.stresstest.Source"
-}
+acls { name: "source-access-acl" include: "*:com.android.sdv.sample.stresstest.Source" }
 
 # Sink may access
-acls {
-  name: "sink-access-acl"
-  include: "*:com.sdv.google.sample.stresstest.Sink"
-}
+acls { name: "sink-access-acl" include: "*:com.android.sdv.sample.stresstest.Sink" }
 
 # ------------------------ PubSub ------------------------
 
 # SmallMessage Pub/Sub unit type (i.e. topic) may be published by Source.
-unit_types {
-  name: "SmallMessage"
-  acl_names: "source-access-acl"
-}
+unit_types { name: "SmallMessage" acl_names: "source-access-acl" }
 
 # LargeMessage Pub/Sub unit type (i.e. topic) may be published by Source.
-unit_types {
-  name: "LargeMessage"
-  acl_names: "source-access-acl"
-}
+unit_types { name: "LargeMessage" acl_names: "source-access-acl" }
 
 # SmallMessage#UNIQUE Pub/Sub service unit (i.e. publisher) may be discovered by Sink.
 service_units {
-  name: "com-sdv-google-sample-stresstest-small-message-unique"
+  name: "com-android-sdv-sample-stresstest-small-message-unique"
   acl_names: "sink-access-acl"
 }
 
 # LargeMessage#UNIQUE Pub/Sub service unit (i.e. publisher) may be discovered by Sink.
 service_units {
-  name: "com-sdv-google-sample-stresstest-large-message-unique"
+  name: "com-android-sdv-sample-stresstest-large-message-unique"
   acl_names: "sink-access-acl"
 }
 
 # ------------------------- RPC --------------------------
 
 # SmallMessageRPC unit type (i.e. topic) may be served by Source.
-unit_types {
-  name: "SmallMessageRPC"
-  acl_names: "source-access-acl"
-}
+unit_types { name: "SmallMessageRPC" acl_names: "source-access-acl" }
 
 # LargeMessageRPC unit type (i.e. topic) may be served by Source.
-unit_types {
-  name: "LargeMessageRPC"
-  acl_names: "source-access-acl"
-}
+unit_types { name: "LargeMessageRPC" acl_names: "source-access-acl" }
 
 # SmallMessageRPC service unit (i.e. server) may be discovered by Sink.
 service_units {
-  name: "com-sdv-google-sample-stresstest-small-message-rpc"
+  name: "com-android-sdv-sample-stresstest-small-message-rpc"
   acl_names: "sink-access-acl"
 }
 
 # LargeMessageRPC service unit (i.e. server) may be discovered by Sink.
 service_units {
-  name: "com-sdv-google-sample-stresstest-large-message-rpc"
+  name: "com-android-sdv-sample-stresstest-large-message-rpc"
   acl_names: "sink-access-acl"
 }
