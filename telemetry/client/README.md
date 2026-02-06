@@ -54,13 +54,6 @@ cvd create
 adb root
 ```
 
-If on IVI, explicitly start telemetry service agent:
-
-```bash
-adb root
-adb shell sdv_ivi_telemetry_service_agent
-```
-
 Push **each** metrics configuration to the vm either in binary format or as
 textproto following legacy proto2 format.
 
