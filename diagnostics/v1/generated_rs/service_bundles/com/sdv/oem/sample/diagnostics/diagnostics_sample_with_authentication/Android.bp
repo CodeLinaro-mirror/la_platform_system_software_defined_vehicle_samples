@@ -32,9 +32,11 @@ genrule {
 rust_library {
     name: "libsdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_authentication",
     crate_name: "sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_authentication",
+    crate_root: ":libsdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_authentication_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_authentication_rs{service_bundle.rs}",
+        ":libsdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_authentication_rs",
     ],
+    use_expansive_default_srcs: false,
     rustlibs: [
         "libprotobuf",
         "liblog_rust",

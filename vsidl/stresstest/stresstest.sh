@@ -53,26 +53,26 @@ fi
 # --- Reset test-specific properties ---
 echo "Resetting all test properties on target(s)..."
 # PubSub
-$ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.pub_small false
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.sub_small false
-$ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.pub_large false
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.sub_large false
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.use_subscriber false
+$ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.pub_small false
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.sub_small false
+$ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.pub_large false
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.sub_large false
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.use_subscriber false
 # RPC
-$ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.rpc_small false
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_small false
-$ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.rpc_large false
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_large false
+$ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.rpc_small false
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_small false
+$ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.rpc_large false
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_large false
 # Frequency Properties (reset to max speed)
-$ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz 0
-$ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz 0
+$ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz 0
+$ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz 0
 
 # --- Callback Functions for Test Type Specific Logic ---
 
 # Callback to set the frequency property for PubSub
 set_pubsub_frequency_prop_callback() {
     local frequency="$1"
-    $ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz "$frequency"
+    $ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz "$frequency"
 }
 
 # Callback to start services in the correct order for PubSub
@@ -82,7 +82,7 @@ start_pubsub_services_callback() {
     local instances="$3"
 
     for (( i=1; i<=$instances; i++ )); do
-      $ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.source.instance_name instance"$i"
+      $ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.source.instance_name instance"$i"
       # Start Sink first as Source might depend on it for discovery
       $ADB_CMD_SINK   shell sdv_service_bundle start "$sink_service""$i"
       sleep 1 # Give sink a moment
@@ -111,13 +111,13 @@ collect_pubsub_metrics_callback() {
 
 # Callback to reset the frequency property for PubSub
 reset_pubsub_frequency_prop_callback() {
-    $ADB_CMD_SOURCE shell setprop persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz 0
+    $ADB_CMD_SOURCE shell setprop persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz 0
 }
 
 # Callback to set the frequency property for RPC
 set_rpc_frequency_prop_callback() {
     local frequency="$1"
-    $ADB_CMD_SINK shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz "$frequency"
+    $ADB_CMD_SINK shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz "$frequency"
 }
 
 # Callback to start services in the correct order for RPC
@@ -127,7 +127,7 @@ start_rpc_services_callback() {
     local instances="$3"
 
     for (( i=1; i<=$instances; i++ )); do
-      $ADB_CMD_SINK   shell setprop persist.com.sdv.google.sample.stresstest.source.instance_name instance"$i"
+      $ADB_CMD_SINK   shell setprop persist.com.android.sdv.sample.stresstest.source.instance_name instance"$i"
       # Start Source (server) first
       $ADB_CMD_SOURCE shell sdv_service_bundle start "$source_service""$i"
       sleep 1 # Give source a moment
@@ -157,15 +157,15 @@ collect_rpc_metrics_callback() {
 
 # Callback to reset the frequency property for RPC
 reset_rpc_frequency_prop_callback() {
-    $ADB_CMD_SINK shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz 0
+    $ADB_CMD_SINK shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz 0
 }
 
 # Callback to continuously restart services during a test (Simplified)
 restart_services_continuously_callback() {
   local adb_cmd_source="$1"
   local adb_cmd_sink="$2"
-  local source_service_base="$3" # e.g., local-vm:com.sdv.google.sample.stresstest.Source/instance
-  local sink_service_base="$4"   # e.g., local-vm:com.sdv.google.sample.stresstest.Sink/instance
+  local source_service_base="$3" # e.g., local-vm:com.android.sdv.sample.stresstest.Source/instance
+  local sink_service_base="$4"   # e.g., local-vm:com.android.sdv.sample.stresstest.Sink/instance
   local instances="$5"
   local loop_log_prefix="[$(date +"%Y-%m-%d %H:%M:%S") RestartLoop PID $!]"
 
@@ -262,7 +262,7 @@ fi
 echo "###############################################"
 echo "#             PubSub Test Suite               #"
 echo "###############################################"
-$ADB_CMD_SINK shell setprop persist.com.sdv.google.sample.stresstest.sink.use_subscriber false
+$ADB_CMD_SINK shell setprop persist.com.android.sdv.sample.stresstest.sink.use_subscriber false
 for n in "${INSTANCES[@]}"; do
   for freq in "${PUBSUB_FREQUENCIES[@]}"; do
     freq_label="${freq}Hz"
@@ -272,8 +272,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "PubSub" \
       "Small Message PubSub @ ${freq_label} (Observer)" \
-      "persist.com.sdv.google.sample.stresstest.source.pub_small" \
-      "persist.com.sdv.google.sample.stresstest.sink.sub_small" \
+      "persist.com.android.sdv.sample.stresstest.source.pub_small" \
+      "persist.com.android.sdv.sample.stresstest.sink.sub_small" \
       "$TEST_DURATION" \
       "small" \
       "Observer" \
@@ -290,8 +290,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "PubSub" \
       "Large Message PubSub @ ${freq_label} (Observer)" \
-      "persist.com.sdv.google.sample.stresstest.source.pub_large" \
-      "persist.com.sdv.google.sample.stresstest.sink.sub_large" \
+      "persist.com.android.sdv.sample.stresstest.source.pub_large" \
+      "persist.com.android.sdv.sample.stresstest.sink.sub_large" \
       "$TEST_DURATION" \
       "large" \
       "Observer" \
@@ -306,7 +306,7 @@ for n in "${INSTANCES[@]}"; do
 done
 
 
-$ADB_CMD_SINK shell setprop persist.com.sdv.google.sample.stresstest.sink.use_subscriber true
+$ADB_CMD_SINK shell setprop persist.com.android.sdv.sample.stresstest.sink.use_subscriber true
 for n in "${INSTANCES[@]}"; do
   for freq in "${PUBSUB_FREQUENCIES[@]}"; do
     freq_label="${freq}Hz"
@@ -316,8 +316,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "PubSub" \
       "Small Message PubSub @ ${freq_label} (Subscriber)" \
-      "persist.com.sdv.google.sample.stresstest.source.pub_small" \
-      "persist.com.sdv.google.sample.stresstest.sink.sub_small" \
+      "persist.com.android.sdv.sample.stresstest.source.pub_small" \
+      "persist.com.android.sdv.sample.stresstest.sink.sub_small" \
       "$TEST_DURATION" \
       "small" \
       "Subscriber" \
@@ -333,8 +333,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "PubSub" \
       "Large Message PubSub @ ${freq_label} (Subscriber)" \
-      "persist.com.sdv.google.sample.stresstest.source.pub_large" \
-      "persist.com.sdv.google.sample.stresstest.sink.sub_large" \
+      "persist.com.android.sdv.sample.stresstest.source.pub_large" \
+      "persist.com.android.sdv.sample.stresstest.sink.sub_large" \
       "$TEST_DURATION" \
       "large" \
       "Subscriber" \
@@ -361,8 +361,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "RPC" \
       "Small Message RPC @ ${freq_label}" \
-      "persist.com.sdv.google.sample.stresstest.source.rpc_small" \
-      "persist.com.sdv.google.sample.stresstest.sink.rpc_small" \
+      "persist.com.android.sdv.sample.stresstest.source.rpc_small" \
+      "persist.com.android.sdv.sample.stresstest.sink.rpc_small" \
       "$TEST_DURATION" \
       "small" \
       "" \
@@ -378,8 +378,8 @@ for n in "${INSTANCES[@]}"; do
     run_test \
       "RPC" \
       "Large Message RPC @ ${freq_label}" \
-      "persist.com.sdv.google.sample.stresstest.source.rpc_large" \
-      "persist.com.sdv.google.sample.stresstest.sink.rpc_large" \
+      "persist.com.android.sdv.sample.stresstest.source.rpc_large" \
+      "persist.com.android.sdv.sample.stresstest.sink.rpc_large" \
       "$TEST_DURATION" \
       "large" \
       "" \

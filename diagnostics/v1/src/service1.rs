@@ -222,7 +222,7 @@ async fn diagnostics_provider1_service_main(ctx: ContextRef) -> sdv::status::Sdv
     let dm = DumpBinderConnection::initialize(DUMP_REPORT_TITLE, BINDER_TAG);
 
     let sdv_comms = SdvComms { context: ctx };
-    dm.set_self_fqin(&ctx.get_self_fqin());
+    dm.set_self_fqin(ctx.get_self_fqin().to_string());
 
     let service = DiagnosticsProvider1::new(
         Arc::new(sdv_comms),
