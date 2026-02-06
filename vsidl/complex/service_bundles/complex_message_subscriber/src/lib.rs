@@ -31,12 +31,12 @@ use sdv::mw::{ClientOptions, RpcClient, SdvComms, SubscribeOptions, UnitName};
 use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
-use com_sdv_google_sample_complex_complex_message_rpc_rpc::Client as ComplexMessageRpcClient;
+use com_android_sdv_sample_complex_complex_message_rpc_rpc::Client as ComplexMessageRpcClient;
 use complex_message_sample_catalog_proto::complex_message::complex_message::InnerMessage;
 use complex_message_sample_catalog_proto::complex_message::{ComplexMessage, MyEnum, MyMessage};
 use complex_message_sample_catalog_proto::complex_message_rpc::GetComplexMessageRequest;
-use sdv_mw_rs_com_sdv_google_sample_complex_complex_message_subscriber::subscriber::Variant as MwComplexMessageSubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_complex_complex_message_subscriber::ComplexMessageSubscriber as MWComplexMessageSubscriber;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber::subscriber::Variant as MwComplexMessageSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber::ComplexMessageSubscriber as MWComplexMessageSubscriber;
 
 /// ComplexMessageSubscriber service bundle.
 pub struct ComplexMessageSubscriber {
@@ -229,7 +229,7 @@ async fn wait_for_rpc_to_be_available(
             .create_rpc_client::<ComplexMessageRpcClient>(
                 UnitName::builder()
                     .vm_name("")
-                    .package_name("com.sdv.google.sample.complex")
+                    .package_name("com.android.sdv.sample.complex")
                     .bundle_name("ComplexMessagePublisher")
                     .service_unit_name(ComplexMessageRpcClient::DEFAULT_UNIT_NAME)
                     .build()

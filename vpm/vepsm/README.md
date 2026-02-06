@@ -21,7 +21,7 @@ The binary implements the RPC client VSIDL interface defined by SDV VPM (Vehicle
 Mode and Power Management) agent to set the vehicle state.
 
 ```text
-package: "com.sdv.google.vpm.client"
+package: "com.android.sdv.vpm.client"
 
 sdv_service_bundle {
     name: "VpmSystemClient"
@@ -33,12 +33,12 @@ sdv_service_bundle {
 
     # Client for VPM system interface.
     client {
-        service: "com.sdv.google.vpm.VpmSystemService"
+        service: "com.android.sdv.vpm.VpmSystemService"
     }
 
     # Server to VPM notification interface.
     server {
-        service: "com.sdv.google.vpm.client.PowerNotificationService"
+        service: "com.android.sdv.vpm.client.PowerNotificationService"
     }
 }
 

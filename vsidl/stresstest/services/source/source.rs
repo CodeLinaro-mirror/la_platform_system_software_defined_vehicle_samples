@@ -22,8 +22,8 @@ use rand::Rng;
 use sample::service_bundle_configuration::get_property;
 use sdv::comms::id::ServiceFqin;
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_google_sample_stresstest_source::publisher::Variant;
-use sdv_mw_rs_com_sdv_google_sample_stresstest_source::Source;
+use sdv_mw_rs_com_android_sdv_sample_stresstest_source::publisher::Variant;
+use sdv_mw_rs_com_android_sdv_sample_stresstest_source::Source;
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::test_message::test_message::{InnerTestMessage, TestOneof};
@@ -41,16 +41,16 @@ use tokio_util::sync::CancellationToken;
 sdv::lifecycle::register_service_bundle!(SourceServiceBundle);
 
 /// Enable publisher of small message
-const SYS_PROP_PUB_SMALL: &str = "persist.com.sdv.google.sample.stresstest.source.pub_small";
+const SYS_PROP_PUB_SMALL: &str = "persist.com.android.sdv.sample.stresstest.source.pub_small";
 /// Enable publisher of large message
-const SYS_PROP_PUB_LARGE: &str = "persist.com.sdv.google.sample.stresstest.source.pub_large";
+const SYS_PROP_PUB_LARGE: &str = "persist.com.android.sdv.sample.stresstest.source.pub_large";
 /// Enable RPC server of small message
-const SYS_PROP_RPC_SMALL: &str = "persist.com.sdv.google.sample.stresstest.source.rpc_small";
+const SYS_PROP_RPC_SMALL: &str = "persist.com.android.sdv.sample.stresstest.source.rpc_small";
 /// Enable RPC server of large message
-const SYS_PROP_RPC_LARGE: &str = "persist.com.sdv.google.sample.stresstest.source.rpc_large";
+const SYS_PROP_RPC_LARGE: &str = "persist.com.android.sdv.sample.stresstest.source.rpc_large";
 /// Target publishing frequency in Hz (messages per second). If 0 or less, the publisher loop won't run.
 const SYS_PROP_PUB_FREQUENCY_HZ: &str =
-    "persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz";
+    "persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz";
 
 struct SourceServiceBundle {
     // Used to shutdown a runtime after on_stop request
@@ -402,7 +402,7 @@ impl SmallMessageRPCImpl {
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_sample_stresstest_small_message_rpc_rpc::Interface for SmallMessageRPCImpl {
+impl com_android_sdv_sample_stresstest_small_message_rpc_rpc::Interface for SmallMessageRPCImpl {
     #[allow(non_snake_case, missing_docs)]
     async fn SmallRpcCall(
         &self,
@@ -424,7 +424,7 @@ impl LargeMessageRPCImpl {
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_sample_stresstest_large_message_rpc_rpc::Interface for LargeMessageRPCImpl {
+impl com_android_sdv_sample_stresstest_large_message_rpc_rpc::Interface for LargeMessageRPCImpl {
     #[allow(non_snake_case, missing_docs)]
     async fn LargeRpcCall(
         &self,

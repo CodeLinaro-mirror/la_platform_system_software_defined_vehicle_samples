@@ -16,31 +16,25 @@
 # proto-message: AclPolicy
 
 acls {
-    name: "ComplexMessagePublisher"
-    include: "com.sdv.google.sample.complex.ComplexMessagePublisher"
+  name: "ComplexMessagePublisher"
+  include: "com.android.sdv.sample.complex.ComplexMessagePublisher"
 }
 
 acls {
-    name: "ComplexMessageSubscriber"
-    include: "com.sdv.google.sample.complex.ComplexMessageSubscriber"
+  name: "ComplexMessageSubscriber"
+  include: "com.android.sdv.sample.complex.ComplexMessageSubscriber"
 }
 
-unit_types {
-    name: "ComplexMessage"
-    acl_names: "ComplexMessagePublisher"
-}
+unit_types { name: "ComplexMessage" acl_names: "ComplexMessagePublisher" }
 
-unit_types {
-    name: "ComplexMessageRPC"
-    acl_names: "ComplexMessagePublisher"
+unit_types { name: "ComplexMessageRPC" acl_names: "ComplexMessagePublisher" }
+
+service_units {
+  name: "com-android-sdv-sample-complex-complex-message-unique"
+  acl_names: "ComplexMessageSubscriber"
 }
 
 service_units {
-    name: "com-sdv-google-sample-complex-complex-message-unique"
-    acl_names: "ComplexMessageSubscriber"
-}
-
-service_units {
-    name: "com-sdv-google-sample-complex-complex-message-rpc"
-    acl_names: "ComplexMessageSubscriber"
+  name: "com-android-sdv-sample-complex-complex-message-rpc"
+  acl_names: "ComplexMessageSubscriber"
 }

@@ -37,19 +37,19 @@ After the VMs have started, start the service bundles:
 
 ```bash
 adb -s 0.0.0.0:6520 root
-adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.sdv.google.sample.complex.ComplexMessagePublisher/instance
+adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.android.sdv.sample.complex.ComplexMessagePublisher/instance
 adb -s 0.0.0.0:6521 root
-adb -s 0.0.0.0:6521 shell sdv_service_bundle start local-vm:com.sdv.google.sample.complex.ComplexMessageSubscriber/instance
+adb -s 0.0.0.0:6521 shell sdv_service_bundle start local-vm:com.android.sdv.sample.complex.ComplexMessageSubscriber/instance
 ```
 
 Finally, check the logs:
 
 ```bash
 # Each matching log should be printed every 3 seconds
-adb -s 0.0.0.0:6520 logcat *:F com_sdv_google_sample_complex_ComplexMessagePublisher_instance:V | grep 'Received RPC Request'
-adb -s 0.0.0.0:6520 logcat *:F com_sdv_google_sample_complex_ComplexMessagePublisher_instance:V | grep 'Sent ComplexMessage'
-adb -s 0.0.0.0:6521 logcat *:F com_sdv_google_sample_complex_ComplexMessageSubscriber_instance:V | grep 'RPC Request'
-adb -s 0.0.0.0:6521 logcat *:F com_sdv_google_sample_complex_ComplexMessageSubscriber_instance:V | grep 'Subscribed message received'
+adb -s 0.0.0.0:6520 logcat *:F com_android_sdv_sample_complex_ComplexMessagePublisher_instance:V | grep 'Received RPC Request'
+adb -s 0.0.0.0:6520 logcat *:F com_android_sdv_sample_complex_ComplexMessagePublisher_instance:V | grep 'Sent ComplexMessage'
+adb -s 0.0.0.0:6521 logcat *:F com_android_sdv_sample_complex_ComplexMessageSubscriber_instance:V | grep 'RPC Request'
+adb -s 0.0.0.0:6521 logcat *:F com_android_sdv_sample_complex_ComplexMessageSubscriber_instance:V | grep 'Subscribed message received'
 ```
 
 The message contents can be reviewed in greater detail within the logs by

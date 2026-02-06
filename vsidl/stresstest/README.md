@@ -113,42 +113,42 @@ Select the scenario you want to test:
 
 ```bash
 # PubSub with small requests / responses
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.pub_small true
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.sub_small true
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.pub_small true
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.sub_small true
 # PubSub with large requests / responses
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.pub_large true
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.sub_large true
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.pub_large true
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.sub_large true
 # RPC with small requests / responses
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.rpc_small true
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_small true
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.rpc_small true
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_small true
 # RPC with large requests / responses
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.rpc_large true
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_large true
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.rpc_large true
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_large true
 ```
 
 Configure at what frequency messages shall be published:
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz 1000
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz 1000
 ```
 
 Configure at what frequency RPC calls shall be made:
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz 100
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz 100
 ```
 
 Configure using subscribers (polling) instead of observers (event-based):
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.stresstest.sink.use_subscriber true
+adb shell setprop persist.com.android.sdv.sample.stresstest.sink.use_subscriber true
 ```
 
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.stresstest.Sink/instance
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.stresstest.Source/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.stresstest.Sink/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.stresstest.Source/instance
 ```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow
@@ -161,14 +161,14 @@ Before running Sink ServiceBundle, define which instance name this ServiceBundle
 should look for. (i.e. 'instancea')
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.stresstest.source.instance_name instancea
+adb shell setprop persist.com.android.sdv.sample.stresstest.source.instance_name instancea
 ```
 
 Start Sink and Source with the given service bundle (i.e. 'instancea').
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.stresstest.Sink/instancea
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.stresstest.Source/instancea
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.stresstest.Sink/instancea
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.stresstest.Source/instancea
 ```
 
 **NOTE:** the Sink instance name does not matter, but to make it easier is good
@@ -177,7 +177,7 @@ to use the same name.
 ## Getting performance stats
 
 ```bash
-adb logcat *:F com_sdv_google_sample_stresstest_Sink_instance:I com_sdv_google_sample_stresstest_Source_instance:I com_sdv_google_sample_stresstest_Sink_instancea:I com_sdv_google_sample_stresstest_Source_instancea:I
+adb logcat *:F com_android_sdv_sample_stresstest_Sink_instance:I com_android_sdv_sample_stresstest_Source_instance:I com_android_sdv_sample_stresstest_Sink_instancea:I com_android_sdv_sample_stresstest_Source_instancea:I
 ```
 
 This will print stats like this:

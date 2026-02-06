@@ -20,25 +20,31 @@ package {
 }
 
 genrule {
-    name: "libcom_sdv_google_sample_stresstest_large_message_rpc_rpc_rs_src",
+    name: "libsdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber_rs",
     tools: ["extract_catalog_zip"],
-    srcs: [":vsidlc_system_software_defined_vehicle_core_services_samples_vsidl_stresstest_catalog"],
-    out: ["lib.rs"],
-    cmd: "$(location extract_catalog_zip) $(in) --rpc com.sdv.google.sample.stresstest LargeMessageRPC",
+    srcs: [":vsidlc_samples_vsidl_complex_catalog"],
+    out: [
+        "service_bundle.rs",
+    ],
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.complex ComplexMessageSubscriber",
 }
 
 rust_library {
-    name: "libcom_sdv_google_sample_stresstest_large_message_rpc_rpc_rs",
-    crate_name: "com_sdv_google_sample_stresstest_large_message_rpc_rpc",
+    name: "libsdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber_rs{service_bundle.rs}",
     srcs: [
-        ":libcom_sdv_google_sample_stresstest_large_message_rpc_rpc_rs_src",
+        ":libsdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber_rs",
     ],
+    use_expansive_default_srcs: false,
     rustlibs: [
+        "libprotobuf",
+        "liblog_rust",
         "libsdv_rs",
-        "libstresstest_catalog_proto",
-    ],
-    proc_macros: [
-        "libasync_trait",
+        "libfutures",
+        "libcomplex_message_sample_catalog_proto",
+        "libvsidl_v1_stdlib_proto_rs",
+        "libcom_android_sdv_sample_complex_complex_message_rpc_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",

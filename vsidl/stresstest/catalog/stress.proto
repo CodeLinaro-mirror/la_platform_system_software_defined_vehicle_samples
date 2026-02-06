@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.sample.stresstest;
+package com.android.sdv.sample.stresstest;
 
 import "sdv/vsidl/v1/annotations.proto";
 import "repeated_nested_test_message.proto";
