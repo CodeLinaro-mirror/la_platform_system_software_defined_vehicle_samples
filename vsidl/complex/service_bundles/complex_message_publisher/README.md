@@ -35,7 +35,7 @@ in the response.
 
 ```bash
 adb root
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.complex.ComplexMessagePublisher/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.complex.ComplexMessagePublisher/instance
 ```
 
 ### Gather logs
@@ -43,5 +43,5 @@ adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.complex.Comple
 To gather logs use the logcat filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_complex_ComplexMessagePublisher_instance:V
+adb logcat *:F com_android_sdv_sample_complex_ComplexMessagePublisher_instance:V
 ```

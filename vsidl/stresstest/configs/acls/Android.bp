@@ -17,7 +17,7 @@ package {
 
 // ACLs policy for Source
 prebuilt_etc {
-    name: "com.sdv.google.sample.stresstest.acls.config",
+    name: "com.android.sdv.sample.stresstest.acls.config",
     sub_dir: "acls",
     src: "stresstest_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

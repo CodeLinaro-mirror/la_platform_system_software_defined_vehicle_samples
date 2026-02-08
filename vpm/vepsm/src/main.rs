@@ -18,12 +18,12 @@ use anyhow::anyhow;
 use clap::Parser;
 use clap::Subcommand;
 use clap::ValueEnum;
-use com_sdv_google_vpm_client_power_notification_service_rpc::Interface as NotificationInterface;
-use com_sdv_google_vpm_vpm_system_service_rpc::Client;
+use com_android_sdv_vpm_client_power_notification_service_rpc::Interface as NotificationInterface;
+use com_android_sdv_vpm_vpm_system_service_rpc::Client;
 use log::{error, info};
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::ContextRef;
-use sdv_mw_rs_com_sdv_google_vpm_client_vpm_system_client::VpmSystemClient;
+use sdv_mw_rs_com_android_sdv_vpm_client_vpm_system_client::VpmSystemClient;
 use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_comms::RpcClient;
 use sdv_mw_rs_comms::UnitName;
@@ -67,7 +67,7 @@ async fn main() -> anyhow::Result<()> {
 fn create_context() -> ContextRef {
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("com.sdv.google.vpm.client")
+        .sdv_package_name("com.android.sdv.vpm.client")
         .service_bundle_name("VpmSystemClient")
         .service_instance_name("default")
         .build()
@@ -180,7 +180,7 @@ async fn handle_power_state(power_cmd: PowerCommand, client: &Client) -> anyhow:
 async fn create_client(bundle: &VpmSystemClient, comms: SdvComms) -> anyhow::Result<Client> {
     let server_name = UnitName::builder()
         .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-        .package_name("com.sdv.google.vpm")
+        .package_name("com.android.sdv.vpm")
         .bundle_name("VpmSystemServiceBundle")
         .service_unit_name(Client::DEFAULT_UNIT_NAME)
         .build()

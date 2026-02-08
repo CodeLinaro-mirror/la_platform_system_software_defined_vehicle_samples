@@ -33,14 +33,14 @@
 #       Set ADB_SERIAL1 (for Source VM) and ADB_SERIAL2 (for Sink VM) below.
 #   4.  Root access enabled on the target Android instance(s) via `adb root`.
 #       The script will attempt to enable root access.
-#   5.  The `com.sdv.google.sample.stresstest` Source and Sink services
+#   5.  The `com.android.sdv.sample.stresstest` Source and Sink services
 #       must be installed and available on the target device(s). In 2-VM mode,
 #       both services might need to be installed on both VMs, or at least the
 #       Source on VM1 and Sink on VM2. Services log metrics using tags
 #       'sdv_lm_source' and 'sdv_lm_sink'.
 #       The services must respect the frequency properties:
-#       - `persist.com.sdv.google.sample.stresstest.source.pub_frequency_hz`
-#       - `persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz`
+#       - `persist.com.android.sdv.sample.stresstest.source.pub_frequency_hz`
+#       - `persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz`
 #       (A value of 0 is assumed to mean "max speed / unlimited").
 #   6.  The `sdv_service_bundle` command must be available in the target(s)'
 #       shell environment for starting and stopping the test services.
@@ -79,8 +79,8 @@ TEST_DURATION=20
 CPUEATER_PATH="/data/misc/cpueater"
 CPUEATER_SOURCE_PATH="$ANDROID_BUILD_TOP/out/target/product/sdv_core_arm64/system/bin/cpueater"
 CPUEATER_INSTANCES=3
-SOURCE_SERVICE="local-vm:com.sdv.google.sample.stresstest.Source/instance"
-SINK_SERVICE="local-vm:com.sdv.google.sample.stresstest.Sink/instance"
+SOURCE_SERVICE="local-vm:com.android.sdv.sample.stresstest.Source/instance"
+SINK_SERVICE="local-vm:com.android.sdv.sample.stresstest.Sink/instance"
 
 # Frequencies to test (in Hz). 0 means unlimited/maximum speed.
 # Adjust these arrays as needed.
@@ -699,8 +699,8 @@ run_test() {
   local sink_filters=""
 
   for i in $(seq 1 "$instances"); do
-    source_filters+=" com_sdv_google_sample_stresstest_Source_instance${i}:I"
-    sink_filters+=" com_sdv_google_sample_stresstest_Sink_instance${i}:I"
+    source_filters+=" com_android_sdv_sample_stresstest_Source_instance${i}:I"
+    sink_filters+=" com_android_sdv_sample_stresstest_Sink_instance${i}:I"
   done
   if [ "$MODE" == "1vm" ]; then
       log_output=$($ADB_CMD_SOURCE logcat -d *:F $source_filters $sink_filters)

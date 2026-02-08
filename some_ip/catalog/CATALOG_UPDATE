@@ -15,7 +15,7 @@
 # proto-message: Catalog
 
 output_path: ".."
-dependency_catalog_paths: "../../../../../../packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1"
+dependency_catalog_paths: "../../../../../packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1"
 prebuilts_filegroup: "someip_catalog_protos_with_bp_file"
 prebuilts_output_path: "../vsidl_provider_targets/Android.bp"
 vsidlc_gen_args: "--genrule"

@@ -43,7 +43,7 @@ message ConcalUsage {
 }
 
 message VpmUsage {
-  .com.sdv.google.vpm.client.PowerStateNotificationRequest request = 1;
+  .com.android.sdv.vpm.client.PowerStateNotificationRequest request = 1;
 }
 
 message DiagUsage {

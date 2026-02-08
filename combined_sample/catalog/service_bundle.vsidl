@@ -37,7 +37,7 @@ service_bundle {
 
     # Dependency on VPM.
     server {
-        service: "com.sdv.google.vpm.VpmSystemService"
+        service: "com.android.sdv.vpm.VpmSystemService"
     }
 
     # Dependency on Health.

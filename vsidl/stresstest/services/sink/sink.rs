@@ -17,8 +17,8 @@
 //! Shared library implementing 'Sink' service bundle logic.
 
 use async_trait::async_trait;
-use com_sdv_google_sample_stresstest_large_message_rpc_rpc::Client as LargeMessageRpcClient;
-use com_sdv_google_sample_stresstest_small_message_rpc_rpc::Client as SmallMessageRpcClient;
+use com_android_sdv_sample_stresstest_large_message_rpc_rpc::Client as LargeMessageRpcClient;
+use com_android_sdv_sample_stresstest_small_message_rpc_rpc::Client as SmallMessageRpcClient;
 use futures::Stream;
 use futures::StreamExt;
 use log::{debug, error, info, warn};
@@ -28,8 +28,8 @@ use sample::service_bundle_configuration::get_property;
 use sdv::mw::SdvComms;
 use sdv::mw::{ClientOptions, RpcClient, SubscribeOptions, UnitName};
 use sdv::status::SdvResult;
-use sdv_mw_rs_com_sdv_google_sample_stresstest_sink::subscriber::Variant as SubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_stresstest_sink::Sink;
+use sdv_mw_rs_com_android_sdv_sample_stresstest_sink::subscriber::Variant as SubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_stresstest_sink::Sink;
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::test_message::test_message::{InnerTestMessage, TestOneof};
@@ -49,23 +49,23 @@ use tokio_util::sync::CancellationToken;
 sdv::lifecycle::register_service_bundle!(SinkServiceBundle);
 
 /// Enable subscriber for small messages
-const SYS_PROP_SUB_SMALL: &str = "persist.com.sdv.google.sample.stresstest.sink.sub_small";
+const SYS_PROP_SUB_SMALL: &str = "persist.com.android.sdv.sample.stresstest.sink.sub_small";
 /// Enable subscriber for large messages
-const SYS_PROP_SUB_LARGE: &str = "persist.com.sdv.google.sample.stresstest.sink.sub_large";
+const SYS_PROP_SUB_LARGE: &str = "persist.com.android.sdv.sample.stresstest.sink.sub_large";
 /// Enable RPC client for small messages
-const SYS_PROP_RPC_SMALL: &str = "persist.com.sdv.google.sample.stresstest.sink.rpc_small";
+const SYS_PROP_RPC_SMALL: &str = "persist.com.android.sdv.sample.stresstest.sink.rpc_small";
 /// Enable RPC client for large messages
-const SYS_PROP_RPC_LARGE: &str = "persist.com.sdv.google.sample.stresstest.sink.rpc_large";
+const SYS_PROP_RPC_LARGE: &str = "persist.com.android.sdv.sample.stresstest.sink.rpc_large";
 /// Target RPC call frequency in Hz (calls per second). If 0 or less, the RPC loop won't run.
 const SYS_PROP_RPC_FREQUENCY_HZ: &str =
-    "persist.com.sdv.google.sample.stresstest.sink.rpc_frequency_hz";
+    "persist.com.android.sdv.sample.stresstest.sink.rpc_frequency_hz";
 /// Use create_subscriber (single message stream) instead of create_observer (batch stream)
 const SYS_PROP_USE_SUBSCRIBER: &str =
-    "persist.com.sdv.google.sample.stresstest.sink.use_subscriber";
+    "persist.com.android.sdv.sample.stresstest.sink.use_subscriber";
 
 /// Set custom instance name of service bundle Source
 const SYS_PROP_SOURCE_INSTANCE_NAME: &str =
-    "persist.com.sdv.google.sample.stresstest.source.instance_name";
+    "persist.com.android.sdv.sample.stresstest.source.instance_name";
 
 struct SinkServiceBundle {
     // Used to shutdown a runtime after on_stop request
@@ -546,7 +546,7 @@ async fn wait_for_small_message_rpc_to_be_available(
         let result = mw_service_bundle
             .create_rpc_client::<SmallMessageRpcClient>(
                 UnitName::builder()
-                    .package_name("com.sdv.google.sample.stresstest")
+                    .package_name("com.android.sdv.sample.stresstest")
                     .bundle_name("Source")
                     .service_unit_name(SmallMessageRpcClient::DEFAULT_UNIT_NAME)
                     .instance_name(instance_name.clone())
@@ -578,7 +578,7 @@ async fn wait_for_large_message_rpc_to_be_available(
         let result = mw_service_bundle
             .create_rpc_client::<LargeMessageRpcClient>(
                 UnitName::builder()
-                    .package_name("com.sdv.google.sample.stresstest")
+                    .package_name("com.android.sdv.sample.stresstest")
                     .bundle_name("Source")
                     .service_unit_name(LargeMessageRpcClient::DEFAULT_UNIT_NAME)
                     .instance_name(instance_name.clone())

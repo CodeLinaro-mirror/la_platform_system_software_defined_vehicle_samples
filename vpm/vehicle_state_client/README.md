@@ -22,13 +22,13 @@ communication to exchange vehicle state information defined by SDV VPM (Vehicle
 Mode and Power Management).
 
 ```text
-package: "com.sdv.google.vpm.vehicle.client.subscriber"
+package: "com.android.sdv.vpm.vehicle.client.subscriber"
 
 sdv_service_bundle {
     name: "VehicleStateSubscriber"
     # Subscriber to the vehicle state updates.
     subscriber {
-        type: "com.sdv.google.vpm.vehicle.VehicleStateChange"
+        type: "com.android.sdv.vpm.vehicle.VehicleStateChange"
     }
 }
 
