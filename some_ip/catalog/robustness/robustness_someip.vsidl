@@ -23,7 +23,7 @@ some_ip_mapping {
     version_minor: 0x0
     instance {
       instance_id: 0x1000
-      sdv_service_unit_parameterization {key: 0 value: "com-sdv-google-sample-foo-foo-message-someip"}
+      sdv_service_unit_parameterization {key: 0 value: "com-android-sdv-sample-foo-foo-message-someip"}
     }
     instance_impl {
       offered_event {
@@ -31,7 +31,7 @@ some_ip_mapping {
         event_id: 0x8710
         simple_event {
           sdv_unit_type {
-            package_name: "com.sdv.google.sample.foo"
+            package_name: "com.android.sdv.sample.foo"
             service_bundle_name: "ServiceBundleFoo"
             type_name: "FooMessage"
           }

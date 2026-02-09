@@ -68,7 +68,7 @@ To gather `ServiceBundleFoo` and `ServiceBundleQux` logs use the logcat
 filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_qux_ServiceBundleQux_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_qux_ServiceBundleQux_instance:*
 ```
 
 ## Setup and Execution
@@ -175,7 +175,7 @@ adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL3 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL3 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check Publishing in 1st VM
@@ -199,7 +199,7 @@ adb -s $SERIAL2 logcat *:F com_sdv_google_sample_qux_ServiceBundleQux_instance:*
 Check that the `ServiceBundleFoo` instance in VM3 received the QuxMessage:
 
 ```bash
-adb -s $SERIAL3 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:*  | grep "Received.*QuxMessage.*42"
+adb -s $SERIAL3 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:*  | grep "Received.*QuxMessage.*42"
 ```
 
 ### Check ACLs

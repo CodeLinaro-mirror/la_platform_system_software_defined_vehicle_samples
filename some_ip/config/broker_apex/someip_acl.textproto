@@ -17,296 +17,242 @@
 
 # Unit Type ACL Policy - Only allow SOME/IP Broker on any VM to publish/serve
 # the unit type
-acls {name : "BrokerOnlyUnitType" include : "com.sdv.someip.SomeIpBroker"}
+acls { name: "BrokerOnlyUnitType" include: "com.sdv.someip.SomeIpBroker" }
 
 # Unit Type ACL Policy - Only allow SOME/IP Broker on VM with instance name
 # "instance1" to publish/serve the unit type
-acls {
-  name : "Instance1BrokerUnitType"
-  include : "instance1:com.sdv.someip.SomeIpBroker"
-}
+acls { name: "Instance1BrokerUnitType" include: "instance1:com.sdv.someip.SomeIpBroker" }
 
 # Service Unit ACL Policy - Only allow subscribers and clients for this service
 # unit from VM with name "instance1"
-acls {name : "VmInstance1Consumer" include : "instance1:*"}
+acls { name: "VmInstance1Consumer" include: "instance1:*" }
 
 # Service Unit ACL Policy - Only allow subscribers and clients for this service
 # unit from `ServiceBundleCuj23Bar` bundle on VM with name "instance2"
 acls {
-  name : "Cuj23BarInstance2"
-  include : "instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar"
+  name: "Cuj23BarInstance2"
+  include: "instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar"
 }
 
 # Service Unit ACL Policy - Only allow subscribers and clients for this service
 # unit from the `com.sdv.google.sample.someip` package
-acls {name : "SampleServiceUnit" include : "com.sdv.google.sample.someip.*"}
+acls { name: "SampleServiceUnit" include: "com.sdv.google.sample.someip.*" }
 
-acls {
-  name : "IviSubscriber"
-  include : "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
-}
+acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp" }
 
 # Service Unit ACL Policy - Only allow subscribers from the
 # `com.sdv.google.display_safety` package
-acls {name : "VehicleDataClients" include : "com.sdv.google.display_safety.*"}
+acls { name: "VehicleDataClients" include: "com.sdv.google.display_safety.*" }
 
 # ACLs for Unit Types owned by SOME/IP broker and used in integration tests
 # and/or samples
-unit_types {name : "FirstPart" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "FirstPart" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "SecondPart" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "SecondPart" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "SideMirrorPosition" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "SideMirrorPosition" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "HeyInterface" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "HeyInterface" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "HelloInterface" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "HelloInterface" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "RawBytesPayload" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "RawBytesPayload" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "DeepNestedStruct" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "DeepNestedStruct" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "SinglePrimitiveField" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "SinglePrimitiveField" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "BenchmarkInterface" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "BenchmarkInterface" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "SeveralPrimitiveFields" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "SeveralPrimitiveFields" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "MultiplePrimitiveFields" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "MultiplePrimitiveFields" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "MixedFieldsSmall" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "MixedFieldsSmall" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "MixedFieldsMedium" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "MixedFieldsMedium" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "MixedFieldsLarge" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "MixedFieldsLarge" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "WheelDirectionTimestamped" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "WheelDirectionTimestamped" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "WheelSpeedTimestamped" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "WheelSpeedTimestamped" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "CombinedWheelMessage" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "CombinedWheelMessage" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "WheelTopTimestamped" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "WheelTopTimestamped" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "MixedFieldsHuge" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "MixedFieldsHuge" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "ObjectSensor" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "ObjectSensor" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "RobustnessMessage" acl_names : "BrokerOnlyUnitType"}
+unit_types { name: "RobustnessMessage" acl_names: "BrokerOnlyUnitType" }
 
-unit_types {name : "RobustnessServer" acl_names : "SampleServiceUnit"}
+unit_types { name: "RobustnessServer" acl_names: "SampleServiceUnit" }
 
 # ACL for DT Unit Type owned by SOME/IP broker on VM with name "instance1"
-unit_types {name : "Cuj23SomeIpPayload" acl_names : "Instance1BrokerUnitType"}
+unit_types { name: "Cuj23SomeIpPayload" acl_names: "Instance1BrokerUnitType" }
 
 # ACL for RPC Unit Type owned by SOME/IP broker on VM with name "instance1"
-unit_types {name : "Cuj23SomeIpInterface" acl_names : "Instance1BrokerUnitType"}
+unit_types { name: "Cuj23SomeIpInterface" acl_names: "Instance1BrokerUnitType" }
 
-unit_types {name : "Temperature" acl_names : "SampleServiceUnit"}
+unit_types { name: "Temperature" acl_names: "SampleServiceUnit" }
 
 # ACLs for service units registered by the SOME/IP broker
-service_units {
-  name : "com-sdv-someip-first-part-unique"
-  acl_names : "SampleServiceUnit"
-}
+service_units { name: "com-sdv-someip-first-part-unique" acl_names: "SampleServiceUnit" }
 
-service_units {
-  name : "com-sdv-someip-second-part-unique"
-  acl_names : "SampleServiceUnit"
-}
+service_units { name: "com-sdv-someip-second-part-unique" acl_names: "SampleServiceUnit" }
 
-service_units {
-  name : "com-sdv-someip-side-mirror-position-left"
-  acl_names : "SampleServiceUnit"
-}
+service_units { name: "com-sdv-someip-side-mirror-position-left" acl_names: "SampleServiceUnit" }
 
-service_units {
-  name : "com-sdv-someip-side-mirror-position-right"
-  acl_names : "SampleServiceUnit"
-}
+service_units { name: "com-sdv-someip-side-mirror-position-right" acl_names: "SampleServiceUnit" }
 
-service_units {
-  name : "com-sdv-someip-hey-interface"
-  acl_names : "SampleServiceUnit"
-}
+service_units { name: "com-sdv-someip-hey-interface" acl_names: "SampleServiceUnit" }
 
-service_units {
-  name : "com-sdv-someip-hello-interface"
-  acl_names : "VmInstance1Consumer"
-}
+service_units { name: "com-sdv-someip-hello-interface" acl_names: "VmInstance1Consumer" }
 
 # ACL for RPC service unit registered by SOME/IP Broker
-service_units {
-  name : "com-sdv-someip-cuj23-some-ip-interface"
-  acl_names : "Cuj23BarInstance2"
-}
+service_units { name: "com-sdv-someip-cuj23-some-ip-interface" acl_names: "Cuj23BarInstance2" }
 
 # ACL for DT service unit registered by SOME/IP Broker
+service_units { name: "com-sdv-someip-cuj23-some-ip-payload-unique" acl_names: "Cuj23BarInstance2" }
+
+service_units { name: "com-sdv-someip-raw-bytes-payload-unique" acl_names: "SampleServiceUnit" }
+
+service_units { name: "com-sdv-someip-deep-nested-struct-unique" acl_names: "SampleServiceUnit" }
+
 service_units {
-  name : "com-sdv-someip-cuj23-some-ip-payload-unique"
-  acl_names : "Cuj23BarInstance2"
+  name: "com-android-sdv-sample-foo-foo-message-someip"
+  acl_names: "IviSubscriber"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-raw-bytes-payload-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-single-primitive-field-unique"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-deep-nested-struct-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-several-primitive-fields-unique"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-foo-foo-message-someip"
-  acl_names : "IviSubscriber"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-multiple-primitive-fields-unique"
+  acl_names: "SampleServiceUnit"
+}
+
+service_units { name: "com-sdv-someip-mixed-fields-small-unique" acl_names: "SampleServiceUnit" }
+
+service_units { name: "com-sdv-someip-mixed-fields-medium-unique" acl_names: "SampleServiceUnit" }
+
+service_units { name: "com-sdv-someip-mixed-fields-large-unique" acl_names: "SampleServiceUnit" }
+
+service_units { name: "com-sdv-someip-mixed-fields-huge-unique" acl_names: "SampleServiceUnit" }
+
+service_units { name: "com-sdv-someip-benchmark-interface" acl_names: "SampleServiceUnit" }
+
+service_units {
+  name: "com-sdv-google-sample-someip-counter-load-load"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-single-primitive-field-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-google-sample-someip-overflow-overflow"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-several-primitive-fields-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-google-sample-someip-some-ip-tire-pressure-rear-right"
+  acl_names: "SampleServiceUnit"
+  acl_names: "Instance1BrokerUnitType"
 }
 
 service_units {
-  name : "com-sdv-someip-multiple-primitive-fields-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-"
+        "right"
+  acl_names: "SampleServiceUnit"
+  acl_names: "Instance1BrokerUnitType"
 }
 
 service_units {
-  name : "com-sdv-someip-mixed-fields-small-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-google-sample-someip-cuj26-some-ip-payload-unique"
+  acl_names: "SampleServiceUnit"
+}
+
+service_units { name: "com-sdv-someip-object-sensor-unique" acl_names: "SampleServiceUnit" }
+
+service_units {
+  name: "com-sdv-someip-wheel-direction-timestamped-front-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-mixed-fields-medium-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-direction-timestamped-front-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-mixed-fields-large-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-direction-timestamped-rear-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-mixed-fields-huge-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-direction-timestamped-rear-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-benchmark-interface"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-speed-timestamped-front-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-counter-load-load"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-speed-timestamped-front-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-overflow-overflow"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-speed-timestamped-rear-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-some-ip-tire-pressure-rear-right"
-  acl_names : "SampleServiceUnit"
-  acl_names : "Instance1BrokerUnitType"
+  name: "com-sdv-someip-wheel-speed-timestamped-rear-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-"
-         "right"
-  acl_names : "SampleServiceUnit"
-  acl_names : "Instance1BrokerUnitType"
+  name: "com-sdv-someip-wheel-top-timestamped-front-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-cuj26-some-ip-payload-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-top-timestamped-front-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-object-sensor-unique"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-top-timestamped-rear-right"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-wheel-direction-timestamped-front-right"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-wheel-top-timestamped-rear-left"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-wheel-direction-timestamped-front-left"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-someip-combined-wheel-message-unique"
+  acl_names: "SampleServiceUnit"
 }
 
 service_units {
-  name : "com-sdv-someip-wheel-direction-timestamped-rear-right"
-  acl_names : "SampleServiceUnit"
+  name: "com-sdv-google-display-safety-current-gear-current-gear-ext"
+  acl_names: "VehicleDataClients"
 }
 
 service_units {
-  name : "com-sdv-someip-wheel-direction-timestamped-rear-left"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-speed-timestamped-front-right"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-speed-timestamped-front-left"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-speed-timestamped-rear-right"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-speed-timestamped-rear-left"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-top-timestamped-front-right"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-top-timestamped-front-left"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-top-timestamped-rear-right"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-wheel-top-timestamped-rear-left"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-someip-combined-wheel-message-unique"
-  acl_names : "SampleServiceUnit"
-}
-
-service_units {
-  name : "com-sdv-google-display-safety-current-gear-current-gear-ext"
-  acl_names : "VehicleDataClients"
-}
-
-service_units {
-  name : "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
-  acl_names : "VehicleDataClients"
+  name: "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
+  acl_names: "VehicleDataClients"
 }
