@@ -17,10 +17,10 @@
 # The only one valid service bundle in this manifest file.
 # Allows to detect that the rest of the service bundles was filtered out by Registry.
 sdv_service_bundle_metadata {
-    name: "ValidServiceBundle"
-    version_number: 1054
-    version_name: "unversioned"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "ValidServiceBundle"
+  version_number: 1054
+  version_name: "unversioned"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
 
 #######################################################################
@@ -28,34 +28,30 @@ sdv_service_bundle_metadata {
 #######################################################################
 
 # No `native_library_path`.
-sdv_service_bundle_metadata {
-    name: "NoNativeLibraryPath"
-    version_number: 10
-    version_name: "10"
-}
+sdv_service_bundle_metadata { name: "NoNativeLibraryPath" version_number: 10 version_name: "10" }
 
 # Empty `native_library_path`.
 sdv_service_bundle_metadata {
-    name: "EmptyNativeLibraryPath"
-    version_number: 20
-    version_name: "20"
-    native_library_path: ""
+  name: "EmptyNativeLibraryPath"
+  version_number: 20
+  version_name: "20"
+  native_library_path: ""
 }
 
 # `native_library_path` referencing non-existing file.
 sdv_service_bundle_metadata {
-    name: "NonExistingNativeLibPath"
-    version_number: 30
-    version_name: "30"
-    native_library_path: "lib22/lib.soo"
+  name: "NonExistingNativeLibPath"
+  version_number: 30
+  version_name: "30"
+  native_library_path: "lib22/lib.soo"
 }
 
 # `native_library_path` referencing outside of this apex.
 sdv_service_bundle_metadata {
-    name: "NoNativeLibraryServiceBundle"
-    version_number: 40
-    version_name: "40"
-    native_library_path: "../com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "NoNativeLibraryServiceBundle"
+  version_number: 40
+  version_name: "40"
+  native_library_path: "../com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
 
 ###############################################################################################
@@ -65,42 +61,41 @@ sdv_service_bundle_metadata {
 
 # No name.
 sdv_service_bundle_metadata {
-    version_number: 100
-    version_name: "100"
-    native_library_path: "lib64/libservice_bundle_rust_for_service_bundles_registry.so"
+  version_number: 100
+  version_name: "100"
+  native_library_path: "lib64/libservice_bundle_rust_for_service_bundles_registry.so"
 }
 # Empty name.
 sdv_service_bundle_metadata {
-    name: ""
-    version_number: 200
-    version_name: "200"
-    native_library_path: "lib64/libservice_bundle_rust_for_service_bundles_registry.so"
+  name: ""
+  version_number: 200
+  version_name: "200"
+  native_library_path: "lib64/libservice_bundle_rust_for_service_bundles_registry.so"
 }
 
 # Too long name.
 sdv_service_bundle_metadata {
-    name: "SdvSampleServiceBundleVeryVeryLoooongNameServiceBundle"
-    version_number: 300
-    version_name: "300"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "SdvSampleServiceBundleVeryVeryLoooongNameServiceBundle"
+  version_number: 300
+  version_name: "300"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
 
 # Start and ends with an underscore.
 sdv_service_bundle_metadata {
-    name: "_ServiceBundle_"
-    version_number: 400
-    version_name: "400"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "_ServiceBundle_"
+  version_number: 400
+  version_name: "400"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
 
 # Special symbols.
 sdv_service_bundle_metadata {
-    name: "Service^Bundle#10"
-    version_number: 500
-    version_name: "500"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "Service^Bundle#10"
+  version_number: 500
+  version_name: "500"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
-
 
 ############################################################################
 # Following service bundles have the same name and should be filtered out. #
@@ -108,16 +103,16 @@ sdv_service_bundle_metadata {
 
 # Service bundle to have duplicated name.
 sdv_service_bundle_metadata {
-    name: "DuplicatedNameServiceBundle"
-    version_number: 600
-    version_name: "600"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "DuplicatedNameServiceBundle"
+  version_number: 600
+  version_name: "600"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
 
 # Service bundle with the duplicated name.
 sdv_service_bundle_metadata {
-    name: "DuplicatedNameServiceBundle"
-    version_number: 700
-    version_name: "700"
-    native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+  name: "DuplicatedNameServiceBundle"
+  version_number: 700
+  version_name: "700"
+  native_library_path: "lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
 }
