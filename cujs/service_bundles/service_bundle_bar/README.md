@@ -41,10 +41,10 @@ please follow
 ### Setup RPC requests interval
 
 RPC call interval in milliseconds can be set with the system property
-`persist.com.sdv.google.sample.bar.rpc_interval_ms` :
+`persist.com.android.sdv.sample.bar.rpc_interval_ms` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.bar.rpc_interval_ms 10000
+adb shell setprop persist.com.android.sdv.sample.bar.rpc_interval_ms 10000
 ```
 
 Note: The default interval is 3 seconds.
@@ -56,10 +56,10 @@ Warning: The maximum interval limit is 100_000ms (100 seconds).
 ### Setup request load size
 
 RPC request `load` size in bytes can set with the system property
-`persist.com.sdv.google.sample.bar.load_size` :
+`persist.com.android.sdv.sample.bar.load_size` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.bar.load_size 5
+adb shell setprop persist.com.android.sdv.sample.bar.load_size 5
 ```
 
 Note: The default `load` size is 0 and the field is omitted.
@@ -73,7 +73,7 @@ Warning: The maximum `load` size is 1_000_000 bytes (1 MByte).
 `ServiceBundleBar` can be manually started by:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.bar.ServiceBundleBar/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.bar.ServiceBundleBar/instance
 ```
 
 ### Gather bar logs

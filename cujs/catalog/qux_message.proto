@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.sample.qux;
+package com.android.sdv.sample.qux;
 
 import "sdv/vsidl/v1/annotations.proto";
 import "google/protobuf/empty.proto";

@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_sdv_core_services_sample_cuj_catalog"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.google.sample.qux ServiceBundleQux",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.bar ServiceBundleBar",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux",
-    crate_name: "sdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux",
-    crate_root: ":libsdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [
@@ -43,8 +43,7 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libcuj_sample_catalog_proto",
-        "libvsidl_v1_stdlib_proto_rs",
-        "libsdv_proto_reflection_rs",
+        "libcom_android_sdv_sample_foo_foo_rpc_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",
