@@ -32,7 +32,7 @@ use sdv::mw::{ClientOptions, RpcClient, SdvComms, SubscribeOptions, UnitName};
 use sdv::status::{SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
-use com_sdv_google_sample_foo_foo_rpc_rpc::Client;
+use com_android_sdv_sample_foo_foo_rpc_rpc::Client;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
 use sdv_mw_rs_com_sdv_google_sample_baz_service_bundle_baz::subscriber::Variant as MwSubscriberVariant;
@@ -224,7 +224,7 @@ async fn baz_main(mw_service_bundle_baz: MWServiceBundleBaz) -> sdv::status::Sdv
 // This is an helper function that waits for the server to be available
 async fn wait_for_rpc_server_to_be_available(
     mw_service_bundle_baz_mutex: &Arc<Mutex<MWServiceBundleBaz>>,
-) -> sdv::status::SdvResult<com_sdv_google_sample_foo_foo_rpc_rpc::Client> {
+) -> sdv::status::SdvResult<com_android_sdv_sample_foo_foo_rpc_rpc::Client> {
     let sleep_duration = Duration::from_millis(200);
     let mut retries = 6 * 25; // 25 * 200ms = 5000ms = 5 secs
 
@@ -232,12 +232,12 @@ async fn wait_for_rpc_server_to_be_available(
         let client_result = {
             let bundle_guard = mw_service_bundle_baz_mutex.lock().await;
             bundle_guard
-                .create_rpc_client::<com_sdv_google_sample_foo_foo_rpc_rpc::Client>(
+                .create_rpc_client::<com_android_sdv_sample_foo_foo_rpc_rpc::Client>(
                     UnitName::builder()
-                        .package_name("com.sdv.google.sample.foo")
+                        .package_name("com.android.sdv.sample.foo")
                         .bundle_name("ServiceBundleFoo")
                         .service_unit_name(
-                            com_sdv_google_sample_foo_foo_rpc_rpc::Client::DEFAULT_UNIT_NAME,
+                            com_android_sdv_sample_foo_foo_rpc_rpc::Client::DEFAULT_UNIT_NAME,
                         )
                         .build()
                         .unwrap(),

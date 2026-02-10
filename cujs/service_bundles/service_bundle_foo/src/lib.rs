@@ -39,28 +39,28 @@ use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
 use cuj_sample_catalog_proto::foo_rpc::GetFooResponse;
 use cuj_sample_catalog_proto::qux_message::QuxMessage;
-use sdv_mw_rs_com_sdv_google_sample_foo_service_bundle_foo::publisher::Variant as MWPublisherVariant;
-use sdv_mw_rs_com_sdv_google_sample_foo_service_bundle_foo::subscriber::Variant as MWSubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_foo_service_bundle_foo::ServiceBundleFoo as MwServiceBundleFoo;
+use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::publisher::Variant as MWPublisherVariant;
+use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::subscriber::Variant as MWSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::ServiceBundleFoo as MwServiceBundleFoo;
 
 // System property name for publication interval in ms.
-const SYS_PROP_INTERVAL: &str = "persist.com.sdv.google.sample.foo.pub_interval_ms";
+const SYS_PROP_INTERVAL: &str = "persist.com.android.sdv.sample.foo.pub_interval_ms";
 // Default publishing interval in ms.
 const DEFAULT_PUB_INTERVAL_MS: u32 = 3_000;
 // System property name for publication amount per interval.
-const SYS_PROP_PUB_AMOUNT_PER_INTERVAL: &str = "persist.com.sdv.google.sample.foo.pub_amount";
+const SYS_PROP_PUB_AMOUNT_PER_INTERVAL: &str = "persist.com.android.sdv.sample.foo.pub_amount";
 // System property name for value of PubSub messages.
-const SYS_PROP_MESSAGE_VALUE: &str = "persist.com.sdv.google.sample.foo.pub_message_value";
+const SYS_PROP_MESSAGE_VALUE: &str = "persist.com.android.sdv.sample.foo.pub_message_value";
 // System property name for maximum publishing amount per bundle execution.
 const SYS_PROP_PUB_AMOUNT_PER_EXECUTION: &str =
-    "persist.com.sdv.google.sample.foo.pub_maximum_amount";
+    "persist.com.android.sdv.sample.foo.pub_maximum_amount";
 // System property name for publication message load size.
-const SYS_PROP_LOAD_SIZE: &str = "persist.com.sdv.google.sample.foo.load_size";
+const SYS_PROP_LOAD_SIZE: &str = "persist.com.android.sdv.sample.foo.load_size";
 // System property name for value used to fill the load of PubSub messages.
 const SYS_PROP_PAYLOAD_FILLING_VALUE: &str =
-    "persist.com.sdv.google.sample.foo.payload_filling_value";
+    "persist.com.android.sdv.sample.foo.payload_filling_value";
 // System property name for value returned by RPC calls.
-const SYS_PROP_RPC_RESPONSE: &str = "persist.com.sdv.google.sample.foo.rpc_response";
+const SYS_PROP_RPC_RESPONSE: &str = "persist.com.android.sdv.sample.foo.rpc_response";
 
 /// Service bundle Foo.
 pub struct ServiceBundleFoo {
@@ -296,7 +296,7 @@ impl FooRPCImpl {
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_sample_foo_foo_rpc_rpc::Interface for FooRPCImpl {
+impl com_android_sdv_sample_foo_foo_rpc_rpc::Interface for FooRPCImpl {
     async fn foo(
         &self,
         _caller_id: ServiceFqin,

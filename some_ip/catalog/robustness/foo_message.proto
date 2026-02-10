@@ -17,7 +17,7 @@ syntax = "proto3";
 // This is a copy of
 // system/software_defined_vehicle/samples/cujs/catalog/foo_message.proto
 
-package com.sdv.google.sample.foo;
+package com.android.sdv.sample.foo;
 
 import "sdv/vsidl/v1/annotations.proto";
 import "google/protobuf/empty.proto";

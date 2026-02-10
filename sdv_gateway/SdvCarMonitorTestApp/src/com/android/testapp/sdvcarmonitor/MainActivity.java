@@ -55,7 +55,7 @@ import com.android.sdv.sdvgrpclibrary.User;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesAdminServiceGrpc;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesManagementServiceGrpc;
 import com.google.protobuf.Empty;
-import com.sdv.google.sample.foo.FooMessage;
+import com.android.sdv.sample.foo.FooMessage;
 import google.sdv.gateway.client.ClientNotificationType;
 import google.sdv.gateway.client.Publisher;
 import google.sdv.gateway.client.PublisherUnitMetadata;
@@ -130,12 +130,12 @@ public class MainActivity extends Activity {
   public static final String ACTION_HANDLE_EVENT =
       "com.android.testapp.sdvcarmonitor.ACTION_HANDLE_EVENT";
 
-  private static final String FOO_CORE_SERVICE_UNIT = "com-sdv-google-sample-foo-foo-message-core";
-  private static final String FOO_CORE_PACKAGE = "com.sdv.google.sample.foo";
+  private static final String FOO_CORE_SERVICE_UNIT = "com-android-sdv-sample-foo-foo-message-core";
+  private static final String FOO_CORE_PACKAGE = "com.android.sdv.sample.foo";
   private static final String FOO_CORE_SERVICE_BUNDLE = "ServiceBundleFoo";
 
   private static final String FOO_SOMEIP_SERVICE_UNIT =
-      "com-sdv-google-sample-foo-foo-message-someip";
+      "com-android-sdv-sample-foo-foo-message-someip";
   private static final String FOO_SOMEIP_PACKAGE = "com.sdv.someip";
   private static final String FOO_SOMEIP_SERVICE_BUNDLE = "SomeIpBroker";
 
@@ -811,8 +811,8 @@ public class MainActivity extends Activity {
     if (mFooMessagePublisher == null) {
       mFooMessagePublisher =
           registerPublication(
-              "com-sdv-google-sample-foo-foo-message-ivi",
-              new UnitType("com.sdv.google.sample.foo", "ServiceBundleFoo", "FooMessage"),
+              "com-android-sdv-sample-foo-foo-message-ivi",
+              new UnitType("com.android.sdv.sample.foo", "ServiceBundleFoo", "FooMessage"),
               "FOO_MESSAGE_VALUE_HOLDER".getBytes());
     }
 

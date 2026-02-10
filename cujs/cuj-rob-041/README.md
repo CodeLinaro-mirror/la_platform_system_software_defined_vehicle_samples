@@ -78,9 +78,9 @@ adb -s $SERIAL2 root
 
 ```bash
 # Set the publishing interval for Foo to 200ms
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_interval_ms 200
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms 200
 # Start Foo on VM1
-adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 # Start Bar on VM2
 adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.bar.ServiceBundleBar/instance
 ```
@@ -89,7 +89,7 @@ adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.ba
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 # Find service bundle in logcat
 adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
 ```
@@ -100,7 +100,7 @@ In a new terminal window, check `ServiceBundleFoo` sent the FooMessage. Keep
 alive:
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
 ```
 
 ### Check Observation
@@ -116,14 +116,14 @@ adb -s $SERIAL2 logcat *:F com_sdv_google_sample_bar_ServiceBundleBar_instance:*
 
 ```bash
 # Stop Foo
-adb -s $SERIAL1 shell sdv_service_bundle create local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb -s $SERIAL1 shell sdv_service_bundle create local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 ```
 
 ### Verify ServiceBundleFoo is stopped on the 1st VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is stopped' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is stopped' || echo 'Bundle NOT FOUND'
 # Clear logcat
 adb -s $SERIAL1 logcat -c
 ```
@@ -135,14 +135,14 @@ displaying pub/sub logs.
 
 ```bash
 # Start Foo
-adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 ```
 
 ### Verify ServiceBundleFoo is started again on the 1st VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 Check that messages are published and received in the terminal windows
