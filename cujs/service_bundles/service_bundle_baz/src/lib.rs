@@ -35,22 +35,22 @@ use sdv::status::{SdvStatus, SdvStatusCode};
 use com_android_sdv_sample_foo_foo_rpc_rpc::Client;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
-use sdv_mw_rs_com_sdv_google_sample_baz_service_bundle_baz::subscriber::Variant as MwSubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_baz_service_bundle_baz::ServiceBundleBaz as MWServiceBundleBaz;
+use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::subscriber::Variant as MwSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::ServiceBundleBaz as MWServiceBundleBaz;
 
 // System property name for RPC method call interval in ms.
-const SYS_PROP_INTERVAL_MS: &str = "persist.com.sdv.google.sample.baz.rpc_interval_ms";
+const SYS_PROP_INTERVAL_MS: &str = "persist.com.android.sdv.sample.baz.rpc_interval_ms";
 // Default RPC interval in ms.
 const DEFAULT_RPC_INTERVAL_MS: u32 = 3_000;
 // System property name for subscription interval in ms.
-const SYS_PROP_SUB_INTERVAL_MS: &str = "persist.com.sdv.google.sample.baz.sub_interval_ms";
+const SYS_PROP_SUB_INTERVAL_MS: &str = "persist.com.android.sdv.sample.baz.sub_interval_ms";
 // Default subscriber polling interval in ms.
 const DEFAULT_SUB_INTERVAL_MS: u32 = 1_000;
 // System property name for RPC method load size.
-const SYS_PROP_LOAD_SIZE: &str = "persist.com.sdv.google.sample.baz.load_size";
+const SYS_PROP_LOAD_SIZE: &str = "persist.com.android.sdv.sample.baz.load_size";
 // System property name for value used to fill the load of PubSub messages.
 const SYS_PROP_PAYLOAD_FILLING_VALUE: &str =
-    "persist.com.sdv.google.sample.baz.payload_filling_value";
+    "persist.com.android.sdv.sample.baz.payload_filling_value";
 
 /// Service bundle Baz.
 pub struct ServiceBundleBaz {

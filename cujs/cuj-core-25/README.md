@@ -74,7 +74,7 @@ The following configuration files are explicitly used for this CUJ:
 To gather samples logs use the logcat filtering:
 
 ```bash
-adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*  com_android_sdv_sample_baz_ServiceBundleBaz_instance:*
 ```
 
 ## Setup and Execution
@@ -151,8 +151,8 @@ To apply global orchestration configurations set the
 `persist.sdv.orchestrator_config_path` system property.
 
 To change requests interval and load size set the related system properties
-`persist.com.sdv.google.sample.bar.rpc_interval_ms` and
-`persist.com.sdv.google.sample.bar.load_size`.
+`persist.com.android.sdv.sample.bar.rpc_interval_ms` and
+`persist.com.android.sdv.sample.bar.load_size`.
 
 ```bash
 # Root device
@@ -162,9 +162,9 @@ adb -s $SERIAL2 shell setprop persist.log.tag V
 # Set system property
 adb -s $SERIAL2 shell setprop persist.sdv.orchestrator_config_path "etc/orch/vm_bar_orch_config.textproto"
 # Set requests interval to 1 second
-adb -s $SERIAL2 shell setprop persist.com.sdv.google.sample.bar.rpc_interval_ms 1000
+adb -s $SERIAL2 shell setprop persist.com.android.sdv.sample.bar.rpc_interval_ms 1000
 # Set request load size to 200 KBytes
-adb -s $SERIAL2 shell setprop persist.com.sdv.google.sample.bar.load_size 200000
+adb -s $SERIAL2 shell setprop persist.com.android.sdv.sample.bar.load_size 200000
 # Reboot device
 adb -s $SERIAL2 reboot
 ```
@@ -184,9 +184,9 @@ adb -s $SERIAL3 shell setprop persist.log.tag V
 # Set system property
 adb -s $SERIAL3 shell setprop persist.sdv.orchestrator_config_path "etc/orch/vm_baz_orch_config.textproto"
 # Set requests interval to 1 second
-adb -s $SERIAL3 shell setprop persist.com.sdv.google.sample.baz.rpc_interval_ms 1000
+adb -s $SERIAL3 shell setprop persist.com.android.sdv.sample.baz.rpc_interval_ms 1000
 # Set request load size to 200 KBytes
-adb -s $SERIAL3 shell setprop persist.com.sdv.google.sample.baz.load_size 200000
+adb -s $SERIAL3 shell setprop persist.com.android.sdv.sample.baz.load_size 200000
 # Reboot device
 adb -s $SERIAL3 reboot
 ```
@@ -202,13 +202,13 @@ adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:
 #### Check ServiceBundleBar subscription
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_bar_ServiceBundleBar_instance:* | grep "Received.*FooMessage.*42"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_bar_ServiceBundleBar_instance:* | grep "Received.*FooMessage.*42"
 ```
 
 #### Check ServiceBundleBaz subscription
 
 ```bash
-adb -s $SERIAL3 logcat *:F com_sdv_google_sample_baz_ServiceBundleBaz_instance:* | grep "Received.*FooMessage.*42"
+adb -s $SERIAL3 logcat *:F com_android_sdv_sample_baz_ServiceBundleBaz_instance:* | grep "Received.*FooMessage.*42"
 ```
 
 ### Check RPC
@@ -216,13 +216,13 @@ adb -s $SERIAL3 logcat *:F com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
 #### Check RPC call from ServiceBundleBar
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_bar_ServiceBundleBar_instance:* | grep "GetFooRequest.*GetFooResponse"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_bar_ServiceBundleBar_instance:* | grep "GetFooRequest.*GetFooResponse"
 ```
 
 #### Check RPC call from ServiceBundleBaz
 
 ```bash
-adb -s $SERIAL3 logcat *:F com_sdv_google_sample_baz_ServiceBundleBaz_instance:* | grep "GetFooRequest.*GetFooResponse"
+adb -s $SERIAL3 logcat *:F com_android_sdv_sample_baz_ServiceBundleBaz_instance:* | grep "GetFooRequest.*GetFooResponse"
 ```
 
 ## Known issues

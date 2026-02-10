@@ -70,7 +70,7 @@ pub fn get_publications_amount_per_lifetime(var_name: &str) -> usize {
     }
 }
 
-/// Returns the VM name set by system property "persist.com.sdv.google.sample.bar.communication_partner_vm_name".
+/// Returns the VM name set by system property "persist.com.android.sdv.sample.bar.communication_partner_vm_name".
 /// This VM name is used for connecting to the RPC server / publisher on the exact VM provided by this name.
 ///
 /// If the system property is not set, the default VM name (empty string) is returned.

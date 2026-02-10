@@ -82,7 +82,7 @@ adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms
 # Start Foo on VM1
 adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 # Start Bar on VM2
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.bar.ServiceBundleBar/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.bar.ServiceBundleBar/instance
 ```
 
 ### Verify Service Bundles are started
@@ -91,7 +91,7 @@ adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.ba
 # Find service bundle in logcat
 adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check Publishing
@@ -109,21 +109,21 @@ In a new terminal window, check `ServiceBundleBar` received the FooMessage. Keep
 alive:
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_bar_ServiceBundleBar_instance:*  | grep "Received.*FooMessage.*42"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_bar_ServiceBundleBar_instance:*  | grep "Received.*FooMessage.*42"
 ```
 
 ### Kill `Bar`
 
 ```bash
 # Kill Bar
-adb -s $SERIAL2 shell sdv_service_bundle destroy local-vm:com.sdv.google.sample.bar.ServiceBundleBar/instance
+adb -s $SERIAL2 shell sdv_service_bundle destroy local-vm:com.android.sdv.sample.bar.ServiceBundleBar/instance
 ```
 
 ### Verify ServiceBundleBar is destroyed on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.bar.*ServiceBundleBar.*is destroyed' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.bar.*ServiceBundleBar.*is destroyed' || echo 'Bundle NOT FOUND'
 # Clear logcat
 adb -s $SERIAL2 logcat -c
 ```
@@ -135,14 +135,14 @@ observation logs.
 
 ```bash
 # Start Bar
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.bar.ServiceBundleBar/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.bar.ServiceBundleBar/instance
 ```
 
 ### Verify ServiceBundleBar is started again on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 Check that messages are published and received in the terminal windows
