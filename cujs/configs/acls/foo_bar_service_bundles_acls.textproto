@@ -20,7 +20,7 @@
 # DT topic ACL: who can publish into that topic.
 acls {
   name: "foo-message-topic-acl"
-  include: "com.sdv.google.sample.foo.ServiceBundleFoo"
+  include: "com.android.sdv.sample.foo.ServiceBundleFoo"
   include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
   include: "com.sdv.someip.SomeIpBroker"
 }
@@ -39,14 +39,14 @@ unit_types { name: "FooMessage" acl_names: "foo-message-topic-acl" }
 
 # FooMessage Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-sample-foo-foo-message-core"
+  name: "com-android-sdv-sample-foo-foo-message-core"
   acl_names: "foo-message-publisher-acl"
 }
 
 # ------------------------------ RPC ------------------------------
 
 # RPC interface ACL: who can implement that interface.
-acls { name: "foo-rpc-interface-acl" include: "com.sdv.google.sample.foo.ServiceBundleFoo" }
+acls { name: "foo-rpc-interface-acl" include: "com.android.sdv.sample.foo.ServiceBundleFoo" }
 
 # RPC server ACL: who can discover and connect to the server.
 acls {
@@ -59,4 +59,4 @@ acls {
 unit_types { name: "FooRPC" acl_names: "foo-rpc-interface-acl" }
 
 # FooRPC RPC service unit (i.e. server).
-service_units { name: "com-sdv-google-sample-foo-foo-rpc" acl_names: "foo-rpc-server-acl" }
+service_units { name: "com-android-sdv-sample-foo-foo-rpc" acl_names: "foo-rpc-server-acl" }

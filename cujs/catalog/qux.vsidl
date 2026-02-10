@@ -28,5 +28,5 @@ service_bundle {
         message: "QuxMessage"
     }
 
-    subscriber { message: "com.sdv.google.sample.foo.FooMessage" }
+    subscriber { message: "com.android.sdv.sample.foo.FooMessage" }
 }

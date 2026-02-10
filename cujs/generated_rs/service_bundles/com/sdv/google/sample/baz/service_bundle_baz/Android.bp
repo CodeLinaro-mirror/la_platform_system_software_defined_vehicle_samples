@@ -43,7 +43,7 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libcuj_sample_catalog_proto",
-        "libcom_sdv_google_sample_foo_foo_rpc_rpc_rs",
+        "libcom_android_sdv_sample_foo_foo_rpc_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",
