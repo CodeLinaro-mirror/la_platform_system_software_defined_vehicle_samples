@@ -74,7 +74,7 @@ The following configuration files are explicitly used for this CUJ:
 To gather samples logs use the logcat filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
 ```
 
 ## Setup and Execution
@@ -121,12 +121,12 @@ To apply global orchestration configurations set the
 `persist.sdv.orchestrator_config_path` system property.
 
 To change publishing interval, amount and load size set the related system
-properties `persist.com.sdv.google.sample.foo.pub_interval_ms`,
-`persist.com.sdv.google.sample.foo.pub_amount`,
-`persist.com.sdv.google.sample.foo.pub_message_value`,
-`persist.com.sdv.google.sample.foo.payload_filling_value`,
-`persist.com.sdv.google.sample.foo.rpc_response`, and
-`persist.com.sdv.google.sample.foo.load_size`.
+properties `persist.com.android.sdv.sample.foo.pub_interval_ms`,
+`persist.com.android.sdv.sample.foo.pub_amount`,
+`persist.com.android.sdv.sample.foo.pub_message_value`,
+`persist.com.android.sdv.sample.foo.payload_filling_value`,
+`persist.com.android.sdv.sample.foo.rpc_response`, and
+`persist.com.android.sdv.sample.foo.load_size`.
 
 ```bash
 # Root device
@@ -136,11 +136,11 @@ adb -s $SERIAL1 shell setprop persist.log.tag V
 # Set system property
 adb -s $SERIAL1 shell setprop persist.sdv.orchestrator_config_path "etc/orch/vm_foo_orch_config.textproto"
 # Set publishing interval to 1 second
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_interval_ms 1000
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms 1000
 # Set publishing amount to 10
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_amount 10
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_amount 10
 # Set publishing load size to 200 KBytes
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.load_size 200000
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.load_size 200000
 # Reboot device
 adb -s $SERIAL1 reboot
 ```
@@ -196,7 +196,7 @@ adb -s $SERIAL3 reboot
 #### Check ServiceBundleFoo publishing
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
 ```
 
 #### Check ServiceBundleBar subscription
@@ -230,7 +230,7 @@ adb -s $SERIAL3 logcat *:F com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
 ### Data Tunnel cross-VM `overflow`
 
 The size and the amount of published `FooMessage` changed with
-`persist.com.sdv.google.sample.foo.pub_interval_ms` and
-`persist.com.sdv.google.sample.foo.pub_amount` can be bigger than the cross-VM
+`persist.com.android.sdv.sample.foo.pub_interval_ms` and
+`persist.com.android.sdv.sample.foo.pub_amount` can be bigger than the cross-VM
 bandwidth, this may lead to loosing some of the messages and `Read failed after
 an overflow` error.

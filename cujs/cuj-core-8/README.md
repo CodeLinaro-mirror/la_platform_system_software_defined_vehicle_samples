@@ -55,7 +55,7 @@ vsidlc --catalog-path ./catalog/ --output-path ./
 
 ### Service Bundles and packages
 
-`ServiceBundleFoo` is service bundle packed in apex `com.sdv.google.sample.foo`
+`ServiceBundleFoo` is service bundle packed in apex `com.android.sdv.sample.foo`
 in /product.
 
 `ServiceBundleBar` is service bundle packed in apex `com.sdv.google.sample.bar`
@@ -87,7 +87,7 @@ To gather `ServiceBundleFoo`, `ServiceBundleBar` and `ServiceBundleBaz` logs use
 the logcat filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:* com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:* com_sdv_google_sample_baz_ServiceBundleBaz_instance:*
 ```
 
 ## Setup and Execution
@@ -159,7 +159,7 @@ adb -s $SERIAL2 reboot
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Verify ServiceBundleBaz is started on the 1st VM
@@ -181,7 +181,7 @@ adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 Check `ServiceBundleFoo` sent the FooMessage:
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
 ```
 
 ### Check Subscription

@@ -22,21 +22,21 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.foo.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.foo.
 //
-// Usage: add the following line to com.sdv.google.sample.foo manifest declaration
+// Usage: add the following line to com.android.sdv.sample.foo manifest declaration
 // for each service bundle that is using this shared file:
 // + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.foo-vsidl-config.binpb",
+    name: "com.android.sdv.sample.foo-vsidl-config.binpb",
     filename: "vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_apex_com.sdv.google.sample.foo{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_apex_com.android.sdv.sample.foo{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_apex_com.sdv.google.sample.foo",
+    name: "generate_vsidl_files_single_apex_com.android.sdv.sample.foo",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -48,7 +48,7 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.foo",
+        " --package-name com.android.sdv.sample.foo",
     out: [
         "vsidl-config.binpb",
     ],
@@ -514,21 +514,21 @@ genrule {
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.foo.ServiceBundleFoo.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.foo.ServiceBundleFoo.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.foo-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.foo.ServiceBundleFoo manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.foo-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.foo.ServiceBundleFoo manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/ServiceBundleFoo-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.foo.ServiceBundleFoo-vsidl-config.binpb",
+    name: "com.android.sdv.sample.foo.ServiceBundleFoo-vsidl-config.binpb",
     filename: "ServiceBundleFoo-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.foo.ServiceBundleFoo{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.foo.ServiceBundleFoo{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.foo.ServiceBundleFoo",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.foo.ServiceBundleFoo",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -540,7 +540,7 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.foo" +
+        " --package-name com.android.sdv.sample.foo" +
         " --service-bundle-name ServiceBundleFoo",
     out: [
         "vsidl-config.binpb",

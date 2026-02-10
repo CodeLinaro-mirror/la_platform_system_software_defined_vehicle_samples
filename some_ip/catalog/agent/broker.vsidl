@@ -119,7 +119,7 @@ service_bundle {
     }
 
     publisher {
-      type: "com.sdv.google.sample.foo.FooMessage"
+      type: "com.android.sdv.sample.foo.FooMessage"
       instance: "SOMEIP"
     }
 

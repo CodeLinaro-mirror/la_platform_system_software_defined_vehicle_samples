@@ -17,7 +17,7 @@ package {
 
 // Orchestration configuration for Foo service bundle.
 prebuilt_etc {
-    name: "com.sdv.google.sample.foo.orch.config",
+    name: "com.android.sdv.sample.foo.orch.config",
     src: "foo_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
