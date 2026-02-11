@@ -17,7 +17,7 @@ package {
 
 // ACLs policy for SampleBundleRpc1 service bundle.
 prebuilt_etc {
-    name: "com.google.sdv.samples.sdv_comms.acls.config",
+    name: "com.android.sdv.samples.sdv_comms.acls.config",
     sub_dir: "acls",
     src: "rpc1_service_bundles_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

@@ -25,8 +25,8 @@ use sdv_comms::sd::{ServiceDiscoveryManager, UnitNameDiscoveryArgs};
 use sdv_comms::ContextRef;
 use std::str::FromStr;
 
-static CLIENT_FQIN_STR: &str = "vm-cdc:com.google.sdv.samples.RochambeauJudge/default";
-static SERVER_FQIN_STR: &str = "vm-cdc:com.google.sdv.samples.RochambeauPlayer/default";
+static CLIENT_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.RochambeauJudge/default";
+static SERVER_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.RochambeauPlayer/default";
 static UNIT_NAME: &str = "rochambeau-player";
 
 async fn connect_to_server() -> anyhow::Result<Client> {
