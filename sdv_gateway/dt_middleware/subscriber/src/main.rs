@@ -20,15 +20,15 @@ use sdv::comms::{id::ServiceFqin, ContextRef};
 use sdv::log::init_logger;
 use sdv::mw::{SdvComms, SubscribeOptions};
 use sdv_gateway_dt_samples_proto::{mirror::MirrorPositionAdjust, tire::TirePressure};
-use sdv_mw_rs_android_sdv_samples_gateway_dt_subscriber::subscriber::Variant as DtSubscriberVariant;
-use sdv_mw_rs_android_sdv_samples_gateway_dt_subscriber::{subscriber, DtSubscriber, UnitType};
+use sdv_mw_rs_com_android_sdv_samples_gateway_dt_subscriber::subscriber::Variant as DtSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_samples_gateway_dt_subscriber::{subscriber, DtSubscriber, UnitType};
 use std::fmt::Debug;
 use std::str::FromStr;
 use std::sync::Arc;
 use tokio::sync::Mutex;
 
 const LOG_TAG: &str = "dt_mw_subscriber";
-const FQIN_STR: &str = "vm-cdc:android.sdv.samples.gateway.DtSubscriber/default";
+const FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.gateway.DtSubscriber/default";
 
 #[allow(dead_code)]
 async fn wait_for_publisher_to_be_available<

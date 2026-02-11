@@ -15,7 +15,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "android.sdv.samples.gateway"
+package: "com.android.sdv.samples.gateway"
 
 # Service bundle on behalf of NativeTestApp
 service_bundle {
@@ -26,7 +26,7 @@ service_bundle {
     name: "NativeTestApp"
 
     publisher {
-        message: "android.sdv.samples.gateway.MirrorPositionAdjust"
+        message: "MirrorPositionAdjust"
         service_unit_name: "mirror-position-adjust-impl-1"
         channel: "MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP"
     }
