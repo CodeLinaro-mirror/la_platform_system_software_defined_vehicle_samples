@@ -29,7 +29,7 @@ prebuilt_etc {
 
 // ACLs policy for Server service bundle.
 prebuilt_etc {
-    name: "com.google.sdv.rpcsamples.sdv_comms.acls.config",
+    name: "com.android.sdv.samples.rpc.sdv_comms.acls.config",
     sub_dir: "acls",
     src: "server_service_bundles_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

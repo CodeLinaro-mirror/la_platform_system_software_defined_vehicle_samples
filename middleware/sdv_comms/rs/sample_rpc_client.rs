@@ -26,9 +26,9 @@ use sdv_status_rs::SdvResult;
 use std::str::FromStr;
 use tracing::info_span;
 
-static CLIENT_FQIN_STR: &str = "vm-cdc:com.google.sdv.rpcsamples.Client/default";
+static CLIENT_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.rpc.Client/default";
 
-static SERVER_FQIN_STR: &str = "vm-cdc:com.google.sdv.rpcsamples.Server/default";
+static SERVER_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.rpc.Server/default";
 static SERVER_UNIT_NAME: &str = "unitname";
 
 // Sets up the RPC Client
