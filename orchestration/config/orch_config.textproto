@@ -26,6 +26,17 @@ service_bundle_config {
   custom_mode: "CHARGING"
   custom_mode: "E2E-TESTS"
 
+  retry_mapping {
+    instance: "crashed-notification"
+    retry_config { max_retries: 2 }
+  }
+
+  # Make sure this instance is not restartable
+  retry_mapping {
+    instance: "crashed-restarted"
+    retry_config { max_retries: 0 }
+  }
+
   state {
     condition {
       or {
