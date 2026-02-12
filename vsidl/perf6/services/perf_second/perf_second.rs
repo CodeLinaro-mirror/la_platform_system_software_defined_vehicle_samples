@@ -19,7 +19,7 @@
 use futures::StreamExt;
 use log::{debug, error, info, warn};
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_google_sample_perf6_perf_second::PerfSecond;
+use sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::PerfSecond;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessageMultiPub;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
@@ -102,7 +102,7 @@ impl ServiceBundle for PerfSecondServiceBundle {
 async fn sdv_main(mut service_bundle: PerfSecond) -> sdv::status::SdvResult<()> {
     let mut subscriber_futures_join_set = tokio::task::JoinSet::new();
 
-    let variants = sdv_mw_rs_com_sdv_google_sample_perf6_perf_second::subscriber::Variant::<
+    let variants = sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::subscriber::Variant::<
         RepeatedNestedTestMessageMultiPub,
     >::ALL_VARIANTS;
 
@@ -128,7 +128,7 @@ async fn sdv_main(mut service_bundle: PerfSecond) -> sdv::status::SdvResult<()> 
 #[allow(dead_code)]
 async fn wait_for_publisher_to_be_available(
     mw_service_bundle: &mut PerfSecond,
-    variant: &sdv_mw_rs_com_sdv_google_sample_perf6_perf_second::subscriber::Variant<
+    variant: &sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::subscriber::Variant<
         RepeatedNestedTestMessageMultiPub,
     >,
 ) {

@@ -18,7 +18,7 @@ package {
 
 // Apex to store the SDV VSIDL & SDV MW performance messurments samples.
 apex {
-    name: "com.sdv.google.sample.perf5",
+    name: "com.android.sdv.sample.perf5",
     native_shared_libs: [
         "libsdv_lm_perf_first",
         "libsdv_lm_perf_second",
@@ -32,11 +32,11 @@ apex {
     compile_multilib: "both",
     prebuilts: [
         // SDV service bundles manifest file.
-        "com.sdv.google.sample.perf5.manifest",
+        "com.android.sdv.sample.perf5.manifest",
         // Linker configuration to enable loading library from apex.
-        "com.sdv.google.sample.perf5.linker-config",
+        "com.android.sdv.sample.perf5.linker-config",
         // ACLs policy file.
-        "com.sdv.google.sample.perf5.acls.config",
+        "com.android.sdv.sample.perf5.acls.config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.samples.key",
@@ -47,7 +47,7 @@ apex {
 
 // SDV manifest file with the metadata information about service bundles stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.google.sample.perf5.manifest",
+    name: "com.android.sdv.sample.perf5.manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -59,7 +59,7 @@ prebuilt_etc {
 
 // The linker config to allow libraries for the apex to be linkable.
 linker_config {
-    name: "com.sdv.google.sample.perf5.linker-config",
+    name: "com.android.sdv.sample.perf5.linker-config",
     src: "linker.config.json",
     // Disable direct installation of the linker config to one of the partitions.
     // The linker configuration will be used only inside of service bundles registry apexes.
