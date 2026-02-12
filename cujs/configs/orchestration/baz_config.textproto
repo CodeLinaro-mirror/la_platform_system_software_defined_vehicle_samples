@@ -16,12 +16,9 @@
 # proto-message: ServiceBundleConfig
 
 # Service bundle FQIN with instance.
-package_name: "com.sdv.google.sample.baz"
+package_name: "com.android.sdv.sample.baz"
 service_bundle_name: "ServiceBundleBaz"
 instance: "instance"
 
 ## Group of service bundles to be started on "VM Foo" on boot.
-group_mapping {
-    group: "vm_baz_auto_start"
-    instance: "instance"
-}
+group_mapping { group: "vm_baz_auto_start" instance: "instance" }

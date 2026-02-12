@@ -34,21 +34,21 @@ use sdv::status::{SdvStatus, SdvStatusCode};
 // Generated code and libraries.
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::qux_message::QuxMessage;
-use sdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux::publisher::Variant as MwPublisherVariant;
-use sdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux::subscriber::Variant as MwSubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_qux_service_bundle_qux::ServiceBundleQux as MwServiceBundleQux;
+use sdv_mw_rs_com_android_sdv_sample_qux_service_bundle_qux::publisher::Variant as MwPublisherVariant;
+use sdv_mw_rs_com_android_sdv_sample_qux_service_bundle_qux::subscriber::Variant as MwSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_qux_service_bundle_qux::ServiceBundleQux as MwServiceBundleQux;
 
 // System property name for publication interval in ms.
-const SYS_PROP_INTERVAL: &str = "persist.com.sdv.google.sample.qux.pub_interval_ms";
+const SYS_PROP_INTERVAL: &str = "persist.com.android.sdv.sample.qux.pub_interval_ms";
 // Default publishing interval in ms.
 const DEFAULT_PUB_INTERVAL_MS: u32 = 3_000;
 // System property name for publication amount per interval.
-const SYS_PROP_PUB_AMOUNT_PER_INTERVAL: &str = "persist.com.sdv.google.sample.qux.pub_amount";
+const SYS_PROP_PUB_AMOUNT_PER_INTERVAL: &str = "persist.com.android.sdv.sample.qux.pub_amount";
 // System property name for publication message load size.
-const SYS_PROP_LOAD_SIZE: &str = "persist.com.sdv.google.sample.qux.load_size";
+const SYS_PROP_LOAD_SIZE: &str = "persist.com.android.sdv.sample.qux.load_size";
 // System property name for value used to fill the load of PubSub messages.
 const SYS_PROP_PAYLOAD_FILLING_VALUE: &str =
-    "persist.com.sdv.google.sample.qux.payload_filling_value";
+    "persist.com.android.sdv.sample.qux.payload_filling_value";
 
 /// Service bundle Qux.
 pub struct ServiceBundleQux {

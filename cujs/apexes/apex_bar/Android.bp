@@ -17,14 +17,14 @@ package {
 
 // Apex with ServiceBundleBar.
 apex {
-    name: "com.sdv.google.sample.bar",
+    name: "com.android.sdv.sample.bar",
     defaults: ["cuj_sample_apex@defaults"],
     native_shared_libs: ["libsample_bar"],
     prebuilts: [
         // SDV service bundles manifest file.
-        "com.sdv.google.sample.bar.service_bundles_manifest",
+        "com.android.sdv.sample.bar.service_bundles_manifest",
         // Orchestration configuration.
-        "com.sdv.google.sample.bar.orch.config",
+        "com.android.sdv.sample.bar.orch.config",
     ],
     // Setting the security contexts to files in this APEX bundle.
     file_contexts: "apex_bar_file_contexts",
@@ -32,7 +32,7 @@ apex {
 
 // SDV manifest file with the metadata information about service bundles stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.google.sample.bar.service_bundles_manifest",
+    name: "com.android.sdv.sample.bar.service_bundles_manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
