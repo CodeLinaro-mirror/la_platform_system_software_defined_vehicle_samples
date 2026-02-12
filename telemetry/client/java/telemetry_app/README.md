@@ -25,7 +25,6 @@ This is a sample implementation of a Telemetry Client on IVI to demonstrate the 
 1. Set IVI target via `lunch sdv_ivi_cf-trunk_staging-userdebug`
 1. Start target via `cvd create`
 1. Run `adb root` (required to start Telemetry IVI client)
-1. Start Telemetry IVI Agent via `adb shell sdv_ivi_telemetry_service_agent`
 1. Push the metrics configuration you would like to run via `adb push <source> <target>` to the device  e.g. `/data/local/tmp`
 
 #### Usage

@@ -99,8 +99,6 @@ cvd start
 # Change to root on device
 adb root
 
-# Start Telemtry Service on IVI
-adb shell sdv_ivi_telemetry_service_agent
 # Start Service that serves as Sample Java Publisher on IVI
 adb shell am startservice -n google.sdv.telemetry.java.JavaSdkSampleIviPublisher/.JavaSdkSampleIviPublisher
 

@@ -473,10 +473,6 @@ cleanup() {
     if [[ -n "${SIMULATOR_PID-}" ]]; then
         kill -9 "$SIMULATOR_PID" 2>/dev/null || true
     fi
-    # Always try to kill the agent for the IVI target
-    if [ "$TARGET_PRODUCT" = "sdv_ivi_cf" ]; then
-        pkill -f sdv_ivi_telemetry_service_agent 2>/dev/null || true
-    fi
     echo "Cleanup complete."
 }
 
@@ -614,9 +610,6 @@ adb shell setprop sdv.authz.enable false
 
 if [ "$TARGET_PRODUCT" = "sdv_ivi_cf" ]; then
     simulator_binary=sdv_ivi_telemetry_simulator
-
-    # Special handling for the IVI target: start the telemetry service agent.
-    adb shell sdv_ivi_telemetry_service_agent >/dev/null 2>&1 &
 else
     simulator_binary=sdv_telemetry_simulator
 fi
