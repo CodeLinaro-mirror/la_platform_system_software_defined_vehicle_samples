@@ -20,7 +20,7 @@ package {
 
 // Apex with one C++ service bundle.
 apex {
-    name: "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
+    name: "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp",
     defaults: ["service_bundles_registry_samples@apex_defaults"],
     // The service bundle(s) to be included in the apex.
     native_shared_libs: ["libservice_bundle_cpp_for_service_bundles_registry"],
