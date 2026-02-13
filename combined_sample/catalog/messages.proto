@@ -39,7 +39,7 @@ message OverheatingData {
 }
 
 message ConcalUsage {
-  .com.sdv.google.concal.ConfigId id = 1;
+  .com.android.sdv.concal.ConfigId id = 1;
 }
 
 message VpmUsage {
