@@ -26,7 +26,7 @@ apex_defaults {
     // Name of the `apex_key` module that provides the private key to sign the APEX package.
     key: "com.android.sdv.samples.key",
     // Linker configuration to enable loading library from apex.
-    prebuilts: ["com.google.sdv.samples.sdv_comms.linker_config"],
+    prebuilts: ["com.android.sdv.samples.sdv_comms.linker_config"],
     // APEXes are supposed to be updatable through service bundle/apex update.
     updatable: true,
     // SDK version when the apexes were introduced.
@@ -37,7 +37,7 @@ apex_defaults {
 
 // The linker config to allow SDV service bundle libraries to be linkable from apex.
 linker_config {
-    name: "com.google.sdv.samples.sdv_comms.linker_config",
+    name: "com.android.sdv.samples.sdv_comms.linker_config",
     src: "linker.config.json",
     // Disable direct installation of the linker config to one of the partitions.
     // The linker configuration will be used only inside of service bundles registry apexes.

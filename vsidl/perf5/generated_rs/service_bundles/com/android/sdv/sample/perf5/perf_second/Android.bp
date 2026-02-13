@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_google_sample_perf5_perf_first_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_perf5_perf_second_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_vsidl_perf5_catalog"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.google.sample.perf5 PerfFirst",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.perf5 PerfSecond",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_google_sample_perf5_perf_first",
-    crate_name: "sdv_mw_rs_com_sdv_google_sample_perf5_perf_first",
-    crate_root: ":libsdv_mw_rs_com_sdv_google_sample_perf5_perf_first_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_perf5_perf_second",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_perf5_perf_second",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_perf5_perf_second_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_google_sample_perf5_perf_first_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_perf5_perf_second_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [

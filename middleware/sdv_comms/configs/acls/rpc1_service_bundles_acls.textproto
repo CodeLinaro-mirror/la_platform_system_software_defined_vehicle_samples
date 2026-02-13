@@ -16,7 +16,7 @@
 
 acls {
     name: "rpc1-interface-acl"
-    include: "instance1:com.google.sdv.rpcsamples.Server/default"
+    include: "instance1:com.android.sdv.samples.rpc.Server/default"
 }
 
 unit_types {
