@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
+  "name": "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",
