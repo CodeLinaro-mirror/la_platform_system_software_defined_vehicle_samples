@@ -19,7 +19,7 @@
 use log::{debug, error, info, warn};
 use protobuf::MessageField;
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_google_sample_perf6_perf_first::PerfFirst;
+use sdv_mw_rs_com_android_sdv_sample_perf6_perf_first::PerfFirst;
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessageMultiPub;
 use sdv_proto_test_messages::test_message::test_message::{InnerTestMessage, TestOneof};
@@ -108,7 +108,7 @@ async fn sdv_main(mut service_bundle: PerfFirst) -> sdv::status::SdvResult<()> {
     debug!("Getting publishers...");
     // Take ownership of publication from service bundle and put it in an array.
     let publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>> =
-        sdv_mw_rs_com_sdv_google_sample_perf6_perf_first::publisher::Variant::<
+        sdv_mw_rs_com_android_sdv_sample_perf6_perf_first::publisher::Variant::<
             RepeatedNestedTestMessageMultiPub,
         >::ALL_VARIANTS
             .iter()

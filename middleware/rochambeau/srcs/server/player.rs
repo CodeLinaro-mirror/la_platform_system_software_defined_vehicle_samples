@@ -31,8 +31,8 @@ use std::str::FromStr;
 use std::sync::{Arc, Mutex};
 
 static UNIT_NAME: &str = "rochambeau-player";
-static UNIT_TYPE_STR: &str = "com.google.sdv.samples.RochambeauPlayer#Player";
-static SERVICE_FQIN_STR: &str = "vm-cdc:com.google.sdv.samples.RochambeauPlayer/default";
+static UNIT_TYPE_STR: &str = "com.android.sdv.samples.RochambeauPlayer#Player";
+static SERVICE_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.RochambeauPlayer/default";
 
 lazy_static! {
     static ref UNIT_TYPE: UnitType = UnitType::from_str(UNIT_TYPE_STR).expect("Valid UnitType");

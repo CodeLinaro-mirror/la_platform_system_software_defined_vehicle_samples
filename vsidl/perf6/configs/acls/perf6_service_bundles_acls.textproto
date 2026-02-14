@@ -20,7 +20,7 @@
 # PerfSecond may discover RepeatedNestedTestMessageMultiPub
 acls {
   name: "repeated-nested-test-message-multi-pub-acl"
-  include: "*:com.sdv.google.sample.perf6.PerfSecond"
+  include: "*:com.android.sdv.sample.perf6.PerfSecond"
 }
 
 # RepeatedNestedTestMessageMultiPub Pub/Sub service unit (i.e. publisher).
@@ -28,4 +28,3 @@ service_units {
   name: "com-sdv-google-test-messages-repeated-nested-test-message-multi-pub-unique"
   acl_names: "repeated-nested-test-message-multi-pub-acl"
 }
-

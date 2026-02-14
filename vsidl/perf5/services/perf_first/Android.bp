@@ -32,7 +32,7 @@ rust_ffi_shared {
         "libfutures",
         "libfutures_util",
         "libsdv_rs",
-        "libsdv_mw_rs_com_sdv_google_sample_perf5_perf_first",
+        "libsdv_mw_rs_com_android_sdv_sample_perf5_perf_first",
         "libsample_cuj_utilities",
         "liblog_rust",
         "libprotobuf",

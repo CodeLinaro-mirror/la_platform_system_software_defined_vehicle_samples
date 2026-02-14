@@ -107,9 +107,9 @@ adb -s $SERIAL2 root
 # Enable debug and verbose logs
 adb -s $SERIAL2 shell setprop persist.log.tag V
 # Run Qux bundle
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.qux.ServiceBundleQux/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.qux.ServiceBundleQux/instance
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Start ServiceBundleFoo on the 1st VM
@@ -137,5 +137,5 @@ Warning: We expect all 1000 messages to be received, but 999 is also enough for
 validation.
 
 ```bash
-adb -s $SERIAL2 logcat -d *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_qux_ServiceBundleQux_instance:*  | grep "Received.*FooMessage" | grep "999\|1000"
+adb -s $SERIAL2 logcat -d *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_qux_ServiceBundleQux_instance:*  | grep "Received.*FooMessage" | grep "999\|1000"
 ```

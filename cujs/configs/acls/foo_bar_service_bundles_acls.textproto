@@ -28,9 +28,9 @@ acls {
 # DT publisher ACL: who can discover and receive messages.
 acls {
   name: "foo-message-publisher-acl"
-  include: "com.sdv.google.sample.bar.ServiceBundleBar"
-  include: "com.sdv.google.sample.baz.ServiceBundleBaz"
-  include: "com.sdv.google.sample.qux.ServiceBundleQux"
+  include: "com.android.sdv.sample.bar.ServiceBundleBar"
+  include: "com.android.sdv.sample.baz.ServiceBundleBaz"
+  include: "com.android.sdv.sample.qux.ServiceBundleQux"
   include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
@@ -51,8 +51,8 @@ acls { name: "foo-rpc-interface-acl" include: "com.android.sdv.sample.foo.Servic
 # RPC server ACL: who can discover and connect to the server.
 acls {
   name: "foo-rpc-server-acl"
-  include: "com.sdv.google.sample.bar.ServiceBundleBar"
-  include: "com.sdv.google.sample.baz.ServiceBundleBaz"
+  include: "com.android.sdv.sample.bar.ServiceBundleBar"
+  include: "com.android.sdv.sample.baz.ServiceBundleBaz"
 }
 
 # FooRPC RPC unit type (i.e. interface).

@@ -91,8 +91,8 @@ Configure the service bundles from Perf5 to not use the subscriber of
 `PerfFirst` and not use the publisher of `PerfSecond`.
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.perf5.perf_first.disable_sub true
-adb shell setprop persist.com.sdv.google.sample.perf5.perf_second.disable_pub true
+adb shell setprop persist.com.android.sdv.sample.perf5.perf_first.disable_sub true
+adb shell setprop persist.com.android.sdv.sample.perf5.perf_second.disable_pub true
 ```
 
 ## Running service bundles
@@ -100,10 +100,10 @@ adb shell setprop persist.com.sdv.google.sample.perf5.perf_second.disable_pub tr
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfFirst/publisher
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfSecond/subscriber1
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfSecond/subscriber2
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfSecond/subscriber3
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfFirst/publisher
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfSecond/subscriber1
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfSecond/subscriber2
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfSecond/subscriber3
 ```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow
@@ -113,7 +113,7 @@ execution flow.
 ## Observing the output
 
 ```bash
-adb logcat *:F com_sdv_google_sample_perf5_PerfFirst_publisher:* com_sdv_google_sample_perf5_PerfSecond_subscriber1:* com_sdv_google_sample_perf5_PerfSecond_subscriber2:* com_sdv_google_sample_perf5_PerfSecond_subscriber3:*
+adb logcat *:F com_android_sdv_sample_perf5_PerfFirst_publisher:* com_android_sdv_sample_perf5_PerfSecond_subscriber1:* com_android_sdv_sample_perf5_PerfSecond_subscriber2:* com_android_sdv_sample_perf5_PerfSecond_subscriber3:*
 ```
 
 ## Getting perfetto traces

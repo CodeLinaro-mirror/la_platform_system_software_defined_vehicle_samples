@@ -16,7 +16,7 @@
 
 acls {
     name: "rpcsamples-client-acl"
-    include: "instance2:com.google.sdv.rpcsamples.Client/default"
+    include: "instance2:com.android.sdv.samples.rpc.Client/default"
 }
 
 service_units {
