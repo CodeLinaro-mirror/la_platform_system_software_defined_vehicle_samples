@@ -29,8 +29,8 @@
 #include <sdv/sd_common.hpp>
 #include <sdv/sd_registration.hpp>
 
-static const char kFqinStr[] = "vm-cdc:com.google.sdv.samples.Sample/default";
-static const char kUnitTypeStr[] = "com.google.sdv.samples.SampleBundle1#HelloWorldTopic";
+static const char kFqinStr[] = "vm-cdc:com.android.sdv.samples.Sample/default";
+static const char kUnitTypeStr[] = "com.android.sdv.samples.SampleBundle1#HelloWorldTopic";
 static const char kUnitNameStr[] = "testpub";
 static const uint32_t kPubVersionNum = 12;
 static const uint32_t kPubMessageSize = 128;

@@ -28,8 +28,8 @@ use std::collections::HashMap;
 use std::str::FromStr;
 use std::sync::Arc;
 
-static UNIT_TYPE_STR: &str = "com.google.sdv.samples.SampleBundleRpc1#EchoService";
-static SERVER_FQIN_STR: &str = "vm-cdc:com.google.sdv.rpcsamples.Server/default";
+static UNIT_TYPE_STR: &str = "com.android.sdv.samples.SampleBundleRpc1#EchoService";
+static SERVER_FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.rpc.Server/default";
 static SERVER_UNIT_NAME: &str = "unitname";
 
 lazy_static! {

@@ -32,10 +32,10 @@ of received messages per bundle lifetime.
 ### Setup publishing interval
 
 Publishing interval in milliseconds can be set with the system property
-`persist.com.sdv.google.sample.qux.pub_interval_ms` :
+`persist.com.android.sdv.sample.qux.pub_interval_ms` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.qux.pub_interval_ms 30
+adb shell setprop persist.com.android.sdv.sample.qux.pub_interval_ms 30
 ```
 
 Note: The default interval is 3 second.
@@ -47,10 +47,10 @@ Warning: The maximum interval limit is 100_000ms (100 seconds).
 ### Setup publishing load size
 
 Publication `load` size in bytes can set with the system property
-`persist.com.sdv.google.sample.qux.load_size` :
+`persist.com.android.sdv.sample.qux.load_size` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.qux.load_size 10
+adb shell setprop persist.com.android.sdv.sample.qux.load_size 10
 ```
 
 Note: The default `load` size is 0 and the field is omitted.
@@ -64,7 +64,7 @@ Warning: The maximum `load` size is 1_000_000 bytes (1 MByte).
 `ServiceBundleQux` can be manually started by:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.qux.ServiceBundleQux/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.qux.ServiceBundleQux/instance
 ```
 
 ### Gather qux logs

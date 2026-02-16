@@ -39,10 +39,10 @@ please follow
 ### Setup RPC requests interval
 
 RPC call interval in milliseconds can be set with the system property
-`persist.com.sdv.google.sample.baz.rpc_interval_ms` :
+`persist.com.android.sdv.sample.baz.rpc_interval_ms` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.baz.rpc_interval_ms 15000
+adb shell setprop persist.com.android.sdv.sample.baz.rpc_interval_ms 15000
 ```
 
 Note: The default interval is 3 seconds.
@@ -54,10 +54,10 @@ Warning: The maximum interval limit is 100_000ms (100 seconds).
 ### Setup request load size
 
 RPC request `load` size in bytes can set with the system property
-`persist.com.sdv.google.sample.baz.load_size` :
+`persist.com.android.sdv.sample.baz.load_size` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.baz.load_size 7
+adb shell setprop persist.com.android.sdv.sample.baz.load_size 7
 ```
 
 Note: The default `load` size is 0 and the field is omitted.
@@ -69,10 +69,10 @@ Warning: The maximum `load` size is 1_000_000 bytes (1 MByte).
 ### Setup polling subscription interval
 
 Polling subscription interval in milliseconds can be set with the system property
-`persist.com.sdv.google.sample.baz.sub_interval_ms` :
+`persist.com.android.sdv.sample.baz.sub_interval_ms` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.baz.sub_interval_ms 200
+adb shell setprop persist.com.android.sdv.sample.baz.sub_interval_ms 200
 ```
 
 Note: The default interval is 1 second.
@@ -86,7 +86,7 @@ Warning: The maximum interval limit is 100_000ms (100 seconds).
 `ServiceBundleBaz` can be manually started by:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.baz.ServiceBundleBaz/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.baz.ServiceBundleBaz/instance
 ```
 
 ### Gather baz logs

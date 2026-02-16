@@ -33,5 +33,5 @@ service_bundle {
         service: "FooRPC"
     }
 
-    subscriber { message: "com.sdv.google.sample.qux.QuxMessage" }
+    subscriber { message: "com.android.sdv.sample.qux.QuxMessage" }
 }

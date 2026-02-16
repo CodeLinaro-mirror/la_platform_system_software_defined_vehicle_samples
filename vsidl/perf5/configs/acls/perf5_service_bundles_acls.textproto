@@ -20,8 +20,8 @@
 # Both PerfFirst and PerfSecond may discover RepeatedNestedTestMessage#ONE
 acls {
   name: "com-sdv-google-test-messages-acls"
-  include: "*:com.sdv.google.sample.perf5.PerfFirst"
-  include: "*:com.sdv.google.sample.perf5.PerfSecond"
+  include: "*:com.android.sdv.sample.perf5.PerfFirst"
+  include: "*:com.android.sdv.sample.perf5.PerfSecond"
 }
 
 # RepeatedNestedTestMessage#ONE Pub/Sub service unit (i.e. publisher).

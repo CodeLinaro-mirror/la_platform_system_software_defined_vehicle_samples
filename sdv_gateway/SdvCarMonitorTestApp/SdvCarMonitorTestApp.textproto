@@ -21,9 +21,9 @@ acls {
   name: "DTReaders"
   include: "android.sdv.samples.gateway.DtSubscriber"
   include: "android.sdv.samples.gateway.NativeTestApp"
-  include: "com.sdv.google.sample.bar.ServiceBundleBar"
-  include: "com.sdv.google.sample.baz.ServiceBundleBaz"
-  include: "com.sdv.google.sample.qux.ServiceBundleQux"
+  include: "com.android.sdv.sample.bar.ServiceBundleBar"
+  include: "com.android.sdv.sample.baz.ServiceBundleBaz"
+  include: "com.android.sdv.sample.qux.ServiceBundleQux"
 }
 
 acls { name: "UserPreferencesPackagePublic" include: "com.sdv.oem.user_preferences.*" }
