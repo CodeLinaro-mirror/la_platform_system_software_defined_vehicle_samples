@@ -15,5 +15,5 @@
 # proto-message: Catalog
 
 output_path: ".."
-dependency_catalog_paths: "../../../../common/protos/com/sdv/google/test_messages"
+dependency_catalog_paths: "../../../../common/protos/com/android/sdv/test_messages"
 vsidlc_gen_args: "--genrule --target-api latest"

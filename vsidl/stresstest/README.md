@@ -84,7 +84,7 @@ The following command could be used to generate a middleware for the sample:
 
 ```bash
 croot system/software_defined_vehicle/samples/vsidl/stresstest/
-vsidlc -c catalog/ -o . -d $ANDROID_BUILD_TOP/system/software_defined_vehicle/common/protos/com/sdv/google/test_messages -p
+vsidlc -c catalog/ -o . -d $ANDROID_BUILD_TOP/system/software_defined_vehicle/common/protos/com/android/sdv/test_messages -p
 ```
 
 ## Build
