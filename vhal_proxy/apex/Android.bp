@@ -17,36 +17,36 @@ package {
 }
 
 apex {
-    name: "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+    name: "com.android.sdv.sample.vsidl_vhal_proxy_integration",
     manifest: "apex_manifest.json",
-    key: "com.sdv.google.sample.vsidl_vhal_proxy_integration.key",
-    certificate: ":com.sdv.google.sample.vsidl_vhal_proxy_integration.certificate",
+    key: "com.android.sdv.sample.vsidl_vhal_proxy_integration.key",
+    certificate: ":com.android.sdv.sample.vsidl_vhal_proxy_integration.certificate",
     // The sdv_core_cf target is based on vsoc_x86_64
     compile_multilib: "64",
     product_specific: true,
     file_contexts: "file_contexts",
     // Optional, see prebuilt_etc below
     prebuilts: [
-        "com.sdv.google.sample.vsidl_vhal_proxy_integration.manifest",
-        "com.sdv.google.sample.vsidl_vhal_proxy_integration.tire_pressure.acl_policy",
+        "com.android.sdv.sample.vsidl_vhal_proxy_integration.manifest",
+        "com.android.sdv.sample.vsidl_vhal_proxy_integration.tire_pressure.acl_policy",
     ],
     updatable: false,
 }
 
 apex_key {
-    name: "com.sdv.google.sample.vsidl_vhal_proxy_integration.key",
-    public_key: "com.sdv.google.sample.vsidl_vhal_proxy_integration.avbpubkey",
-    private_key: "com.sdv.google.sample.vsidl_vhal_proxy_integration.pem",
+    name: "com.android.sdv.sample.vsidl_vhal_proxy_integration.key",
+    public_key: "com.android.sdv.sample.vsidl_vhal_proxy_integration.avbpubkey",
+    private_key: "com.android.sdv.sample.vsidl_vhal_proxy_integration.pem",
 }
 
 android_app_certificate {
-    name: "com.sdv.google.sample.vsidl_vhal_proxy_integration.certificate",
-    certificate: "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+    name: "com.android.sdv.sample.vsidl_vhal_proxy_integration.certificate",
+    certificate: "com.android.sdv.sample.vsidl_vhal_proxy_integration",
 }
 
 // SDV service bundles manifest file prebuilt.
 prebuilt_etc {
-    name: "com.sdv.google.sample.vsidl_vhal_proxy_integration.manifest",
+    name: "com.android.sdv.sample.vsidl_vhal_proxy_integration.manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -59,7 +59,7 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.sdv.google.sample.vsidl_vhal_proxy_integration.tire_pressure.acl_policy",
+    name: "com.android.sdv.sample.vsidl_vhal_proxy_integration.tire_pressure.acl_policy",
     src: "TirePressurePublisher.textproto",
     filename_from_src: true,
     installable: false,
@@ -71,6 +71,6 @@ prebuilt_etc {
     name: "range_remaining_sample_acl_textproto",
     filename_from_src: true,
     src: "RangeRemainingPublisher.textproto",
-    sub_dir: "sdv_authz_acls/com.sdv.google.sample.vsidl_vhal_proxy_integration",
+    sub_dir: "sdv_authz_acls/com.android.sdv.sample.vsidl_vhal_proxy_integration",
     vendor: true,
 }
