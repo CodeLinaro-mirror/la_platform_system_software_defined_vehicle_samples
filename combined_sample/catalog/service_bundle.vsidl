@@ -42,7 +42,7 @@ service_bundle {
 
     # Dependency on Health.
     server {
-        service: "com.sdv.google.health.HealthMonitorRegistrationService"
+        service: "com.android.sdv.health.HealthMonitorRegistrationService"
     }
 
     # Dependency on Orchestration.
