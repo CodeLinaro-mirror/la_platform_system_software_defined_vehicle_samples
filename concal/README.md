@@ -29,7 +29,7 @@ implements Lifecycle Manager interface. To run the demo, follow the steps below:
 
     ```bash
     adb root
-    adb shell sdv_service_bundle start local-vm:com.sdv.oem.sample.concal.SampleOemConCalServiceBundle/default
+    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.oem.concal.SampleOemConCalServiceBundle/default
     ```
 
     The output `ConCalServer service bundle started` printed in `logcat` means
@@ -39,7 +39,7 @@ implements Lifecycle Manager interface. To run the demo, follow the steps below:
 
     ```bash
     adb root
-    adb shell sdv_service_bundle start local-vm:com.sdv.oem.sample.concal.SampleOemConCalClientServiceBundle/sample
+    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle/sample
     ```
 
 3.  Once executed the client will register the following configuration and you

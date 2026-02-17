@@ -27,7 +27,7 @@ service_bundle {
 
     # Dependency on ConCal
     server {
-        service: "com.sdv.google.concal.calib.client.CalibratableService"
+        service: "com.android.sdv.concal.calib.client.CalibratableService"
     }
 
     # Dependency on User Preferences.

@@ -131,7 +131,7 @@ impl SampleOemConCalServiceBundleImpl {
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_concal_con_cal_registration_service_rpc::Interface
+impl com_android_sdv_concal_con_cal_registration_service_rpc::Interface
     for SampleOemConCalServiceBundleImpl
 {
     async fn GetConfig(
@@ -272,7 +272,7 @@ impl com_sdv_google_concal_con_cal_registration_service_rpc::Interface
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_concal_con_cal_update_service_rpc::Interface
+impl com_android_sdv_concal_con_cal_update_service_rpc::Interface
     for SampleOemConCalServiceBundleImpl
 {
     async fn StartConfigUpdate(
@@ -476,7 +476,7 @@ impl com_sdv_google_concal_con_cal_update_service_rpc::Interface
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_concal_calib_server_con_cal_calibration_service_rpc::Interface
+impl com_android_sdv_concal_calib_server_con_cal_calibration_service_rpc::Interface
     for SampleOemConCalServiceBundleImpl
 {
     async fn GetCalibrationConfigIds(
@@ -516,7 +516,7 @@ impl com_sdv_google_concal_calib_server_con_cal_calibration_service_rpc::Interfa
 }
 
 #[async_trait::async_trait]
-impl com_sdv_google_concal_calib_con_cal_calibration_notification_service_rpc::Interface
+impl com_android_sdv_concal_calib_con_cal_calibration_notification_service_rpc::Interface
     for SampleOemConCalServiceBundleImpl
 {
     async fn RegisterForCalibrationUpdate(
@@ -540,8 +540,8 @@ impl com_sdv_google_concal_calib_con_cal_calibration_notification_service_rpc::I
 mod tests {
 
     use super::*;
-    use com_sdv_google_concal_con_cal_registration_service_rpc::Interface as OtherInterface;
-    use com_sdv_google_concal_con_cal_update_service_rpc::Interface;
+    use com_android_sdv_concal_con_cal_registration_service_rpc::Interface as OtherInterface;
+    use com_android_sdv_concal_con_cal_update_service_rpc::Interface;
     use concal_api::config_override::config_override_key_value::Value;
     use concal_api::config_override::ConfigOverrideKeyValue;
     use concal_api::configuration::ConfigId;
