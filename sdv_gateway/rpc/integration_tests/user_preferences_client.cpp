@@ -55,7 +55,7 @@ using ServiceUnitDefinition =
         ::aidl::google::sdv::service_discovery::discovery::ServiceUnitDefinition;
 using UnitNameParameters = ::aidl::google::sdv::service_discovery::discovery::UnitNameParameters;
 
-namespace com::sdv::google::user_preferences::grpc_client {
+namespace com::android::sdv::user_preferences::grpc_client {
 
 namespace {
 
@@ -153,8 +153,8 @@ private:
 };
 
 const std::string SampleBinderData::kClassDescriptor =
-        "com.sdv.google.user_preferences.UserPreferencesAdminServiceClient";  // kPackageName + "."
-                                                                              // + kServiceName;
+        "com.android.sdv.user_preferences.UserPreferencesAdminServiceClient";  // kPackageName + "."
+                                                                               // + kServiceName;
 const AIBinder_Class* SampleBinderData::kClass =
         AIBinder_Class_define(SampleBinderData::kClassDescriptor.c_str(),
                               SampleBinderData::OnCreate, SampleBinderData::OnDestroy,
@@ -216,7 +216,7 @@ ServiceIdentity CreateIdentity() {
 
     const ServiceFqin fqin = {
             "",  // sdvVmName (gets later recomputed by Identity Service)
-            "com.sdv.google.user_preferences",    // sdvPackageName
+            "com.android.sdv.user_preferences",   // sdvPackageName
             "UserPreferencesAdminServiceClient",  // serviceBundleName
             "default",                            // serviceInstanceName
     };
@@ -239,9 +239,9 @@ ServiceUnitDefinition GetAdminServiceUnitDefinition() {
     UnitNameParameters unitNameParameters = {
             std::nullopt,  // sdvVmName (if omitted, service units from any vm can be returned by
                            // the Service Discovery Agent)
-            "com.sdv.oem.user_preferences",                                    // packageName
-            "UserPreferencesServiceBundle",                                    // serviceBundleName
-            "com-sdv-google-user-preferences-user-preferences-admin-service",  // serviceUnitName
+            "com.sdv.oem.user_preferences",                                     // packageName
+            "UserPreferencesServiceBundle",                                     // serviceBundleName
+            "com-android-sdv-user-preferences-user-preferences-admin-service",  // serviceUnitName
     };
 
     std::vector<ServiceUnitDefinition> serviceUnitDefinitions;
@@ -467,11 +467,11 @@ private:
     std::shared_ptr<AuthoritiesListenerImpl> mAuthoritiesListener;
 };
 
-}  // namespace com::sdv::google::user_preferences::grpc_client
+}  // namespace com::android::sdv::user_preferences::grpc_client
 
 int main() {
-    using namespace com::sdv::google::user_preferences;
-    using namespace com::sdv::google::user_preferences::grpc_client;
+    using namespace com::android::sdv::user_preferences;
+    using namespace com::android::sdv::user_preferences::grpc_client;
 
     LOG(INFO) << "gRPC sample UP client starting ...";
 

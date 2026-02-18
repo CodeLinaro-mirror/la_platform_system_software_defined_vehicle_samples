@@ -51,7 +51,7 @@ message DiagUsage {
 }
 
 message UserPreferencesUsage {
-  .com.sdv.google.user_preferences.User user = 1;
+  .com.android.sdv.user_preferences.User user = 1;
 }
 
 message UpdateUsage {

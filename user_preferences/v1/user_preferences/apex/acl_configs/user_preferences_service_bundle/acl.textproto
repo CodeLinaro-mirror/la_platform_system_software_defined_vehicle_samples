@@ -17,23 +17,23 @@
 # ACL policies for User Preferences Unit Types.
 
 acls {
-    name: "PackagePublic"
-    include: "com.sdv.google.user_preferences.UserPreferencesAdminServiceClient"
-    include: "com.sdv.oem.user_preferences.*"
-    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+  name: "PackagePublic"
+  include: "com.android.sdv.user_preferences.UserPreferencesAdminServiceClient"
+  include: "com.sdv.oem.user_preferences.*"
+  include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
 service_units {
-    name: "com-sdv-google-user-preferences-user-preferences-management-service"
-    acl_names: "PackagePublic"
+  name: "com-android-sdv-user-preferences-user-preferences-management-service"
+  acl_names: "PackagePublic"
 }
 
 service_units {
-    name: "com-sdv-google-user-preferences-user-preferences-registry-service"
-    acl_names: "PackagePublic"
+  name: "com-android-sdv-user-preferences-user-preferences-registry-service"
+  acl_names: "PackagePublic"
 }
 
 service_units {
-    name: "com-sdv-google-user-preferences-user-preferences-admin-service"
-    acl_names: "PackagePublic"
+  name: "com-android-sdv-user-preferences-user-preferences-admin-service"
+  acl_names: "PackagePublic"
 }

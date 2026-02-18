@@ -982,7 +982,7 @@ public class MainActivity extends Activity {
     mUserPreferencesAdminGrpcClient.connectToRpcServerByNameAsync(
         "com.sdv.oem.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
-        "com-sdv-google-user-preferences-user-preferences-admin-service"); // serviceUnitName
+        "com-android-sdv-user-preferences-user-preferences-admin-service"); // serviceUnitName
 
     mUserPreferencesManagementGrpcClient =
         new GrpcClient<
@@ -1017,7 +1017,7 @@ public class MainActivity extends Activity {
     mUserPreferencesManagementGrpcClient.connectToRpcServerByNameAsync(
         "com.sdv.oem.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
-        "com-sdv-google-user-preferences-user-preferences-management-service"); // serviceUnitName
+        "com-android-sdv-user-preferences-user-preferences-management-service"); // serviceUnitName
   }
 
   // Stop communicating with SDV.
