@@ -47,7 +47,7 @@ message VpmUsage {
 }
 
 message DiagUsage {
-  .com.sdv.google.diagnostics.event.Event event = 1;
+  .com.android.sdv.diagnostics.event.Event event = 1;
 }
 
 message UserPreferencesUsage {
