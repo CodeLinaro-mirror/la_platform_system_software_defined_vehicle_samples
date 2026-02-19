@@ -18,145 +18,145 @@
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "ServiceBundleCuj26"
+  name: "ServiceBundleCuj26"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libcuj26_someip_sample.so"
+  native_library_path: "lib64/libcuj26_someip_sample.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/"
-                       "ServiceBundleCuj26-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/"
+                      "ServiceBundleCuj26-vsidl-config.binpb"
   # Path to ACL policy path
-  access_control_list_policy_path : "etc/cuj26_acl.textproto"
+  authorization_policy_path: "etc/cuj26_acl.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "RearTireService"
+  name: "RearTireService"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
 
-  native_library_path : "lib64/libmiddleware_someip_sample.so"
+  native_library_path: "lib64/libmiddleware_someip_sample.so"
 
-  access_control_list_policy_path : "etc/rear_tire_acl.textproto"
+  authorization_policy_path: "etc/rear_tire_acl.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "ServiceBundleCuj23Foo"
+  name: "ServiceBundleCuj23Foo"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libcuj23_someip_foo_sample.so"
+  native_library_path: "lib64/libcuj23_someip_foo_sample.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/"
-                       "ServiceBundleCuj23Foo-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/"
+                      "ServiceBundleCuj23Foo-vsidl-config.binpb"
   # Path to ACL policy path
-  access_control_list_policy_path : "etc/access_control/cuj23_foo.textproto"
+  authorization_policy_path: "etc/access_control/cuj23_foo.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "ServiceBundleCuj23Bar"
+  name: "ServiceBundleCuj23Bar"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libcuj23_someip_bar_sample.so"
+  native_library_path: "lib64/libcuj23_someip_bar_sample.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/"
-                       "ServiceBundleCuj23Bar-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/"
+                      "ServiceBundleCuj23Bar-vsidl-config.binpb"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "SomeIpBenchmark"
+  name: "SomeIpBenchmark"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libsomeip_benchmark_sample.so"
+  native_library_path: "lib64/libsomeip_benchmark_sample.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/SomeIpBenchmark-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/SomeIpBenchmark-vsidl-config.binpb"
 }
 
 sdv_service_bundle_metadata {
-  name : "TestClient"
-  version_number : 1
-  version_name : "1"
+  name: "TestClient"
+  version_number: 1
+  version_name: "1"
 
   # Reference the manifest itself to mark this as a config-only declaration.
-  native_library_path : "etc/sdv_service_bundles_manifest.textproto"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
 
-  access_control_list_policy_path : "etc/test_client.acl.textproto"
+  authorization_policy_path: "etc/test_client.acl.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "TemperatureSensor"
+  name: "TemperatureSensor"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libtemperature_publisher_someip.so"
+  native_library_path: "lib64/libtemperature_publisher_someip.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/TemperatureSensor-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/TemperatureSensor-vsidl-config.binpb"
   # Path to ACL policy
-  access_control_list_policy_path : "etc/multipub_acl.textproto"
+  authorization_policy_path: "etc/multipub_acl.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "SdvHelloService"
+  name: "SdvHelloService"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libsomeip_rpc_sdv_server.so"
+  native_library_path: "lib64/libsomeip_rpc_sdv_server.so"
   # Path to ACL policy
-  access_control_list_policy_path : "etc/sdv_hello_service_acl.textproto"
+  authorization_policy_path: "etc/sdv_hello_service_acl.textproto"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "HelloService"
+  name: "HelloService"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/libsomeip_rpc_someip_server.so"
+  native_library_path: "lib64/libsomeip_rpc_someip_server.so"
 }
 
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
-  name : "RobustnessChecker"
+  name: "RobustnessChecker"
   # Service Bundle Version Number.
-  version_number : 1
+  version_number: 1
   # Service Bundle Version Name.
-  version_name : "1.0"
+  version_name: "1.0"
   # Path to the native library to be loaded as service bundle.
-  native_library_path : "lib64/librobustness_sample_someip.so"
+  native_library_path: "lib64/librobustness_sample_someip.so"
   # Path to VSIDL schemas used by this bundle.
-  vsidl_schemas_path : "etc/vsidl_provider/RobustnessChecker-vsidl-config.binpb"
+  vsidl_schemas_path: "etc/vsidl_provider/RobustnessChecker-vsidl-config.binpb"
 
-  access_control_list_policy_path : "etc/robustness_acl.textproto"
+  authorization_policy_path: "etc/robustness_acl.textproto"
 }
