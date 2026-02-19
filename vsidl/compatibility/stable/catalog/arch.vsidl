@@ -1,0 +1,77 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+package: "com.android.sdv.sample.compatibility.stable"
+
+service_bundle {
+  name: "FullBundleStable"
+
+  server {
+    service: "TireStatus"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    channel: "custom-channel"
+  }
+
+  # Regular PubSub
+  publisher {
+    message: "TirePressure"
+    instance: "FRONT_RIGHT"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    capacity: 8
+  }
+
+  publisher {
+    message: "TirePressure"
+    instance: "REAR_RIGHT"
+    # Custom service_unit_name:
+    service_unit_name: "rear-right"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    capacity: 8
+  }
+
+  subscriber {
+    message: "TirePressure"
+    instance: "FRONT_LEFT"
+    instance: "REAR_LEFT"
+  }
+
+  # Multipub
+  publisher {
+    message: "CabinTemp"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    topic: "com-android-sdv-sample-compatibility-stable-cabin-temp-unique"
+    capacity: 8
+  }
+}
+
+service_bundle {
+  name: "MultipubBundleStable"
+
+  # Another Multipub publisher w/ custom service_unit_name
+  publisher {
+    message: "CabinTemp"
+
+    # With custom service-unit-name:
+    service_unit_name: "custom-multipub-name"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    topic: "com-android-sdv-sample-compatibility-stable-cabin-temp-unique"
+    capacity: 8
+  }
+}
