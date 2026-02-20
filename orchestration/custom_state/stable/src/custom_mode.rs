@@ -16,7 +16,7 @@
 //! Sample for sending custom mode updates with an RPC client.
 //! Should be executed with root privileges.
 
-use com_sdv_google_orchestrator_custom_state_service_rpc::Client;
+use com_android_sdv_orchestrator_custom_state_service_rpc::Client;
 use protobuf::well_known_types::timestamp::Timestamp;
 use protobuf::MessageField;
 use sdv_comms::id::ServiceFqin;
@@ -51,7 +51,7 @@ async fn create_client(comms: SdvComms) -> SdvResult<Client> {
         .create_rpc_client::<Client>(
             UnitName::builder()
                 .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-                .package_name("com.sdv.google.orchestrator")
+                .package_name("com.android.sdv.orchestrator")
                 .bundle_name("OrchestratorServiceBundle")
                 .service_unit_name(Client::DEFAULT_UNIT_NAME)
                 .build()?,
