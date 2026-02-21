@@ -66,19 +66,14 @@ cvd create -base_instance_num=1 --config=sdv_core_instance1
 Expect some output finishing with `VIRTUAL_DEVICE_BOOT_COMPLETED` to know that
 the VM is ready to be used.
 
-In this way, the VM is started with TLS enabled for RPC using a pre-provisioned
-vvmtruststore (i.e., in locked, secure mode).
-
-Make sure that the companion IVI VM is also started in locked mode so that the
-communication can happen.
-
-### Alternatively: Run the SDV VM in unlocked SDV boot mode with insecure (TLS disabled) RPC
-
-Alternatively, the SDV VM can be started in Boot Mode unlocked by using:
-
-```bash
-cvd create -base_instance_num=1 --config=sdv_core_instance1 --extra_kernel_cmdline='androidboot.sdv.boot_mode=unlocked'
-```
+This command starts the VM using the preconfigured `instance1` values from the
+SDV development mesh (see `device/google/sdv/sdv_core_cf/config/Android.bp` for
+details). Although this configuration uses test secrets, it is set to `locked`
+SDV boot mode—the production configuration where TLS is enabled for RPC. In
+contrast, TLS is disabled in `unlocked` SDV boot mode. Ensure the companion IVI
+VM is also started in `locked` SDV boot mode to enable communication. For more
+information, see
+[Mesh status and provisioning](https://docs.partner.android.com/automotive/sdv/workstreams/core/vm-attestation/provisioning).
 
 ## Run the IVI VM in an IVI terminal
 
@@ -86,26 +81,15 @@ cvd create -base_instance_num=1 --config=sdv_core_instance1 --extra_kernel_cmdli
 cvd create -base_instance_num=2 --config=sdv_ivi_instance2
 ```
 
-Notice that RPC communication is done without TLS (i.e., in insecure mode).
-
-In this way, the VM is started with TLS enabled for RPC using a pre-provisioned
-vvmtruststore (i.e., in locked, secure mode).
-
-Make sure that the companion IVI VM is also started in locked mode so that the
-communication can happen.
-
-### Alternatively: Run the IVI VM in unlocked SDV boot mode with insecure (TLS disabled) RPC
-
-Alternatively, the IVI VM can be started in Boot Mode unlocked by using:
-
-```bash
-cvd create -base_instance_num=2 --config=sdv_ivi_instance2 --extra_kernel_cmdline='androidboot.sdv.boot_mode=unlocked'
-```
+Similarly to the first VM, this command starts the VM using the preconfigured
+`instance2` values from the SDV development mesh that is set to `locked` SDV
+boot mode. Ensure the companion SDV Core VM is also started in `locked` SDV boot
+mode to enable communication.
 
 ## Launch the SDV Data Tunnel publisher and gRPC server
 
-Restart `adbd` with root permissions, so it can start the servers installed to
-the `/vendor` partition:
+Restart `adbd` with root privileges to obtain the necessary permissions for
+starting servers from the shell:
 
 ```bash
 adb -s 0.0.0.0:6520 root
@@ -127,16 +111,20 @@ adb -s 0.0.0.0:6520 shell sdv_dt_mw_publisher_rs
 
 ## Launch the Native Test App
 
+Restart `adbd` as root to enable the use of `init`'s `start` command:
+
 ```bash
 adb -s 0.0.0.0:6521 root
 ```
 
+Launch the Native Test App using `init`'s `start` command:
+
 ```bash
-adb -s 0.0.0.0:6521 shell native_sdv_gateway_test_app
+adb -s 0.0.0.0:6521 shell start native_sdv_gateway_test_app
 ```
 
-The Native Test App will output messages similar to below both in stdout and in
-the logcat logs.
+The Native Test App output is not displayed in the console; instead, it can be
+viewed using `logcat` (e.g., by filtering for the process ID).
 
 ```
 12-18 15:43:21.074  4702  4702 I native_sdv_gateway_test_app: NativeSdvGatewayTestApp.cpp:798 ASDVGateway_Client_new completed successfully
@@ -188,33 +176,23 @@ will start outputing logs as belows:
 12-18 15:43:44.822  4702  4709 I native_sdv_gateway_test_app: NativeSdvGatewayTestApp.cpp:787 from publicationId: 2
 ```
 
-## Running as a service
+## Configuring the Native Test App as a Service
 
-Starting the native_sdv_gateway_test_app as a initrc service, allows the process
-to start with a specified AID (Android UID) and allows for granular SELinux
-rules for controlling the access to the SDV Gateway service.
-
-After the following steps, the service can be started by the following command:
-
-```sh
-adb -s 0.0.0.0:6521 root
-adb -s 0.0.0.0:6521 shell start native_sdv_gateway_test_app
-```
-
-The output of the service is not printed in the console but can be retrieved
-using logcat (e.g. filtered by process id).
+In Android, native binaries such as the Native Test App are managed by the
+`init` system service. This requires defining appropriate SELinux policies and
+declaring a `service` in an `init` `.rc` configuration file.
 
 ## Create (or choose) the AID (Android UID)
 
-You need to pick an AID for running the service. We will use `vendor_sdv_sample`
-as the AID in this example.
+You must select an AID to run the service. In this example, we use
+`vendor_sdv_sample`. AIDs are defined in `config.fs` files.
 
 > Note: No native service should use the AID reserved for Android Apps. An AID
 > in the reserved range for vendor services must be used here.
 
-## Add service to init.rc
+## Defining the Service in an init .rc File
 
-Add the following lines to a suitable `init.rc`.
+Add the following configuration to an appropriate `init` `.rc` file:
 
 ```shell
 service native_sdv_gateway_test_app /vendor/bin/native_sdv_gateway_test_app
@@ -240,22 +218,20 @@ type native_sdv_gateway_test_app, domain;
 type native_sdv_gateway_test_app_exec, exec_type, file_type, vendor_file_type;
 
 init_daemon_domain(native_sdv_gateway_test_app)
-net_domain(native_sdv_gateway_test_app)
 
-typeattribute native_sdv_gateway_test_app sdv_gateway_client;
+sdv_gateway_client_domain(native_sdv_gateway_test_app)
 ```
 
 > Note:
 >
-> *   `init_daemon_domain` is for allowing starting the service from initrc.
+> *   `init_daemon_domain` is for allowing starting the service from `init`.
 > *   `net_domain` grants various SELinux permissions allowing the service
 >     communicating across SDV VMs.
+> *   `sdv_gateway_client_domain` provides all necessary SELinux permissions for
+>     interacting with the SDV Gateway.
 
 And the following line to `file_contexts`:
 
 ```selinux
 /vendor/bin/native_sdv_gateway_test_app      u:object_r:native_sdv_gateway_test_app_exec:s0
 ```
-
-> Note: The above line grants all SELinux policy required for SdvGateway client
-> functions.
