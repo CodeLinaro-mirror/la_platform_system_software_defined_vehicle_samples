@@ -151,6 +151,39 @@ genrule {
     ],
 }
 
+// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.CarlaSomeipClient.
+//
+// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.sdv.google.sample.someip.CarlaSomeipClient manifest declaration:
+// + vsidl_schemas_path: "etc/vsidl_provider/CarlaSomeipClient-vsidl-config.binpb"
+prebuilt_etc {
+    name: "com.sdv.google.sample.someip.CarlaSomeipClient-vsidl-config.binpb",
+    filename: "CarlaSomeipClient-vsidl-config.binpb",
+    sub_dir: "vsidl_provider",
+    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.CarlaSomeipClient{vsidl-config.binpb}",
+    installable: false,
+}
+
+genrule {
+    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.CarlaSomeipClient",
+    tools: ["vsidl_rc_generator"],
+    srcs: [
+        ":sdv_v1_catalog_files",
+        ":sdv_vsidl_v1_protos",
+        ":someip_catalog_protos_with_bp_file",
+    ],
+    cmd: "$(location vsidl_rc_generator) " +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
+        " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
+        " --output-path $(genDir) " +
+        " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
+        " --package-name com.sdv.google.sample.someip" +
+        " --service-bundle-name CarlaSomeipClient",
+    out: [
+        "vsidl-config.binpb",
+    ],
+}
+
 // Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.ServiceBundleCuj23Foo.
 //
 // DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
