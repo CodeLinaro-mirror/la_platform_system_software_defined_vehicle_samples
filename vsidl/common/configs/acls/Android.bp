@@ -17,7 +17,7 @@ package {
 
 // ACLs policies
 prebuilt_etc {
-    name: "com.sdv.google.test_messages.acls.config",
+    name: "com.android.sdv.test_messages.acls.config",
     sub_dir: "acls",
     src: "test_messages_service_bundles_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

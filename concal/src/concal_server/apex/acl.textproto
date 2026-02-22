@@ -15,22 +15,18 @@
 # proto-message: AclPolicy
 
 acls {
-    name: "ConCalClients"
-    include: "com.sdv.oem.sample.concal.SampleOemConCalClientServiceBundle"
+  name: "ConCalClients"
+  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
 }
 
 acls {
-    name: "UpdateAgent"
-    include: "com.sdv.oem.sample.concal.SampleOemConCalClientServiceBundle"
+  name: "UpdateAgent"
+  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
 }
 
+service_units { name: "com-android-sdv-concal-con-cal-update-service" acl_names: "UpdateAgent" }
 
 service_units {
-    name: "com-sdv-google-concal-con-cal-update-service"
-    acl_names: "UpdateAgent"
-}
-
-service_units {
-    name: "com-sdv-google-concal-con-cal-registration-service"
-    acl_names: "ConCalClients"
+  name: "com-android-sdv-concal-con-cal-registration-service"
+  acl_names: "ConCalClients"
 }

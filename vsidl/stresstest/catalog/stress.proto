@@ -70,5 +70,5 @@ message LargeMessage {
   // enables latency measurements.
   Timestamp timestamp = 2;
   // Placeholder content that makes the message large and complex.
-  .com.sdv.google.test_messages.RepeatedNestedTestMessage content = 3;
+  .com.android.sdv.test_messages.RepeatedNestedTestMessage content = 3;
 }

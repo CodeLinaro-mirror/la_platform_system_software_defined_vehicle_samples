@@ -4,7 +4,7 @@
     "file": [
       {
         "name": "tire.proto",
-        "package": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+        "package": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
         "messageType": [
           {
             "name": "TirePressure",
@@ -24,7 +24,7 @@
       },
       {
         "name": "range_remaining.proto",
-        "package": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+        "package": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
         "messageType": [
           {
             "name": "RangeRemaining",
@@ -65,7 +65,7 @@
         ]
       },
       "messageMapping": {
-        "unitType": "com.sdv.google.sample.vsidl_vhal_proxy_integration.TirePressure",
+        "unitType": "com.android.sdv.sample.vsidl_vhal_proxy_integration.TirePressure",
         "fieldPath": "pressure",
         "messageSize": 6,
         "messageCount": 8,
@@ -88,7 +88,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-tire-pressure-front-left",
-          "packageName": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+          "packageName": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
           "serviceBundleName": "TirePressurePublisher"
         },
         {
@@ -107,7 +107,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-tire-pressure-front-right",
-          "packageName": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+          "packageName": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
           "serviceBundleName": "TirePressurePublisher"
         },
         {
@@ -126,7 +126,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-tire-pressure-rear-left",
-          "packageName": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+          "packageName": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
           "serviceBundleName": "TirePressurePublisher"
         },
         {
@@ -145,7 +145,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-tire-pressure-rear-right",
-          "packageName": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+          "packageName": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
           "serviceBundleName": "TirePressurePublisher"
         }
       ]
@@ -170,7 +170,7 @@
         ]
       },
       "messageMapping": {
-        "unitType": "com.sdv.google.sample.vsidl_vhal_proxy_integration.RangeRemaining",
+        "unitType": "com.android.sdv.sample.vsidl_vhal_proxy_integration.RangeRemaining",
         "fieldPath": "range_remaining",
         "messageSize": 6,
         "messageCount": 8,
@@ -193,7 +193,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-range-remaining",
-          "packageName": "com.sdv.google.sample.vsidl_vhal_proxy_integration",
+          "packageName": "com.android.sdv.sample.vsidl_vhal_proxy_integration",
           "serviceBundleName": "RangeRemainingPublisher"
         }
       ]

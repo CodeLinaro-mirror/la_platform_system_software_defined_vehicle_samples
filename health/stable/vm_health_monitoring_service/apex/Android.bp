@@ -19,7 +19,7 @@ package {
 
 // Apex for a sample service bundle which subscribes to the VM health reports published by the health monitor.
 apex {
-    name: "com.sdv.sample_oem.health.monitoring",
+    name: "com.android.sdv.sample.oem.health.monitoring",
     native_shared_libs: [
         "liboem_sample_vm_health_monitoring_service_bundle",
     ],
@@ -31,8 +31,8 @@ apex {
     // Control whether this module compiles for 32-bit, 64-bit, or both.
     compile_multilib: "both",
     prebuilts: [
-        "com.sdv.sample_oem.health.monitoring.manifest",
-        "com.sdv.sample_oem.health.monitoring.manifest.linker-config",
+        "com.android.sdv.sample.oem.health.monitoring.manifest",
+        "com.android.sdv.sample.oem.health.monitoring.manifest.linker-config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.samples.key",
@@ -46,7 +46,7 @@ apex {
 
 // SDV manifest file with the metadata information about service bundles stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.sample_oem.health.monitoring.manifest",
+    name: "com.android.sdv.sample.oem.health.monitoring.manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -58,7 +58,7 @@ prebuilt_etc {
 
 // The linker config to allow libraries for the apex to be linkable.
 linker_config {
-    name: "com.sdv.sample_oem.health.monitoring.manifest.linker-config",
+    name: "com.android.sdv.sample.oem.health.monitoring.manifest.linker-config",
     src: "linker.config.json",
     // Disable direct installation of the linker config to one of the partitions.
     // The linker configuration will be used only inside of service bundles registry apexes.
