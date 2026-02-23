@@ -22,7 +22,7 @@ service_bundle {
 
     # Dependency on Diagnostics
     server {
-        service: "com.sdv.google.diagnostics.data_item.DataItemService"
+        service: "com.android.sdv.diagnostics.data_item.DataItemService"
     }
 
     # Dependency on ConCal

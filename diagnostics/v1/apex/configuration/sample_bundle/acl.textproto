@@ -15,18 +15,8 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {
-    name: "Internal"
-    include: "com.sdv.oem.sample.diagnostics.SampleBundle"
-}
+acls { name: "Internal" include: "com.android.sdv.sample.oem.diagnostics.SampleBundle" }
 
-acls {
-    name: "Public"
-    include: "com.sdv.oem.diagnostics.*"
-}
+acls { name: "Public" include: "com.sdv.oem.diagnostics.*" }
 
-service_units {
-    name: "event"
-    acl_names: "Internal"
-    acl_names: "Public"
-}
+service_units { name: "event" acl_names: "Internal" acl_names: "Public" }

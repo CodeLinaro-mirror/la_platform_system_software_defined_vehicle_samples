@@ -20,6 +20,6 @@
 acls { name: "DiagnosticsAgent" include: "com.sdv.oem.diagnostics.DiagnosticsAgent" }
 
 service_units {
-  name: "com-sdv-google-diagnostics-event-event-overheating"
+  name: "com-android-sdv-diagnostics-event-event-overheating"
   acl_names: "DiagnosticsAgent"
 }

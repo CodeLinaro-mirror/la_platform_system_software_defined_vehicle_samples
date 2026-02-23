@@ -16,7 +16,7 @@
 # proto-message: ServiceBundleConfig
 
 # Service bundle FQIN with instance.
-package_name: "com.sdv.oem.sample.diagnostics"
+package_name: "com.android.sdv.sample.oem.diagnostics"
 service_bundle_name: "DiagnosticsProvider1"
 instance: "default"
 

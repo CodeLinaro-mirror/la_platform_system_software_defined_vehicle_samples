@@ -15,7 +15,7 @@
 // Definitions of data items structures used in the sample.
 syntax = "proto3";
 
-package com.sdv.oem.sample.diagnostics;
+package com.android.sdv.sample.oem.diagnostics;
 
 import "sdv/vsidl/v1/annotations.proto";
 
