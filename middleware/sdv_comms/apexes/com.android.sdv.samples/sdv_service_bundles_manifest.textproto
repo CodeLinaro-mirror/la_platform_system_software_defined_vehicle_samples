@@ -26,5 +26,5 @@ sdv_service_bundle_metadata {
   # Reference the manifest itself to mark this as a config-only declaration.
   native_library_path: "etc/sdv_service_bundles_manifest.textproto"
   # Path to the ACLs policy file.
-  access_control_list_policy_path: "etc/acls/rpc1.acl"
+  authorization_policy_path: "etc/acls/rpc1.acl"
 }
