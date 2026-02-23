@@ -14,12 +14,9 @@
 # proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
 # proto-message: AclPolicy
 
-acls {
-    name: "HealthMonitorService"
-    include: "com.sdv.google.health.HealthMonitorServiceBundle"
-}
+acls { name: "HealthMonitorService" include: "com.android.sdv.health.HealthMonitorServiceBundle" }
 
 service_units {
-    name: "com-sdv-google-health-service-heartbeat-unique"
-    acl_names: "HealthMonitorService"
+  name: "com-android-sdv-health-service-heartbeat-unique"
+  acl_names: "HealthMonitorService"
 }

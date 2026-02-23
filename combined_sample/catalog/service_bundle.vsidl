@@ -27,7 +27,7 @@ service_bundle {
 
     # Dependency on ConCal
     server {
-        service: "com.sdv.google.concal.calib.client.CalibratableService"
+        service: "com.android.sdv.concal.calib.client.CalibratableService"
     }
 
     # Dependency on User Preferences.
@@ -42,7 +42,7 @@ service_bundle {
 
     # Dependency on Health.
     server {
-        service: "com.sdv.google.health.HealthMonitorRegistrationService"
+        service: "com.android.sdv.health.HealthMonitorRegistrationService"
     }
 
     # Dependency on Orchestration.

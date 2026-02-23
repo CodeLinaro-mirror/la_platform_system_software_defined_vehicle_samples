@@ -33,7 +33,7 @@ rust_protobuf {
     proto_flags: [
         "-I external/protobuf/src",
         "-I system/software_defined_vehicle/vsidl/language/src/protos/",
-        "-I system/software_defined_vehicle/common/protos/com/sdv/google/test_messages/",
+        "-I system/software_defined_vehicle/common/protos/com/android/sdv/test_messages/",
     ],
     apex_available: [
         "//apex_available:platform",

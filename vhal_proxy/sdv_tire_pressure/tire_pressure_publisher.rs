@@ -34,8 +34,8 @@ use tokio::time::sleep;
 const LOG_TAG: &str = "SdvTirePressurePublisher";
 
 const SERVICE_FQIN: &str =
-    "sdv-vm:com.sdv.google.sample.vsidl_vhal_proxy_integration.TirePressurePublisher/instance";
-const UNIT_TYPE: &str = "com.sdv.google.sample.vsidl_vhal_proxy_integration.TirePressure";
+    "sdv-vm:com.android.sdv.sample.vsidl_vhal_proxy_integration.TirePressurePublisher/instance";
+const UNIT_TYPE: &str = "com.android.sdv.sample.vsidl_vhal_proxy_integration.TirePressure";
 const UNIT_NAME: &str = "sdv-sample-vhal-proxy-tire-pressure-front-left";
 
 const MESSAGE_COUNT: u32 = 8;

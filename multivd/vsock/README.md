@@ -76,12 +76,12 @@ m
 3.  Connect via adb to the first instance as root and launch server binary.
 
     ```bash
-    apex/com.sdv.google.sample.multivd.vsock/bin/sdv_sample_multivd_vsock_server 1234
+    sdv_sample_multivd_vsock_server 1234
     ```
 
 4.  Connect via adb to the second instance as root and launch client binary and
     expect logs like "Sent a to server. Received b from server".
 
     ```bash
-    apex/com.sdv.google.sample.multivd.vsock/bin/sdv_sample_multivd_vsock_client 3 1234
+    sdv_sample_multivd_vsock_client 3 1234
     ```

@@ -25,8 +25,8 @@ use std::time::Duration;
 use std::{sync::Arc, thread};
 use tokio_util::sync::CancellationToken;
 
-use com_sdv_google_health_health_monitor_registration_service_rpc::Client;
-use com_sdv_google_health_health_monitor_registration_service_rpc::Client as HealthMonitorRegistrationServiceClient;
+use com_android_sdv_health_health_monitor_registration_service_rpc::Client;
+use com_android_sdv_health_health_monitor_registration_service_rpc::Client as HealthMonitorRegistrationServiceClient;
 use health_api::health_topic::ServiceHeartbeat;
 use health_api::{
     health_config::HealthConfiguration,
@@ -35,7 +35,7 @@ use health_api::{
     },
 };
 use sdv_lifecycle_client::register_service_bundle;
-use sdv_mw_rs_com_sdv_sample_oem_health_monitored_sample_hm_bundle::{
+use sdv_mw_rs_com_android_sdv_sample_oem_health_monitored_sample_hm_bundle::{
     publisher::Variant, SampleHMBundle,
 };
 use sdv_mw_rs_comms::{
@@ -57,7 +57,7 @@ impl MonitoredServiceBundleRunner {
     ) -> anyhow::Result<HealthMonitorRegistrationServiceClient> {
         let server_name = match UnitName::builder()
             .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-            .package_name("com.sdv.google.health")
+            .package_name("com.android.sdv.health")
             .bundle_name("HealthMonitorServiceBundle")
             .service_unit_name(Client::DEFAULT_UNIT_NAME)
             .build()

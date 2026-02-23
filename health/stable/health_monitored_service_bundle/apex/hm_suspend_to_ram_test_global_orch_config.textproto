@@ -22,7 +22,7 @@
 # property setting at test runtime.
 
 service_bundle_config {
-  package_name: "com.sdv.sample_oem.health.monitored"
+  package_name: "com.android.sdv.sample.oem.health.monitored"
   service_bundle_name: "SampleHMBundle"
   instance: "instance1"
   instance: "instance2"

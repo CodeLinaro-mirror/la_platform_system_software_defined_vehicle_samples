@@ -16,7 +16,7 @@
 # proto-message: ServiceBundleConfig
 
 # Service bundle FQIN with instance.
-package_name: "com.sdv.oem.sample.concal"
+package_name: "com.android.sdv.sample.oem.concal"
 service_bundle_name: "SampleOemConCalServiceBundle"
 instance: "default"
 
