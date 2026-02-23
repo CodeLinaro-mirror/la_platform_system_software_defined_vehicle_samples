@@ -17,7 +17,7 @@
 # CUJ-APEX-008/009: APEX/VSIDL Update Demonstration sample
 
 The sample demonstrates the update of the APEXes
-`com.sdv.google.sample.apex.provider` and `com.sdv.google.sample.apex.consumer`
+`com.android.sdv.sample.apex.provider` and `com.android.sdv.sample.apex.consumer`
 which hold Service Bundles generated from VSIDL.
 
 ## First-time boot
@@ -81,19 +81,19 @@ adb logcat -d | grep "Consumer reading subscribed data"
 
 If you have access to the code, do
 
-1. Build the APEX by `m com.sdv.google.sample.apex.provider.v2`
+1. Build the APEX by `m com.android.sdv.sample.apex.provider.v2`
 
 1. Find the APEX file in
-    `$OUT/product/apex/com.sdv.google.sample.apex.provider.v2.apex`
+    `$OUT/product/apex/com.android.sdv.sample.apex.provider.v2.apex`
 
 ### Stage the later versioned data provider APEX
 
 ```bash
 adb shell mkdir -p /data/mydir/
 
-adb push $OUT/product/apex/com.sdv.google.sample.apex.provider.v2.apex /data/mydir/
+adb push $OUT/product/apex/com.android.sdv.sample.apex.provider.v2.apex /data/mydir/
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.apex.provider.v2.apex
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
 
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
@@ -110,8 +110,8 @@ adb shell ls /apex
 ```
 
 If APEX has been updated, the output should contain
-"com.sdv.google.sample.apex.provider@2" but not
-"com.sdv.google.sample.apex.provider@1".
+"com.android.sdv.sample.apex.provider@2" but not
+"com.android.sdv.sample.apex.provider@1".
 
 Verify that Provider and Consumer instances are running:
 
@@ -167,17 +167,17 @@ Repeat the traffic verification step (including reboot) again.
 
 If you have access to the code, do
 
-1. Build the APEX by `m com.sdv.google.sample.apex.consumer.v2`
+1. Build the APEX by `m com.android.sdv.sample.apex.consumer.v2`
 
 1. Find the APEX file in
-    `$OUT/product/apex/com.sdv.google.sample.apex.consumer.v2.apex`.
+    `$OUT/product/apex/com.android.sdv.sample.apex.consumer.v2.apex`.
 
 ### Stage the later versioned data consumer APEX
 
 ```bash
-adb push $OUT/product/apex/com.sdv.google.sample.apex.consumer.v2.apex /data/mydir/
+adb push $OUT/product/apex/com.android.sdv.sample.apex.consumer.v2.apex /data/mydir/
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.apex.consumer.v2.apex
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.consumer.v2.apex
 
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
@@ -194,13 +194,13 @@ adb shell ls /apex
 ```
 
 If APEX has been updated, the output should contain
-"com.sdv.google.sample.apex.consumer@2" but not
-"com.sdv.google.sample.apex.consumer@1".
+"com.android.sdv.sample.apex.consumer@2" but not
+"com.android.sdv.sample.apex.consumer@1".
 
 Verify that Provider and Consumer instances are running:
 
 ```
-# Expects two lines with "Provider:sample-provider-v2" and "Consumer:sample-consumer-v1"
+# Expects two lines with "Provider:sample-provider-v2" and "Consumer:sample-consumer-v2"
 
 adb shell ps -A | grep "Provider\|Consumer"
 ```
@@ -237,7 +237,7 @@ Verify that DT subscriber is reading the updated data:
 adb logcat -d | grep "Consumer reading subscribed data"
 ```
 
-### Commit the update and verify again
+### Commit the update and verify once again
 
 ```bash
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit

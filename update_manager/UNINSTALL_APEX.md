@@ -36,7 +36,7 @@
 
     ```bash
     # Find housing service bundle in logcat
-    adb logcat -d | grep "Service bundle 'com.sdv.google.sample.apex.provider/Provider/sample-provider-v1' is already started" || echo 'Service Bundle Not FOUND'
+    adb logcat -d | grep "Service bundle 'com.android.sdv.sample.apex.provider/Provider/sample-provider-v1' is already started" || echo 'Service Bundle Not FOUND'
     ```
 
 3.  Next, obtain updated version of the APEX.
@@ -46,19 +46,19 @@
     1.  Build the APEX:
 
         ```bash
-        m com.sdv.google.sample.apex.provider.v2
+        m com.android.sdv.sample.apex.provider.v2
         ```
 
     2.  Find the APEX file in the build directory:
 
-        -   `$OUT/product/apex/com.sdv.google.sample.apex.provider.v2.apex`
+        -   `$OUT/product/apex/com.android.sdv.sample.apex.provider.v2.apex`
 
     If you don't have access to the code:
 
     1.  Find the ID of the last known good build (LKGB) in
         ab/git_main-swcar-dev.
 
-    2.  Find "com.sdv.google.sample.apex.provider.v2.apex" in its artifacts list
+    2.  Find "com.android.sdv.sample.apex.provider.v2.apex" in its artifacts list
         (replace [BUILD_ID] with real ID):
         "<https://android-build.corp.google.com/build_explorer/artifacts_list/[BUILD_ID]/sdv_core_cf-next-userdebug/latest/>"
         and download it.
@@ -72,7 +72,7 @@
 
     ```bash
     adb shell mkdir /data/mydir
-    adb push <path/to/m com.sdv.google.sample.apex.provider.v2.apex> /data/mydir
+    adb push <path/to/m com.android.sdv.sample.apex.provider.v2.apex> /data/mydir
     ```
 
 5.  Run the following command to prepare an update:
@@ -81,7 +81,7 @@
     adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
-        --apex_path /data/mydir/com.sdv.google.sample.apex.provider.v2.apex
+        --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
     ```
 
     The prepare step has started when the following is printed:
@@ -126,7 +126,7 @@
 
     ```bash
     # Find housing service bundle in logcat
-    adb logcat -d | grep "Service bundle 'com.sdv.google.sample.apex.provider/Provider/sample-provider-v2' is already started" || echo 'Service Bundle Not FOUND'
+    adb logcat -d | grep "Service bundle 'com.android.sdv.sample.apex.provider/Provider/sample-provider-v2' is already started" || echo 'Service Bundle Not FOUND'
     ```
 
 8.  Uninstall the active APEX in /data:
@@ -134,7 +134,7 @@
     ```bash
     adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
         uninstall-apex \
-        --apex com.sdv.google.sample.apex.provider@2
+        --apex com.android.sdv.sample.apex.provider@2
     ```
 
 9.  Reboot the device to complete the uninstall:
@@ -150,5 +150,5 @@
 
     ```bash
     # Find housing service bundle in logcat
-    adb logcat -d | grep "Service bundle 'com.sdv.google.sample.apex.provider/Provider/sample-provider-v1' is already started" || echo 'Service Bundle Not FOUND'
+    adb logcat -d | grep "Service bundle 'com.android.sdv.sample.apex.provider/Provider/sample-provider-v1' is already started" || echo 'Service Bundle Not FOUND'
     ```

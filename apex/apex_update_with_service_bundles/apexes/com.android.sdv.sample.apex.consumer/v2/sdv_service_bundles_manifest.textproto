@@ -1,0 +1,27 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# proto-file:
+# //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-message: SdvServiceBundleManifestEntry
+
+# Service bundle metadata.
+sdv_service_bundle_metadata {
+  name: "Consumer"
+  version_number: 2
+  version_name: "V2"
+  native_library_path: "lib64/libsdv_apex_update_consumer_service_bundle_v2.so"
+  orchestration_config_path: "etc/config/orchestration/orch_config_v2.textproto"
+  vsidl_schemas_path: "etc/vsidl_provider/Consumer-vsidl-config-v2.binpb"
+}

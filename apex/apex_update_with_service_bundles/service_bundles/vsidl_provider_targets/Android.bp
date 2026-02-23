@@ -22,20 +22,20 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.apex.consumer.Consumer.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.apex.consumer.Consumer.
 //
-// Usage: add the following line to com.sdv.google.sample.apex.consumer.Consumer manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.apex.consumer.Consumer manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/Consumer-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.apex.consumer.Consumer-vsidl-config.binpb",
+    name: "com.android.sdv.sample.apex.consumer.Consumer-vsidl-config.binpb",
     filename: "Consumer-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.consumer.Consumer{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.consumer.Consumer{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.consumer.Consumer",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.consumer.Consumer",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -46,27 +46,27 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
         " --output-path $(genDir) " +
-        " --package-name com.sdv.google.sample.apex.consumer" +
+        " --package-name com.android.sdv.sample.apex.consumer" +
         " --service-bundle-name Consumer",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for V2 of com.sdv.google.sample.apex.consumer.Consumer.
+// Pre-compiled file with VSIDL schemas for V2 of com.android.sdv.sample.apex.consumer.Consumer.
 //
-// Usage: add the following line to com.sdv.google.sample.apex.consumer.Consumer manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.apex.consumer.Consumer manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/Consumer-vsidl-config-v2.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.apex.consumer.Consumer-vsidl-config.binpb_v2",
+    name: "com.android.sdv.sample.apex.consumer.Consumer-vsidl-config.binpb_v2",
     filename: "Consumer-vsidl-config-v2.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.consumer.Consumer_v2{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.consumer.Consumer_v2{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.consumer.Consumer_v2",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.consumer.Consumer_v2",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -77,27 +77,27 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
         " --output-path $(genDir) " +
-        " --package-name com.sdv.google.sample.apex.consumer" +
+        " --package-name com.android.sdv.sample.apex.consumer" +
         " --service-bundle-name Consumer",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.apex.provider.Provider.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.apex.provider.Provider.
 //
-// Usage: add the following line to com.sdv.google.sample.apex.provider.Provider manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.apex.provider.Provider manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/Provider-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.apex.provider.Provider-vsidl-config.binpb",
+    name: "com.android.sdv.sample.apex.provider.Provider-vsidl-config.binpb",
     filename: "Provider-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.provider.Provider{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.provider.Provider{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.provider.Provider",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.provider.Provider",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -108,27 +108,27 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v1/catalog" +
         " --output-path $(genDir) " +
-        " --package-name com.sdv.google.sample.apex.provider" +
+        " --package-name com.android.sdv.sample.apex.provider" +
         " --service-bundle-name Provider",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for V2 of com.sdv.google.sample.apex.provider.Provider.
+// Pre-compiled file with VSIDL schemas for V2 of com.android.sdv.sample.apex.provider.Provider.
 //
-// Usage: add the following line to com.sdv.google.sample.apex.provider.Provider manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.apex.provider.Provider manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/Provider-vsidl-config-v2.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.apex.provider.Provider-vsidl-config.binpb_v2",
+    name: "com.android.sdv.sample.apex.provider.Provider-vsidl-config.binpb_v2",
     filename: "Provider-vsidl-config-v2.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.provider.Provider_v2{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.provider.Provider_v2{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.apex.provider.Provider_v2",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.apex.provider.Provider_v2",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -139,7 +139,7 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/apex/apex_update_with_service_bundles/service_bundles/v2/catalog" +
         " --output-path $(genDir) " +
-        " --package-name com.sdv.google.sample.apex.provider" +
+        " --package-name com.android.sdv.sample.apex.provider" +
         " --service-bundle-name Provider",
     out: [
         "vsidl-config.binpb",
