@@ -15,8 +15,8 @@
 //! This library provides the base implementation of the User Controllable Service interface used by the car_seats_service and hvac_service sample bundles.
 
 use async_trait::async_trait;
-use com_sdv_google_user_preferences_user_controllable_user_controllable_service_rpc::Interface as UserControllableService;
-use com_sdv_google_user_preferences_user_preferences_registry_service_rpc::Client as RegistryServiceClient;
+use com_android_sdv_user_preferences_user_controllable_user_controllable_service_rpc::Interface as UserControllableService;
+use com_android_sdv_user_preferences_user_preferences_registry_service_rpc::Client as RegistryServiceClient;
 use log::info;
 use protobuf::MessageField;
 use sdv_status_rs::SdvResult;

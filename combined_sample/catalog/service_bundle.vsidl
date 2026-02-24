@@ -32,7 +32,7 @@ service_bundle {
 
     # Dependency on User Preferences.
     server {
-        service: "com.sdv.google.user_preferences.view.ChangeNotifier"
+        service: "com.android.sdv.user_preferences.view.ChangeNotifier"
     }
 
     # Dependency on VPM.

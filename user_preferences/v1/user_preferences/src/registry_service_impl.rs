@@ -23,7 +23,7 @@ use crate::persistence::Persistence;
 use crate::settings_change_propagator_impl::SettingsChangePropagator;
 
 use async_trait::async_trait;
-use com_sdv_google_user_preferences_user_preferences_registry_service_rpc::Interface as RegistryService;
+use com_android_sdv_user_preferences_user_preferences_registry_service_rpc::Interface as RegistryService;
 use log::{error, info, warn};
 use sdv_status_rs::{SdvResult, SdvStatus, SdvStatusCode};
 use std::collections::HashSet;
