@@ -55,7 +55,7 @@ message UserPreferencesUsage {
 }
 
 message UpdateUsage {
-  .com.sdv.google.update_manager.UpdateState state = 1;
+  .com.android.sdv.update_manager.UpdateState state = 1;
 }
 
 message OrchUsage {

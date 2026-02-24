@@ -25,8 +25,8 @@ rust_binary {
     defaults: ["sdv@rust_defaults"],
     rustlibs: [
         "libclap",
-        "libcom_sdv_google_update_manager_client_update_manager_listener_service_rpc_rs",
-        "libcom_sdv_google_update_manager_update_manager_service_rpc_rs",
+        "libcom_android_sdv_update_manager_client_update_manager_listener_service_rpc_rs",
+        "libcom_android_sdv_update_manager_update_manager_service_rpc_rs",
         "liblogger",
         "liblog_rust",
         "libprotobuf",
