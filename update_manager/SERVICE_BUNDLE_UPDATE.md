@@ -121,7 +121,7 @@
 1.  Run the following command to check the status of the SDV Update Manager:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -161,7 +161,7 @@
 1.  Run the following command to prepare an update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
         --apex_path /data/mydir/com.android.sdv.sample.apex.consumer.v2.apex \
@@ -195,7 +195,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -253,7 +253,7 @@
 1.  Run the following command to activate the update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has started when the following is printed:
@@ -283,7 +283,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -421,7 +421,7 @@
 1.  Run the following command to check the status of the SDV Update Manager:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -479,7 +479,7 @@
 1.  Commit the update with the following command:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
     ```
 
     The commit step has started when the following is printed:
@@ -509,7 +509,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:

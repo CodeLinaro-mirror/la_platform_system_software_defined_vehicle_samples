@@ -60,13 +60,13 @@ updated image.
 
     ```
     $ adb root
-    $ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    $ adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
 1.  Resume the update:
 
     ```
-    $ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client resume
+    $ adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client resume
     ResumeResponse received: ResumeResponse {
         special_fields: SpecialFields {
             unknown_fields: UnknownFields {
@@ -86,7 +86,7 @@ updated image.
 1.  Activate it:
 
     ```
-    $ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    $ adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ActivateResponse received: ActivateResponse {
         special_fields: SpecialFields {
             unknown_fields: UnknownFields {
@@ -110,13 +110,13 @@ updated image.
 
     ```
     $ adb root
-    $ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    $ adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
 1.  Commit the update:
 
     ```
-    $ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+    $ adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
     CommitResponse received: CommitResponse {
         special_fields: SpecialFields {
             unknown_fields: UnknownFields {

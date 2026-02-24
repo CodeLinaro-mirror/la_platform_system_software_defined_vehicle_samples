@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.google.sample.update_manager.client",
+  "name": "com.android.sdv.sample.update_manager.client",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",
