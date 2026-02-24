@@ -528,11 +528,7 @@ async fn do_publish(args: &PublishArgs) -> SdvResult<String> {
 
     // The interval_msec argument is retained for backward compatibility. If interval_usec is
     // specified, it overrides the value of interval_msec.
-    let sleep_duration_usec = if args.interval_usec.is_some() {
-        args.interval_usec.unwrap()
-    } else {
-        args.interval_msec * 1000
-    };
+    let sleep_duration_usec = args.interval_usec.unwrap_or(args.interval_msec * 1000);
 
     info!(
         "Starting to publish {} messages to {} with {} usec interval.",
