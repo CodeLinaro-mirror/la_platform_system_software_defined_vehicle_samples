@@ -18,12 +18,12 @@
 
 # This manifest will be used by a config-only APEX for VPM Client.
 sdv_service_bundle_metadata {
-    name: "VpmSystemClient"
-    version_number: 1
-    version_name: "1"
+  name: "VpmSystemClient"
+  version_number: 1
+  version_name: "1"
 
-    # Reference the manifest itself to mark this as a config-only declaration.
-    native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  # Reference the manifest itself to mark this as a config-only declaration.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
 
-    access_control_list_policy_path: "etc/acl.textproto"
+  authorization_policy_path: "etc/acl.textproto"
 }
