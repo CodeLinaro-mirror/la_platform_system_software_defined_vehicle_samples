@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.google.sample.sqlite",
+  "name": "com.android.sdv.sample.sqlite",
   "version": 0,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",
