@@ -20,11 +20,12 @@ package {
 }
 
 genrule {
-    name: "vsidlc_concal_v1_catalog_files",
+    name: "vsidlc_concal_v1_sample_catalog_files",
     srcs: [
-        ":concal_v1_catalog_files",
+        ":concal_v1_sample_catalog_files",
         ":sdv_vsidl_v1_protos",
         ":libconcal_protos",
+        ":concal_v1_catalog_files",
     ],
     tools: [
         "vsidlc",
@@ -37,9 +38,9 @@ genrule {
     cmd: "bash $(location generate_zip_catalog) " +
         "$(location vsidlc) " +
         "$(location soong_zip) " +
-        "'$(locations :concal_v1_catalog_files)' " +
+        "'$(locations :concal_v1_sample_catalog_files)' " +
         "$(genDir) " +
         "$(out)" +
-        " '$(locations :libconcal_protos)'" +
+        " '$(locations :libconcal_protos) $(locations :concal_v1_catalog_files)'" +
         " -- --target-api pdk29",
 }

@@ -22,7 +22,7 @@ package {
 genrule {
     name: "libsdv_mw_rs_com_android_sdv_sample_oem_concal_sample_oem_con_cal_client_service_bundle_rs",
     tools: ["extract_catalog_zip"],
-    srcs: [":vsidlc_concal_v1_catalog_files"],
+    srcs: [":vsidlc_concal_v1_sample_catalog_files"],
     out: [
         "service_bundle.rs",
     ],
