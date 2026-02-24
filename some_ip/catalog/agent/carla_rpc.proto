@@ -20,7 +20,7 @@ message CarlaCommand {
 }
 
 message CarlaResponse {
-  bool status_code = 1;
+  uint32 status_code = 1;
 }
 
 service CarlaService {
