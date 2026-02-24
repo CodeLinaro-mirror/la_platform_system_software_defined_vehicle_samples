@@ -29,7 +29,7 @@ import io.grpc.stub.StreamObserver;
 public class SunroofGrpcServer {
   private static final String TAG = "SunroofGrpcServer";
   private static final String SUNROOF_SERVICE_UNIT_NAME =
-      "android-sdv-samples-gateway-sunroof-sunroof";
+      "com-android-sdv-samples-gateway-sunroof-sunroof";
   private final SdvGatewayClient mGatewayClient;
   private final Object mProcessNetworkLock;
   private Server server;
@@ -46,7 +46,7 @@ public class SunroofGrpcServer {
       public void run() {
         try {
           UnitType unitType =
-              new UnitType("android.sdv.samples.gateway", "SunroofServer", "sunroof.Sunroof");
+              new UnitType("com.android.sdv.samples.gateway", "SunroofServer", "sunroof.Sunroof");
 
           synchronized (mProcessNetworkLock) {
             server =

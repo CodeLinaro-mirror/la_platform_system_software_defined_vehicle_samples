@@ -18,7 +18,7 @@
 
 acls {
     name: "SunroofServer"
-    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.sdv.samples.gateway.NativeTestApp"
     include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 

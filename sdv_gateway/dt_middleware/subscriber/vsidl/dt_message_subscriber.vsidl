@@ -15,7 +15,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "android.sdv.samples.gateway"
+package: "com.android.sdv.samples.gateway"
 
 service_bundle {
     # Service bundle name.
@@ -25,13 +25,13 @@ service_bundle {
     name: "DtSubscriber"
 
     subscriber {
-        message: "android.sdv.samples.gateway.MirrorPositionAdjust"
+        message: "MirrorPositionAdjust"
         channel: "MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP"
         channel: "MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP"
     }
 
     subscriber {
-        message: "android.sdv.samples.gateway.TirePressure"
+        message: "TirePressure"
         channel: "TIRE_PRESSURE_INSTANCES_CAR_MONITOR_APP"
     }
 }
