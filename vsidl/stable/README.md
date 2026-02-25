@@ -17,14 +17,14 @@
 # VSIDL+Middleware based sample packed into an APEX and launched through the Lifecycle Manager
 
 The sample consists of two service bundles named `Manager` and `Monitor`. They
-are part of the same package `com.sdv.tm` and packed into a single APEX. Those
+are part of the same package `com.android.sdv.sample.vsidl` and packed into a single APEX. Those
 service bundles are implemented as shared libraries rather than executables.
 They are launched by SDV's lifecycle manager on-demand (currently with the shell
 command).
 
 From the catalog you may notice that the `Manager` service bundle declares a
-Unit Type (FQN: `com.sdv.tm.Manager#TirePressure`) which corresponds to a
-protobuf message `com.sdv.tm.TirePressure`. Furthermore it publishes two
+Unit Type (FQN: `com.android.sdv.sample.vsidl.Manager#TirePressure`) which corresponds to a
+protobuf message `com.android.sdv.sample.vsidl.TirePressure`. Furthermore it publishes two
 variants of that unit type: FRONT_LEFT, FRONT_RIGHT. Or with respect to the new
 comm stack terms we may say that the service bundle has two service units of the
 same [unit] type. The second service bundle - `Monitor` - subscribes to those
@@ -34,9 +34,9 @@ aforementioned service units and logs every message received.
 
 *   `catalog/` - A usual simple VSIDL catalog.
 *   `generated_rs/` - Generated middleware code.
-*   `services/com.sdv.tm/` - Implementation of service bundle libraries. One
+*   `services/com.android.sdv.sample.vsidl/` - Implementation of service bundle libraries. One
     source file for each service bundle.
-*   `services/com.sdv.tm/apex/` - Everything related to the APEX package.
+*   `services/com.android.sdv.sample.vsidl/apex/` - Everything related to the APEX package.
 
 ## Generating middleware
 
@@ -74,8 +74,8 @@ adb root
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.tm.Manager/instance
-adb shell sdv_service_bundle start local-vm:com.sdv.tm.Monitor/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.Manager/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.Monitor/instance
 ```
 
 You may observe each message received by the subscribing service bundle being
