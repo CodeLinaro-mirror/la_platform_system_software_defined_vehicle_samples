@@ -17,9 +17,9 @@ package {
 }
 
 apex {
-    name: "com.sdv.google.sample.orchestration",
+    name: "com.android.sdv.sample.orchestrator",
     key: "sample.orchestration.key",
-    certificate: ":com.sdv.google.sample.orchestration.certificate",
+    certificate: ":com.android.sdv.sample.orchestrator.certificate",
     manifest: "apex_manifest.json",
     file_contexts: "file_contexts",
     prebuilts: [
@@ -45,7 +45,7 @@ apex_key {
 }
 
 android_app_certificate {
-    name: "com.sdv.google.sample.orchestration.certificate",
+    name: "com.android.sdv.sample.orchestrator.certificate",
     certificate: "sample.orchestration.certificate",
 }
 

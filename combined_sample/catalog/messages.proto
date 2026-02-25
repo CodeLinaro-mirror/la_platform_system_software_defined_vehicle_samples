@@ -59,7 +59,7 @@ message UpdateUsage {
 }
 
 message OrchUsage {
-  .com.sdv.google.orchestrator.SetCustomStateRequest request = 1;
+  .com.android.sdv.orchestrator.SetCustomStateRequest request = 1;
 }
 
 message HealthUsage {
