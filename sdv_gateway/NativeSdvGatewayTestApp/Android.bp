@@ -46,7 +46,7 @@ cc_binary {
         "-Werror",
     ],
     apex_available: [
-        "com.google.sdv.comms_samples",
+        "com.android.sdv.comms_samples",
         "//apex_available:platform",
     ],
     init_rc: ["sdv_gateway_client_native_test_service.rc"],
