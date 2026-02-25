@@ -13,7 +13,7 @@
 // limitations under the License.
 
 //! Sample user preferences implementation
-use com_sdv_google_user_preferences_user_preferences_admin_service_rpc::Interface as AdminService;
+use com_android_sdv_user_preferences_user_preferences_admin_service_rpc::Interface as AdminService;
 use googletest::prelude::*;
 use protobuf::MessageField;
 use sdv_comms::id::ServiceFqin;

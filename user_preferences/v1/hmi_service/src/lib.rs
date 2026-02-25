@@ -14,8 +14,8 @@
 
 #![allow(missing_docs)]
 
-use com_sdv_google_user_preferences_user_preferences_admin_service_rpc::Client as AdminServiceClient;
-use com_sdv_google_user_preferences_user_preferences_management_service_rpc::Client as ManagementServiceClient;
+use com_android_sdv_user_preferences_user_preferences_admin_service_rpc::Client as AdminServiceClient;
+use com_android_sdv_user_preferences_user_preferences_management_service_rpc::Client as ManagementServiceClient;
 use futures::future;
 use futures::stream::StreamExt;
 use hmi_service::HmiServiceImpl;
@@ -396,7 +396,7 @@ async fn get_hvac_service_fqin(context: ContextRef) -> SdvResult<ServiceFqin> {
     let sd = ServiceDiscoveryManager::new(context);
 
     let unit_type = UnitType::builder()
-        .set_sdv_package_name("com.sdv.google.user_preferences")
+        .set_sdv_package_name("com.android.sdv.user_preferences")
         .set_service_bundle_name("UserPreferencesServiceBundle")
         .set_unit_type_name("user_controllable.UserControllableService")
         .build()?;
