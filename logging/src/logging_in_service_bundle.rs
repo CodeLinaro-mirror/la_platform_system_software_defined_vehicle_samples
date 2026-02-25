@@ -27,7 +27,7 @@ pub struct LoggingServiceBundle {}
 // Registers the new service bundle with lifecycle manager.
 // Logger initialization is done within the macro on Service Bundle creation.
 // The log tag is derived from Service Bundle FQIN and will be
-// `com_sdv_google_sample_logging_LoggingSampleServiceBundle_instance`.
+// `com_android_sdv_sample_logging_LoggingSampleServiceBundle_instance`.
 sdv_lifecycle_client::register_service_bundle!(LoggingServiceBundle);
 
 impl ServiceBundle for LoggingServiceBundle {

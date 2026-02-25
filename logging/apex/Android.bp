@@ -17,7 +17,7 @@ package {
 }
 
 apex {
-    name: "com.sdv.google.sample.logging",
+    name: "com.android.sdv.sample.logging",
     binaries: [
         "compile_time_log_filtering_sdv_rust_sample",
         "compile_time_log_filtering_sdv_sample",
