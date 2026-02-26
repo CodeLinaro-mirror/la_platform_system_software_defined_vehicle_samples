@@ -18,8 +18,32 @@
 service_bundle_name: "SampleHMBundle"
 package_name: "com.android.sdv.sample.oem.health.monitored"
 instance: "dumpsys-e2e-test"
+instance: "no-restarts"
+instance: "restartable"
 
 state {
   condition { custom_state { mode: "E2E-TESTS" state: "health-monitor-dumpsys-start" } }
   instances_states { started: "dumpsys-e2e-test" }
+}
+
+state {
+  condition { custom_state { mode: "E2E-TESTS" state: "health-monitored-start" } }
+  instances_states { started: "no-restarts" started: "restartable" }
+}
+
+retry_mapping {
+  instance: "no-restarts"
+  retry_config { max_retries: 0 }
+}
+
+retry_mapping {
+  instance: "restartable"
+  retry_config { max_retries: 1 }
+}
+
+# Check the VM-level orch_config.textproto for manipulation of the group
+group_mapping {
+  group: "monitoring_and_monitored_bundles_started"
+  instance: "no-restarts"
+  instance: "restartable"
 }
