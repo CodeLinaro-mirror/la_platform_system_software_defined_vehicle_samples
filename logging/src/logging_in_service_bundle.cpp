@@ -30,7 +30,7 @@ using android::sdv::samples::logging::LoggingServiceBundle;
 // Registers service bundle to receive lifecycle events.
 // Logger initialization is done within the macro on Service Bundle creation.
 // The log tag is derived from Service Bundle FQIN and will be
-// `com_sdv_google_sample_logging_LoggingSampleServiceBundleCpp_instance`.
+// `com_android_sdv_sample_logging_LoggingSampleServiceBundleCpp_instance`.
 REGISTER_SERVICE_BUNDLE(LoggingServiceBundle);
 
 namespace android::sdv::samples::logging {
