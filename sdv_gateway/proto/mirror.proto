@@ -23,7 +23,7 @@ option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "SideMirrorProto";
 option objc_class_prefix = "SideMirror";
 
-package android.sdv.samples.gateway;
+package com.android.sdv.samples.gateway;
 
 enum MirrorPositionAdjustInstances {
   MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP = 0;

@@ -14,10 +14,10 @@
 
 //!  Cluster Server
 
-use android_sdv_samples_gateway_cluster_cluster_rpc::Interface as Cluster;
+use com_android_sdv_samples_gateway_cluster_cluster_rpc::Interface as Cluster;
 use log::info;
 use sdv_log::init_logger;
-use sdv_mw_rs_android_sdv_samples_gateway_cluster_server::ClusterServer;
+use sdv_mw_rs_com_android_sdv_samples_gateway_cluster_server::ClusterServer;
 use std::cmp::Ordering;
 use std::sync::Mutex;
 
@@ -178,7 +178,7 @@ impl Cluster for ClusterImpl {
 fn create_context() -> ContextRef {
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("android.sdv.samples.gateway")
+        .sdv_package_name("com.android.sdv.samples.gateway")
         .service_bundle_name("ClusterServer")
         .service_instance_name("default")
         .build()

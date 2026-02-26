@@ -47,7 +47,7 @@ service_bundle {
 
     # Dependency on Orchestration.
     server {
-        service: "com.sdv.google.orchestrator.CustomStateService"
+        service: "com.android.sdv.orchestrator.CustomStateService"
     }
 
     # Dependency on Update Manager.

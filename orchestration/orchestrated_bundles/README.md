@@ -42,12 +42,12 @@ is configured to be started on, Orchestrator agent starts consumer_bundle.
 Logcat output confirms this sequence of events:
 
 * 02-11 09:12:33.841 608 608 I
-    com_sdv_google_sample_orchestration_CustomModeControlBundle_always-started-instance:
+    com_android_sdv_sample_orchestrator_CustomModeControlBundle_always-started-instance:
     custom_mode_sample_control_bundle: control bundle, on_start. Started by
     default by orchestrator, see orchestrator configuration file.
 
 * 02-11 09:12:36.389 653 653 I
-    com_sdv_google_sample_orchestration_OrchestratedServiceBundle_my-instance:
+    com_android_sdv_sample_orchestrator_OrchestratedServiceBundle_my-instance:
     custom_mode_sample_consumer_bundle: consumer bundle, on_start. See
     ochestration config file, this bundle is conditionally started by a custom
     mode being in a certain state.

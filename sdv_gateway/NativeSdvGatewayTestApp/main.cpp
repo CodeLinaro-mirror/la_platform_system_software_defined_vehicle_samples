@@ -27,9 +27,11 @@
 
 #include <sunroof.grpc.pb.h>
 
-using android::sdv::samples::gateway::sunroof::Sunroof;
-using android::sdv::samples::gateway::sunroof::SunroofState;
-using android::sdv::samples::gateway::sunroof::SunroofStateResponse;
+using com::android::sdv::samples::gateway::cluster::Cluster;
+using com::android::sdv::samples::gateway::cluster::DrivingStateResponse;
+using com::android::sdv::samples::gateway::sunroof::Sunroof;
+using com::android::sdv::samples::gateway::sunroof::SunroofState;
+using com::android::sdv::samples::gateway::sunroof::SunroofStateResponse;
 using google::protobuf::Empty;
 
 using namespace android::sdv::samples::gateway;
@@ -73,10 +75,10 @@ void callGetDrivingStateRpc(std::shared_ptr<grpc::Channel> channel, std::string 
         return;
     }
 
-    auto clusterGrpcStub = cluster::Cluster::NewStub(channel);
+    auto clusterGrpcStub = Cluster::NewStub(channel);
 
     const Empty emptyRequest;
-    cluster::DrivingStateResponse drivingStateResponse;
+    DrivingStateResponse drivingStateResponse;
     grpc::ClientContext context;
     context.AddMetadata("x-sdv-fqin", sdvFqinHeader);
     grpc::Status status =
@@ -85,7 +87,8 @@ void callGetDrivingStateRpc(std::shared_ptr<grpc::Channel> channel, std::string 
     std::ostringstream oss;
     if (status.ok()) {
         LOG(INFO) << "Received DrivingStateResponse: "
-                  << cluster::DrivingState_Name(drivingStateResponse.driving_state());
+                  << com::android::sdv::samples::gateway::cluster::DrivingState_Name(
+                             drivingStateResponse.driving_state());
     } else {
         LOG(ERROR) << "Received DrivingStateResponse errorCode: " << status.error_code()
                    << " and errorMessage: " << status.error_message();
@@ -127,7 +130,7 @@ int main(int, char** argv) {
         LOG(INFO) << "Starting test app";
         gTestApp = std::make_unique<NativeSdvGatewayTestApp>();
         ASDVGateway_InitCommsParams_t initParams{
-                .packageName = "android.sdv.samples.gateway",
+                .packageName = "com.android.sdv.samples.gateway",
                 .serviceBundleName = "NativeTestApp",
                 .serviceInstanceName = "default",
         };
@@ -138,7 +141,7 @@ int main(int, char** argv) {
         // an operation is in progress.
 
         ASDVGateway_UnitType_t unitType{
-                .sdvPackageName = "android.sdv.samples.gateway",
+                .sdvPackageName = "com.android.sdv.samples.gateway",
                 .serviceBundleName = "DtPublisher",
                 .unitTypeName = "TirePressure",
         };
@@ -153,10 +156,10 @@ int main(int, char** argv) {
         gTestApp->listenForServiceUnitChanges(unitType);
 
         ASDVGateway_RegisterRpcServerParams_t serverParams{
-                .serviceUnitName = "android-sdv-samples-gateway-sunroof-sunroof",
+                .serviceUnitName = "com-android-sdv-samples-gateway-sunroof-sunroof",
                 .unitType =
                         ASDVGateway_UnitType_t{
-                                .sdvPackageName = "android.sdv.samples.gateway",
+                                .sdvPackageName = "com.android.sdv.samples.gateway",
                                 .serviceBundleName = "SunroofServer",
                                 .unitTypeName = "sunroof.Sunroof",
                         },
@@ -171,9 +174,9 @@ int main(int, char** argv) {
         gTestApp->createManagedGrpcServer(serverParams, std::make_shared<SunroofServiceImpl>());
 
         ASDVGateway_FindRpcServerByNameParams_t rpcParams{
-                .packageName = "android.sdv.samples.gateway",
+                .packageName = "com.android.sdv.samples.gateway",
                 .serviceBundleName = "ClusterServer",
-                .serviceUnitName = "android-sdv-samples-gateway-cluster-cluster",
+                .serviceUnitName = "com-android-sdv-samples-gateway-cluster-cluster",
         };
         auto grpcChannel = gTestApp->connectToGrpcServer(rpcParams);
         callGetDrivingStateRpc(grpcChannel, gTestApp->getSdvFqinHeader());
