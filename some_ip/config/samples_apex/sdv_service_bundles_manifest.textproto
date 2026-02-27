@@ -122,6 +122,21 @@ sdv_service_bundle_metadata {
 sdv_service_bundle_metadata {
   # Service bundle name.
   # This name should match the service bundle name defined in the VSIDL catalog.
+  name: "CarlaSomeipClient"
+  # Service Bundle Version Number.
+  version_number: 1
+  # Service Bundle Version Name.
+  version_name: "1.0"
+  # Path to the native library to be loaded as service bundle.
+  # Path to VSIDL schemas used by this bundle.
+  vsidl_schemas_path: "etc/vsidl_provider/CarlaSomeipClient-vsidl-config.binpb"
+  # Path to ACL policy
+  authorization_policy_path: "etc/multipub_acl.textproto"
+}
+
+sdv_service_bundle_metadata {
+  # Service bundle name.
+  # This name should match the service bundle name defined in the VSIDL catalog.
   name: "SdvHelloService"
   # Service Bundle Version Number.
   version_number: 1
