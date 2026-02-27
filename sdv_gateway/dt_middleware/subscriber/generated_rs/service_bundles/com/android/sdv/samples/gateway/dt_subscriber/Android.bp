@@ -43,6 +43,7 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libsdv_gateway_dt_samples_proto",
+        "libvsidl_v1_stdlib_proto_rs",
     ],
     apex_available: [
         "//apex_available:platform",

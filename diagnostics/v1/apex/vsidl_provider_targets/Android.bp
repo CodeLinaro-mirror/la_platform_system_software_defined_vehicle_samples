@@ -22,38 +22,6 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.oem.diagnostics.
-//
-// Usage: add the following line to com.sdv.oem.diagnostics manifest declaration
-// for each service bundle that is using this shared file:
-// + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
-prebuilt_etc {
-    name: "com.sdv.oem.diagnostics-vsidl-config.binpb",
-    filename: "vsidl-config.binpb",
-    sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_apex_com.sdv.oem.diagnostics{vsidl-config.binpb}",
-    installable: false,
-}
-
-genrule {
-    name: "generate_vsidl_files_single_apex_com.sdv.oem.diagnostics",
-    tools: ["vsidl_rc_generator"],
-    srcs: [
-        ":sdv_v1_catalog_files",
-        ":sdv_vsidl_v1_protos",
-        ":libdiagnostics_v1_sample_catalog_files",
-    ],
-    cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
-        " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
-        " --output-path $(genDir) " +
-        " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
-        " --package-name com.sdv.oem.diagnostics",
-    out: [
-        "vsidl-config.binpb",
-    ],
-}
-
 // Pre-compiled file with VSIDL schemas for com.android.sdv.sample.oem.diagnostics.
 //
 // Usage: add the following line to com.android.sdv.sample.oem.diagnostics manifest declaration
@@ -81,6 +49,38 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --package-name com.android.sdv.sample.oem.diagnostics",
+    out: [
+        "vsidl-config.binpb",
+    ],
+}
+
+// Pre-compiled file with VSIDL schemas for com.sdv.oem.diagnostics.
+//
+// Usage: add the following line to com.sdv.oem.diagnostics manifest declaration
+// for each service bundle that is using this shared file:
+// + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
+prebuilt_etc {
+    name: "com.sdv.oem.diagnostics-vsidl-config.binpb",
+    filename: "vsidl-config.binpb",
+    sub_dir: "vsidl_provider",
+    src: ":generate_vsidl_files_single_apex_com.sdv.oem.diagnostics{vsidl-config.binpb}",
+    installable: false,
+}
+
+genrule {
+    name: "generate_vsidl_files_single_apex_com.sdv.oem.diagnostics",
+    tools: ["vsidl_rc_generator"],
+    srcs: [
+        ":sdv_v1_catalog_files",
+        ":sdv_vsidl_v1_protos",
+        ":libdiagnostics_v1_sample_catalog_files",
+    ],
+    cmd: "$(location vsidl_rc_generator) " +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
+        " --catalog-path system/software_defined_vehicle/samples/diagnostics/v1/catalog" +
+        " --output-path $(genDir) " +
+        " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
+        " --package-name com.sdv.oem.diagnostics",
     out: [
         "vsidl-config.binpb",
     ],
