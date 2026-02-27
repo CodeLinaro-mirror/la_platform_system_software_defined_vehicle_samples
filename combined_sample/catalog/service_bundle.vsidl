@@ -52,7 +52,7 @@ service_bundle {
 
     # Dependency on Update Manager.
     server {
-        service: "com.sdv.google.update_manager.client.UpdateManagerListenerService"
+        service: "com.android.sdv.update_manager.client.UpdateManagerListenerService"
     }
 
     diagnostics_declaration {

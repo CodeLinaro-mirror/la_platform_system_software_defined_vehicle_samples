@@ -30,4 +30,4 @@ OTA_UPDATE_LOCAL_DIR=$(dirname $(realpath "${OTA_UPDATE_LOCAL_PATH}"))
 
 adb root
 adb push "${OTA_UPDATE_LOCAL_PATH}" ${OTA_UPDATE_DESTINATION_PATH}
-adb shell "/apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare system ${OTA_UPDATE_DESTINATION_PATH} ${@}"
+adb shell "/apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client prepare system ${OTA_UPDATE_DESTINATION_PATH} ${@}"

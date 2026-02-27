@@ -105,7 +105,7 @@ ivi_service_bundle_apex_update: native_sdv_gateway_test_app.cpp:* Read data tunn
 2. Run the following command to prepare an update in SDV Terminal:
 
     ```bash
-    adb -s 0.0.0.0:6520 shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+    adb -s 0.0.0.0:6520 shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
         --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
@@ -123,7 +123,7 @@ ivi_service_bundle_apex_update: native_sdv_gateway_test_app.cpp:* Read data tunn
 3. Run the following command to activate the update in SDV Terminal:
 
     ```bash
-    adb -s 0.0.0.0:6520 shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb -s 0.0.0.0:6520 shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has started when the following is printed:
@@ -140,7 +140,7 @@ ivi_service_bundle_apex_update: native_sdv_gateway_test_app.cpp:* Read data tunn
     ```bash
     adb -s 0.0.0.0:6520 reboot
     adb -s 0.0.0.0:6520 wait-for-device && adb -s 0.0.0.0:6520 root
-    adb -s 0.0.0.0:6520 shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+    adb -s 0.0.0.0:6520 shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
     ```
 
     The commit step has completed when the following is printed:

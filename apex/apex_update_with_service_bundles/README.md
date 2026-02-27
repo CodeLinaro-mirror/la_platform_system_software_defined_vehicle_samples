@@ -93,9 +93,9 @@ adb shell mkdir -p /data/mydir/
 
 adb push $OUT/product/apex/com.android.sdv.sample.apex.provider.v2.apex /data/mydir/
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
 
 ### Reboot and verify updated traffic between APEXes
@@ -156,7 +156,7 @@ adb logcat -d | grep "Consumer reading subscribed data"
 ### Commit the update and verify again
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
 ```
 
 Repeat the traffic verification step (including reboot) again.
@@ -177,9 +177,9 @@ If you have access to the code, do
 ```bash
 adb push $OUT/product/apex/com.android.sdv.sample.apex.consumer.v2.apex /data/mydir/
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.consumer.v2.apex
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.apex.consumer.v2.apex
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
 
 ### Reboot and verify updated traffic between APEXes
@@ -240,7 +240,7 @@ adb logcat -d | grep "Consumer reading subscribed data"
 ### Commit the update and verify once again
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
 ```
 
 Repeat the traffic verification step (including reboot) again.
