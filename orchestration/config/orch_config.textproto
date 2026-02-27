@@ -87,7 +87,7 @@ service_bundle_config {
 service_bundle_config {
   instance: "instance-1"
   service_bundle_name: "ApexDiscoveryHelloWorld"
-  package_name: "com.sdv.google.sample.test1"
+  package_name: "com.android.sdv.sample.test1"
 
   state { instances_states { started: "instance-1" } }
 }
