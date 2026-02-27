@@ -18,53 +18,41 @@
 # ---------------------- TirePressure Publisher ----------------------
 
 # DT topic ACL: who can publish into that topic.
-acls {
-    name: "tire-pressure-topic-acl"
-    include: "*:com.sdv.tm.Manager"
-}
+acls { name: "tire-pressure-topic-acl" include: "*:com.android.sdv.sample.vsidl.Manager" }
 
 # TirePressure Pub/Sub unit type (i.e. topic).
-unit_types {
-    name: "TirePressure"
-    acl_names: "tire-pressure-topic-acl"
-}
+unit_types { name: "TirePressure" acl_names: "tire-pressure-topic-acl" }
 
 # TirePressure FRONT_LEFT Pub/Sub service unit (i.e. publisher).
 service_units {
-    name: "com-sdv-tm-tire-pressure-front-left"
-    acl_names: "tire-pressure-front-left-publisher-acl"
+  name: "com-android-sdv-sample-vsidl-tire-pressure-front-left"
+  acl_names: "tire-pressure-front-left-publisher-acl"
 }
 
 # TirePressure FRONT_RIGHT Pub/Sub service unit (i.e. publisher).
 service_units {
-    name: "com-sdv-tm-tire-pressure-front-right"
-    acl_names: "tire-pressure-front-right-publisher-acl"
+  name: "com-android-sdv-sample-vsidl-tire-pressure-front-right"
+  acl_names: "tire-pressure-front-right-publisher-acl"
 }
 
 # ------------------- TirePressureRange Publisher --------------------
 
 # DT topic ACL: who can publish into that topic.
-acls {
-    name: "tire-pressure-range-topic-acl"
-    include: "*:com.sdv.tm.Monitor"
-}
+acls { name: "tire-pressure-range-topic-acl" include: "*:com.android.sdv.sample.vsidl.Monitor" }
 
 # TirePressureRange Pub/Sub unit type (i.e. topic).
-unit_types {
-    name: "TirePressureRange"
-    acl_names: "tire-pressure-range-topic-acl"
-}
+unit_types { name: "TirePressureRange" acl_names: "tire-pressure-range-topic-acl" }
 
 # ---------------------- TirePressure Subscriber ----------------------
 
 # DT publisher ACL: who can discover and receive messages.
 acls {
-    name: "tire-pressure-front-left-publisher-acl"
-    include: "*:com.sdv.tm.Monitor"
+  name: "tire-pressure-front-left-publisher-acl"
+  include: "*:com.android.sdv.sample.vsidl.Monitor"
 }
 
 # DT publisher ACL: who can discover and receive messages.
 acls {
-    name: "tire-pressure-front-right-publisher-acl"
-    include: "*:com.sdv.tm.Monitor"
+  name: "tire-pressure-front-right-publisher-acl"
+  include: "*:com.android.sdv.sample.vsidl.Monitor"
 }

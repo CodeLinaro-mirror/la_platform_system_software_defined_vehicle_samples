@@ -18,7 +18,7 @@
 
 use log::{debug, warn};
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_tm_manager::Manager;
+use sdv_mw_rs_com_android_sdv_sample_vsidl_manager::Manager;
 use stable_sample_tire_proto::tire::TirePressure;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
@@ -96,7 +96,7 @@ impl ServiceBundle for ManagerServiceBundle {
 async fn sdv_main(mut service_bundle: Manager) -> sdv::status::SdvResult<()> {
     // Take ownership of two publications from service bundle and put them in an array.
     let tp_publishers: Vec<sdv::mw::Publisher<TirePressure>> =
-        sdv_mw_rs_com_sdv_tm_manager::publisher::Variant::<TirePressure>::ALL_VARIANTS
+        sdv_mw_rs_com_android_sdv_sample_vsidl_manager::publisher::Variant::<TirePressure>::ALL_VARIANTS
             .iter()
             .map(|v| service_bundle.take_publisher(*v).expect("Must not be taken"))
             .collect();

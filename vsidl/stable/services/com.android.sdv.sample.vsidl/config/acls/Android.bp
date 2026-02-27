@@ -17,7 +17,7 @@ package {
 
 // ACLs policy for stable sample.
 prebuilt_etc {
-    name: "com.sdv.tm.acls.config",
+    name: "com.android.sdv.sample.vsidl.acls.config",
     sub_dir: "acls",
     src: "stable_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

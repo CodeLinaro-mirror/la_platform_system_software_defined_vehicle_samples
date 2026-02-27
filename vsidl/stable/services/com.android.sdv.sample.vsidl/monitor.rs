@@ -19,7 +19,7 @@
 use futures::StreamExt;
 use log::{debug, warn};
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_tm_monitor::Monitor;
+use sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::Monitor;
 use stable_sample_tire_proto::tire::TirePressure;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
@@ -96,7 +96,9 @@ impl ServiceBundle for MonitorServiceBundle {
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
 async fn sdv_main(mut service_bundle: Monitor) -> sdv::status::SdvResult<()> {
-    let variants = sdv_mw_rs_com_sdv_tm_monitor::subscriber::Variant::<TirePressure>::ALL_VARIANTS;
+    let variants = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::subscriber::Variant::<
+        TirePressure,
+    >::ALL_VARIANTS;
     let mut subscription_futures = tokio::task::JoinSet::new();
 
     // Create a vector of futures of `monitor_pressure` for every variant of a message

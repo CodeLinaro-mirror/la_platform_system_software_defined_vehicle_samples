@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_tm_manager_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_vsidl_manager_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_vsidl_stable_catalog"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.tm Manager",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.vsidl Manager",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_tm_manager",
-    crate_name: "sdv_mw_rs_com_sdv_tm_manager",
-    crate_root: ":libsdv_mw_rs_com_sdv_tm_manager_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_vsidl_manager",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_vsidl_manager",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_vsidl_manager_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_tm_manager_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_vsidl_manager_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [
