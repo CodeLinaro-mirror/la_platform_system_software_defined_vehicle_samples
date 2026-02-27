@@ -43,8 +43,8 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libstable_sample_tire_proto",
-        "libstable_sample_tire_range_proto",
         "libvsidl_v1_stdlib_proto_rs",
+        "libstable_sample_tire_range_proto",
         "libsdv_proto_reflection_rs",
     ],
     apex_available: [
