@@ -109,13 +109,13 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut subscriber_futures_join_set = tokio::task::JoinSet::new();
 
     if use_small_test_message {
-        let pub_channel = publisher::Channel::<SmallTestMessage>::TWO;
-        let sub_channel = subscriber::Channel::<SmallTestMessage>::ONE;
+        let pub_channel = publisher::Channel::<SmallTestMessage>::SMALL_TWO;
+        let sub_channel = subscriber::Channel::<SmallTestMessage>::SMALL_ONE;
         setup_pub_sub(pub_channel, sub_channel, comms.as_ref(), &mut subscriber_futures_join_set)
             .await?;
     } else {
-        let pub_channel = publisher::Channel::<RepeatedNestedTestMessage>::TWO;
-        let sub_channel = subscriber::Channel::<RepeatedNestedTestMessage>::ONE;
+        let pub_channel = publisher::Channel::<RepeatedNestedTestMessage>::REPEATED_TWO;
+        let sub_channel = subscriber::Channel::<RepeatedNestedTestMessage>::REPEATED_ONE;
         setup_pub_sub(pub_channel, sub_channel, comms.as_ref(), &mut subscriber_futures_join_set)
             .await?;
     }
