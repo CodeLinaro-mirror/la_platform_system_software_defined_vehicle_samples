@@ -24,7 +24,7 @@ use std::time::Duration;
 
 static SERVICE_FQIN_STR: &str = "vm-name:com.google.comms_stack_tests.SDE2Etests";
 
-const DEF_PACKAGE_NAME: &str = "google.sdv.dt";
+const DEF_PACKAGE_NAME: &str = "com.android.sdv.dt";
 const DEF_SERVICE_NAME: &str = "CommsClientApp";
 
 /// DataTunnel Instant Read app

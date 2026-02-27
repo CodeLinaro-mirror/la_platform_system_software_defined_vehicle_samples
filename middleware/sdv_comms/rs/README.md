@@ -330,9 +330,9 @@ microseconds in average.
 
     ```sh
     # VM 1
-    adb -s 0.0.0.0:6520 shell /system/bin/sdv_comms_client_rs discover --package-name google.sdv.dt --bundle-name IDataTunnelAgent
+    adb -s 0.0.0.0:6520 shell /system/bin/sdv_comms_client_rs discover --package-name com.android.sdv.dt --bundle-name IDataTunnelAgent
     # VM 2
-    adb -s 0.0.0.0:6521 shell /system/bin/sdv_comms_client_rs discover --package-name google.sdv.dt --bundle-name IDataTunnelAgent
+    adb -s 0.0.0.0:6521 shell /system/bin/sdv_comms_client_rs discover --package-name com.android.sdv.dt --bundle-name IDataTunnelAgent
     ```
 
 3.  Start two publishers in both VMs that publish 2 messages per second (one
