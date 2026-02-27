@@ -127,16 +127,6 @@ service_bundle {
       instance: "SOMEIP"
     }
 
-    publisher {
-      type: "com.sdv.google.display_safety.CurrentGear"
-      instance: "CURRENT_GEAR_EXT"
-    }
-
-    publisher {
-      type: "com.sdv.google.display_safety.VehicleSpeed"
-      instance: "VEHICLE_SPEED_EXT"
-    }
-
     server {
       service: "BenchmarkInterface"
     }
