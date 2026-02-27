@@ -39,7 +39,7 @@ rust_defaults {
     ],
     defaults: ["sdv_tracing@rust_defaults"],
     apex_available: [
-        "com.sdv.google.sample.tracing",
+        "com.android.sdv.sample.tracing",
     ],
     ld_flags: ["-Wl,--no-as-needed"],
     product_available: true,
