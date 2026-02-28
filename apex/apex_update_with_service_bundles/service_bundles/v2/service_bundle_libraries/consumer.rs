@@ -16,11 +16,11 @@
 
 use apex_sample_tire_proto_v2::dt::TirePressure;
 use apex_sample_tire_proto_v2::rpc::{GetTireStatusRequest, TireLocation};
-use com_sdv_google_sample_apex_provider_tire_status_rpc::Client as TireStatusRpcClient;
+use com_android_sdv_sample_apex_provider_tire_status_rpc::Client as TireStatusRpcClient;
 use futures::StreamExt;
 use log::{debug, error};
 use sdv::mw::{ClientOptions, UnitName};
-use sdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer::Consumer;
+use sdv_mw_rs_com_android_sdv_sample_apex_consumer_consumer::Consumer;
 use sdv_mw_rs_comms::RpcClient;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use std::sync::Arc;
@@ -105,7 +105,7 @@ async fn wait_for_rpc_to_be_available(
         let result = service_bundle
             .create_rpc_client::<TireStatusRpcClient>(
                 UnitName::builder()
-                    .package_name("com.sdv.google.sample.apex.provider")
+                    .package_name("com.android.sdv.sample.apex.provider")
                     .bundle_name("Provider")
                     .service_unit_name(TireStatusRpcClient::DEFAULT_UNIT_NAME)
                     .build()
@@ -128,7 +128,7 @@ async fn wait_for_rpc_to_be_available(
 // Waits for the `variant` to become available on this or cross-VM.
 async fn wait_for_publisher_to_be_available(
     service_bundle: &mut Consumer,
-    variant: &sdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer::subscriber::Variant<
+    variant: &sdv_mw_rs_com_android_sdv_sample_apex_consumer_consumer::subscriber::Variant<
         TirePressure,
     >,
 ) {
@@ -151,7 +151,7 @@ async fn wait_for_publisher_to_be_available(
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
 async fn sdv_main(mut service_bundle: Consumer) -> sdv_status_rs::SdvResult<()> {
-    let variants = sdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer::subscriber::Variant::<
+    let variants = sdv_mw_rs_com_android_sdv_sample_apex_consumer_consumer::subscriber::Variant::<
         TirePressure,
     >::ALL_VARIANTS;
     // Calls RPC

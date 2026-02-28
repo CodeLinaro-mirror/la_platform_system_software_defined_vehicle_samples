@@ -15,7 +15,7 @@
 # proto-file: system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.apex.provider"
+package: "com.android.sdv.sample.apex.provider"
 
 service_bundle {
   name: "Provider"
