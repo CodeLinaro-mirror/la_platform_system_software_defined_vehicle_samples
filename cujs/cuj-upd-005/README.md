@@ -64,7 +64,7 @@ failing update image.
 1.  In the second terminal, run the following command to activate the update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has completed when the client exits and the
@@ -81,7 +81,7 @@ failing update image.
     adb reboot
     adb wait-for-device
     adb root
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     When the update is still trying to be applied, you should see the following
@@ -215,5 +215,5 @@ failing update image.
     To reset the Update Manager, run:
 
     ```
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client rollback
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client rollback
     ```
