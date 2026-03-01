@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use async_trait::async_trait;
-use com_sdv_google_user_preferences_view_change_notifier_rpc::Interface as ViewChangeNotifier;
+use com_android_sdv_user_preferences_view_change_notifier_rpc::Interface as ViewChangeNotifier;
 use log::error;
 use log::info;
 use tokio::sync::{mpsc, Mutex};

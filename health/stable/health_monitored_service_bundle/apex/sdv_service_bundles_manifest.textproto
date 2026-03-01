@@ -20,7 +20,7 @@ sdv_service_bundle_metadata {
   version_name: "1.0 Beta"
   native_library_path: "lib64/liboem_health_monitored_sample_service_bundle.so"
   health_config_path: "etc/config/health_configuration.textproto"
-  access_control_list_policy_path: "etc/acl.textproto"
+  authorization_policy_path: "etc/acl.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -28,5 +28,5 @@ sdv_service_bundle_metadata {
   version_number: 1
   version_name: "1"
   native_library_path: "etc/sdv_service_bundles_manifest.textproto"
-  access_control_list_policy_path: "etc/acl.textproto"
+  authorization_policy_path: "etc/acl.textproto"
 }

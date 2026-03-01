@@ -22,38 +22,38 @@ service_bundle {
     name: "DiagnosticsAgent"
 
     server {
-        service: "com.sdv.google.diagnostics.DiagnosticsManagerService"
+        service: "com.android.sdv.diagnostics.DiagnosticsManagerService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.data_item.DataItemService"
+        service: "com.android.sdv.diagnostics.data_item.DataItemService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.routine_control.RoutineControlService"
+        service: "com.android.sdv.diagnostics.routine_control.RoutineControlService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.io_control.IoControlService"
+        service: "com.android.sdv.diagnostics.io_control.IoControlService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.fault.FaultListenerService"
+        service: "com.android.sdv.diagnostics.fault.FaultListenerService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.ecu_reset.EcuResetService"
+        service: "com.android.sdv.diagnostics.ecu_reset.EcuResetService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.security_access.SecurityAccessService"
+        service: "com.android.sdv.diagnostics.security_access.SecurityAccessService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.authentication.AuthenticationService"
+        service: "com.android.sdv.diagnostics.authentication.AuthenticationService"
     }
 
     client {
-        service: "com.sdv.google.diagnostics.file_transfer.FileTransferService"
+        service: "com.android.sdv.diagnostics.file_transfer.FileTransferService"
     }
 }

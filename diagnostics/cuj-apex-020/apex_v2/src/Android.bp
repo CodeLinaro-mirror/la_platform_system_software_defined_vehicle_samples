@@ -21,7 +21,7 @@ rust_ffi_shared {
         "libanyhow",
         "libprotobuf",
         "liblog_rust",
-        "libsdv_mw_rs_com_sdv_google_sample_diagnostics_update_updatable_diagnostics_bundle_v2",
+        "libsdv_mw_rs_com_android_sdv_sample_diagnostics_update_updatable_diagnostics_bundle_v2",
         "libdiagnostics_update_sample_catalog",
         // Tokio coroutines,async.
         "libtokio",
@@ -32,7 +32,7 @@ rust_ffi_shared {
     ],
     // Allows the library to be available inside APEX.
     apex_available: [
-        "com.sdv.google.sample.diagnostics_update.v2",
+        "com.android.sdv.sample.diagnostics_update.v2",
     ],
     // Service bundle package is packed into /product apexes.
     product_specific: true,

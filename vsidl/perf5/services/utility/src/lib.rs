@@ -17,7 +17,7 @@
 
 use futures::StreamExt;
 use log::debug;
-use sdv::mw::{clientlib, Availability, Communicate, SubscribeOptions};
+use sdv::mw::{clientlib, Availability, Communicate};
 
 /// Waits until a publisher for the given `channel` becomes available.
 ///
@@ -34,10 +34,9 @@ pub async fn wait_for_publisher_to_be_available<C: clientlib::subscriber::Channe
     channel: &C,
 ) {
     debug!("Waiting for publisher {channel:#?}");
-    let mut event_stream =
-        clientlib::create_registration_event_stream(comms, channel, &SubscribeOptions::default())
-            .await
-            .expect("unable to generate a registration event");
+    let mut event_stream = clientlib::create_registration_event_stream(comms, channel)
+        .await
+        .expect("unable to generate a registration event");
 
     loop {
         debug!("Waiting for publisher loop.");

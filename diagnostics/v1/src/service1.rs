@@ -21,7 +21,7 @@ use sdv::diagnostics::{
 };
 use sdv::mw::SdvComms;
 use sdv_dump::DumpBinderConnection;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_provider1::{
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_provider1::{
     diagnostics::Diagnostics, DiagnosticsProvider1,
 };
 use std::future;
