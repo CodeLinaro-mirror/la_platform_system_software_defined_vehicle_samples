@@ -14,7 +14,7 @@
 
 #![allow(missing_docs)]
 
-use com_sdv_google_user_preferences_user_preferences_registry_service_rpc::Client as RegistryClient;
+use com_android_sdv_user_preferences_user_preferences_registry_service_rpc::Client as RegistryClient;
 use futures::future;
 use log::{debug, info, trace, warn};
 use sdv::status::{SdvStatus, SdvStatusCode};

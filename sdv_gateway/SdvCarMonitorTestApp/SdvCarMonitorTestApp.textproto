@@ -12,8 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 acls { name: "SunroofClients" include: "android.sdv.samples.gateway.SunroofClient" }
 
@@ -31,7 +32,7 @@ acls { name: "UserPreferencesPackagePublic" include: "com.sdv.oem.user_preferenc
 service_units { name: "android-sdv-samples-gateway-sunroof-sunroof" acl_names: "SunroofClients" }
 
 service_units {
-  name: "com-sdv-google-user-preferences-view-change-notifier"
+  name: "com-android-sdv-user-preferences-view-change-notifier"
   acl_names: "UserPreferencesPackagePublic"
 }
 

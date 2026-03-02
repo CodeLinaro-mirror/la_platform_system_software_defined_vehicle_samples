@@ -13,8 +13,8 @@
 // limitations under the License.
 
 use async_trait::async_trait;
-use com_sdv_google_user_preferences_user_controllable_user_controllable_service_rpc::Client as UserControllableServiceClient;
-use com_sdv_google_user_preferences_view_change_notifier_rpc::Client as ChangeNotifierClient;
+use com_android_sdv_user_preferences_user_controllable_user_controllable_service_rpc::Client as UserControllableServiceClient;
+use com_android_sdv_user_preferences_view_change_notifier_rpc::Client as ChangeNotifierClient;
 use mockall::automock;
 use sdv_comms::id::ServiceFqin;
 use sdv_mw_rs_comms::{ClientOptions, Communicate, RpcClient};

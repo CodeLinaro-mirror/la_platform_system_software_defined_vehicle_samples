@@ -26,7 +26,7 @@ sdv_service_bundle_metadata {
   # Path to the native library to be loaded as service bundle.
   native_library_path: "lib64/libsample_complex_message_publisher.so"
   # Path to the ACLs policy file.
-  access_control_list_policy_path: "etc/acls.textproto"
+  authorization_policy_path: "etc/acls.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -40,5 +40,5 @@ sdv_service_bundle_metadata {
   # Path to the native library to be loaded as service bundle.
   native_library_path: "lib64/libsample_complex_message_subscriber.so"
   # Path to the ACLs policy file.
-  access_control_list_policy_path: "etc/acls.textproto"
+  authorization_policy_path: "etc/acls.textproto"
 }
