@@ -20,7 +20,14 @@ service_bundle {
   name: "Manager"
 
   publisher {
-    message: "com.android.sdv.sample.vsidl.TirePressure"
+    message: "TirePressure"
+    topic: "pressure"
+    capacity: 8
+  }
+
+  server {
+    service: "TireService"
+    channel: "tire-service"
   }
 }
 
@@ -29,9 +36,17 @@ service_bundle {
 
   subscriber {
     message: "TirePressure"
+    topic: "pressure"
   }
 
   publisher {
     message: "TirePressureRange"
+    topic: "range"
+    capacity: 8
+  }
+
+  client {
+    service: "TireService"
+    channel: "tire-service"
   }
 }

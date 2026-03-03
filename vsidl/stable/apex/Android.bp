@@ -13,17 +13,15 @@
 // limitations under the License.
 
 package {
-    default_applicable_licenses: [
-        "Android-Apache-2.0",
-    ],
+    default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Apex to store the samples.
+// Apex to store the com.android.sdv.sample.vsidl sample.
 apex {
     name: "com.android.sdv.sample.vsidl",
     native_shared_libs: [
-        "libsdv_lm_monitor",
         "libsdv_lm_manager",
+        "libsdv_lm_monitor",
     ],
     // Security contexts to files in the APEX.
     file_contexts: "file_contexts",
@@ -39,6 +37,9 @@ apex {
         "com.android.sdv.sample.vsidl.linker-config",
         // ACLs policy file.
         "com.android.sdv.sample.vsidl.acls.config",
+        // Orchestration configuration.
+        "com.android.sdv.sample.manager.orch.config",
+        "com.android.sdv.sample.monitor.orch.config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.sample.vsidl.apex_key",
