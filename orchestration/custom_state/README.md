@@ -69,7 +69,7 @@ entry in the orchestrator configuration for the bundle as follows (sample from
 ```textproto
 instance: "sample-main"
 service_bundle_name: "LifecycleCppSampleServiceBundle"
-package_name: "com.sdv.google.sample.lifecycle.apex"
+package_name: "com.android.sdv.sample.lifecycle"
 custom_mode: "CHARGING"
 ```
 
