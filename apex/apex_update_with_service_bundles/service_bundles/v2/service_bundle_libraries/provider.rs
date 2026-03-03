@@ -20,7 +20,7 @@ use log::debug;
 use protobuf::well_known_types::any::Any;
 use protobuf::{EnumOrUnknown, MessageFull};
 use sdv_comms::id::ServiceFqin;
-use sdv_mw_rs_com_sdv_google_sample_apex_provider_provider::Provider;
+use sdv_mw_rs_com_android_sdv_sample_apex_provider_provider::Provider;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::SdvResult;
 use std::borrow::Cow;
@@ -99,7 +99,7 @@ impl ServiceBundle for ProviderServiceBundle {
 async fn sdv_main(mut service_bundle: Provider) -> sdv_status_rs::SdvResult<()> {
     // Take ownership of two publications from service bundle and put them in an array.
     let tp_publishers: Vec<sdv_mw_rs_comms::Publisher<TirePressure>> =
-        sdv_mw_rs_com_sdv_google_sample_apex_provider_provider::publisher::Variant::<
+        sdv_mw_rs_com_android_sdv_sample_apex_provider_provider::publisher::Variant::<
             TirePressure,
         >::ALL_VARIANTS
             .iter()
@@ -121,7 +121,7 @@ async fn sdv_main(mut service_bundle: Provider) -> sdv_status_rs::SdvResult<()> 
 struct TireStatusImpl {}
 
 #[async_trait::async_trait]
-impl com_sdv_google_sample_apex_provider_tire_status_rpc::Interface for TireStatusImpl {
+impl com_android_sdv_sample_apex_provider_tire_status_rpc::Interface for TireStatusImpl {
     async fn GetTirePressure(
         &self,
         caller_id: ServiceFqin,
@@ -175,7 +175,7 @@ impl com_sdv_google_sample_apex_provider_tire_status_rpc::Interface for TireStat
 }
 
 impl TireStatusImpl {
-    const V1_REQUEST_FULL_NAME: &str = "com.sdv.google.sample.apex.provider.GetTireStatusRequest";
+    const V1_REQUEST_FULL_NAME: &str = "com.android.sdv.sample.apex.provider.GetTireStatusRequest";
 
     fn respond(
         caller_id: sdv::comms::id::ServiceFqin,

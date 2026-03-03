@@ -21,8 +21,8 @@ rust_binary {
     crate_name: "sdv_cluster_server",
     srcs: ["cluster_server.rs"],
     rustlibs: [
-        "libsdv_mw_rs_android_sdv_samples_gateway_cluster_server",
-        "libandroid_sdv_samples_gateway_cluster_cluster_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_samples_gateway_cluster_server",
+        "libcom_android_sdv_samples_gateway_cluster_cluster_rpc_rs",
         "libsdv_rs",
         "libstable_sample_cluster_proto",
         "libtokio",
@@ -42,8 +42,8 @@ rust_binary {
     crate_name: "sdv_cluster_client",
     srcs: ["cluster_client.rs"],
     rustlibs: [
-        "libsdv_mw_rs_android_sdv_samples_gateway_cluster_client",
-        "libandroid_sdv_samples_gateway_cluster_cluster_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_samples_gateway_cluster_client",
+        "libcom_android_sdv_samples_gateway_cluster_cluster_rpc_rs",
         "libsdv_rs",
         "libstable_sample_cluster_proto",
         "libtokio",

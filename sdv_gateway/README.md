@@ -395,7 +395,7 @@ notification.
     05-23 12:33:00.657  5207  5207 I libsdvgatewayclient: Registered publication, id = 2
     05-23 12:33:00.657  5207  5207 I libsdvgatewayclient: Registered service unit, name = mirror-position-adjust
     05-23 12:33:00.659  5207  5207 I libsdvgatewayclient: Registered publication, id = 3
-    05-23 12:33:00.671   788   802 I sdv_gateway: Server created successfully for: android-sdv-samples-gateway-sunroof-sunroof at port 4849
+    05-23 12:33:00.671   788   802 I sdv_gateway: Server created successfully for: com-android-sdv-samples-gateway-sunroof-sunroof at port 4849
     ```
 
 3.  The services and publishers provided by SdvCarMonitorTestApp should be

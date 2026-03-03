@@ -17,7 +17,7 @@
 //! custom mode state updates to the RPC server exposed by the Orchestrator Agent.
 
 use anyhow::anyhow;
-use com_sdv_google_orchestrator_custom_state_service_rpc::Client;
+use com_android_sdv_orchestrator_custom_state_service_rpc::Client;
 use futures_util::stream::StreamExt;
 use log::info;
 use protobuf::{well_known_types::timestamp::Timestamp, MessageField};
@@ -26,7 +26,7 @@ use sdv::{
     mw::{ClientOptions, RpcClient, SdvComms, UnitName, UnitQuery},
     status::SdvStatus,
 };
-use sdv_mw_rs_com_sdv_google_sample_orchestration_custom_mode_control_bundle::CustomModeControlBundle as MwCustomModeControlBundle;
+use sdv_mw_rs_com_android_sdv_sample_orchestrator_custom_mode_control_bundle::CustomModeControlBundle as MwCustomModeControlBundle;
 use sdv_orch_api_stable::local_custom_modes::SetCustomStateRequest;
 use std::result::Result::Ok;
 use std::{
@@ -108,10 +108,10 @@ async fn send_custom_mode_state(context: ContextRef) -> Result<(), anyhow::Error
     let comms = SdvComms { context };
     let service_name = UnitName::builder()
         .vm_name(context.get_self_fqin().get_sdv_vm_name())
-        .package_name("com.sdv.google.orchestrator")
+        .package_name("com.android.sdv.orchestrator")
         .bundle_name("OrchestratorServiceBundle")
         .service_unit_name(
-            com_sdv_google_orchestrator_custom_state_service_rpc::Client::DEFAULT_UNIT_NAME,
+            com_android_sdv_orchestrator_custom_state_service_rpc::Client::DEFAULT_UNIT_NAME,
         )
         .build()?;
 

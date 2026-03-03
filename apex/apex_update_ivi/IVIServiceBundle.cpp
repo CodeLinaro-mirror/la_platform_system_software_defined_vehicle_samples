@@ -30,9 +30,9 @@
 #include <rpc.pb.h>
 
 using android::sdv::samples::gateway::NativeSdvGatewayTestApp;
-using com::sdv::google::sample::apex::provider::GetTirePressureResponse;
-using com::sdv::google::sample::apex::provider::GetTireStatusRequest;
-using com::sdv::google::sample::apex::provider::TireStatus;
+using com::android::sdv::sample::apex::provider::GetTirePressureResponse;
+using com::android::sdv::sample::apex::provider::GetTireStatusRequest;
+using com::android::sdv::sample::apex::provider::TireStatus;
 
 // App created as a global variable for access from the signal handler.
 std::unique_ptr<NativeSdvGatewayTestApp> gTestApp = nullptr;
@@ -99,7 +99,7 @@ int main(int, char** argv) {
 
     gTestApp = std::make_unique<NativeSdvGatewayTestApp>();
     ASDVGateway_InitCommsParams_t initParams{
-            .packageName = "android.sdv.samples.gateway",
+            .packageName = "com.android.sdv.sample.ivi.service",
             .serviceBundleName = "IVIServiceBundle",
             .serviceInstanceName = "default",
     };
@@ -107,7 +107,7 @@ int main(int, char** argv) {
 
     // Subscribes to the unit type published from SDV and prints received data
     ASDVGateway_UnitType_t unitType{
-            .sdvPackageName = "com.sdv.google.sample.apex.provider",
+            .sdvPackageName = "com.android.sdv.sample.apex.provider",
             .serviceBundleName = "Provider",
             .unitTypeName = "TirePressure",
     };
@@ -116,9 +116,9 @@ int main(int, char** argv) {
 
     // Connects to a specific gRPC service unit on SDV
     ASDVGateway_FindRpcServerByNameParams_t rpcParams{
-            .packageName = "com.sdv.google.sample.apex.provider",
+            .packageName = "com.android.sdv.sample.apex.provider",
             .serviceBundleName = "Provider",
-            .serviceUnitName = "com-sdv-google-sample-apex-provider-tire-status",
+            .serviceUnitName = "com-android-sdv-sample-apex-provider-tire-status",
     };
     auto gRpcChannel = gTestApp->connectToGrpcServer(rpcParams);
     long initialBackoff = 100;

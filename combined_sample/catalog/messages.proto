@@ -55,11 +55,11 @@ message UserPreferencesUsage {
 }
 
 message UpdateUsage {
-  .com.sdv.google.update_manager.UpdateState state = 1;
+  .com.android.sdv.update_manager.UpdateState state = 1;
 }
 
 message OrchUsage {
-  .com.sdv.google.orchestrator.SetCustomStateRequest request = 1;
+  .com.android.sdv.orchestrator.SetCustomStateRequest request = 1;
 }
 
 message HealthUsage {

@@ -32,9 +32,9 @@ adb wait-for-device && adb root
 
 If you have access to the code, do
 
-1. Build the APEX by `m com.sdv.google.sample.test1.v2`
+1. Build the APEX by `m com.android.sdv.sample.test1.v2`
 
-1. Find the APEX file in `$OUT/product/apex/com.sdv.google.sample.test1.v2.apex`.
+1. Find the APEX file in `$OUT/product/apex/com.android.sdv.sample.test1.v2.apex`.
 
 ### Stage the new APEX file
 
@@ -43,9 +43,9 @@ The session ID needs to be a unique 32-bit integer and '123' is used in followin
 ```bash
 adb shell mkdir -p /data/mydir/
 
-adb push $OUT/product/apex/com.sdv.google.sample.test1.v2.apex /data/mydir/
+adb push $OUT/product/apex/com.android.sdv.sample.test1.v2.apex /data/mydir/
 
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.sdv.google.sample.test1.v2.apex
+adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client prepare service-bundle --boot_attempts 2 --apex_path /data/mydir/com.android.sdv.sample.test1.v2.apex
 
 adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
@@ -64,10 +64,10 @@ adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manag
 adb shell ls /apex
 ```
 
-If APEX has been updated, the output should contain "com.sdv.google.sample.test1@2" but not "com.sdv.google.sample.test1@1".
+If APEX has been updated, the output should contain "com.android.sdv.sample.test1@2" but not "com.android.sdv.sample.test1@1".
 
 ```bash
-adb logcat -s com_sdv_google_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World 2!"
+adb logcat -s com_android_sdv_sample_test1_ApexDiscoveryHelloWorld_instance-1 | grep "Hello World 2!"
 ```
 
 If the APEX and the service bundle have been updated, message containing "Hello World 2!" is expected.

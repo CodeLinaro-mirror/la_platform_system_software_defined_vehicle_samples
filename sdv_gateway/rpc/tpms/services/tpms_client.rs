@@ -14,13 +14,13 @@
 
 //!  Tpms Client
 
-use android_sdv_samples_gateway_tpms_tpms_rpc::Client;
+use com_android_sdv_samples_gateway_tpms_tpms_rpc::Client;
 use log::info;
 use sdv::comms::id::ServiceFqin;
 use sdv::comms::ContextRef;
 use sdv::mw::{ClientOptions, RpcClient, SdvComms, UnitName};
 use sdv_log::init_logger;
-use sdv_mw_rs_android_sdv_samples_gateway_tpms_client::TpmsClient;
+use sdv_mw_rs_com_android_sdv_samples_gateway_tpms_client::TpmsClient;
 use std::sync::Arc;
 
 static LOG_TAG: &str = "tpms_client";
@@ -38,7 +38,7 @@ async fn main() {
     let client: Client = service
         .create_rpc_client(
             UnitName::builder()
-                .package_name("android.sdv.samples.gateway")
+                .package_name("com.android.sdv.samples.gateway")
                 .bundle_name("TpmsServer")
                 .service_unit_name(Client::DEFAULT_UNIT_NAME)
                 .build()
@@ -66,7 +66,7 @@ async fn call_and_log_tpms_methods(client: &Client) {
 fn create_context() -> ContextRef {
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("android.sdv.samples.gateway")
+        .sdv_package_name("com.android.sdv.samples.gateway")
         .service_bundle_name("TpmsClient")
         .service_instance_name("default")
         .build()

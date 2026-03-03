@@ -18,13 +18,13 @@
 
 acls {
     name: "ClusterServers"
-    include: "android.sdv.samples.gateway.ClusterServer"
+    include: "com.android.sdv.samples.gateway.ClusterServer"
 }
 
 acls {
     name: "ClusterClients"
-    include: "android.sdv.samples.gateway.ClusterClient"
-    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.sdv.samples.gateway.ClusterClient"
+    include: "com.android.sdv.samples.gateway.NativeTestApp"
     include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
@@ -34,6 +34,6 @@ unit_types {
 }
 
 service_units {
-    name: "android-sdv-samples-gateway-cluster-cluster"
+    name: "com-android-sdv-samples-gateway-cluster-cluster"
     acl_names: "ClusterClients"
 }

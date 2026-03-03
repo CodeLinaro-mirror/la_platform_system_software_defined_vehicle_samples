@@ -599,7 +599,7 @@ void NativeSdvGatewayTestApp::createMirrorPositionAdjustPublicationAndPublishMes
             .serviceUnitName = "mirror-position-adjust-impl-1",
             .unitType =
                     ASDVGateway_UnitType_t{
-                            .sdvPackageName = "android.sdv.samples.gateway",
+                            .sdvPackageName = "com.android.sdv.samples.gateway",
                             .serviceBundleName = "DtPublisher",
                             .unitTypeName = "MirrorPositionAdjust",
                     },
@@ -622,8 +622,9 @@ void NativeSdvGatewayTestApp::createMirrorPositionAdjustPublicationAndPublishMes
         while (!isShutdownRequested()) {
             std::this_thread::sleep_for(3s);
             // Create message to publish.
-            android::sdv::samples::gateway::MirrorPositionAdjust mirrorProto;
-            mirrorProto.set_axis(android::sdv::samples::gateway::MirrorPositionAdjust_Axis_AXIS_Y);
+            com::android::sdv::samples::gateway::MirrorPositionAdjust mirrorProto;
+            mirrorProto.set_axis(
+                    com::android::sdv::samples::gateway::MirrorPositionAdjust_Axis_AXIS_Y);
             mirrorProto.set_intensity(intensityPercent);
             intensityPercent += 0.01f;
             if (intensityPercent > 1.0f) {

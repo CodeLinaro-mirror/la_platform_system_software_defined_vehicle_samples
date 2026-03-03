@@ -85,7 +85,7 @@ to the
 [Custom Modes Documentation in the Partner's portal](https://docs.partner.android.com/automotive/sdv/core-areas/orchestrator#custom-modes).
 
 Additionally apex package
-`com.sdv.google.sample.orchestration`([Android.bp](./orchestrated_bundles/apex/Android.bp))
+`com.android.sdv.sample.orchestrator`([Android.bp](./orchestrated_bundles/apex/Android.bp))
 showcases setting custom mode from bundle, and starting bundle based on custom
 mode. Also see its [README](./orchestrated_bundles/README.md) for further
 details.

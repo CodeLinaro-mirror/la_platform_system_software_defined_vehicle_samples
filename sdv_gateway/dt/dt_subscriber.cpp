@@ -42,13 +42,14 @@ using CodedInputStream = google::protobuf::io::CodedInputStream;
 namespace android::sdv::samples::tire::subscriber {
 namespace {
 
-static const char kFqinStr[] = "vm-cdc:android.sdv.samples.gateway.DtSubscriber/default";
+static const char kFqinStr[] = "vm-cdc:com.android.sdv.samples.gateway.DtSubscriber/default";
 static const std::string kMirrorPublicationName =
-        "android.sdv.samples.libsdvgateway.MirrorPositionAdjust";
-static const std::string kTirePublicationName = "android.sdv.samples.libsdvgateway.TirePressure";
+        "com.android.sdv.samples.libsdvgateway.MirrorPositionAdjust";
+static const std::string kTirePublicationName =
+        "com.android.sdv.samples.libsdvgateway.TirePressure";
 static const char kMirrorUnitTypeStr[] =
-        "android.sdv.samples.gateway.DtPublisher#MirrorPositionAdjust";
-static const char kTireUnitTypeStr[] = "android.sdv.samples.gateway.DtPublisher#TirePressure";
+        "com.android.sdv.samples.gateway.DtPublisher#MirrorPositionAdjust";
+static const char kTireUnitTypeStr[] = "com.android.sdv.samples.gateway.DtPublisher#TirePressure";
 }  // namespace
 
 static auto getServiceUnitDefinitionsForUnitType(const ctx::Context& context,
@@ -84,31 +85,6 @@ static void printMessage(const std::string publicationName, std::vector<std::byt
 
 static void AddTirePressureMessageNotificationHandler(std::shared_ptr<dt::Subscriber> subscriber,
                                                       int messageSize) {
-    subscriber->SetNotificationHandler(
-            [subscriber, messageSize](std::optional<dt::Subscriber::NotificationType> notice) {
-                if (!notice || *notice != dt::Subscriber::NotificationType::DataAvailable) {
-                    LOG(INFO) << "There is no data available :(";
-                    return ::sdv::SdvStatusCode::kAborted;
-                }
-
-                std::vector<std::byte> serializedMessage;
-                serializedMessage.resize(messageSize);
-                const auto readResult =
-                        subscriber->ReadMessages(serializedMessage.data(), messageSize);
-                if (!readResult.has_value() || (readResult.value() != 1)) {
-                    // Write empty result on bad read.
-                    LOG(INFO) << "Bad read just happened for TirePressure";
-                } else {
-                    printMessage<android::sdv::samples::gateway::TirePressure>(kTirePublicationName,
-                                                                               serializedMessage,
-                                                                               messageSize);
-                }
-                return ::sdv::SdvStatusCode::kOk;
-            });
-}
-
-static void AddMirrorAdjustMessageNotificationHandler(std::shared_ptr<dt::Subscriber> subscriber,
-                                                      int messageSize) {
     subscriber->SetNotificationHandler([subscriber,
                                         messageSize](std::optional<dt::Subscriber::NotificationType>
                                                              notice) {
@@ -122,15 +98,39 @@ static void AddMirrorAdjustMessageNotificationHandler(std::shared_ptr<dt::Subscr
         const auto readResult = subscriber->ReadMessages(serializedMessage.data(), messageSize);
         if (!readResult.has_value() || (readResult.value() != 1)) {
             // Write empty result on bad read.
-            LOG(INFO) << "Bad read just happened for MirrorPositionAdjust";
+            LOG(INFO) << "Bad read just happened for TirePressure";
         } else {
-            printMessage<
-                    android::sdv::samples::gateway::MirrorPositionAdjust>(kMirrorPublicationName,
-                                                                          serializedMessage,
-                                                                          messageSize);
+            printMessage<com::android::sdv::samples::gateway::TirePressure>(kTirePublicationName,
+                                                                            serializedMessage,
+                                                                            messageSize);
         }
         return ::sdv::SdvStatusCode::kOk;
     });
+}
+
+static void AddMirrorAdjustMessageNotificationHandler(std::shared_ptr<dt::Subscriber> subscriber,
+                                                      int messageSize) {
+    subscriber->SetNotificationHandler(
+            [subscriber, messageSize](std::optional<dt::Subscriber::NotificationType> notice) {
+                if (!notice || *notice != dt::Subscriber::NotificationType::DataAvailable) {
+                    LOG(INFO) << "There is no data available :(";
+                    return ::sdv::SdvStatusCode::kAborted;
+                }
+
+                std::vector<std::byte> serializedMessage;
+                serializedMessage.resize(messageSize);
+                const auto readResult =
+                        subscriber->ReadMessages(serializedMessage.data(), messageSize);
+                if (!readResult.has_value() || (readResult.value() != 1)) {
+                    // Write empty result on bad read.
+                    LOG(INFO) << "Bad read just happened for MirrorPositionAdjust";
+                } else {
+                    printMessage<com::android::sdv::samples::gateway::
+                                         MirrorPositionAdjust>(kMirrorPublicationName,
+                                                               serializedMessage, messageSize);
+                }
+                return ::sdv::SdvStatusCode::kOk;
+            });
 }
 
 }  // namespace android::sdv::samples::tire::subscriber

@@ -14,7 +14,7 @@
 # proto-file: system/software_defined_vehicle/orchestration/distributed_config/src/protos/service_bundle_config.proto
 # proto-message: ServiceBundleConfig
 
-package_name: "com.sdv.google.sample.orchestration"
+package_name: "com.android.sdv.sample.orchestrator"
 service_bundle_name: "CustomModeControlBundle"
 instance: "always-started-instance"
 
@@ -22,8 +22,6 @@ instance: "always-started-instance"
 custom_mode: "TIRE_PRESSURE"
 
 state {
-    # state block contains no condition block: This means that instances_states always applies.
-    instances_states {
-        started: "always-started-instance"
-    }
+  # state block contains no condition block: This means that instances_states always applies.
+  instances_states { started: "always-started-instance" }
 }

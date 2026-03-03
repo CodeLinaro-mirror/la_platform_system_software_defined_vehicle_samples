@@ -111,10 +111,10 @@ you can use a C++ client with a Rust server and vice versa.
 
 Use these binary names in the instrucitons:
 
-*   C++: `/apex/com.sdv.google.sample.tracing/bin/sdv_server_cpp_tracing_sample`
-    and `/apex/com.sdv.google.sample.tracing/bin/sdv_client_cpp_tracing_sample`
+*   C++: `/apex/com.android.sdv.sample.tracing/bin/sdv_server_cpp_tracing_sample`
+    and `/apex/com.android.sdv.sample.tracing/bin/sdv_client_cpp_tracing_sample`
 *   Rust: `sdv_server_rust_tracing_sample` and
-    `/apex/com.sdv.google.sample.tracing/bin/sdv_client_rust_tracing_sample`
+    `/apex/com.android.sdv.sample.tracing/bin/sdv_client_rust_tracing_sample`
     *   Note that `sdv_server_rust_tracing_sample` is not in an APEX - this is
         due to AIDL Rust limitations that do not allow running services from
         product partition or product APEXes.
@@ -130,7 +130,7 @@ adb root
 *Terminal 2:* open the first ADB shell and run the server:
 
 ```bash
-adb shell /apex/com.sdv.google.sample.tracing/bin/sdv_server_cpp_tracing_sample
+adb shell /apex/com.android.sdv.sample.tracing/bin/sdv_server_cpp_tracing_sample
 ```
 
 You can get the server output with logcat: `adb logcat` (or `adb logcat -v
@@ -139,7 +139,7 @@ color` to get colorful output).
 *Terminal 3:* open ADB shell on the first VM and run the client:
 
 ```bash
-adb shell /apex/com.sdv.google.sample.tracing/bin/sdv_client_cpp_tracing_sample
+adb shell /apex/com.android.sdv.sample.tracing/bin/sdv_client_cpp_tracing_sample
 ```
 
 The client will send requests to the server in a loop for 10 seconds. You can

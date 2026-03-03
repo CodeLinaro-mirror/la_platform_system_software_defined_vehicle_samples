@@ -21,6 +21,6 @@ service_bundle {
     name: "LifecycleCppSampleServiceBundle"
 
     client {
-        service: "com.sdv.google.orchestrator.CustomStateService"
+        service: "com.android.sdv.orchestrator.CustomStateService"
     }
 }

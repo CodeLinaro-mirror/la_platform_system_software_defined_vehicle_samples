@@ -110,7 +110,7 @@ Above illustrates that no change in proto definitions was required for updating
 diagnostics schema.
 
 Additionally, sample uses `sdv_update_manager_client` defined in update manager
-sample `com.sdv.google.sample.update_manager.client`, as it provides a CLI for
+sample `com.android.sdv.sample.update_manager.client`, as it provides a CLI for
 interacting with the update manager
 
 ## Sample execution
@@ -172,14 +172,14 @@ adb push ${ANDROID_BUILD_TOP}/out/target/product/sdv_core_cf/product/apex/com.an
 ```
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
   prepare service-bundle \
   --boot_attempts 2 \
   --apex_path /data/mydir/com.android.sdv.sample.diagnostics_update.v2.apex
 ```
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
 
 ```bash

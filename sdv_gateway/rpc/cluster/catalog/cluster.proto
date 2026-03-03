@@ -21,7 +21,7 @@ option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "ClusterProto";
 option objc_class_prefix = "Cluster";
 
-package android.sdv.samples.gateway.cluster;
+package com.android.sdv.samples.gateway.cluster;
 import "google/protobuf/empty.proto";
 
 service Cluster {
