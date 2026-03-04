@@ -23,7 +23,7 @@ option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "TireProto";
 option objc_class_prefix = "Tire";
 
-package android.sdv.samples.gateway;
+package com.android.sdv.samples.gateway;
 
 enum TirePressureInstances {
   TIRE_PRESSURE_INSTANCES_CAR_MONITOR_APP = 0;

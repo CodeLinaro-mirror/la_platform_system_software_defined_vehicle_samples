@@ -14,12 +14,12 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.orchestration"
+package: "com.android.sdv.sample.orchestrator"
 
 service_bundle {
     name: "CustomModeControlBundle"
 
     client {
-        service: "com.sdv.google.orchestrator.CustomStateService"
+        service: "com.android.sdv.orchestrator.CustomStateService"
     }
 }

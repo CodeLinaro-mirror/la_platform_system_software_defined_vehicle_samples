@@ -18,14 +18,12 @@ package {
 
 cc_library {
     name: "libgrpc_tls_credentials_manager",
-    defaults: [
-        "libsdvgatewayclient@cc_defaults",
-    ],
     export_include_dirs: ["include"],
     srcs: [
         "grpc_tls_credentials_manager.cpp",
     ],
     shared_libs: [
+        "libbase",
         "libgrpc++",
         "libcrypto",
         "libsdv_log",

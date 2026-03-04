@@ -21,7 +21,7 @@ option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "TpmsProto";
 option objc_class_prefix = "Tpms";
 
-package android.sdv.samples.gateway.tpms;
+package com.android.sdv.samples.gateway.tpms;
 import "google/protobuf/empty.proto";
 
 service Tpms {

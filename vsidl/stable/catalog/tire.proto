@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.tm;
+package com.android.sdv.sample.vsidl;
 
 import "google/protobuf/empty.proto";
 import "sdv/vsidl/v1/annotations.proto";

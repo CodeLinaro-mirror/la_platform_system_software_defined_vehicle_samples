@@ -38,14 +38,14 @@
 
     ```bash
     # Find service bundle in logcat
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.provider.*Provider.*sample-provider-v1.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.provider.*Provider.*sample-provider-v1.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     Verify that the Consumer V1 was started:
 
     ```bash
     # Find service bundle in logcat
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.consumer.*Consumer.*sample-consumer-v1.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.consumer.*Consumer.*sample-consumer-v1.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     Verify that the RPC server is serving data as expected:
@@ -87,21 +87,21 @@
     1.  Build the APEXes:
 
         ```bash
-        m com.sdv.google.sample.apex.consumer.v2 com.sdv.google.sample.apex.provider.v2
+        m com.android.sdv.sample.apex.consumer.v2 com.android.sdv.sample.apex.provider.v2
         ```
 
     2.  Find the APEX files in the build directory:
 
-        -   `out/target/product/sdv_core_cf/product/apex/com.sdv.google.sample.apex.consumer.v2.apex`
-        -   `out/target/product/sdv_core_cf/product/apex/com.sdv.google.sample.apex.provider.v2.apex`
+        -   `out/target/product/sdv_core_cf/product/apex/com.android.sdv.sample.apex.consumer.v2.apex`
+        -   `out/target/product/sdv_core_cf/product/apex/com.android.sdv.sample.apex.provider.v2.apex`
 
     If you don't have access to the code:
 
     1.  Find the ID of the last known good build (LKGB) in
         ab/git_main-swcar-dev.
 
-    2.  Find "com.sdv.google.sample.apex.provider.v2.apex" and
-        "com.sdv.google.sample.apex.consumer.v2.apex" in its artifacts list
+    2.  Find "com.android.sdv.sample.apex.provider.v2.apex" and
+        "com.android.sdv.sample.apex.consumer.v2.apex" in its artifacts list
         (replace [BUILD_ID] with real ID):
         "<https://android-build.corp.google.com/build_explorer/artifacts_list/[BUILD_ID]/sdv_core_cf-next-userdebug/latest/>"
         and download it.
@@ -115,13 +115,13 @@
 
     ```bash
     adb shell mkdir /data/mydir
-    adb push <path/to/m com.sdv.google.sample.apex.consumer.v2.apex> <path/to/m com.sdv.google.sample.apex.provider.v2.apex> /data/mydir
+    adb push <path/to/m com.android.sdv.sample.apex.consumer.v2.apex> <path/to/m com.android.sdv.sample.apex.provider.v2.apex> /data/mydir
     ```
 
 1.  Run the following command to check the status of the SDV Update Manager:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -161,11 +161,11 @@
 1.  Run the following command to prepare an update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
-        --apex_path /data/mydir/com.sdv.google.sample.apex.consumer.v2.apex \
-        --apex_path /data/mydir/com.sdv.google.sample.apex.provider.v2.apex
+        --apex_path /data/mydir/com.android.sdv.sample.apex.consumer.v2.apex \
+        --apex_path /data/mydir/com.android.sdv.sample.apex.provider.v2.apex
     ```
 
     The prepare step has started when the following is printed:
@@ -195,7 +195,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -224,8 +224,8 @@
             ServiceBundleUpdatePayload(
                 ServiceBundleUpdatePayload {
                     apex_path: [
-                        "/data/mydir/com.sdv.google.sample.apex.consumer.v2.apex",
-                        "/data/mydir/com.sdv.google.sample.apex.provider.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.consumer.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.provider.v2.apex",
                     ],
                     boot_attempts: 2,
                     special_fields: SpecialFields {
@@ -253,7 +253,7 @@
 1.  Run the following command to activate the update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has started when the following is printed:
@@ -283,7 +283,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -312,8 +312,8 @@
             ServiceBundleUpdatePayload(
                 ServiceBundleUpdatePayload {
                     apex_path: [
-                        "/data/mydir/com.sdv.google.sample.apex.consumer.v2.apex",
-                        "/data/mydir/com.sdv.google.sample.apex.provider.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.consumer.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.provider.v2.apex",
                     ],
                     boot_attempts: 2,
                     special_fields: SpecialFields {
@@ -360,28 +360,28 @@
 
     ```bash
     # Find service bundle in logcat
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.provider.*Provider.*sample-provider-v2.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.provider.*Provider.*sample-provider-v2.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     Verify that the Consumer V2 was started:
 
     ```bash
     # Find service bundle in logcat
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.consumer.*Consumer.*sample-consumer-v2.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.consumer.*Consumer.*sample-consumer-v2.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     [Optional] Verify that Provider V1 was not started:
 
     ```bash
     # Expect Bundle NOT FOUND as output
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.provider.*Provider.*sample-provider-v1.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.provider.*Provider.*sample-provider-v1.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     [Optional] Verify that Consumer V1 was not started:
 
     ```bash
     # Expect Bundle NOT FOUND as output
-    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.apex.consumer.*Consumer.*sample-consumer-v1.* is started' || echo 'Bundle NOT FOUND'
+    adb logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.apex.consumer.*Consumer.*sample-consumer-v1.* is started' || echo 'Bundle NOT FOUND'
     ```
 
     Verify that the RPC server is serving the updated data:
@@ -421,7 +421,7 @@
 1.  Run the following command to check the status of the SDV Update Manager:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:
@@ -450,8 +450,8 @@
             ServiceBundleUpdatePayload(
                 ServiceBundleUpdatePayload {
                     apex_path: [
-                        "/data/mydir/com.sdv.google.sample.apex.consumer.v2.apex",
-                        "/data/mydir/com.sdv.google.sample.apex.provider.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.consumer.v2.apex",
+                        "/data/mydir/com.android.sdv.sample.apex.provider.v2.apex",
                     ],
                     boot_attempts: 2,
                     special_fields: SpecialFields {
@@ -479,7 +479,7 @@
 1.  Commit the update with the following command:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
     ```
 
     The commit step has started when the following is printed:
@@ -509,7 +509,7 @@
     Check the status of the agent and confirm that the `update_state` matches:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see output similar to the following:

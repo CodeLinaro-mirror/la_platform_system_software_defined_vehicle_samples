@@ -18,16 +18,16 @@
 
 acls {
     name: "MirrorPositionAdjustReaders"
-    include: "android.sdv.samples.gateway.DtSubscriber"
+    include: "com.android.sdv.samples.gateway.DtSubscriber"
 }
 
 acls {
     name: "SunroofClients"
-    include: "android.sdv.samples.gateway.SunroofClient"
+    include: "com.android.sdv.samples.gateway.SunroofClient"
 }
 
 service_units {
-    name: "android-sdv-samples-gateway-sunroof-sunroof"
+    name: "com-android-sdv-samples-gateway-sunroof-sunroof"
     acl_names: "SunroofClients"
 }
 

@@ -18,13 +18,13 @@
 
 acls {
     name: "TpmsServers"
-    include: "android.sdv.samples.gateway.TpmsServer"
+    include: "com.android.sdv.samples.gateway.TpmsServer"
 }
 
 acls {
     name: "TpmsClients"
     include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
-    include: "android.sdv.samples.gateway.TpmsClient"
+    include: "com.android.sdv.samples.gateway.TpmsClient"
 }
 
 unit_types {
@@ -33,6 +33,6 @@ unit_types {
 }
 
 service_units {
-    name: "android-sdv-samples-gateway-tpms-tpms"
+    name: "com-android-sdv-samples-gateway-tpms-tpms"
     acl_names: "TpmsClients"
 }

@@ -43,13 +43,13 @@ rust_ffi_shared {
         "libsdv_mw_rs_comms",
         "libsdv_comms_rs",
         "libsdv_lifecycle_client_rust",
-        "libsdv_mw_rs_com_sdv_google_sample_apex_consumer_consumer",
-        "libcom_sdv_google_sample_apex_provider_tire_status_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_sample_apex_consumer_consumer",
+        "libcom_android_sdv_sample_apex_provider_tire_status_rpc_rs",
         "libapex_sample_tire_proto",
         "libsdv_status_rs",
     ],
     apex_available: [
-        "com.sdv.google.sample.apex.consumer",
+        "com.android.sdv.sample.apex.consumer",
     ],
     min_sdk_version: "35",
 }
@@ -67,8 +67,8 @@ rust_ffi_shared {
         "libsdv_mw_rs_comms",
         "libsdv_comms_rs",
         "libsdv_lifecycle_client_rust",
-        "libsdv_mw_rs_com_sdv_google_sample_apex_provider_provider",
-        "libcom_sdv_google_sample_apex_provider_tire_status_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_sample_apex_provider_provider",
+        "libcom_android_sdv_sample_apex_provider_tire_status_rpc_rs",
         "libapex_sample_tire_proto",
         "libsdv_status_rs",
     ],
@@ -76,7 +76,7 @@ rust_ffi_shared {
         "libasync_trait",
     ],
     apex_available: [
-        "com.sdv.google.sample.apex.provider",
+        "com.android.sdv.sample.apex.provider",
     ],
     min_sdk_version: "35",
 }

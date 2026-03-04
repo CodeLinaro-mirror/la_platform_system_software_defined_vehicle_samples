@@ -19,17 +19,17 @@ package {
 }
 
 apex_test {
-    name: "com.sdv.google.sample.hello.brand_new.blocked",
+    name: "com.android.sdv.sample.hello.brand_new.blocked",
     defaults: [
-        "com.sdv.google.sample.hello.apex.defaults",
+        "com.android.sdv.sample.hello.apex.defaults",
     ],
     manifest: "apex_manifest_v1.json",
 }
 
 apex_test {
-    name: "com.sdv.google.sample.hello.brand_new.allowed",
+    name: "com.android.sdv.sample.hello.brand_new.allowed",
     defaults: [
-        "com.sdv.google.sample.hello.apex.defaults",
+        "com.android.sdv.sample.hello.apex.defaults",
     ],
     manifest: "apex_manifest_v2.json",
 }

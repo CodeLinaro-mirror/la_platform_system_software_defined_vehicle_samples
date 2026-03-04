@@ -14,7 +14,7 @@
 
 //!  Sunroof Client
 
-use android_sdv_samples_gateway_sunroof_sunroof_rpc::Client;
+use com_android_sdv_samples_gateway_sunroof_sunroof_rpc::Client;
 use binder::Strong;
 use binder_tokio::Tokio;
 use google_sdv_service_discovery_common::aidl::google::sdv::service_discovery::common::UnitType::UnitType;
@@ -26,12 +26,12 @@ use sdv::comms::id::ServiceFqin;
 use sdv::comms::ContextRef;
 use sdv::mw::{ClientOptions, SdvComms, UnitName};
 use sdv_log::init_logger;
-use sdv_mw_rs_android_sdv_samples_gateway_sunroof_client::SunroofClient;
+use sdv_mw_rs_com_android_sdv_samples_gateway_sunroof_client::SunroofClient;
 use sdv_status_rs::{SdvResult, SdvStatus, SdvStatusCode};
 use std::sync::Arc;
 
 static LOG_TAG: &str = "sunroof_client";
-static SUNROOF_PACKAGE_NAME: &str = "android.sdv.samples.gateway";
+static SUNROOF_PACKAGE_NAME: &str = "com.android.sdv.samples.gateway";
 
 async fn get_service_discovery_agent() -> SdvResult<Strong<dyn IServiceDiscoveryAgentAsync<Tokio>>>
 {

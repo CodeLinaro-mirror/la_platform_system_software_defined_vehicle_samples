@@ -22,14 +22,14 @@ use sdv::mw::SdvComms;
 use sdv_gateway_dt_samples_proto::mirror::{mirror_position_adjust, MirrorPositionAdjust};
 use sdv_gateway_dt_samples_proto::tire::{tire_pressure, TirePressure};
 use sdv_log::init_logger;
-use sdv_mw_rs_android_sdv_samples_gateway_dt_publisher::{publisher, DtPublisher};
+use sdv_mw_rs_com_android_sdv_samples_gateway_dt_publisher::{publisher, DtPublisher};
 use std::default::Default;
 use std::str::FromStr;
 use std::sync::Arc;
 use std::time::Duration;
 
 const LOG_TAG: &str = "dt_mw_publisher";
-const FQIN_STR: &str = "vm-cdc:android.sdv.samples.gateway.DtPublisher/default";
+const FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.gateway.DtPublisher/default";
 
 fn random_pick<T: Copy>(source: &[T]) -> T {
     source[rand::thread_rng().gen_range(0..source.len())]

@@ -41,8 +41,8 @@ rust_protobuf {
     vendor_available: true,
     product_available: true,
     apex_available: [
-        "com.sdv.google.sample.apex.provider",
-        "com.sdv.google.sample.apex.consumer",
+        "com.android.sdv.sample.apex.provider",
+        "com.android.sdv.sample.apex.consumer",
     ],
     min_sdk_version: "35",
 }

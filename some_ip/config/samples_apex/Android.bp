@@ -58,6 +58,8 @@ apex {
         "com.sdv.google.sample.someip.TemperatureSensor-vsidl-config.binpb",
         // VSIDL config for RobustnessChecker
         "com.sdv.google.sample.someip.RobustnessChecker-vsidl-config.binpb",
+        // VSIDL config for CarlaSomeipClient
+        "com.sdv.google.sample.someip.CarlaSomeipClient-vsidl-config.binpb",
         // ACL policies for samples
         "com.sdv.google.sample.someip.policies",
         // ACL policies for TestClient
