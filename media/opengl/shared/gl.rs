@@ -53,7 +53,7 @@ pub fn call_and_check(label: &str, f: impl FnOnce()) -> Result<()> {
         // SAFETY: glGetError is always safe to call.
         let error = unsafe { gl_bindgen::glGetError() };
         if error != gl_bindgen::GL_NO_ERROR {
-            bail!("{}", format!("{}: {:#04x}", label, error));
+            bail!("{}: {:#04x}", label, error);
         }
     }
     Ok(())
