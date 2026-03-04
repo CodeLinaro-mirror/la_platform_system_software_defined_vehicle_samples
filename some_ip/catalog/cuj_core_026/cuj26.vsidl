@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.someip"
+package: "com.android.sdv.sample.someip"
 
 # Service bundle `ServiceBundleCuj26` subscribes to `Cuj26SomeIpPayload` and publishes `Cuj26SdvPayload`.
 service_bundle {

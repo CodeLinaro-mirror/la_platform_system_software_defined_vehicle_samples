@@ -29,7 +29,7 @@ use sdv::comms::sd::ServiceDiscoveryManager;
 use sdv::comms::sd::ServiceUnitChangeEvent::Registered;
 use sdv::comms::ContextRef;
 use sdv::status::SdvResult;
-use sdv_mw_rs_com_sdv_google_sample_someip_carla_someip_client::UnitType;
+use sdv_mw_rs_com_android_sdv_sample_someip_carla_someip_client::UnitType;
 use someip_messages_catalog::carla_rpc::CarlaCommand;
 use someip_messages_catalog::carla_rpc::CarlaResponse;
 use someip_messages_catalog::carla_speed_pub::CarlaVehicleSpeed;
@@ -117,7 +117,7 @@ async fn get_carla_client(ctx: ContextRef) -> anyhow::Result<Client> {
             &sdv_comms::sd::UnitType::builder()
                 /* Check SOME/IP mapping for unit type definition */
                 .set_service_bundle_name("SomeIpBroker")
-                .set_sdv_package_name("com.sdv.someip")
+                .set_sdv_package_name("com.android.sdv.someip")
                 .set_unit_type_name("CarlaService")
                 .build()?,
         )
