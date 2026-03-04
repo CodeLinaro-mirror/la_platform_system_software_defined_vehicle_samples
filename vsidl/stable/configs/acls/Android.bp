@@ -15,13 +15,13 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// ACLs policy for stable sample.
+// ACLs policy for com.android.sdv.sample.vsidl sample.
 prebuilt_etc {
     name: "com.android.sdv.sample.vsidl.acls.config",
     sub_dir: "acls",
-    src: "stable_acls.textproto",
+    src: "com.android.sdv.sample.vsidl_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.
-    filename: "stable.acl",
+    filename: "com.android.sdv.sample.vsidl.acl",
     // Disable direct installation of the manifest to one of the partitions.
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,
