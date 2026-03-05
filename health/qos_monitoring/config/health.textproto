@@ -19,12 +19,12 @@ instance_config {
   key: "instance1"
   value {
     qos_config {
-      key: "QOS_HB_CHANNEL_1"
+      key: "qos-hb-topic-1"
       value { qos_period_threshold_ms: 100 }
     }
 
     qos_config {
-      key: "QOS_HB_CHANNEL_2"
+      key: "qos-hb-topic-2"
       value { qos_period_threshold_ms: 100 qos_latency_threshold_ms: 50 }
     }
   }

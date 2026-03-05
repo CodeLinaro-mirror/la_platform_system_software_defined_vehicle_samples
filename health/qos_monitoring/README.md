@@ -14,5 +14,5 @@ vsidlc --apex -c catalog -d ../../../health_monitor/catalog/ --purge --genrule -
 To start bundle
 
 ```bash
-sdv_service_bundle start my_vm:com.example.myapex.MyServiceBundle/default_instance
+sdv_service_bundle start ignored:com.android.sdv.sample.oem.health.qos_monitoring.QosMonitoredTopicSubscriberBundle/instance1
 ```

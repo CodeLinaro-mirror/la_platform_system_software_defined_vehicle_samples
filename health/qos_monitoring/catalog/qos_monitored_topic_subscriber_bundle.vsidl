@@ -20,7 +20,12 @@ service_bundle {
   name: "QosMonitoredTopicSubscriberBundle"
   publisher {
     message: "com.android.sdv.health.QosServiceHeartbeat"
-    channel: "QOS_HB_CHANNEL_1"
-    channel: "QOS_HB_CHANNEL_2"
+    topic: "qos-hb-topic-1"
+    capacity: 2
+  }
+  publisher {
+    message: "com.android.sdv.health.QosServiceHeartbeat"
+    topic: "qos-hb-topic-2"
+    capacity: 2
   }
 }
