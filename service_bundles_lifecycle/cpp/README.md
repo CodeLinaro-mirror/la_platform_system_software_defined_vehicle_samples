@@ -87,22 +87,22 @@ the Lifecycle Manager adb root
 adb shell
 
 // Creates LifecycleCppSampleServiceBundle service bundle (emulates the orchestrator calling `createService` method on the Lifecycle Manager API )
-sdv_service_bundle create local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleCppSampleServiceBundle/instance-1
+sdv_service_bundle create local-vm:com.android.sdv.sample.lifecycle.LifecycleCppSampleServiceBundle/instance-1
 
 // If the command executed successfully, you should see message that "Service bundle successfully created"
 // If you use adb logcat, then you should see "lifecycle_manager:main::lifecycle_manager::agent: launch_service() called" message printed
 
 // Starts LifecycleCppSampleServiceBundle service bundle (emulates the orchestrator calling `startService` method on the Lifecycle Manager API )
-sdv_service_bundle start local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleCppSampleServiceBundle/instance-1
+sdv_service_bundle start local-vm:com.android.sdv.sample.lifecycle.LifecycleCppSampleServiceBundle/instance-1
 
 // If the command executed successfully, you should see no error messages
 // If you use adb logcat, then you should see "lifecycle_manager:main::lifecycle_manager::agent: start_service() called" message printed
 
 // Stops LifecycleCppSampleServiceBundle service bundle (emulates the orchestrator calling `createService` method on the Lifecycle Manager API )
-sdv_service_bundle create local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleCppSampleServiceBundle/instance-1
+sdv_service_bundle create local-vm:com.android.sdv.sample.lifecycle.LifecycleCppSampleServiceBundle/instance-1
 
 // Destroys lifecycle_sample (emulates the orchestrator calling `shutdownService` )
-sdv_service_bundle destroy local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleCppSampleServiceBundle/instance-1
+sdv_service_bundle destroy local-vm:com.android.sdv.sample.lifecycle.LifecycleCppSampleServiceBundle/instance-1
 
 // If the command executed successfully, you should see no error messages
 // If you use adb logcat, then you should see "lifecycle_manager:main::lifecycle_manager::agent: shutdown_service() called" message printed if service bundle was already running.

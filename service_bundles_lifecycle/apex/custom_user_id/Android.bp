@@ -34,7 +34,7 @@ apex {
         "com.sdv.google.sample.lifecycle.linker-config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
-    key: "com.sdv.google.sample.lifecycle.apex_key",
+    key: "com.android.sdv.sample.lifecycle_key",
     // This APEX cannot be updated outside of full OTA/full system update.
     // TODO(b/399527905): flip this to true once APEX with VINTF update is supported.
     updatable: false,
