@@ -81,10 +81,10 @@ adb root
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb -s $SERIAL shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf6.PerfFirst/instance1
-adb -s $SERIAL shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf6.PerfFirst/instance2
-adb -s $SERIAL shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf6.PerfFirst/instance3
-adb -s $SERIAL shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf6.PerfSecond/instance
+adb -s $SERIAL shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf6.PerfFirst/instance1
+adb -s $SERIAL shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf6.PerfFirst/instance2
+adb -s $SERIAL shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf6.PerfFirst/instance3
+adb -s $SERIAL shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf6.PerfSecond/instance
 ```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow
@@ -94,7 +94,7 @@ execution flow.
 ## Observing the output
 
 ```bash
-adb -s $SERIAL logcat *:F com_sdv_google_sample_perf6_PerfFirst_instance1:* com_sdv_google_sample_perf6_PerfFirst_instance2:* com_sdv_google_sample_perf6_PerfFirst_instance3:* com_sdv_google_sample_perf6_PerfSecond_instance:*
+adb -s $SERIAL logcat *:F com_android_sdv_sample_perf6_PerfFirst_instance1:* com_android_sdv_sample_perf6_PerfFirst_instance2:* com_android_sdv_sample_perf6_PerfFirst_instance3:* com_android_sdv_sample_perf6_PerfSecond_instance:*
 ```
 
 ## Getting perfetto traces

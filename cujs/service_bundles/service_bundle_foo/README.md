@@ -41,10 +41,10 @@ please follow
 ### Setup RPC responses
 
 RPC responses can be set with the system property
-`persist.com.sdv.google.sample.foo.rpc_response` :
+`persist.com.android.sdv.sample.foo.rpc_response` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.rpc_response 5
+adb shell setprop persist.com.android.sdv.sample.foo.rpc_response 5
 ```
 
 Note: The default responses is the request value, when the property is empty.
@@ -56,10 +56,10 @@ Warning: The maximum value is u32::MAX (4_294_967_295).
 ### Setup publishing interval
 
 Publishing interval in milliseconds can be set with the system property
-`persist.com.sdv.google.sample.foo.pub_interval_ms` :
+`persist.com.android.sdv.sample.foo.pub_interval_ms` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.pub_interval_ms 5000
+adb shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms 5000
 ```
 
 Note: The default interval is 3 second.
@@ -71,10 +71,10 @@ Warning: The maximum interval limit is 100_000ms (100 seconds).
 ### Setup publishing amount per interval
 
 Amount of publication per interval can be set with the system property
-`persist.com.sdv.google.sample.foo.pub_amount` :
+`persist.com.android.sdv.sample.foo.pub_amount` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.pub_amount 2
+adb shell setprop persist.com.android.sdv.sample.foo.pub_amount 2
 ```
 
 Note: The default amount of publication per interval is 1.
@@ -86,10 +86,10 @@ Warning: The maximum amount 2000 times.
 ### Setup maximum publishing amount per execution
 
 Amount of publication per service bundle execution can be set with the system
-property `persist.com.sdv.google.sample.foo.pub_maximum_amount` :
+property `persist.com.android.sdv.sample.foo.pub_maximum_amount` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.pub_maximum_amount 100
+adb shell setprop persist.com.android.sdv.sample.foo.pub_maximum_amount 100
 ```
 
 Note: The default amount is 0, which means unlimited.
@@ -102,10 +102,10 @@ unlimited amount.
 ### Setup publishing load size
 
 Publication `load` size in bytes can set with the system property
-`persist.com.sdv.google.sample.foo.load_size` :
+`persist.com.android.sdv.sample.foo.load_size` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.load_size 10
+adb shell setprop persist.com.android.sdv.sample.foo.load_size 10
 ```
 
 Note: The default `load` size is 0 and the field is omitted.
@@ -117,10 +117,10 @@ Warning: The maximum `load` size is 1_000_000 bytes (1 MByte).
 ### Setup publishing message value
 
 Value of publication load can be set with the system property
-`persist.com.sdv.google.sample.foo.pub_message_value` :
+`persist.com.android.sdv.sample.foo.pub_message_value` :
 
 ```bash
-adb shell persist.com.sdv.google.sample.foo.pub_message_value 5
+adb shell persist.com.android.sdv.sample.foo.pub_message_value 5
 ```
 
 Note: The default value is 42.
@@ -132,10 +132,10 @@ Warning: The maximum value is u32::MAX (4_294_967_295).
 ### Setup publishing load content
 
 Content of publication can be set with the system property
-`persist.com.sdv.google.sample.foo.payload_filling_value` :
+`persist.com.android.sdv.sample.foo.payload_filling_value` :
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.foo.payload_filling_value 5
+adb shell setprop persist.com.android.sdv.sample.foo.payload_filling_value 5
 ```
 
 Note: The default payload is 42.
@@ -149,7 +149,7 @@ Warning: The maximum payload is u8::MAX (255).
 `ServiceBundleFoo` can be manually started by:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 ```
 
 ### Gather foo logs

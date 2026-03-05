@@ -17,7 +17,7 @@ package {
 
 // Orchestration configuration for Foo service bundle.
 prebuilt_etc {
-    name: "com.sdv.google.sample.foo.orch.config",
+    name: "com.android.sdv.sample.foo.orch.config",
     src: "foo_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
@@ -30,7 +30,7 @@ prebuilt_etc {
 
 // Orchestration configuration for Bar service bundle.
 prebuilt_etc {
-    name: "com.sdv.google.sample.bar.orch.config",
+    name: "com.android.sdv.sample.bar.orch.config",
     src: "bar_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
@@ -43,7 +43,7 @@ prebuilt_etc {
 
 // Orchestration configuration for Baz service bundle.
 prebuilt_etc {
-    name: "com.sdv.google.sample.baz.orch.config",
+    name: "com.android.sdv.sample.baz.orch.config",
     src: "baz_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
@@ -56,7 +56,7 @@ prebuilt_etc {
 
 // Orchestration configuration for Qux service bundle.
 prebuilt_etc {
-    name: "com.sdv.google.sample.qux.orch.config",
+    name: "com.android.sdv.sample.qux.orch.config",
     src: "qux_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",

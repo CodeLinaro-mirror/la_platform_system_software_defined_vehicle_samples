@@ -68,7 +68,7 @@ To gather `ServiceBundleFoo` and `ServiceBundleQux` logs use the logcat
 filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_qux_ServiceBundleQux_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_qux_ServiceBundleQux_instance:*
 ```
 
 ## Setup and Execution
@@ -161,21 +161,21 @@ adb -s $SERIAL3 reboot
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Verify ServiceBundleBar is started on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Verify ServiceBundleFoo is started on the 3rd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL3 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL3 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check Publishing in 1st VM
@@ -183,7 +183,7 @@ adb -s $SERIAL3 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 Check that the `ServiceBundleQux` instance in VM1 sent the QuxMessage:
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_qux_ServiceBundleQux_instance:*  | grep "Sent.*QuxMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_qux_ServiceBundleQux_instance:*  | grep "Sent.*QuxMessage.*42"
 ```
 
 ### Check Publishing in 2nd VM
@@ -191,7 +191,7 @@ adb -s $SERIAL1 logcat *:F com_sdv_google_sample_qux_ServiceBundleQux_instance:*
 Check that the `ServiceBundleQux` instance in VM2 sent the QuxMessage:
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_qux_ServiceBundleQux_instance:*  | grep "Sent.*QuxMessage.*42"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_qux_ServiceBundleQux_instance:*  | grep "Sent.*QuxMessage.*42"
 ```
 
 ### Check Subscription in 3rd VM
@@ -199,7 +199,7 @@ adb -s $SERIAL2 logcat *:F com_sdv_google_sample_qux_ServiceBundleQux_instance:*
 Check that the `ServiceBundleFoo` instance in VM3 received the QuxMessage:
 
 ```bash
-adb -s $SERIAL3 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:*  | grep "Received.*QuxMessage.*42"
+adb -s $SERIAL3 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:*  | grep "Received.*QuxMessage.*42"
 ```
 
 ### Check ACLs
@@ -219,7 +219,7 @@ Check service discovery allowing `ServiceBundleFoo` to subscribe to the
 `QuxMessage` published by `ServiceBundleQux`.
 
 ```bash
-adb -s $SERIAL3 logcat | grep 'audit message' | grep 'ServiceBundleQux/instance#com-sdv-google-sample-qux-qux-message-unique allows access to instance3'
+adb -s $SERIAL3 logcat | grep 'audit message' | grep 'ServiceBundleQux/instance#com-android-sdv-sample-qux-qux-message-unique allows access to instance3'
 ```
 
 In allow scenario log contains: `allows access to`.

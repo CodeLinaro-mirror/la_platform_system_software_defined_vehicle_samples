@@ -37,24 +37,24 @@ use sdv::mw::{ClientOptions, RpcClient, SdvComms, UnitName};
 use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
-use com_sdv_google_sample_foo_foo_rpc_rpc::Client as FooRpcClient;
+use com_android_sdv_sample_foo_foo_rpc_rpc::Client as FooRpcClient;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
-use sdv_mw_rs_com_sdv_google_sample_bar_service_bundle_bar::subscriber::Variant as MwSubscriberVariant;
-use sdv_mw_rs_com_sdv_google_sample_bar_service_bundle_bar::ServiceBundleBar as MWServiceBundleBar;
+use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::subscriber::Variant as MwSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::ServiceBundleBar as MWServiceBundleBar;
 
 // System property name for RPC method call interval in ms.
-const SYS_PROP_INTERVAL_MS: &str = "persist.com.sdv.google.sample.bar.rpc_interval_ms";
+const SYS_PROP_INTERVAL_MS: &str = "persist.com.android.sdv.sample.bar.rpc_interval_ms";
 // Default RPC Interval in ms.
 const DEFAULT_RPC_INTERVAL_MS: u32 = 3_000;
 // System property name for RPC method load size.
-const SYS_PROP_LOAD_SIZE: &str = "persist.com.sdv.google.sample.bar.load_size";
+const SYS_PROP_LOAD_SIZE: &str = "persist.com.android.sdv.sample.bar.load_size";
 // System property name for value used to fill the load of PubSub messages.
 const SYS_PROP_PAYLOAD_FILLING_VALUE: &str =
-    "persist.com.sdv.google.sample.bar.payload_filling_value";
+    "persist.com.android.sdv.sample.bar.payload_filling_value";
 // System property name for setting VM name of the PubSub / RPC communication partner
 const SYS_PROP_VM_NAME_VAR: &str =
-    "persist.com.sdv.google.sample.bar.communication_partner_vm_name";
+    "persist.com.android.sdv.sample.bar.communication_partner_vm_name";
 
 /// Service bundle Bar.
 pub struct ServiceBundleBar {
@@ -219,7 +219,7 @@ async fn monitor_server_availability_and_rpc(
     let vm_name: String = get_communication_partner_vm_name(SYS_PROP_VM_NAME_VAR);
     let unit_name = UnitName::builder()
         .vm_name(&vm_name)
-        .package_name("com.sdv.google.sample.foo")
+        .package_name("com.android.sdv.sample.foo")
         .bundle_name("ServiceBundleFoo")
         .service_unit_name(FooRpcClient::DEFAULT_UNIT_NAME)
         .build()

@@ -61,7 +61,7 @@ To gather `ServiceBundleFoo` and `ServiceBundleBar` logs use the logcat
 filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*
 ```
 
 ## Setup and Execution
@@ -133,14 +133,14 @@ adb -s $SERIAL2 reboot
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Verify ServiceBundleBar is started on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.bar.*ServiceBundleBar.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check Publishing
@@ -148,7 +148,7 @@ adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 Check `ServiceBundleFoo` sent the FooMessage:
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  | grep "Sent.*FooMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*  | grep "Sent.*FooMessage.*42"
 ```
 
 ### Check Subscription
@@ -156,19 +156,19 @@ adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:*
 Check `ServiceBundleBar` received the FooMessage:
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  | grep "Received.*FooMessage.*42"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*  | grep "Received.*FooMessage.*42"
 ```
 
 ### Check RPC request
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  | grep -A 10 "GetFooRequest "
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*  | grep -A 10 "GetFooRequest "
 ```
 
 ### Check RPC response
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_bar_ServiceBundleBar_instance:*  | grep -A 10 "GetFooResponse "
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_bar_ServiceBundleBar_instance:*  | grep -A 10 "GetFooResponse "
 ```
 
 ### Check ACLs

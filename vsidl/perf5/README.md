@@ -93,14 +93,14 @@ OPTIONAL - Configure the service bundles to exchange the SmallTestMessage
 instead of the RepNesTestMessage.
 
 ```bash
-adb shell setprop persist.com.sdv.google.sample.perf5.small_test_message true
+adb shell setprop persist.com.android.sdv.sample.perf5.small_test_message true
 ```
 
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfFirst/instance
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.perf5.PerfSecond/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfFirst/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.perf5.PerfSecond/instance
 ```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow
@@ -110,7 +110,7 @@ execution flow.
 ## Observing the output
 
 ```bash
-adb logcat *:F com_sdv_google_sample_perf5_PerfFirst_instance:* com_sdv_google_sample_perf5_PerfSecond_instance:*
+adb logcat *:F com_android_sdv_sample_perf5_PerfFirst_instance:* com_android_sdv_sample_perf5_PerfSecond_instance:*
 ```
 
 ## Getting perfetto traces

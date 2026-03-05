@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.sample.foo;
+package com.android.sdv.sample.foo;
 
 message GetFooRequest {
   uint32 request = 1;

@@ -21,7 +21,7 @@ use log::{debug, error, info, warn};
 use sample::service_bundle_configuration::get_property;
 use sdv::mw::{clientlib, Communicate, SdvComms, SubscribeOptions};
 use sdv::status::SdvResult;
-use sdv_mw_rs_com_sdv_google_sample_perf5_perf_second::{publisher, subscriber};
+use sdv_mw_rs_com_android_sdv_sample_perf5_perf_second::{publisher, subscriber};
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::small_test_message::SmallTestMessage;
 use std::sync::Arc;
@@ -31,14 +31,14 @@ sdv::lifecycle::register_service_bundle!(PerfSecondServiceBundle);
 
 // Disable publisher
 const SYS_PROP_DISABLE_PUB_SECOND: &str =
-    "persist.com.sdv.google.sample.perf5.perf_second.disable_pub";
+    "persist.com.android.sdv.sample.perf5.perf_second.disable_pub";
 // Disable subscriber
 // This also disables publishing messages, because messages are only
 // published when a message is received
 const SYS_PROP_DISABLE_SUB_SECOND: &str =
-    "persist.com.sdv.google.sample.perf5.perf_second.disable_sub";
+    "persist.com.android.sdv.sample.perf5.perf_second.disable_sub";
 // Switch to SmallTestMessage pub/sub
-const SYS_PROP_SMALL_MESSAGE: &str = "persist.com.sdv.google.sample.perf5.small_test_message";
+const SYS_PROP_SMALL_MESSAGE: &str = "persist.com.android.sdv.sample.perf5.small_test_message";
 
 struct PerfSecondServiceBundle {
     // Used to shutdown a runtime after on_stop request

@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.foo"
+package: "com.android.sdv.sample.foo"
 
 # Service bundle `ServiceBundleFoo` publishes `FooMessage`and implements `FooRPC`.
 service_bundle {
@@ -33,5 +33,5 @@ service_bundle {
         service: "FooRPC"
     }
 
-    subscriber { message: "com.sdv.google.sample.qux.QuxMessage" }
+    subscriber { message: "com.android.sdv.sample.qux.QuxMessage" }
 }

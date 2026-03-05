@@ -17,7 +17,7 @@ package {
 
 // ACLs policy for PerfFirst
 prebuilt_etc {
-    name: "com.sdv.google.sample.perf6.acls.config",
+    name: "com.android.sdv.sample.perf6.acls.config",
     sub_dir: "acls",
     src: "perf6_service_bundles_acls.textproto",
     // Filename is used in sdv service bundle metadata manifest.

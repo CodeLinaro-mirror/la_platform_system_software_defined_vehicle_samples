@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.qux"
+package: "com.android.sdv.sample.qux"
 
 # Service bundle `ServiceBundleQux` publishes `QuxMessage` and subscribes to `FooMessage`.
 service_bundle {
@@ -28,5 +28,5 @@ service_bundle {
         message: "QuxMessage"
     }
 
-    subscriber { message: "com.sdv.google.sample.foo.FooMessage" }
+    subscriber { message: "com.android.sdv.sample.foo.FooMessage" }
 }

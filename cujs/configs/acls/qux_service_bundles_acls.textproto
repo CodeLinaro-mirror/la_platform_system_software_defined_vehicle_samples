@@ -18,25 +18,16 @@
 # ------------------------------ DT ------------------------------
 
 # DT topic ACL: who can publish into that topic.
-acls {
-    name: "qux-message-topic-acl"
-    include: "com.sdv.google.sample.qux.ServiceBundleQux"
-}
+acls { name: "qux-message-topic-acl" include: "com.android.sdv.sample.qux.ServiceBundleQux" }
 
 # DT publisher ACL: who can discover and receive messages.
-acls {
-    name: "qux-message-publisher-acl"
-    include: "com.sdv.google.sample.foo.ServiceBundleFoo"
-}
+acls { name: "qux-message-publisher-acl" include: "com.android.sdv.sample.foo.ServiceBundleFoo" }
 
 # QuxMessage Pub/Sub unit type (i.e. topic).
-unit_types {
-    name: "QuxMessage"
-    acl_names: "qux-message-topic-acl"
-}
+unit_types { name: "QuxMessage" acl_names: "qux-message-topic-acl" }
 
 # QuxMessage Pub/Sub service unit (i.e. publisher).
 service_units {
-    name: "com-sdv-google-sample-qux-qux-message-unique"
-    acl_names: "qux-message-publisher-acl"
+  name: "com-android-sdv-sample-qux-qux-message-unique"
+  acl_names: "qux-message-publisher-acl"
 }

@@ -78,20 +78,20 @@ adb -s $SERIAL2 root
 
 ```bash
 # Set the publishing interval for Foo to 200ms
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_interval_ms 200
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms 200
 # Start Foo on VM1
-adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 # Start Baz on VM2
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.baz.ServiceBundleBaz/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.baz.ServiceBundleBaz/instance
 ```
 
 ### Verify Service Bundles are started
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.*is started' || echo 'Bundle NOT FOUND'
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.baz.*ServiceBundleBaz.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.baz.*ServiceBundleBaz.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check Publishing
@@ -100,7 +100,7 @@ In a new terminal window, check `ServiceBundleFoo` sent the FooMessage. Keep
 alive:
 
 ```bash
-adb -s $SERIAL1 logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
+adb -s $SERIAL1 logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* | grep "Sent.*FooMessage.*42"
 ```
 
 ### Check Subscription
@@ -109,21 +109,21 @@ In a new terminal window, check `ServiceBundleBaz` received the FooMessage. Keep
 alive:
 
 ```bash
-adb -s $SERIAL2 logcat *:F com_sdv_google_sample_baz_ServiceBundleBaz_instance:*  | grep "Received.*FooMessage.*42"
+adb -s $SERIAL2 logcat *:F com_android_sdv_sample_baz_ServiceBundleBaz_instance:*  | grep "Received.*FooMessage.*42"
 ```
 
 ### Kill `Baz`
 
 ```bash
 # Kill Baz
-adb -s $SERIAL2 shell sdv_service_bundle destroy local-vm:com.sdv.google.sample.baz.ServiceBundleBaz/instance
+adb -s $SERIAL2 shell sdv_service_bundle destroy local-vm:com.android.sdv.sample.baz.ServiceBundleBaz/instance
 ```
 
 ### Verify ServiceBundleBaz is destroyed on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.baz.*ServiceBundleBaz.*is destroyed' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.baz.*ServiceBundleBaz.*is destroyed' || echo 'Bundle NOT FOUND'
 # Clear logcat
 adb -s $SERIAL2 logcat -c
 ```
@@ -135,14 +135,14 @@ subscription logs.
 
 ```bash
 # Start Baz
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.baz.ServiceBundleBaz/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.baz.ServiceBundleBaz/instance
 ```
 
 ### Verify ServiceBundleBaz is started again on the 2nd VM
 
 ```bash
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.baz.*ServiceBundleBaz.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.baz.*ServiceBundleBaz.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 Check that messages are published and received in the terminal windows

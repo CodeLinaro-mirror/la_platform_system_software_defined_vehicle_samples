@@ -39,7 +39,7 @@ To gather `ServiceBundleFoo` and `ServiceBundleQux` logs use the logcat
 filtering:
 
 ```bash
-adb logcat *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* sample_qux:*
+adb logcat *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* sample_qux:*
 ```
 
 ## Setup and Execution
@@ -79,9 +79,9 @@ export SERIAL2=0.0.0.0:6521
 
 To change publishing interval, load size and limit the amount of publishing
 messages set the related system properties
-`persist.com.sdv.google.sample.foo.pub_interval_ms`,
-`persist.com.sdv.google.sample.foo.load_size` and
-`persist.com.sdv.google.sample.foo.pub_maximum_amount`.
+`persist.com.android.sdv.sample.foo.pub_interval_ms`,
+`persist.com.android.sdv.sample.foo.load_size` and
+`persist.com.android.sdv.sample.foo.pub_maximum_amount`.
 
 ```bash
 # Root device
@@ -89,11 +89,11 @@ adb -s $SERIAL1 root
 # Enable debug and verbose logs
 adb -s $SERIAL1 shell setprop persist.log.tag V
 # Set publishing interval to 30 msec
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_interval_ms 30
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_interval_ms 30
 # Set publishing load size to 300 KBytes
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.load_size 300000
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.load_size 300000
 # Set publishing exactly 1000 Foo messages
-adb -s $SERIAL1 shell setprop persist.com.sdv.google.sample.foo.pub_maximum_amount 1000
+adb -s $SERIAL1 shell setprop persist.com.android.sdv.sample.foo.pub_maximum_amount 1000
 ```
 
 ### Start ServiceBundleQux on the 2nd VM
@@ -107,9 +107,9 @@ adb -s $SERIAL2 root
 # Enable debug and verbose logs
 adb -s $SERIAL2 shell setprop persist.log.tag V
 # Run Qux bundle
-adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.sdv.google.sample.qux.ServiceBundleQux/instance
+adb -s $SERIAL2 shell sdv_service_bundle start local-vm:com.android.sdv.sample.qux.ServiceBundleQux/instance
 # Find service bundle in logcat
-adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.qux.*ServiceBundleQux.*is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Start ServiceBundleFoo on the 1st VM
@@ -118,9 +118,9 @@ adb -s $SERIAL2 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 # Root device
 adb -s $SERIAL1 root
 # Run Foo bundle
-adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.sdv.google.sample.foo.ServiceBundleFoo/instance
+adb -s $SERIAL1 shell sdv_service_bundle start local-vm:com.android.sdv.sample.foo.ServiceBundleFoo/instance
 # Find service bundle in logcat
-adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sdv.google.sample.foo.*ServiceBundleFoo.* is started' || echo 'Bundle NOT FOUND'
+adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.android.sdv.sample.foo.*ServiceBundleFoo.* is started' || echo 'Bundle NOT FOUND'
 ```
 
 ### Check 1000 FooMessages sent
@@ -128,7 +128,7 @@ adb -s $SERIAL1 logcat -d *:F lifecycle_manager:* | grep 'Service bundle.*com.sd
 Check `ServiceBundleFoo` sent the FooMessage:
 
 ```bash
-adb -s $SERIAL1 logcat -d *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* sample_qux:*  | grep "Sent.*FooMessage.*42\|Sent.*1000 from 1000"
+adb -s $SERIAL1 logcat -d *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* sample_qux:*  | grep "Sent.*FooMessage.*42\|Sent.*1000 from 1000"
 ```
 
 ### Check 1000 FooMessages received
@@ -137,5 +137,5 @@ Warning: We expect all 1000 messages to be received, but 999 is also enough for
 validation.
 
 ```bash
-adb -s $SERIAL2 logcat -d *:F com_sdv_google_sample_foo_ServiceBundleFoo_instance:* com_sdv_google_sample_qux_ServiceBundleQux_instance:*  | grep "Received.*FooMessage" | grep "999\|1000"
+adb -s $SERIAL2 logcat -d *:F com_android_sdv_sample_foo_ServiceBundleFoo_instance:* com_android_sdv_sample_qux_ServiceBundleQux_instance:*  | grep "Received.*FooMessage" | grep "999\|1000"
 ```
