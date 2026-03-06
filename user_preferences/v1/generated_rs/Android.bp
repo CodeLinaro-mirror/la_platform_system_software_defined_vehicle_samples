@@ -42,5 +42,5 @@ genrule {
         "$(genDir) " +
         "$(out)" +
         " '$(locations :user_preferences_v1_catalog_files) $(locations :libuser_preferences_protos_stable)'" +
-        " -- --target-api pdk29",
+        " -- --target-api latest",
 }

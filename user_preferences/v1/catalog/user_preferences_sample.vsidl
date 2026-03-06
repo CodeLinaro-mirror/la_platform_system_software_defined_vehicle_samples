@@ -20,18 +20,23 @@ service_bundle {
     name: "UserPreferencesServiceBundle"
     server {
         service: "com.android.sdv.user_preferences.UserPreferencesAdminService"
+        channel: "com-android-sdv-user-preferences-user-preferences-admin-service"
     }
     server {
         service: "com.android.sdv.user_preferences.UserPreferencesManagementService"
+        channel: "com-android-sdv-user-preferences-user-preferences-management-service"
     }
     server {
         service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
+        channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
     }
     client {
         service: "com.android.sdv.user_preferences.view.ChangeNotifier"
+        channel: "com-android-sdv-user-preferences-view-change-notifier"
     }
     client {
         service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+        channel: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
     }
 }
 
@@ -39,12 +44,15 @@ service_bundle {
     name: "HMIService"
     server {
         service: "com.android.sdv.user_preferences.view.ChangeNotifier"
+        channel: "com-android-sdv-user-preferences-view-change-notifier"
     }
     client {
         service: "com.android.sdv.user_preferences.UserPreferencesManagementService"
+        channel: "com-android-sdv-user-preferences-user-preferences-management-service"
     }
     client {
         service:  "com.android.sdv.user_preferences.UserPreferencesAdminService"
+        channel: "com-android-sdv-user-preferences-user-preferences-admin-service"
     }
 }
 
@@ -52,9 +60,11 @@ service_bundle {
     name: "HVACService"
     server {
         service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+        channel: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
     }
     client {
         service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
+        channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
     }
 }
 
@@ -62,8 +72,10 @@ service_bundle {
     name: "CarSeatsService"
     server {
         service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+        channel: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
     }
     client {
         service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
+        channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
     }
 }
