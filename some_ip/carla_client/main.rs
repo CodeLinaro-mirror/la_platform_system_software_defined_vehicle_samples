@@ -69,7 +69,8 @@ async fn main() -> anyhow::Result<()> {
 #[allow(dead_code)]
 #[derive(Debug)]
 struct CarlaCLICommand(&'static str, u32); /* (name,command_id) */
-const CARLA_COMMANDS: [CarlaCLICommand; 1] = [CarlaCLICommand("toggle_fog", 0)];
+const CARLA_COMMANDS: [CarlaCLICommand; 2] =
+    [CarlaCLICommand("toggle_fog", 0), CarlaCLICommand("toggle_all_doors_opened_closed", 1)];
 
 /// blocks thread as waits for user input.
 async fn process_cli_to_carla_service(ctx: ContextRef) -> anyhow::Result<()> {

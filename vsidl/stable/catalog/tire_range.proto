@@ -22,11 +22,6 @@ import "google/protobuf/empty.proto";
 import "sdv/vsidl/v1/annotations.proto";
 
 message TirePressureRange {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 8
-  };
-
   enum Range {
     OK = 0;
     LOW = 1;
