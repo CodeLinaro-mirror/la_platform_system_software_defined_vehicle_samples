@@ -23,11 +23,6 @@ acls { name: "tirepressure-topic-acl" include: "*:com.android.sdv.sample.vsidl.M
 
 # TirePressure Pub/Sub unit type (i.e. topic).
 unit_types { name: "TirePressure" acl_names: "tirepressure-topic-acl" }
-# ACL for all publishers of the TirePressureRange topic.
-acls { name: "tirepressurerange-topic-acl" include: "*:com.android.sdv.sample.vsidl.Monitor" }
-
-# TirePressureRange Pub/Sub unit type (i.e. topic).
-unit_types { name: "TirePressureRange" acl_names: "tirepressurerange-topic-acl" }
 
 # ACL for subscribers of the com-android-sdv-sample-vsidl-tire-pressure-pressure service unit.
 acls {
@@ -39,14 +34,6 @@ acls {
 service_units {
   name: "com-android-sdv-sample-vsidl-tire-pressure-pressure"
   acl_names: "com-android-sdv-sample-vsidl-tire-pressure-pressure-publisher-acl"
-}
-# ACL for subscribers of the com-android-sdv-sample-vsidl-tire-pressure-range-range service unit.
-acls { name: "com-android-sdv-sample-vsidl-tire-pressure-range-range-publisher-acl" }
-
-# com-android-sdv-sample-vsidl-tire-pressure-range-range Pub/Sub service unit (i.e. publisher).
-service_units {
-  name: "com-android-sdv-sample-vsidl-tire-pressure-range-range"
-  acl_names: "com-android-sdv-sample-vsidl-tire-pressure-range-range-publisher-acl"
 }
 
 # ---------------------- RPC Services ----------------------
