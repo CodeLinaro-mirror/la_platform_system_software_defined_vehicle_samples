@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 //! Qos monitoring sample
-use health_api::qos_heartbeat::QosServiceHeartbeat;
+use health_api::qos_heartbeat::QosHeartbeat;
 use log::info;
 use protobuf::MessageField;
 use sdv_lifecycle_client::register_service_bundle;
@@ -111,12 +111,10 @@ const ARBITRARY_LATENCY_CH1: Duration = Duration::from_millis(999);
 const LATENCY_BIGGER_THAN_ALLOWED_CH2: Duration = Duration::from_millis(100);
 const PERIOD_SMALLER_THAN_ALLOWED_CH2: Duration = Duration::from_millis(50);
 
-async fn publish_frequency_violation_qos_hb(
-    publisher: Publisher<QosServiceHeartbeat>,
-) -> SdvResult<()> {
+async fn publish_frequency_violation_qos_hb(publisher: Publisher<QosHeartbeat>) -> SdvResult<()> {
     loop {
         let now = SystemTime::now();
-        publisher.publish(&QosServiceHeartbeat {
+        publisher.publish(&QosHeartbeat {
             timestamp: MessageField(Some(Box::new(now.into()))),
             data_timestamp: MessageField(Some(Box::new((now - ARBITRARY_LATENCY_CH1).into()))),
             ..Default::default()
@@ -125,12 +123,10 @@ async fn publish_frequency_violation_qos_hb(
     }
 }
 
-async fn publish_latency_violation_qos_hb(
-    publisher: Publisher<QosServiceHeartbeat>,
-) -> SdvResult<()> {
+async fn publish_latency_violation_qos_hb(publisher: Publisher<QosHeartbeat>) -> SdvResult<()> {
     loop {
         let now = SystemTime::now();
-        publisher.publish(&QosServiceHeartbeat {
+        publisher.publish(&QosHeartbeat {
             timestamp: MessageField(Some(Box::new(now.into()))),
             data_timestamp: MessageField(Some(Box::new(
                 (now - LATENCY_BIGGER_THAN_ALLOWED_CH2).into(),
