@@ -17,26 +17,28 @@
 # VSIDL+Middleware based sample packed into an APEX and launched through the Lifecycle Manager
 
 The sample consists of two service bundles named `Manager` and `Monitor`. They
-are part of the same package `com.android.sdv.sample.vsidl` and packed into a single APEX. Those
-service bundles are implemented as shared libraries rather than executables.
-They are launched by SDV's lifecycle manager on-demand (currently with the shell
-command).
+are part of the same package `com.android.sdv.sample.vsidl` and packed into a
+single APEX. Those service bundles are implemented as shared libraries rather
+than executables. They are launched by SDV's lifecycle manager on-demand
+(currently with the shell command).
 
 From the catalog you may notice that the `Manager` service bundle declares a
-Unit Type (FQN: `com.android.sdv.sample.vsidl.Manager#TirePressure`) which corresponds to a
-protobuf message `com.android.sdv.sample.vsidl.TirePressure`. Furthermore it publishes two
-variants of that unit type: FRONT_LEFT, FRONT_RIGHT. Or with respect to the new
-comm stack terms we may say that the service bundle has two service units of the
-same [unit] type. The second service bundle - `Monitor` - subscribes to those
-aforementioned service units and logs every message received.
+Unit Type (FQN: `com.android.sdv.sample.vsidl.Manager#TirePressure`) which
+corresponds to a protobuf message `com.android.sdv.sample.vsidl.TirePressure`.
+Furthermore it publishes two variants of that unit type: FRONT_LEFT,
+FRONT_RIGHT. Or with respect to the new comm stack terms we may say that the
+service bundle has two service units of the same [unit] type. The second service
+bundle - `Monitor` - subscribes to those aforementioned service units and logs
+every message received.
 
 ## Folder structure
 
 *   `catalog/` - A usual simple VSIDL catalog.
 *   `generated_rs/` - Generated middleware code.
-*   `services/com.android.sdv.sample.vsidl/` - Implementation of service bundle libraries. One
-    source file for each service bundle.
-*   `services/com.android.sdv.sample.vsidl/apex/` - Everything related to the APEX package.
+*   `services/com.android.sdv.sample.vsidl/` - Implementation of service bundle
+    libraries. One source file for each service bundle.
+*   `services/com.android.sdv.sample.vsidl/apex/` - Everything related to the
+    APEX package.
 
 ## Generating middleware
 
@@ -44,7 +46,7 @@ The following command could be used to generate a middleware for the sample:
 
 ```bash
 croot system/software_defined_vehicle/samples/vsidl/stable/
-vsidlc --catalog-path catalog/ --output-path . --genrule -p
+vsidlc --catalog-path catalog/ --output-path . --genrule --services --apex --target-api latest -p
 ```
 
 ## Build
@@ -79,7 +81,11 @@ adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.Monitor
 ```
 
 You may observe each message received by the subscribing service bundle being
-logged.
+logged:
+
+```bash
+adb logcat *:F com_android_sdv_sample_vsidl_Manager_instance:* com_android_sdv_sample_vsidl_Monitor_instance:*
+```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow
 currently. Meaning that `start`/`stop` commands would not properly resume the
