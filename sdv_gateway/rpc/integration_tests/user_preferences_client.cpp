@@ -239,7 +239,7 @@ ServiceUnitDefinition GetAdminServiceUnitDefinition() {
     UnitNameParameters unitNameParameters = {
             std::nullopt,  // sdvVmName (if omitted, service units from any vm can be returned by
                            // the Service Discovery Agent)
-            "com.sdv.oem.user_preferences",                                     // packageName
+            "com.android.sdv.sample.user_preferences",                          // packageName
             "UserPreferencesServiceBundle",                                     // serviceBundleName
             "com-android-sdv-user-preferences-user-preferences-admin-service",  // serviceUnitName
     };
