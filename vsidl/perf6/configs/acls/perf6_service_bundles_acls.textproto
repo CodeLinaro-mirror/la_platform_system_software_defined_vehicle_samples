@@ -25,6 +25,6 @@ acls {
 
 # RepeatedNestedTestMessageMultiPub Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-repeated-nested-test-message-multi-pub-unique"
+  name: "com-android-sdv-test-messages-repeated-nested-test-message-multi-pub-unique"
   acl_names: "repeated-nested-test-message-multi-pub-acl"
 }
