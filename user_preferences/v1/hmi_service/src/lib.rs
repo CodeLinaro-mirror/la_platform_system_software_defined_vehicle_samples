@@ -25,7 +25,7 @@ use sdv::status::{SdvStatus, SdvStatusCode};
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::sd::ServiceUnitChangeEvent;
 use sdv_comms::sd::{ServiceDiscoveryManager, UnitType};
-use sdv_mw_rs_com_sdv_oem_user_preferences_hmi_service::HMIService;
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::HMIService;
 use sdv_mw_rs_comms::{ClientOptions, RpcClient, UnitName};
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::SdvResult;
@@ -176,7 +176,7 @@ async fn hmi_service_main(context: ContextRef) -> SdvResult<()> {
     let admin_service_client: AdminServiceClient = service
         .create_rpc_client::<AdminServiceClient>(
             UnitName::builder()
-                .package_name("com.sdv.oem.user_preferences")
+                .package_name("com.android.sdv.sample.user_preferences")
                 .bundle_name("UserPreferencesServiceBundle")
                 .service_unit_name(AdminServiceClient::DEFAULT_UNIT_NAME)
                 .build()?,
@@ -186,7 +186,7 @@ async fn hmi_service_main(context: ContextRef) -> SdvResult<()> {
     let management_service_client: ManagementServiceClient = service
         .create_rpc_client::<ManagementServiceClient>(
             UnitName::builder()
-                .package_name("com.sdv.oem.user_preferences")
+                .package_name("com.android.sdv.sample.user_preferences")
                 .bundle_name("UserPreferencesServiceBundle")
                 .service_unit_name(ManagementServiceClient::DEFAULT_UNIT_NAME)
                 .build()?,
@@ -416,7 +416,7 @@ async fn get_hvac_service_fqin(context: ContextRef) -> SdvResult<ServiceFqin> {
         if let ServiceUnitChangeEvent::Registered(sud) = unit_change_event {
             let service_identity = sud.get_service_bundle_identity();
             let fqin = service_identity.get_fqin();
-            if fqin.get_sdv_package_name() == "com.sdv.oem.user_preferences"
+            if fqin.get_sdv_package_name() == "com.android.sdv.sample.user_preferences"
                 && fqin.get_service_bundle_name() == "HvacService"
                 && fqin.get_service_instance_name() == "default"
             {

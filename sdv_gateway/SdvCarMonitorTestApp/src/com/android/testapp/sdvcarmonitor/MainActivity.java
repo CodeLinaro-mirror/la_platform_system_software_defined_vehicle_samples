@@ -108,9 +108,9 @@ public class MainActivity extends Activity {
   // These suffixes are completed when the app connects to the User Preferences Service and
   // retrieves the vmName (instance name) where it is running.
   private static final String CAR_SEATS_SERVICE_FQIN_SUFFIX =
-      ":com.sdv.oem.user_preferences.CarSeatsService/default";
+      ":com.android.sdv.sample.user_preferences.CarSeatsService/default";
   private static final String HVAC_SERVICE_FQIN_SUFFIX =
-      ":com.sdv.oem.user_preferences.HvacService/default";
+      ":com.android.sdv.sample.user_preferences.HvacService/default";
   private static final String CAR_SEATS_SETTINGS_GROUP_NAME = "DRIVER_SEAT";
   private static final String SEAT_POSITION = "SEAT_POSITION";
   private static final String HVAC_SETTINGS_GROUP_NAME = "HVAC";
@@ -981,7 +981,7 @@ public class MainActivity extends Activity {
               public void onServerUnregistered() {}
             });
     mUserPreferencesAdminGrpcClient.connectToRpcServerByNameAsync(
-        "com.sdv.oem.user_preferences", // packageName
+        "com.android.sdv.sample.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
         "com-android-sdv-user-preferences-user-preferences-admin-service"); // serviceUnitName
 
@@ -1016,7 +1016,7 @@ public class MainActivity extends Activity {
               public void onServerUnregistered() {}
             });
     mUserPreferencesManagementGrpcClient.connectToRpcServerByNameAsync(
-        "com.sdv.oem.user_preferences", // packageName
+        "com.android.sdv.sample.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
         "com-android-sdv-user-preferences-user-preferences-management-service"); // serviceUnitName
   }

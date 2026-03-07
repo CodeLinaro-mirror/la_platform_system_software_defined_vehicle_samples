@@ -188,34 +188,31 @@ async fn handle_tire_pressure_pressure_observer(
 async fn create_tire_service_rpc_client_with_retry(
     comms: &dyn sdv::mw::Communicate,
 ) -> com_android_sdv_sample_vsidl_tire_service_rpc::Client {
-    let sleep_duration = Duration::from_secs(1);
-    let mut retries = 30;
-    loop {
-        let client = sdv::mw::clientlib::create_rpc_client::<
-            com_android_sdv_sample_vsidl_tire_service_rpc::Client,
-        >(
-            comms,
-            sdv::mw::UnitName::builder()
-                .package_name("com.android.sdv.sample.vsidl")
-                .bundle_name("Manager")
-                .service_unit_name(
-                    com_android_sdv_sample_vsidl_tire_service_rpc::Client::DEFAULT_UNIT_NAME,
-                )
-                .instance_name("instance")
-                .build()
-                .unwrap(),
-            sdv::mw::ClientOptions::default(),
-        )
-        .await;
-        if let Ok(client) = client {
-            return client;
+    use sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::client;
+
+    info!("Waiting for TireService to be available...");
+    let mut event_stream = sdv::mw::clientlib::create_server_registration_event_stream(
+        comms,
+        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
+    )
+    .await
+    .expect("Failed to create registration event stream");
+
+    while let Some(event) = event_stream.next().await {
+        if event == Availability::Available {
+            info!("TireService is available.");
+            break;
         }
-        retries -= 1;
-        if retries < 0 {
-            panic!("Failed to create client");
-        }
-        sleep(sleep_duration).await;
     }
+
+    info!("Creating client for TireService");
+    sdv::mw::clientlib::create_rpc_client(
+        comms,
+        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
+        sdv::mw::ClientOptions::default(),
+    )
+    .await
+    .expect("Failed to create client")
 }
 
 async fn handle_tire_service_client(client: com_android_sdv_sample_vsidl_tire_service_rpc::Client) {
