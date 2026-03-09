@@ -16,12 +16,12 @@
 # proto-message: VmConfig
 
 service_bundle_config {
-  instance : "instance"
-  service_bundle_name : "ServiceBundleCuj26"
-  package_name : "com.sdv.google.sample.someip"
+  instance: "instance"
+  service_bundle_name: "ServiceBundleCuj26"
+  package_name: "com.android.sdv.sample.someip"
 
   state {
-    condition {power_state : "POWER_OFF_EXIT"}
-    instances_states {started : "instance"}
+    condition { power_state: "POWER_OFF_EXIT" }
+    instances_states { started: "instance" }
   }
 }
