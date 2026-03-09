@@ -62,7 +62,7 @@ adb root
 adb shell
 
 // Creates LifecycleCustomUserIdSampleServiceBundle service bundle
-sdv_service_bundle create local-vm:com.sdv.google.sample.lifecycle.userid.apex.LifecycleCustomUserIdSampleServiceBundle/instance-1
+sdv_service_bundle create local-vm:com.android.sdv.sample.lifecycle.userid.LifecycleCustomUserIdSampleServiceBundle/instance-1
 
 // Check the logcat logs with the following command:
 // logcat | grep "Current process user id"
