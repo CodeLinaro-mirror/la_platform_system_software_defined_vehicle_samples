@@ -47,8 +47,8 @@ as defined in `someip_messages_catalog::simulated_distribution` and is orchestra
 The group message benchmark mode, orchestrated by `group_message_benchmark.rs`, is triggered via the `StartGroupMessageBenchmark` RPC.
 It can operate in two sub-modes:
 
-1.  **Split Messages**: It utilizes `WheelDirectionTimestamped`, `WheelSpeedTimestamped`, and `WheelTopTimestamped` messages. The benchmark subscribes to 12 different event groups.
-2.  **Combined Message**: It utilizes the `CombinedWheelMessage`, which aggregates all the information from the split messages into a single message.
+1. **Split Messages**: It utilizes `WheelDirectionTimestamped`, `WheelSpeedTimestamped`, and `WheelTopTimestamped` messages. The benchmark subscribes to 12 different event groups.
+2. **Combined Message**: It utilizes the `CombinedWheelMessage`, which aggregates all the information from the split messages into a single message.
 
 In both sub-modes, it measures and logs the time to the first message and the total time to receive all messages.
 
@@ -85,7 +85,7 @@ VSOMEIP_CONFIGURATION=/vendor/etc/vsomeip/pubsub_benchmark.json VSOMEIP_BASE_PAT
 To run the benchmark tester service:
 
 ```bash
-sdv_service_bundle start local-vm:com.sdv.google.sample.someip.SomeIpBenchmark/instance
+sdv_service_bundle start local-vm:com.android.sdv.sample.someip.SomeIpBenchmark/instance
 ```
 
 ## Configuring the sample
@@ -95,11 +95,11 @@ The below properties can be used to configure the behavior of the sample.
 ### Mode Configuration
 
 The default mode of this benchmark sample is the simple mode. The
-`persist.com.sdv.google.sample.someip.benchmark_mode` property can be used to
+`persist.com.android.sdv.sample.someip.benchmark_mode` property can be used to
 set the desired mode for the benchmark. This property can be set as follows:
 
 ```bash
-setprop persist.com.sdv.google.sample.someip.benchmark_mode X
+setprop persist.com.android.sdv.sample.someip.benchmark_mode X
 ```
 
 where `X` can be 0 (simple mode), 1 (complex mode), 2 (simulated distribution mode) or 3 (group message mode).
@@ -108,10 +108,10 @@ where `X` can be 0 (simple mode), 1 (complex mode), 2 (simulated distribution mo
 
 The default interval at which the benchmark counterpart is expected to send
 messages is 0 ms. This can be configured with the property
-`persist.com.sdv.google.sample.someip.benchmark_interval` as follows:
+`persist.com.android.sdv.sample.someip.benchmark_interval` as follows:
 
 ```bash
-setprop persist.com.sdv.google.sample.someip.benchmark_interval X
+setprop persist.com.android.sdv.sample.someip.benchmark_interval X
 ```
 
 where `X` is the desired interval in ms between messages.
@@ -120,11 +120,11 @@ where `X` is the desired interval in ms between messages.
 ### Message size configuration
 
 The default (and maximum) message size is 1000 bytes. This can be configured with the property
-`persist.com.sdv.google.sample.someip.message_sizes`. The property can be set as
+`persist.com.android.sdv.sample.someip.message_sizes`. The property can be set as
 follows:
 
 ```bash
-setprop persist.com.sdv.google.sample.someip.message_sizes X
+setprop persist.com.android.sdv.sample.someip.message_sizes X
 
 ```
 
@@ -141,13 +141,13 @@ of messages = message bursts * messages per burst). The default number of
 message bursts is 500, while the default number of messages per burst is 1.
 
 The number of message bursts can be configured with the property
-`persist.com.sdv.google.sample.someip.benchmark_num_burst` while the number of
+`persist.com.android.sdv.sample.someip.benchmark_num_burst` while the number of
 messages per burst is configured with
-`persist.com.sdv.google.sample.someip.benchmark_msg_per_burst`
+`persist.com.android.sdv.sample.someip.benchmark_msg_per_burst`
 
 ```bash
-setprop persist.com.sdv.google.sample.someip.benchmark_num_burst X
-setprop persist.com.sdv.google.sample.someip.benchmark_msg_per_burst Y
+setprop persist.com.android.sdv.sample.someip.benchmark_num_burst X
+setprop persist.com.android.sdv.sample.someip.benchmark_msg_per_burst Y
 ```
 
 where `X` is the desired number of message bursts and `Y` is the desired number
@@ -156,10 +156,10 @@ of messages per burst.
 
 ### Group Message Mode
 
-When using the `GroupMessage` mode, you can specify whether to use event groups on the SOME/IP side. This is controlled by the `persist.com.sdv.google.sample.someip.use_group_message` property to alow us compare the performance with and without grouping.
+When using the `GroupMessage` mode, you can specify whether to use event groups on the SOME/IP side. This is controlled by the `persist.com.android.sdv.sample.someip.use_group_message` property to alow us compare the performance with and without grouping.
 
 ```bash
-setprop persist.com.sdv.google.sample.someip.use_group_message B
+setprop persist.com.android.sdv.sample.someip.use_group_message B
 ```
 
 where `B` is a boolean value (`true` or `1` to enable, `false` or `0` to disable). By default, this is `true`.
