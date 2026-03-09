@@ -23,11 +23,11 @@ use log::warn;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
-use sdv_mw_rs_com_sdv_google_sample_someip_some_ip_benchmark::{
+use sdv_mw_rs_com_android_sdv_sample_someip_some_ip_benchmark::{
     subscriber, SomeIpBenchmark, UnitType,
 };
 
-use com_sdv_someip_benchmark_interface_rpc::Client;
+use com_android_sdv_someip_benchmark_interface_rpc::Client;
 
 use sdv::mw::ClientOptions;
 use sdv::mw::RpcClient;
@@ -210,7 +210,7 @@ async fn create_benchmark_client(benchmark_bundle: &SomeIpBenchmark) -> Client {
         if let Ok(client) = benchmark_bundle
             .create_rpc_client(
                 UnitName::builder()
-                    .package_name("com.sdv.someip")
+                    .package_name("com.android.sdv.someip")
                     .bundle_name("SomeIpBroker")
                     .service_unit_name(Client::DEFAULT_UNIT_NAME)
                     .build()

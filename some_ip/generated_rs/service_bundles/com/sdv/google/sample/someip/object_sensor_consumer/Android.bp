@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_object_sensor_consumer_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_object_sensor_consumer_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_someip_catalog_protos_with_bp_file"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.google.sample.someip ObjectSensorConsumer",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.someip ObjectSensorConsumer",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_object_sensor_consumer",
-    crate_name: "sdv_mw_rs_com_sdv_google_sample_someip_object_sensor_consumer",
-    crate_root: ":libsdv_mw_rs_com_sdv_google_sample_someip_object_sensor_consumer_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_object_sensor_consumer",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_someip_object_sensor_consumer",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_someip_object_sensor_consumer_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_google_sample_someip_object_sensor_consumer_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_someip_object_sensor_consumer_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [

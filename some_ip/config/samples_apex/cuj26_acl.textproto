@@ -17,16 +17,16 @@
 
 acls {
   name : "Internal"
-  include : "com.sdv.google.sample.someip.ServiceBundleCuj26"
+  include : "com.android.sdv.sample.someip.ServiceBundleCuj26"
 }
 
-acls {name : "SomeIpBroker" include : "com.sdv.someip.SomeIpBroker"}
+acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
 
 unit_types {name : "Cuj26SdvPayload" acl_names : "Internal"}
 
 unit_types {name : "Cuj26SomeIpPayload" acl_names : "SomeIpBroker"}
 
 service_units {
-  name : "com-sdv-google-sample-someip-cuj26-sdv-payload-unique"
+  name : "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
   acl_names : "SomeIpBroker"
 }

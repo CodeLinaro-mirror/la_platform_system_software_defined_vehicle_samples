@@ -35,7 +35,7 @@ from `samples/some_ip/catalog/robustness/robustness.vsidl`
 The sample demonstrates a subscriber to the `FooMessage` topic. It can be tested together with a service
 that publishes the `com.android.sdv.sample.foo.FooMessage` topic.
 
-The sample also demonstrates a server of the `RobustnessServer` RPC interface. It can be tested together with a service that requests the `com.sdv.someip.RobustnessServer` interface.
+The sample also demonstrates a server of the `RobustnessServer` RPC interface. It can be tested together with a service that requests the `com.android.sdv.someip.RobustnessServer` interface.
 
 The sample's behavior is controlled via 2 properties:
 

@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
 
   private static final String FOO_SOMEIP_SERVICE_UNIT =
       "com-android-sdv-sample-foo-foo-message-someip";
-  private static final String FOO_SOMEIP_PACKAGE = "com.sdv.someip";
+  private static final String FOO_SOMEIP_PACKAGE = "com.android.sdv.someip";
   private static final String FOO_SOMEIP_SERVICE_BUNDLE = "SomeIpBroker";
 
   // Broadcast receiver for Test App events

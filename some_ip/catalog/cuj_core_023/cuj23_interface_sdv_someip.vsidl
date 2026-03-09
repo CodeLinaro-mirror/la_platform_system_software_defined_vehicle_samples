@@ -14,12 +14,12 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.sdv.google.sample.someip"
+package: "com.android.sdv.sample.someip"
 
 some_ip_mapping {
   sdv_type_mapping {
     unit_type {
-      package_name: "com.sdv.google.sample.someip"
+      package_name: "com.android.sdv.sample.someip"
       service_bundle_name: "ServiceBundleCuj23Foo"
       type_name: "Cuj23SdvInterface"
     }
@@ -46,9 +46,9 @@ some_ip_mapping {
     }
     service_unit_mapping {
       service_unit_id {
-        package_name: "com.sdv.google.sample.someip"
+        package_name: "com.android.sdv.sample.someip"
         service_bundle_name: "ServiceBundleCuj23Foo"
-        service_unit_name: "com-sdv-google-sample-someip-cuj23-sdv-interface"
+        service_unit_name: "com-android-sdv-sample-someip-cuj23-sdv-interface"
       }
       instance_id: 0x0001
     }

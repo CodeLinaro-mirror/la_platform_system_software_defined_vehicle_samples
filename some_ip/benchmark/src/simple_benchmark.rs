@@ -14,7 +14,7 @@
 
 use tokio::time::Duration;
 
-use sdv_mw_rs_com_sdv_google_sample_someip_some_ip_benchmark::{subscriber, SomeIpBenchmark};
+use sdv_mw_rs_com_android_sdv_sample_someip_some_ip_benchmark::{subscriber, SomeIpBenchmark};
 use someip_messages_catalog::simple_message::{RawBytesPayload, StartSimpleOutflowTestRequest};
 
 /// Main entry point for simple benchmark
