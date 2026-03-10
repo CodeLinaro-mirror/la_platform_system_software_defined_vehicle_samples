@@ -24,6 +24,7 @@
 acls {
   name: "com-android-sdv-sample-compatibility-stable-tire-pressure-front-left-publisher-acl"
   include: "*:com.android.sdv.sample.compatibility.stable.FullBundleStable"
+  include: "*:com.android.sdv.sample.compatibility.latest.FullBundle"
 }
 
 # com-android-sdv-sample-compatibility-stable-tire-pressure-front-left Pub/Sub service unit (i.e.
@@ -41,3 +42,18 @@ acls {
 
 # rear-left Pub/Sub service unit (i.e. publisher).
 service_units { name: "rear-left" acl_names: "rear-left-publisher-acl" }
+
+# ---------------------- RPC Services ----------------------
+
+# ACL for clients of the com-android-sdv-sample-compatibility-stable-tire-status service unit.
+acls {
+  name: "com-android-sdv-sample-compatibility-stable-tire-status-client-acl"
+  include: "*:com.android.sdv.sample.compatibility.stable.FullBundleStable"
+}
+
+# TODO: b/490087524 remove channel name when permission is done
+# front-left RPC service unit (channel name).
+service_units {
+  name: "tire-status-front-left"
+  acl_names: "com-android-sdv-sample-compatibility-stable-tire-status-client-acl"
+}

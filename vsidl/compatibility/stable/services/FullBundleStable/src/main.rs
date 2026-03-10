@@ -57,7 +57,8 @@ impl ServiceBundle for FullBundleStableServiceBundle {
         let Ok(runtime) =
             tokio::runtime::Builder::new_current_thread().enable_time().enable_io().build()
         else {
-            panic!("Failed to start the runtime!");
+            error!("Failed to start the runtime!");
+            return;
         };
         debug!("spawning thread for service bundle...");
         let _ = std::thread::spawn(move || {
@@ -71,7 +72,10 @@ impl ServiceBundle for FullBundleStableServiceBundle {
                         )
                     ).await {
                         Ok(service) => service,
-                        Err(e) => panic!("{e}"),
+                        Err(e) => {
+                            error!("Failed to create service bundle: {e}");
+                            return;
+                        }
                     };
                 debug!("Calling sdv_main...");
                 let res = tokio::select! {
@@ -85,7 +89,11 @@ impl ServiceBundle for FullBundleStableServiceBundle {
     }
 
     fn on_stop(&mut self) {
-        self.cancellation_token.as_mut().expect("Must have been created on_start").cancel();
+        if let Some(token) = self.cancellation_token.as_mut() {
+            token.cancel();
+        } else {
+            warn!("Cancellation token was not created on_start");
+        }
         self.cancellation_token = None;
     }
 }
@@ -102,6 +110,7 @@ async fn wait_for_available(
             } // Topic unregistered (ignore for now).
             None => {
                 debug!("Stream terminated, publisher not found.");
+                break;
             } // Stream termination.
         }
     }
@@ -111,20 +120,21 @@ async fn wait_for_available(
 async fn wait_for_publisher_to_be_available<T>(
     mw_service_bundle: &mut sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::FullBundleStable,
     variant: &sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Channel<T>,
-) where
+)
+where
     T: protobuf::Message
         + Debug
         + sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Metadata
         + sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::UnitType,
 {
     debug!("Waiting for publisher {variant:#?}");
-    wait_for_available(
-        mw_service_bundle
-            .create_registration_event_stream(variant, &SubscribeOptions::default())
-            .await
-            .expect("unable to generate a registration event"),
-    )
-    .await;
+    match mw_service_bundle
+        .create_registration_event_stream(variant, &SubscribeOptions::default())
+        .await
+    {
+        Ok(stream) => wait_for_available(stream).await,
+        Err(e) => error!("unable to generate a registration event for {variant:#?}: {e}"),
+    }
 }
 
 async fn sdv_main(
@@ -134,51 +144,45 @@ async fn sdv_main(
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    let publisher = service_bundle
-        .take_publisher(
-            sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<
-                TirePressure,
-            >::FRONT_RIGHT,
-        )
-        .expect("Failed to take publisher TirePressure#FRONT_RIGHT");
-    futures_join_set.spawn(handle_tire_pressure_front_right_publisher(publisher));
-    let publisher = service_bundle
-        .take_publisher(
-            sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<
-                TirePressure,
-            >::REAR_RIGHT,
-        )
-        .expect("Failed to take publisher TirePressure#REAR_RIGHT");
-    futures_join_set.spawn(handle_tire_pressure_rear_right_publisher(publisher));
-    let publisher = service_bundle
-        .take_publisher(
-            sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<
-                CabinTemp,
-            >::UNIQUE,
-        )
-        .expect("Failed to take publisher CabinTemp#UNIQUE");
-    futures_join_set.spawn(handle_cabin_temp_unique_publisher(publisher));
+    if let Some(publisher) = service_bundle.take_publisher(sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<TirePressure>::FRONT_RIGHT) {
+        futures_join_set.spawn(handle_tire_pressure_front_right_publisher(publisher));
+    } else {
+        error!("Failed to take publisher TirePressure#FRONT_RIGHT");
+    }
 
-    let variant =
-        sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Channel::<
-            TirePressure,
-        >::FRONT_LEFT;
+    if let Some(publisher) = service_bundle.take_publisher(sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<TirePressure>::REAR_RIGHT) {
+        futures_join_set.spawn(handle_tire_pressure_rear_right_publisher(publisher));
+    } else {
+        error!("Failed to take publisher TirePressure#REAR_RIGHT");
+    }
+
+    if let Some(publisher) = service_bundle.take_publisher(sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::publisher::Channel::<CabinTemp>::UNIQUE) {
+        futures_join_set.spawn(handle_cabin_temp_unique_publisher(publisher));
+    } else {
+        error!("Failed to take publisher CabinTemp#UNIQUE");
+    }
+
+    let variant = sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Channel::<TirePressure>::FRONT_LEFT;
     wait_for_publisher_to_be_available(&mut service_bundle, variant).await;
-    let observer = service_bundle
-        .create_observer(variant, &sdv::mw::SubscribeOptions::default())
-        .await
-        .expect("Failed to create observer TirePressure#FRONT_LEFT");
-    futures_join_set.spawn(handle_tire_pressure_front_left_observer(observer));
-    let variant =
-        sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Channel::<
-            TirePressure,
-        >::REAR_LEFT;
+    match service_bundle.create_observer(variant, &sdv::mw::SubscribeOptions::default()).await {
+        Ok(observer) => {
+            futures_join_set.spawn(handle_tire_pressure_front_left_observer(observer));
+        }
+        Err(e) => error!("Failed to create observer TirePressure#FRONT_LEFT: {e}"),
+    }
+
+    let variant = sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::subscriber::Channel::<TirePressure>::REAR_LEFT;
     wait_for_publisher_to_be_available(&mut service_bundle, variant).await;
-    let observer = service_bundle
-        .create_observer(variant, &sdv::mw::SubscribeOptions::default())
-        .await
-        .expect("Failed to create observer TirePressure#REAR_LEFT");
-    futures_join_set.spawn(handle_tire_pressure_rear_left_observer(observer));
+    match service_bundle.create_observer(variant, &sdv::mw::SubscribeOptions::default()).await {
+        Ok(observer) => {
+            futures_join_set.spawn(handle_tire_pressure_rear_left_observer(observer));
+        }
+        Err(e) => error!("Failed to create observer TirePressure#REAR_LEFT: {e}"),
+    }
+
+    if let Some(client) = create_tire_status_rpc_client_with_retry(&mut service_bundle).await {
+        futures_join_set.spawn(handle_tire_status_client(client));
+    }
 
     while let Some(e) = futures_join_set.join_next().await {
         error!("Future joined with result: {e:?}");
@@ -192,7 +196,9 @@ async fn handle_tire_pressure_front_right_publisher(publisher: sdv::mw::Publishe
         sleep(Duration::from_secs(1)).await;
         let message = TirePressure::default();
         info!("Publishing on TirePressure#FRONT_RIGHT");
-        publisher.publish(&message).unwrap();
+        if let Err(e) = publisher.publish(&message) {
+            error!("Failed to publish on TirePressure#FRONT_RIGHT: {e}");
+        }
     }
 }
 async fn handle_tire_pressure_rear_right_publisher(publisher: sdv::mw::Publisher<TirePressure>) {
@@ -200,7 +206,9 @@ async fn handle_tire_pressure_rear_right_publisher(publisher: sdv::mw::Publisher
         sleep(Duration::from_secs(1)).await;
         let message = TirePressure::default();
         info!("Publishing on TirePressure#REAR_RIGHT");
-        publisher.publish(&message).unwrap();
+        if let Err(e) = publisher.publish(&message) {
+            error!("Failed to publish on TirePressure#REAR_RIGHT: {e}");
+        }
     }
 }
 async fn handle_cabin_temp_unique_publisher(publisher: sdv::mw::Publisher<CabinTemp>) {
@@ -209,7 +217,9 @@ async fn handle_cabin_temp_unique_publisher(publisher: sdv::mw::Publisher<CabinT
         let message =
             CabinTemp { publishing_bundle: "FullBundleStable".to_string(), ..Default::default() };
         info!("Publishing on CabinTemp#UNIQUE");
-        publisher.publish(&message).unwrap();
+        if let Err(e) = publisher.publish(&message) {
+            error!("Failed to publish on CabinTemp#UNIQUE: {e}");
+        }
     }
 }
 
@@ -225,6 +235,55 @@ async fn handle_tire_pressure_rear_left_observer(
 ) {
     while let Some(message) = observer.next().await {
         info!("Received message on TirePressure#REAR_LEFT: {:?}", message);
+    }
+}
+
+async fn create_tire_status_rpc_client_with_retry(
+    service_bundle: &mut sdv_mw_rs_com_android_sdv_sample_compatibility_stable_full_bundle_stable::FullBundleStable,
+) -> Option<com_android_sdv_sample_compatibility_stable_tire_status_rpc::Client> {
+    let sleep_duration = Duration::from_secs(1);
+    let mut retries = 30;
+    loop {
+        let client = service_bundle.create_rpc_client::<com_android_sdv_sample_compatibility_stable_tire_status_rpc::Client>(
+            sdv::mw::UnitName::builder()
+                .package_name("com.android.sdv.sample.compatibility.latest")
+                .bundle_name("FullBundle")
+                .service_unit_name("tire-status-front-left")
+                .instance_name("instance")
+                .build()
+                .unwrap(),
+            sdv::mw::ClientOptions::default(),
+        ).await;
+        if let Ok(client) = client {
+            return Some(client);
+        }
+        retries -= 1;
+        if retries < 0 {
+            error!("Failed to create client after retries");
+            return None;
+        }
+        sleep(sleep_duration).await;
+    }
+}
+
+async fn handle_tire_status_client(
+    client: com_android_sdv_sample_compatibility_stable_tire_status_rpc::Client,
+) {
+    loop {
+        // TODO: Modify the frequency of sending requests here.
+        sleep(Duration::from_secs(1)).await;
+        // TODO: Modify the request content here.
+        let request = Status::default();
+        info!("Sending request on FullBundleStable/TireStatus");
+        match client.SetStatus(&request).await {
+            Ok(response) => {
+                // TODO: Implement your logic to handle the response here.
+                info!("Received response on FullBundleStable/TireStatus: {:?}", response);
+            }
+            Err(e) => {
+                error!("Failed to send request on FullBundleStable/TireStatus: {e}");
+            }
+        }
     }
 }
 
@@ -244,6 +303,7 @@ impl com_android_sdv_sample_compatibility_stable_tire_status_rpc::Interface for 
         request: &Status,
     ) -> sdv::status::SdvResult<Status> {
         info!("Received request on FullBundleStable/TireStatus: {:?}", request);
+        // TODO: Implement your RPC logic here.
         let response = Status::default();
         Ok(response)
     }
