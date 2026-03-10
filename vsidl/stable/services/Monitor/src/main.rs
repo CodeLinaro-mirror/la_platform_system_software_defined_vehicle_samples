@@ -33,7 +33,6 @@ use tokio_util::sync::CancellationToken;
 use protobuf::well_known_types::empty::Empty;
 use stable_sample_tire_proto::tire::TireInfoResponse;
 use stable_sample_tire_proto::tire::TirePressure;
-use stable_sample_tire_range_proto::tire_range::TirePressureRange;
 
 sdv::lifecycle::register_service_bundle!(MonitorServiceBundle);
 
@@ -120,27 +119,16 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     info!("Starting service bundle 'Monitor'");
 
     debug!("Creating service bundle...");
-    let mut _service_bundle =
-        match sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::Monitor::builder()
-            .set_comms(comms.clone())
-            .build()
-            .await
-        {
-            Ok(service) => service,
-            Err(e) => panic!("{e}"),
-        };
+    let _service_bundle = match sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::Monitor::builder()
+        .set_comms(comms.clone())
+        .build()
+        .await
+    {
+        Ok(service) => service,
+        Err(e) => panic!("{e}"),
+    };
 
     let mut futures_join_set = tokio::task::JoinSet::new();
-
-    let publisher =
-        _service_bundle
-            .take_publisher(
-                sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::publisher::Channel::<
-                    TirePressureRange,
-                >::RANGE,
-            )
-            .expect("Failed to take publisher TirePressureRange#range");
-    futures_join_set.spawn(handle_tire_pressure_range_range_publisher(publisher));
 
     let variant = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::subscriber::Channel::<TirePressure>::PRESSURE;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
@@ -161,19 +149,6 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     }
 
     Ok(())
-}
-
-async fn handle_tire_pressure_range_range_publisher(
-    publisher: sdv::mw::Publisher<TirePressureRange>,
-) {
-    loop {
-        // TODO: Modify the frequency of publishing messages here.
-        sleep(Duration::from_secs(1)).await;
-        // TODO: Modify the message content here.
-        let message = TirePressureRange::default();
-        info!("Publishing on TirePressureRange#RANGE");
-        publisher.publish(&message).unwrap();
-    }
 }
 
 async fn handle_tire_pressure_pressure_observer(

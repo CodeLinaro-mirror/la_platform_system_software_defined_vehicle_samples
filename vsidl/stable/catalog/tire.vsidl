@@ -39,12 +39,6 @@ service_bundle {
     topic: "pressure"
   }
 
-  publisher {
-    message: "TirePressureRange"
-    topic: "range"
-    capacity: 8
-  }
-
   client {
     service: "TireService"
     channel: "tire-service"

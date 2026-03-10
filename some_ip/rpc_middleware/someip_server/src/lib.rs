@@ -21,10 +21,10 @@ use std::sync::Arc;
 use sdv::mw::ClientOptions;
 use sdv::mw::SdvComms;
 
-use com_sdv_someip_hello_interface_rpc::Client;
+use com_android_sdv_someip_hello_interface_rpc::Client;
 use log::{debug, info, trace, warn};
 use sdv::status::{SdvStatus, SdvStatusCode};
-use sdv_mw_rs_com_sdv_google_sample_someip_hello_service::HelloService as MwHelloService;
+use sdv_mw_rs_com_android_sdv_sample_someip_hello_service::HelloService as MwHelloService;
 use someip_messages_catalog::hello_rpc::HelloMessageRequest;
 use std::thread::JoinHandle;
 use tokio_util::sync::CancellationToken;
@@ -156,7 +156,7 @@ async fn hello_service_main(context: ContextRef) -> sdv::status::SdvResult<()> {
     let client: Client = service
         .create_rpc_client(
             UnitName::builder()
-                .package_name("com.sdv.someip")
+                .package_name("com.android.sdv.someip")
                 .bundle_name("SomeIpBroker")
                 .service_unit_name(Client::DEFAULT_UNIT_NAME)
                 .build()

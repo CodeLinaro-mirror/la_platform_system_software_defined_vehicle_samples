@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.someip",
+  "name": "com.android.sdv.someip",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",
