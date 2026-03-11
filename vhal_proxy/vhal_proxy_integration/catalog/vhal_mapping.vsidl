@@ -28,6 +28,15 @@ service_bundle {
 vhal_mapping {
     property {
       prop_config {
+        # NOTE: 392168201 (base 10) corresponds to 0x17600309 (in hex)
+        # This correspond to VHAL Property TIRE_PRESSURE = 0x0309 + 0x10000000 + 0x07000000 + 0x00600000,
+        #
+        # When you add those hexadecimal components together:
+        # 0x00000309 (Property ID)
+        # 0x10000000 (VehiclePropertyGroup: SYSTEM)
+        # 0x07000000 (VehicleArea: WHEEL)
+        # 0x00600000 (VehiclePropertyType: FLOAT)
+        # = 0x17600309 (which is 392168201 in decimal).
         prop: 392168201
         access: READ
         change_mode: ON_CHANGE
