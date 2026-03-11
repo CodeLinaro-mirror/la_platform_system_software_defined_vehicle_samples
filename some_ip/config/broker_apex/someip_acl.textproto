@@ -35,7 +35,7 @@ acls {
 }
 
 # Service Unit ACL Policy - Only allow subscribers and clients for this service
-# unit from the `com.sdv.google.sample.someip` package
+# unit from the `com.android.sdv.sample.someip` package
 acls { name: "SampleServiceUnit" include: "com.android.sdv.sample.someip.*" }
 
 acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp" }
@@ -110,9 +110,15 @@ service_units { name: "com-android-sdv-someip-first-part-unique" acl_names: "Sam
 
 service_units { name: "com-android-sdv-someip-second-part-unique" acl_names: "SampleServiceUnit" }
 
-service_units { name: "com-android-sdv-someip-side-mirror-position-left" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-side-mirror-position-left"
+  acl_names: "SampleServiceUnit"
+}
 
-service_units { name: "com-android-sdv-someip-side-mirror-position-right" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-side-mirror-position-right"
+  acl_names: "SampleServiceUnit"
+}
 
 service_units { name: "com-android-sdv-someip-hey-interface" acl_names: "SampleServiceUnit" }
 
@@ -123,14 +129,26 @@ service_units { name: "com-sdv-carla-generic-command" acl_names: "CarlaClients" 
 service_units { name: "com-sdv-carla-vehicle-speed" acl_names: "CarlaClients" }
 
 # ACL for RPC service unit registered by SOME/IP Broker
-service_units { name: "com-android-sdv-someip-cuj23-some-ip-interface" acl_names: "Cuj23BarInstance2" }
+service_units {
+  name: "com-android-sdv-someip-cuj23-some-ip-interface"
+  acl_names: "Cuj23BarInstance2"
+}
 
 # ACL for DT service unit registered by SOME/IP Broker
-service_units { name: "com-android-sdv-someip-cuj23-some-ip-payload-unique" acl_names: "Cuj23BarInstance2" }
+service_units {
+  name: "com-android-sdv-someip-cuj23-some-ip-payload-unique"
+  acl_names: "Cuj23BarInstance2"
+}
 
-service_units { name: "com-android-sdv-someip-raw-bytes-payload-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-raw-bytes-payload-unique"
+  acl_names: "SampleServiceUnit"
+}
 
-service_units { name: "com-android-sdv-someip-deep-nested-struct-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-deep-nested-struct-unique"
+  acl_names: "SampleServiceUnit"
+}
 
 service_units {
   name: "com-android-sdv-sample-foo-foo-message-someip"
@@ -153,13 +171,25 @@ service_units {
   acl_names: "SampleServiceUnit"
 }
 
-service_units { name: "com-android-sdv-someip-mixed-fields-small-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-mixed-fields-small-unique"
+  acl_names: "SampleServiceUnit"
+}
 
-service_units { name: "com-android-sdv-someip-mixed-fields-medium-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-mixed-fields-medium-unique"
+  acl_names: "SampleServiceUnit"
+}
 
-service_units { name: "com-android-sdv-someip-mixed-fields-large-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-mixed-fields-large-unique"
+  acl_names: "SampleServiceUnit"
+}
 
-service_units { name: "com-android-sdv-someip-mixed-fields-huge-unique" acl_names: "SampleServiceUnit" }
+service_units {
+  name: "com-android-sdv-someip-mixed-fields-huge-unique"
+  acl_names: "SampleServiceUnit"
+}
 
 service_units { name: "com-android-sdv-someip-benchmark-interface" acl_names: "SampleServiceUnit" }
 
