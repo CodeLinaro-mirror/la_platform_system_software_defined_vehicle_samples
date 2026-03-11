@@ -15,76 +15,63 @@
 //! Data tunnel subscriber using middleware.
 
 use futures::StreamExt;
-use log::{info, warn};
+use log::{debug, info, warn};
 use sdv::comms::{id::ServiceFqin, ContextRef};
 use sdv::log::init_logger;
+use sdv::mw::clientlib::SubscriberDescriptorFull;
+use sdv::mw::{clientlib, Availability};
 use sdv::mw::{SdvComms, SubscribeOptions};
 use sdv_gateway_dt_samples_proto::{mirror::MirrorPositionAdjust, tire::TirePressure};
-use sdv_mw_rs_com_android_sdv_samples_gateway_dt_subscriber::subscriber::Variant as DtSubscriberVariant;
-use sdv_mw_rs_com_android_sdv_samples_gateway_dt_subscriber::{subscriber, DtSubscriber, UnitType};
-use std::fmt::Debug;
 use std::str::FromStr;
 use std::sync::Arc;
-use tokio::sync::Mutex;
 
 const LOG_TAG: &str = "dt_mw_subscriber";
 const FQIN_STR: &str = "vm-cdc:com.android.sdv.samples.gateway.DtSubscriber/default";
 
-#[allow(dead_code)]
-async fn wait_for_publisher_to_be_available<
-    M: ::protobuf::Message + subscriber::Metadata + UnitType + Debug + 'static,
->(
-    service_bundle: Arc<Mutex<DtSubscriber>>,
-    variant: &DtSubscriberVariant<M>,
+async fn wait_for_publisher_to_be_available<Proto: protobuf::MessageFull>(
+    comms: Arc<SdvComms>,
+    descriptor: &SubscriberDescriptorFull<Proto>,
 ) {
-    let mut event_stream = {
-        service_bundle
-            .lock()
-            .await
-            .create_registration_event_stream(variant, &SubscribeOptions::default())
-            .await
-            .unwrap()
-    };
+    debug!("Waiting for publisher {descriptor:#?}");
+    let mut event_stream = clientlib::create_registration_event_stream(comms.as_ref(), descriptor)
+        .await
+        .expect("unable to generate a registration event");
 
-    info!("Waiting for publisher {variant:?}");
     loop {
+        debug!("Waiting for publisher loop.");
         match event_stream.next().await {
-            Some(sdv::mw::Availability::Available) => {
-                info!("Publisher {variant:?} found");
-                break;
-            }
-            Some(sdv::mw::Availability::Unavailable) => {
-                info!("Publisher {variant:?} is no longer available");
-            }
+            Some(Availability::Available) => break, // Subscription topic registered.
+            Some(Availability::Unavailable) => {
+                debug!("Still waiting for publisher...");
+            } // Topic unregistered (ignore for now).
             None => {
-                info!("Unexpected event received");
-            }
+                debug!("Stream terminated.");
+                break;
+            } // Stream termination.
         }
     }
+    debug!("Publisher found");
 }
 
-async fn wait_and_subscribe<
-    M: ::protobuf::Message + subscriber::Metadata + UnitType + Debug + 'static,
->(
-    service_bundle: Arc<Mutex<DtSubscriber>>,
-    variant: &DtSubscriberVariant<M>,
+async fn wait_and_subscribe<Proto: protobuf::MessageFull>(
+    comms: Arc<SdvComms>,
+    topic_name: &'static str,
 ) {
+    let descriptor = SubscriberDescriptorFull::<Proto>::new(topic_name);
     loop {
-        wait_for_publisher_to_be_available(service_bundle.clone(), variant).await;
-        let mut sub = {
-            service_bundle
-                .lock()
-                .await
-                .create_observer(variant, &SubscribeOptions::default())
+        wait_for_publisher_to_be_available(comms.clone(), &descriptor).await;
+        info!("Publisher for topic {:?} created!", topic_name);
+
+        let mut observer = {
+            clientlib::create_observer(comms.as_ref(), &descriptor, &SubscribeOptions::default())
                 .await
                 .unwrap()
         };
 
-        info!("Publisher for {variant:?} created!");
-        while let Some(Ok(messages)) = sub.next().await {
-            info!("Subscribed message from {variant:?} received: {:?}", messages.as_slice());
+        while let Some(Ok(message)) = observer.next().await {
+            info!("Subscribed message from {:?} received: {:?}", topic_name, message);
         }
-        info!("Subscription to {variant:?} aborted!");
+        info!("Observer to {:?} aborted!", topic_name);
     }
 }
 
@@ -98,17 +85,13 @@ async fn main() {
     let context = ContextRef::create(fqin);
     let comms = Arc::new(SdvComms { context });
 
-    let dt_subscriber = Arc::new(Mutex::new(DtSubscriber::new(comms.clone()).await.unwrap()));
-
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    for variant in DtSubscriberVariant::<TirePressure>::ALL_VARIANTS {
-        futures_join_set.spawn(wait_and_subscribe(dt_subscriber.clone(), variant));
-    }
+    let mirror_topic = "mirror-position-adjust-instances-car-monitor-app";
+    futures_join_set.spawn(wait_and_subscribe::<MirrorPositionAdjust>(comms.clone(), mirror_topic));
 
-    for variant in DtSubscriberVariant::<MirrorPositionAdjust>::ALL_VARIANTS {
-        futures_join_set.spawn(wait_and_subscribe(dt_subscriber.clone(), variant));
-    }
+    let tire_topic = "tire-pressure-instances-car-monitor-app";
+    futures_join_set.spawn(wait_and_subscribe::<TirePressure>(comms.clone(), tire_topic));
 
     while let Some(result) = futures_join_set.join_next().await {
         warn!("{result:?}");
