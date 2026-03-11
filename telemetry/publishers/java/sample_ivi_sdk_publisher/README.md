@@ -40,7 +40,6 @@ This step runs the pre-built ProtoDescriptorGenerator tool. The command reads a 
 ```shell
   sdv_telemetry_descriptor_generator
   --proto_file=<PATH_TO_HOME_DIR>/main-swcar-dev/system/software_defined_vehicle/samples/telemetry/publishers/rust/data_tunnel_publisher_error_report/error_report_publisher.proto \
-  --protoc_tool=/usr/bin/protoc \
   --output_file=<PATH_TO_HOME_DIR>/main-swcar-dev/system/software_defined_vehicle/samples/telemetry/publishers/java/sample_ivi_sdk_publisher/com/google/android/sdv/telemetry/schemas/ErrorReportPublisherSchema.java \
   --output_package=com.google.android.sdv.telemetry.schemas \
   --output_class=ErrorReportPublisherSchema \
@@ -65,15 +64,11 @@ Alternatively instead of calling the tool directly you can create gensrcs module
 ```android
 gensrcs {
     name: "error_report_publisher_schema_gen",
-    tools: [
-        "sdv_telemetry_descriptor_generator",
-        "aprotoc",
-    ],
+    tools: ["sdv_telemetry_descriptor_generator"],
     srcs: ["sample_protos/ErrorReportPublisher.proto"],
     output_extension: "java",
     cmd: "$(location sdv_telemetry_descriptor_generator) " +
         "--proto_file $(location sample_protos/ErrorReportPublisher.proto) " +
-        "--protoc_tool $(location aprotoc) " +
         "--output_file $(out) " +
         "--output_package com.google.android.sdv.telemetry.schemas " +
         "--output_class ErrorReportPublisher " +
