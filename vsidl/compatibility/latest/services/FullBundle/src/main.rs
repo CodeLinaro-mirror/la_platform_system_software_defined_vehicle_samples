@@ -122,29 +122,30 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
         match sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::FullBundle::builder()
             .set_comms(comms.clone())
             .build()
-            .await
-        {
+            .await {
             Ok(service) => service,
             Err(e) => panic!("{e}"),
         };
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    let publisher = _service_bundle
-        .take_publisher(
-            sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::publisher::Channel::<
-                TirePressure,
-            >::FRONT_LEFT,
-        )
-        .expect("Failed to take publisher TirePressure#front-left");
+    let publisher = clientlib::create_publisher(
+        comms.as_ref(),
+        sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::publisher::Channel::<
+            TirePressure,
+        >::FRONT_LEFT,
+    )
+    .await
+    .expect("Failed to create publisher TirePressure#front-left");
     futures_join_set.spawn(handle_tire_pressure_front_left_publisher(publisher));
-    let publisher = _service_bundle
-        .take_publisher(
-            sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::publisher::Channel::<
-                TirePressure,
-            >::REAR_LEFT,
-        )
-        .expect("Failed to take publisher TirePressure#rear-left");
+    let publisher = clientlib::create_publisher(
+        comms.as_ref(),
+        sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::publisher::Channel::<
+            TirePressure,
+        >::REAR_LEFT,
+    )
+    .await
+    .expect("Failed to create publisher TirePressure#rear-left");
     futures_join_set.spawn(handle_tire_pressure_rear_left_publisher(publisher));
 
     let variant =
@@ -152,39 +153,24 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
             TirePressure,
         >::COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_TIRE_PRESSURE_FRONT_RIGHT;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
-    let observer = sdv::mw::clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default()).await.expect("Failed to create observer TirePressure#COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_TIRE_PRESSURE_FRONT_RIGHT");
-    futures_join_set.spawn(
-        handle_tire_pressure_com_android_sdv_sample_compatibility_stable_tire_pressure_front_right_observer(
-            observer,
-        ),
-    );
+    let observer = clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default()).await.expect("Failed to create observer TirePressure#COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_TIRE_PRESSURE_FRONT_RIGHT");
+    futures_join_set.spawn(handle_tire_pressure_com_android_sdv_sample_compatibility_stable_tire_pressure_front_right_observer(observer));
     let variant =
         sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::subscriber::Channel::<
             TirePressure,
         >::REAR_RIGHT;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
-    let observer = sdv::mw::clientlib::create_observer(
-        comms.as_ref(),
-        variant,
-        &sdv::mw::SubscribeOptions::default(),
-    )
-    .await
-    .expect("Failed to create observer TirePressure#REAR_RIGHT");
+    let observer =
+        clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default())
+            .await
+            .expect("Failed to create observer TirePressure#REAR_RIGHT");
     futures_join_set.spawn(handle_tire_pressure_rear_right_observer(observer));
     let variant =
         sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::subscriber::Channel::<
             CabinTemp,
         >::COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_CABIN_TEMP_UNIQUE;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
-    let observer = sdv::mw::clientlib::create_observer(
-        comms.as_ref(),
-        variant,
-        &sdv::mw::SubscribeOptions::default(),
-    )
-    .await
-    .expect(
-        "Failed to create observer CabinTemp#COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_CABIN_TEMP_UNIQUE",
-    );
+    let observer = clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default()).await.expect("Failed to create observer CabinTemp#COM_ANDROID_SDV_SAMPLE_COMPATIBILITY_STABLE_CABIN_TEMP_UNIQUE");
     futures_join_set.spawn(
         handle_cabin_temp_com_android_sdv_sample_compatibility_stable_cabin_temp_unique_observer(
             observer,
