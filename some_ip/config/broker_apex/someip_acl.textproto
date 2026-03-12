@@ -297,3 +297,10 @@ service_units {
   name: "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
   acl_names: "VehicleDataClients"
 }
+
+# Permissions
+
+subscriber {
+  topic: "com-android-sdv-health-vm-health-unique"
+  message: "com.android.sdv.health.VmHealth"
+}
