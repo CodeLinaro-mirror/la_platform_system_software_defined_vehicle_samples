@@ -99,7 +99,7 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    let publisher = _service_bundle.take_publisher(sdv_mw_rs_com_android_sdv_sample_vsidl_manager::publisher::Channel::<TirePressure>::PRESSURE).expect("Failed to take publisher TirePressure#pressure");
+    let publisher = clientlib::create_publisher(comms.as_ref(), sdv_mw_rs_com_android_sdv_sample_vsidl_manager::publisher::Channel::<TirePressure>::PRESSURE).await.expect("Failed to create publisher TirePressure#pressure");
     futures_join_set.spawn(handle_tire_pressure_pressure_publisher(publisher));
 
     std::future::pending::<()>().await;

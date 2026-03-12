@@ -132,13 +132,10 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
 
     let variant = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::subscriber::Channel::<TirePressure>::PRESSURE;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
-    let observer = sdv::mw::clientlib::create_observer(
-        comms.as_ref(),
-        variant,
-        &sdv::mw::SubscribeOptions::default(),
-    )
-    .await
-    .expect("Failed to create observer TirePressure#PRESSURE");
+    let observer =
+        clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default())
+            .await
+            .expect("Failed to create observer TirePressure#PRESSURE");
     futures_join_set.spawn(handle_tire_pressure_pressure_observer(observer));
 
     let client = create_tire_service_rpc_client_with_retry(comms.as_ref()).await;
@@ -166,7 +163,7 @@ async fn create_tire_service_rpc_client_with_retry(
     use sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::client;
 
     info!("Waiting for TireService to be available...");
-    let mut event_stream = sdv::mw::clientlib::create_server_registration_event_stream(
+    let mut event_stream = clientlib::create_server_registration_event_stream(
         comms,
         client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
     )
@@ -181,7 +178,7 @@ async fn create_tire_service_rpc_client_with_retry(
     }
 
     info!("Creating client for TireService");
-    sdv::mw::clientlib::create_rpc_client(
+    clientlib::create_rpc_client(
         comms,
         client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
         sdv::mw::ClientOptions::default(),
