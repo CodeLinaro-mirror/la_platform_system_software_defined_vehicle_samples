@@ -29,7 +29,7 @@ prebuilt_etc {
 
 // File with the ACL policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.policies",
+    name: "com.android.sdv.sample.someip.policies",
     // The source name(s) of the ACL policy files.
     srcs: [
         "cuj_core_23/config/cuj23_foo.textproto",
