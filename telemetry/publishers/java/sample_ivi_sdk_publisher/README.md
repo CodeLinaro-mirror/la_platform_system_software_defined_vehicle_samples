@@ -62,13 +62,14 @@ java_library {
 Alternatively instead of calling the tool directly you can create gensrcs module and use that to create a java library as shown below:
 
 ```android
-gensrcs {
+genrule {
     name: "error_report_publisher_schema_gen",
     tools: ["sdv_telemetry_descriptor_generator"],
     srcs: ["sample_protos/ErrorReportPublisher.proto"],
-    output_extension: "java",
+    out: "ErrorReportPublisher.java",
     cmd: "$(location sdv_telemetry_descriptor_generator) " +
-        "--proto_file $(location sample_protos/ErrorReportPublisher.proto) " +
+        "--proto_file $(in) " +
+        "--proto_path $$(dirname $(in)) " +
         "--output_file $(out) " +
         "--output_package com.google.android.sdv.telemetry.schemas " +
         "--output_class ErrorReportPublisher " +

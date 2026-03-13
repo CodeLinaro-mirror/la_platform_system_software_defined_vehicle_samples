@@ -12,14 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-gensrcs {
+genrule {
     name: "error_report_publisher_schema_gen",
     visibility: ["//system/software_defined_vehicle/samples/telemetry/publishers/java:__subpackages__"],
     tools: ["sdv_telemetry_descriptor_generator"],
     srcs: ["ErrorReportPublisher.proto"],
-    output_extension: "java",
+    out: ["ErrorReportPublisher.java"],
     cmd: "$(location sdv_telemetry_descriptor_generator) " +
-        "--proto_file $(location ErrorReportPublisher.proto) " +
+        "--proto_file $(in) " +
+        "--proto_path $$(dirname $(in)) " +
         "--output_file $(out) " +
         "--output_package com.google.android.sdv.telemetry.schemas " +
         "--output_class ErrorReportPublisher " +
