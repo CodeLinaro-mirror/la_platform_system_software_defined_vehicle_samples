@@ -87,9 +87,7 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut _service_bundle =
         match sdv_mw_rs_com_android_sdv_sample_vsidl_manager::Manager::builder()
             .set_comms(comms.clone())
-            .set_server_com_android_sdv_sample_vsidl_tire_service(Arc::new(
-                TireServiceRpcImpl::new(),
-            ))
+            .set_server_tire_service(Arc::new(TireServiceRpcImpl::new()))
             .build()
             .await
         {
