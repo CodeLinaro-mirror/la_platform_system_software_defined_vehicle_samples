@@ -19,7 +19,7 @@ use std::pin::Pin;
 use std::time::{Duration, Instant};
 use tokio::time::{timeout, Duration as TokioDuration};
 
-use sdv_mw_rs_com_sdv_google_sample_someip_some_ip_benchmark::{
+use sdv_mw_rs_com_android_sdv_sample_someip_some_ip_benchmark::{
     subscriber, SomeIpBenchmark, UnitType,
 };
 // Import the necessary types from the catalog
