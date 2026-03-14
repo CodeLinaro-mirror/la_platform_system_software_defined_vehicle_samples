@@ -4,7 +4,7 @@
     "file": [
       {
         "name": "tire.proto",
-        "package": "com.google.vhal_tests",
+        "package": "com.android.sdv.sample.vhal_tests",
         "messageType": [
           {
             "name": "VhalProperty",
@@ -45,7 +45,7 @@
         ]
       },
       "messageMapping": {
-        "unitType": "com.google.vhal_tests.VhalProperty",
+        "unitType": "com.android.sdv.sample.vhal_tests.VhalProperty",
         "fieldPath": "property",
         "messageSize": 5,
         "messageCount": 8,
@@ -68,7 +68,7 @@
             ]
           },
           "unitName": "sdv-sample-vhal-proxy-tire-property",
-          "packageName": "com.google.vhal_tests",
+          "packageName": "com.android.sdv.sample.vhal_tests",
           "serviceBundleName": "VhalPropertyPublisher"
         }
       ]
