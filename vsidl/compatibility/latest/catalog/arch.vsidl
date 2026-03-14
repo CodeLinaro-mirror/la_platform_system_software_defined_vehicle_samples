@@ -18,6 +18,18 @@ package: "com.android.sdv.sample.compatibility.latest"
 service_bundle {
   name: "FullBundle"
 
+  # -------------- RPC
+  server {
+    service: "com.android.sdv.sample.compatibility.stable.TireStatus"
+    channel: "tire-status-front-left"
+  }
+
+  client {
+    service: "com.android.sdv.sample.compatibility.stable.TireStatus"
+    channel: "tire-status-front-right"
+  }
+
+  # -------------- Pub/Sub
   publisher {
     message: "com.android.sdv.sample.compatibility.stable.TirePressure"
     topic: "front-left"

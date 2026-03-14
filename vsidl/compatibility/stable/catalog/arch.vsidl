@@ -18,12 +18,22 @@ package: "com.android.sdv.sample.compatibility.stable"
 service_bundle {
   name: "FullBundleStable"
 
+  # -------------- RPC
   server {
+    service: "TireStatus"
+    service_unit_name: "tire-status-front-right"
+
+    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
+    channel: "tire-status-front-right"
+  }
+
+  client {
     service: "TireStatus"
 
     # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    channel: "custom-channel"
+    channel: "tire-status-front-left"
   }
+  # -------------- Pub/Sub
 
   # Regular PubSub
   publisher {

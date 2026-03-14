@@ -88,11 +88,13 @@ This test verifies that the "latest" bundle can receive messages from the "stabl
 #### Check Publishing (Optional)
 
 **LATEST**
+
 ```bash
 adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Publishing.*TirePressure.*FRONT_LEFT"
 ```
 
 **STABLE**
+
 ```bash
 adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Publishing.*TirePressure.*FRONT_RIGHT.*"
 ```
@@ -100,12 +102,14 @@ adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_inst
 #### Check Subscribing (Required)
 
 **LATEST**
+
 ```bash
 adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Received.*TirePressure.*FRONT_RIGHT"
 adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Received.*TirePressure.*REAR_RIGHT"
 ```
 
 **STABLE**
+
 ```bash
 adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Received.*TirePressure.*FRONT_LEFT.*"
 adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Received.*TirePressure.*REAR_LEFT.*"
@@ -118,6 +122,7 @@ This test verifies that a "latest" subscriber can receive and distinguish messag
 #### Check Publishing (Optional)
 
 **STABLE**
+
 ```bash
 adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Publishing.*CabinTemp.*"
 adb logcat *:F com_android_sdv_sample_compatibility_stable_MultipubBundleStable_instance:* | grep "Publishing.*CabinTemp.*"
@@ -133,4 +138,38 @@ adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:*
 
 # Verify messages from MultipubBundleStable
 adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Received.*CabinTemp.*MultipubBundleStable.*"
+```
+
+### RPC: TireStatus
+
+This test verifies that the "latest" bundle can perform RPC calls to the "stable" bundle and vice-versa.
+
+#### Latest
+
+**Sending Request**
+
+```bash
+adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Sending request on.*TireStatus"
+adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Received response on.*TireStatus.*"
+```
+
+**Receiving Request**
+
+```bash
+adb logcat *:F com_android_sdv_sample_compatibility_latest_FullBundle_instance:* | grep "Received request on.*TireStatus.*"
+```
+
+#### Stable
+
+**Sending Request**
+
+```bash
+adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Sending request on.*TireStatus"
+adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Received response on.*TireStatus.*"
+```
+
+**Receiving Request**
+
+```bash
+adb logcat *:F com_android_sdv_sample_compatibility_stable_FullBundleStable_instance:* | grep "Received request.*TireStatus.*"
 ```

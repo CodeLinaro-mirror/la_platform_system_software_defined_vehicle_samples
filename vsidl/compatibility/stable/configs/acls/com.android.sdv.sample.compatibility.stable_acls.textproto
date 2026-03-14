@@ -85,16 +85,17 @@ service_units { name: "custom-multipub-name" acl_names: "custom-multipub-name-pu
 acls {
   name: "tirestatus-service-acl"
   include: "*:com.android.sdv.sample.compatibility.stable.FullBundleStable"
+  include: "*:com.android.sdv.sample.compatibility.latest.FullBundle"
 }
 
 # TireStatus RPC unit type (i.e. service).
 unit_types { name: "TireStatus" acl_names: "tirestatus-service-acl" }
 
 # ACL for clients of the com-android-sdv-sample-compatibility-stable-tire-status service unit.
-acls { name: "com-android-sdv-sample-compatibility-stable-tire-status-client-acl" }
+acls {
+  name: "tire-status-front-right-client-acl"
+  include: "*:com.android.sdv.sample.compatibility.latest.FullBundle"
+}
 
 # com-android-sdv-sample-compatibility-stable-tire-status RPC service unit (i.e. server).
-service_units {
-  name: "com-android-sdv-sample-compatibility-stable-tire-status"
-  acl_names: "com-android-sdv-sample-compatibility-stable-tire-status-client-acl"
-}
+service_units { name: "tire-status-front-right" acl_names: "tire-status-front-right-client-acl" }
