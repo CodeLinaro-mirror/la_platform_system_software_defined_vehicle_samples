@@ -15,7 +15,7 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls { name: "Reader" include: "com.google.sdv.vhal_proxy_emulated.*" }
+acls { name: "Reader" include: "com.android.sdv.sample.vhal_proxy_emulated.*" }
 
 acls { name: "Writer" include: "com.android.sdv.sample.vsidl_vhal_proxy_integration.*" }
 
