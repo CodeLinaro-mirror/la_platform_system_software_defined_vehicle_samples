@@ -17,10 +17,10 @@
 
 acls {
   name : "Internal"
-  include : "com.android.sdv.sample.someip.RearTireService"
+  include : "com.sdv.google.sample.someip.RearTireService"
 }
 
-acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
+acls {name : "SomeIpBroker" include : "com.sdv.someip.SomeIpBroker"}
 
 unit_types {
   name : "SomeIpTirePressure"
@@ -35,12 +35,12 @@ unit_types {
 }
 
 service_units {
-  name : "com-android-sdv-sample-someip-some-ip-tire-pressure-rear-left"
+  name : "com-sdv-google-sample-someip-some-ip-tire-pressure-rear-left"
   acl_names : "SomeIpBroker"
 }
 
 service_units {
-  name : "com-android-sdv-sample-someip-some-ip-composite-tire-pressure-rear-"
+  name : "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-"
          "left"
   acl_names : "SomeIpBroker"
 }

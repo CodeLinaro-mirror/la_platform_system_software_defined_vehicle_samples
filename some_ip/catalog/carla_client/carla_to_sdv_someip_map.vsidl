@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 some_ip_mapping {
   someip_service_mapping {
@@ -33,7 +33,7 @@ some_ip_mapping {
         event_id: 0xCAFE
         simple_event {
           sdv_unit_type {
-            package_name: "com.android.sdv.someip"
+            package_name: "com.sdv.someip"
             service_bundle_name: "SomeIpBroker"
             type_name: "CarlaVehicleSpeed"
           }
@@ -53,7 +53,7 @@ some_ip_mapping {
     instance_impl {
       offered_interface {
         sdv_unit_type {
-          package_name: "com.android.sdv.someip"
+          package_name: "com.sdv.someip"
           service_bundle_name: "SomeIpBroker"
           type_name: "CarlaService"
         }

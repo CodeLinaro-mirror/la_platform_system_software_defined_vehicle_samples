@@ -14,8 +14,8 @@
 //!  SOME/IP sample client with data tunnel.
 #![allow(missing_docs)]
 
-use com_android_sdv_sample_someip_sdv_hello_interface_rpc::Interface as SdvHelloInterface;
-use sdv_mw_rs_com_android_sdv_sample_someip_sdv_hello_service::SdvHelloService as MwSdvHelloService;
+use com_sdv_google_sample_someip_sdv_hello_interface_rpc::Interface as SdvHelloInterface;
+use sdv_mw_rs_com_sdv_google_sample_someip_sdv_hello_service::SdvHelloService as MwSdvHelloService;
 
 use sdv::comms::id::ServiceFqin;
 use sdv::mw::SdvComms;

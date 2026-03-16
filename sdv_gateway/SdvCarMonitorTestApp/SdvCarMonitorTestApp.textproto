@@ -27,12 +27,9 @@ acls {
   include: "com.android.sdv.sample.qux.ServiceBundleQux"
 }
 
-acls { name: "UserPreferencesPackagePublic" include: "com.android.sdv.sample.user_preferences.*" }
+acls { name: "UserPreferencesPackagePublic" include: "com.sdv.oem.user_preferences.*" }
 
-service_units {
-  name: "com-android-sdv-samples-gateway-sunroof-sunroof"
-  acl_names: "SunroofClients"
-}
+service_units { name: "com-android-sdv-samples-gateway-sunroof-sunroof" acl_names: "SunroofClients" }
 
 service_units {
   name: "com-android-sdv-user-preferences-view-change-notifier"

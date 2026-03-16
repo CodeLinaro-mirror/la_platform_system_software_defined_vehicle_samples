@@ -61,7 +61,7 @@ vsidlc --catalog-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/autom
 
     ```bash
 
-    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.user_preferences.HvacService/default
+    adb shell sdv_service_bundle start local-vm:com.sdv.oem.user_preferences.HvacService/default
 
     ```
 
@@ -69,7 +69,7 @@ vsidlc --catalog-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/autom
 
     ```bash
 
-    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.user_preferences.HmiService/default
+    adb shell sdv_service_bundle start local-vm:com.sdv.oem.user_preferences.HmiService/default
 
     ```
 ### Expected output
@@ -109,7 +109,7 @@ Key TEMPERATURE    , Value: Int64(16) , Constraint: "Int64Constraints(Int64Const
 Adjusting HVAC temperature to 32
 
 
-The following settings were changed in settings group instance1:com.android.sdv.sample.user_preferences.HvacService/default/HVAC
+The following settings were changed in settings group instance1:com.sdv.oem.user_preferences.HvacService/default/HVAC
 Key TEMPERATURE     Value: Int64(32)
 
 
@@ -120,7 +120,7 @@ Request to set invalid temperature denied SdvStatusCode::InvalidArgument(3)
 Creating another user
 
 
-The following settings were changed in settings group instance1:com.android.sdv.sample.user_preferences.HvacService/default/HVAC
+The following settings were changed in settings group instance1:com.sdv.oem.user_preferences.HvacService/default/HVAC
 Key ENABLED         Value: Bool(false)
 Key FAN_SPEED       Value: Int64(1)
 Key TEMPERATURE     Value: Int64(16)
@@ -192,7 +192,7 @@ The HMI service will also display a message indicating that it has received the
 latest HVAC service status from User Preferences.
 
 ```bash
-The following settings were changed in settings group instance1:com.android.sdv.sample.user_preferences.HvacService/default/HVAC
+The following settings were changed in settings group instance1:com.sdv.oem.user_preferences.HvacService/default/HVAC
 Key ENABLED         Value: Bool(false)
 Key FAN_SPEED       Value: Int64(1)
 Key TEMPERATURE     Value: Int64(24)

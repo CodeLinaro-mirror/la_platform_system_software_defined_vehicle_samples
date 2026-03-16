@@ -21,7 +21,7 @@ rust_ffi_shared {
     crate_name: "middleware_someip_sample",
     srcs: ["src/lib.rs"],
     rustlibs: [
-        "libsdv_mw_rs_com_android_sdv_sample_someip_rear_tire_service",
+        "libsdv_mw_rs_com_sdv_google_sample_someip_rear_tire_service",
         "libsomeip_messages_catalog",
         "libtokio",
         "libtokio_util",
@@ -38,5 +38,5 @@ rust_ffi_shared {
     product_specific: true,
     min_sdk_version: "35",
     // Allows the library to be available inside of the related APEX.
-    apex_available: ["com.android.sdv.sample.someip"],
+    apex_available: ["com.sdv.google.sample.someip"],
 }

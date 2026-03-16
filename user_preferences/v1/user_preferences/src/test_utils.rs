@@ -121,7 +121,7 @@ pub async fn select_user_and_assert_success(service: &AdminServiceImpl, user_id:
 pub fn get_user_controllable_service_fqin() -> ServiceFqin {
     ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("com.android.sdv.sample.user_preferences")
+        .sdv_package_name("com.sdv.oem.user_preferences")
         .service_bundle_name("UserControllableService")
         .service_instance_name("default")
         .build()
@@ -131,7 +131,7 @@ pub fn get_user_controllable_service_fqin() -> ServiceFqin {
 pub fn get_client_fqin() -> ServiceFqin {
     ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("com.android.sdv.sample.user_preferences")
+        .sdv_package_name("com.sdv.oem.user_preferences")
         .service_bundle_name("UserPreferencesClient")
         .service_instance_name("default")
         .build()

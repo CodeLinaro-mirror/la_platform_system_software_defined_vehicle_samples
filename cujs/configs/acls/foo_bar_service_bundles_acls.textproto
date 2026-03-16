@@ -22,7 +22,7 @@ acls {
   name: "foo-message-topic-acl"
   include: "com.android.sdv.sample.foo.ServiceBundleFoo"
   include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
-  include: "com.android.sdv.someip.SomeIpBroker"
+  include: "com.sdv.someip.SomeIpBroker"
 }
 
 # DT publisher ACL: who can discover and receive messages.

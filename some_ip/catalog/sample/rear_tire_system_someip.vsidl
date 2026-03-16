@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 some_ip_mapping {
   someip_service_mapping {
@@ -23,8 +23,8 @@ some_ip_mapping {
     version_minor: 0x0
     instance {
       instance_id: 0x1000
-      sdv_service_unit_parameterization {key: 0 value: "com-android-sdv-sample-someip-some-ip-tire-pressure-rear-right"}
-      sdv_service_unit_parameterization {key: 1 value: "com-android-sdv-sample-someip-some-ip-composite-tire-pressure-rear-right"}
+      sdv_service_unit_parameterization {key: 0 value: "com-sdv-google-sample-someip-some-ip-tire-pressure-rear-right"}
+      sdv_service_unit_parameterization {key: 1 value: "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-right"}
     }
     instance_impl {
       offered_event {
@@ -32,7 +32,7 @@ some_ip_mapping {
         event_id: 0x8410
         simple_event {
           sdv_unit_type {
-            package_name: "com.android.sdv.sample.someip"
+            package_name: "com.sdv.google.sample.someip"
             service_bundle_name: "RearTireService"
             type_name: "SomeIpTirePressure"
           }
@@ -53,7 +53,7 @@ some_ip_mapping {
         event_id: 0x8411
         simple_event {
           sdv_unit_type {
-            package_name: "com.android.sdv.sample.someip"
+            package_name: "com.sdv.google.sample.someip"
             service_bundle_name: "RearTireService"
             type_name: "SomeIpCompositeTirePressure"
           }

@@ -18,7 +18,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 use tokio::time::timeout;
 
-use sdv_mw_rs_com_android_sdv_sample_someip_some_ip_benchmark::{subscriber, SomeIpBenchmark};
+use sdv_mw_rs_com_sdv_google_sample_someip_some_ip_benchmark::{subscriber, SomeIpBenchmark};
 use someip_messages_catalog::group_message::{
     CombinedWheelMessage, StartGroupMessageBenchmarkRequest, WheelDirectionTimestamped,
     WheelSpeedTimestamped, WheelTopTimestamped,

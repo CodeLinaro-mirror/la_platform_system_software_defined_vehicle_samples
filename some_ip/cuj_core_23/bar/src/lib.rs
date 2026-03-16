@@ -13,8 +13,8 @@
 // limitations under the License.
 //!  SOME/IP sample subscriber and client for CUJ_CORE-23.
 
-use com_android_sdv_someip_cuj23_some_ip_interface_rpc::Client;
-use sdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar::{
+use com_sdv_someip_cuj23_some_ip_interface_rpc::Client;
+use sdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar::{
     subscriber, ServiceBundleCuj23Bar,
 };
 use std::sync::Arc;
@@ -105,7 +105,7 @@ async fn bundle_main(mut cuj23_bar_bundle: ServiceBundleCuj23Bar) {
     let client: Client = cuj23_bar_bundle
         .create_rpc_client(
             UnitName::builder()
-                .package_name("com.android.sdv.someip")
+                .package_name("com.sdv.someip")
                 .bundle_name("SomeIpBroker")
                 .service_unit_name(Client::DEFAULT_UNIT_NAME)
                 .build()

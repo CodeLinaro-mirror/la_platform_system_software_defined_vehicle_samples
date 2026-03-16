@@ -66,11 +66,9 @@ impl ServiceBundle for DiagnosticsSampleWithEventRunner {
                 let comms = Arc::new(SdvComms { context });
                 let service_bundle = DiagnosticsSampleWithEvent::new(
                     comms.clone(),
-                    (Diagnostics::fault_listener_server_builder()
-                        .add_overheating_handler(Arc::new(
-                            OverheatingFaultListener {},
-                        ))
-                        .build(),),
+                    (Diagnostics::create_fault_listener_server(Arc::new(
+                        OverheatingFaultListener {},
+                    )),),
                 )
                 .await;
 

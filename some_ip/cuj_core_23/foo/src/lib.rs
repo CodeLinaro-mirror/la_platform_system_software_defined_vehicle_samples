@@ -13,10 +13,10 @@
 // limitations under the License.
 //! SOME/IP sample publisher and server for CUJ_CORE-23.
 
-use com_android_sdv_sample_someip_cuj23_sdv_interface_rpc::Interface as Cuj23SdvInterface;
+use com_sdv_google_sample_someip_cuj23_sdv_interface_rpc::Interface as Cuj23SdvInterface;
 use sdv::comms::id::ServiceFqin;
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_foo::{
+use sdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_foo::{
     publisher, ServiceBundleCuj23Foo,
 };
 use std::sync::Arc;

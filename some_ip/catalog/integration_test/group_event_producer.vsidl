@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 some_ip_mapping {
   someip_service_mapping {
@@ -23,8 +23,8 @@ some_ip_mapping {
     version_minor: 0x0
     instance {
         instance_id: 0x1000
-        sdv_service_unit_parameterization {key: 0 value: "com-android-sdv-someip-first-part-unique"}
-        sdv_service_unit_parameterization {key: 1 value: "com-android-sdv-someip-second-part-unique"}
+        sdv_service_unit_parameterization {key: 0 value: "com-sdv-someip-first-part-unique"}
+        sdv_service_unit_parameterization {key: 1 value: "com-sdv-someip-second-part-unique"}
     }
     instance_impl {
       offered_event {
@@ -43,7 +43,7 @@ some_ip_mapping {
           }
           event_part {
             sdv_unit_type {
-              package_name: "com.android.sdv.someip"
+              package_name: "com.sdv.someip"
               service_bundle_name: "SomeIpBroker"
               type_name: "FirstPart"
             }
@@ -52,7 +52,7 @@ some_ip_mapping {
           }
           event_part {
             sdv_unit_type {
-              package_name: "com.android.sdv.someip"
+              package_name: "com.sdv.someip"
               service_bundle_name: "SomeIpBroker"
               type_name: "SecondPart"
             }

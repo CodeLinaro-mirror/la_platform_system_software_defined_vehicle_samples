@@ -1,5 +1,5 @@
 {
-  "name": "com.android.sdv.sample.someip",
+  "name": "com.sdv.google.sample.someip",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",

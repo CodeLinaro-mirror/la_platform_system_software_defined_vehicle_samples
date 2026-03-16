@@ -21,7 +21,7 @@ rust_ffi_shared {
     crate_name: "temperature_publisher_someip",
     srcs: ["src/lib.rs"],
     rustlibs: [
-        "libsdv_mw_rs_com_android_sdv_sample_someip_temperature_sensor",
+        "libsdv_mw_rs_com_sdv_google_sample_someip_temperature_sensor",
         "libsomeip_messages_catalog",
         "libtokio",
         "libtokio_util",
@@ -34,5 +34,5 @@ rust_ffi_shared {
     min_sdk_version: "35",
     product_specific: true,
     // Allows the library to be available inside of the related APEX.
-    apex_available: ["com.android.sdv.sample.someip"],
+    apex_available: ["com.sdv.google.sample.someip"],
 }

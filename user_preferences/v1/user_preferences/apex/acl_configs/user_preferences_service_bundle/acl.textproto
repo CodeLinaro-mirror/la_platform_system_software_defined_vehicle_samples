@@ -20,7 +20,7 @@
 acls {
   name: "PackagePublic"
   include: "com.android.sdv.user_preferences.UserPreferencesAdminServiceClient"
-  include: "com.android.sdv.sample.user_preferences.*"
+  include: "com.sdv.oem.user_preferences.*"
   include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 

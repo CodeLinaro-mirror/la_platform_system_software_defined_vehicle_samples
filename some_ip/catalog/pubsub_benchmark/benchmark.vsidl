@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 # Service bundle `SomeIpBenchmark` subscribes to `RawBytesPayload` and `DeepNestedStruct` and a few other messages
 # and is a client of `BenchmarkInterface`.
@@ -22,58 +22,58 @@ service_bundle {
     name: "SomeIpBenchmark"
 
     subscriber {
-        message: "com.android.sdv.someip.RawBytesPayload"
+        message: "com.sdv.someip.RawBytesPayload"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.DeepNestedStruct"
+        message: "com.sdv.someip.DeepNestedStruct"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.SinglePrimitiveField"
+        message: "com.sdv.someip.SinglePrimitiveField"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.SeveralPrimitiveFields"
+        message: "com.sdv.someip.SeveralPrimitiveFields"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.MultiplePrimitiveFields"
+        message: "com.sdv.someip.MultiplePrimitiveFields"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.MixedFieldsSmall"
+        message: "com.sdv.someip.MixedFieldsSmall"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.MixedFieldsMedium"
+        message: "com.sdv.someip.MixedFieldsMedium"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.MixedFieldsLarge"
+        message: "com.sdv.someip.MixedFieldsLarge"
     }
 
     subscriber {
-        message: "com.android.sdv.someip.MixedFieldsHuge"
+        message: "com.sdv.someip.MixedFieldsHuge"
     }
 
     subscriber {
-      message: "com.android.sdv.someip.WheelDirectionTimestamped"
+      message: "com.sdv.someip.WheelDirectionTimestamped"
     }
 
     subscriber {
-      message: "com.android.sdv.someip.WheelSpeedTimestamped"
+      message: "com.sdv.someip.WheelSpeedTimestamped"
     }
 
     subscriber {
-      message: "com.android.sdv.someip.WheelTopTimestamped"
+      message: "com.sdv.someip.WheelTopTimestamped"
     }
 
     subscriber {
-      message: "com.android.sdv.someip.CombinedWheelMessage"
+      message: "com.sdv.someip.CombinedWheelMessage"
     }
 
     client {
-        service: "com.android.sdv.someip.BenchmarkInterface"
+        service: "com.sdv.someip.BenchmarkInterface"
     }
 }

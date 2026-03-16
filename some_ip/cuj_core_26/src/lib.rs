@@ -17,7 +17,7 @@ use std::sync::Arc;
 
 use futures::StreamExt;
 
-use sdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj26::{
+use sdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj26::{
     publisher, subscriber, ServiceBundleCuj26,
 };
 

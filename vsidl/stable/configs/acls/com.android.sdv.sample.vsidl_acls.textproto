@@ -18,6 +18,11 @@
 # proto-message: AuthzPolicy
 
 # ---------------------- Publications ----------------------
+# ACL for all publishers of the TirePressureRange topic.
+acls { name: "tirepressurerange-topic-acl" include: "*:com.android.sdv.sample.vsidl.Monitor" }
+
+# TirePressureRange Pub/Sub unit type (i.e. topic).
+unit_types { name: "TirePressureRange" acl_names: "tirepressurerange-topic-acl" }
 # ACL for all publishers of the TirePressure topic.
 acls { name: "tirepressure-topic-acl" include: "*:com.android.sdv.sample.vsidl.Manager" }
 
@@ -34,6 +39,14 @@ acls {
 service_units {
   name: "com-android-sdv-sample-vsidl-tire-pressure-pressure"
   acl_names: "com-android-sdv-sample-vsidl-tire-pressure-pressure-publisher-acl"
+}
+# ACL for subscribers of the com-android-sdv-sample-vsidl-tire-pressure-range-range service unit.
+acls { name: "com-android-sdv-sample-vsidl-tire-pressure-range-range-publisher-acl" }
+
+# com-android-sdv-sample-vsidl-tire-pressure-range-range Pub/Sub service unit (i.e. publisher).
+service_units {
+  name: "com-android-sdv-sample-vsidl-tire-pressure-range-range"
+  acl_names: "com-android-sdv-sample-vsidl-tire-pressure-range-range-publisher-acl"
 }
 
 # ---------------------- RPC Services ----------------------
@@ -52,12 +65,5 @@ acls {
 # com-android-sdv-sample-vsidl-tire-service RPC service unit (i.e. server).
 service_units {
   name: "com-android-sdv-sample-vsidl-tire-service"
-  acl_names: "com-android-sdv-sample-vsidl-tire-service-client-acl"
-}
-
-# TODO: b/490087524 remove channel name when permission is done
-# tire-service RPC service unit (channel name).
-service_units {
-  name: "tire-service"
   acl_names: "com-android-sdv-sample-vsidl-tire-service-client-acl"
 }

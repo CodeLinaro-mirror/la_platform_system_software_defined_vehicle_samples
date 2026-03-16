@@ -20,18 +20,18 @@ package {
 }
 
 genrule {
-    name: "libcom_android_sdv_sample_someip_test_hello_rpc_rs_src",
+    name: "libcom_sdv_google_sample_someip_test_hello_rpc_rs_src",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_someip_catalog_protos_with_bp_file"],
     out: ["lib.rs"],
-    cmd: "$(location extract_catalog_zip) $(in) --rpc com.android.sdv.sample.someip TestHello",
+    cmd: "$(location extract_catalog_zip) $(in) --rpc com.sdv.google.sample.someip TestHello",
 }
 
 rust_library {
-    name: "libcom_android_sdv_sample_someip_test_hello_rpc_rs",
-    crate_name: "com_android_sdv_sample_someip_test_hello_rpc",
+    name: "libcom_sdv_google_sample_someip_test_hello_rpc_rs",
+    crate_name: "com_sdv_google_sample_someip_test_hello_rpc",
     srcs: [
-        ":libcom_android_sdv_sample_someip_test_hello_rpc_rs_src",
+        ":libcom_sdv_google_sample_someip_test_hello_rpc_rs_src",
     ],
     rustlibs: [
         "libsdv_rs",

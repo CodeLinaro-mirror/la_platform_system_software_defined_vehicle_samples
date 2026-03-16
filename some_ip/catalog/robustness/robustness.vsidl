@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 sdv_service_bundle {
     name: "RobustnessChecker"
@@ -26,6 +26,6 @@ sdv_service_bundle {
     }
 
     server {
-        service: "com.android.sdv.someip.RobustnessServer"
+        service: "com.sdv.someip.RobustnessServer"
     }
 }

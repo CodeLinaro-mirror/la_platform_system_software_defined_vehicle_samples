@@ -1,5 +1,5 @@
 {
-  "name": "com.android.sdv.sample.user_preferences",
+  "name": "com.sdv.oem.user_preferences",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",

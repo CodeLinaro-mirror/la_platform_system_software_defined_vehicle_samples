@@ -20,7 +20,7 @@ use futures::StreamExt;
 
 use rand::Rng;
 
-use sdv_mw_rs_com_android_sdv_sample_someip_rear_tire_service::{
+use sdv_mw_rs_com_sdv_google_sample_someip_rear_tire_service::{
     publisher, subscriber, RearTireService, UnitType,
 };
 

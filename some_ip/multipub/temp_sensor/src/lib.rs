@@ -15,7 +15,7 @@
 
 use std::sync::Arc;
 
-use sdv_mw_rs_com_android_sdv_sample_someip_temperature_sensor::{publisher, TemperatureSensor};
+use sdv_mw_rs_com_sdv_google_sample_someip_temperature_sensor::{publisher, TemperatureSensor};
 
 use sdv::mw::SdvComms;
 

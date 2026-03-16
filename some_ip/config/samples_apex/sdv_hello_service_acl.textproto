@@ -15,16 +15,16 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
+acls {name : "SomeIpBroker" include : "com.sdv.someip.SomeIpBroker"}
 
 acls {
   name : "Internal"
-  include : "com.android.sdv.sample.someip.SdvHelloService"
+  include : "com.sdv.google.sample.someip.SdvHelloService"
 }
 
 unit_types {name : "SdvHelloInterface" acl_names : "Internal"}
 
 service_units {
-  name : "com-android-sdv-sample-someip-sdv-hello-interface"
+  name : "com-sdv-google-sample-someip-sdv-hello-interface"
   acl_names : "SomeIpBroker"
 }

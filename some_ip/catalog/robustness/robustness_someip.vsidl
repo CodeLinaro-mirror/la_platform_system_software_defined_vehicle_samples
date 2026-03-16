@@ -14,7 +14,7 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 some_ip_mapping {
   someip_service_mapping {

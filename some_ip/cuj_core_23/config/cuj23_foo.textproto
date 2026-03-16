@@ -26,7 +26,7 @@ acls {
 # unit from SOME/IP broker on "instance1"
 acls {
   name : "SomeIpBrokerInstance1"
-  include : "instance1:com.android.sdv.someip.SomeIpBroker"
+  include : "instance1:com.sdv.someip.SomeIpBroker"
 }
 
 # ACL for DT Unit Type owned by ServiceBundleCuj23Foo

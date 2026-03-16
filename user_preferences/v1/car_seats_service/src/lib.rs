@@ -18,7 +18,7 @@ use com_android_sdv_user_preferences_user_preferences_registry_service_rpc::Clie
 use futures::future;
 use log::{debug, info, trace, warn};
 use sdv::status::{SdvStatus, SdvStatusCode};
-use sdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service::CarSeatsService as MwCarSeatsService;
+use sdv_mw_rs_com_sdv_oem_user_preferences_car_seats_service::CarSeatsService as MwCarSeatsService;
 use sdv_mw_rs_comms::Communicate;
 use sdv_mw_rs_comms::RpcClient;
 use sdv_mw_rs_sdv_comms::SdvComms;
@@ -154,7 +154,7 @@ async fn car_seats_service_main(context: ContextRef) -> SdvResult<()> {
         .server_name(
             sdv_mw_rs_comms::UnitName::builder()
                 .vm_name("")
-                .package_name("com.android.sdv.sample.user_preferences")
+                .package_name("com.sdv.oem.user_preferences")
                 .bundle_name("UserPreferencesServiceBundle")
                 .service_unit_name(RegistryClient::DEFAULT_UNIT_NAME)
                 .build()?,

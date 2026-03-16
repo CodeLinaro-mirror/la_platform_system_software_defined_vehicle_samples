@@ -14,7 +14,7 @@
 # proto-file: system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.android.sdv.someip"
+package: "com.sdv.someip"
 
 service_bundle {
     name: "SomeIpBroker"
@@ -32,26 +32,26 @@ service_bundle {
     }
 
     publisher {
-      message: "com.android.sdv.sample.someip.CounterLoad"
+      message: "com.sdv.google.sample.someip.CounterLoad"
       channel: "LOAD"
     }
 
     publisher {
-      message: "com.android.sdv.sample.someip.Overflow"
+      message: "com.sdv.google.sample.someip.Overflow"
     }
 
     publisher {
-      message: "com.android.sdv.sample.someip.SomeIpTirePressure"
+      message: "com.sdv.google.sample.someip.SomeIpTirePressure"
       channel: "REAR_RIGHT"
     }
 
     publisher {
-      message: "com.android.sdv.sample.someip.SomeIpCompositeTirePressure"
+      message: "com.sdv.google.sample.someip.SomeIpCompositeTirePressure"
       channel: "REAR_RIGHT"
     }
 
     publisher {
-      message: "com.android.sdv.sample.someip.Cuj26SomeIpPayload"
+      message: "com.sdv.google.sample.someip.Cuj26SomeIpPayload"
     }
 
     publisher {

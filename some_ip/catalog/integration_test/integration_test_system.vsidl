@@ -14,7 +14,7 @@
 # proto-file: system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.android.sdv.sample.someip"
+package: "com.sdv.google.sample.someip"
 
 service_bundle {
     name: "TestClient"
@@ -37,6 +37,6 @@ service_bundle {
 service_bundle {
     name: "HeyServiceClient"
     client {
-      service: "com.android.sdv.someip.HeyInterface"
+      service: "com.sdv.someip.HeyInterface"
     }
 }

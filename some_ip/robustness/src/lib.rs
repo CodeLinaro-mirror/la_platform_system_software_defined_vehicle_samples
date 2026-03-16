@@ -16,10 +16,10 @@
 mod controller;
 mod test_properties;
 
-use com_android_sdv_someip_robustness_server_rpc::Interface as RobustnessServer;
+use com_sdv_someip_robustness_server_rpc::Interface as RobustnessServer;
 use log::{error, info};
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_android_sdv_sample_someip_robustness_checker::RobustnessChecker;
+use sdv_mw_rs_com_sdv_google_sample_someip_robustness_checker::RobustnessChecker;
 use someip_messages_catalog::foo_message::FooMessage;
 use someip_messages_catalog::robustness::{
     RobustnessMessage, RobustnessRequest, RobustnessResponse,

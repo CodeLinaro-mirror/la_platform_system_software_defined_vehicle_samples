@@ -33,6 +33,7 @@ use tokio_util::sync::CancellationToken;
 use protobuf::well_known_types::empty::Empty;
 use stable_sample_tire_proto::tire::TireInfoResponse;
 use stable_sample_tire_proto::tire::TirePressure;
+use stable_sample_tire_range_proto::tire_range::TirePressureRange;
 
 sdv::lifecycle::register_service_bundle!(MonitorServiceBundle);
 
@@ -119,16 +120,27 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     info!("Starting service bundle 'Monitor'");
 
     debug!("Creating service bundle...");
-    let _service_bundle = match sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::Monitor::builder()
-        .set_comms(comms.clone())
-        .build()
-        .await
-    {
-        Ok(service) => service,
-        Err(e) => panic!("{e}"),
-    };
+    let mut _service_bundle =
+        match sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::Monitor::builder()
+            .set_comms(comms.clone())
+            .build()
+            .await
+        {
+            Ok(service) => service,
+            Err(e) => panic!("{e}"),
+        };
 
     let mut futures_join_set = tokio::task::JoinSet::new();
+
+    let publisher =
+        _service_bundle
+            .take_publisher(
+                sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::publisher::Channel::<
+                    TirePressureRange,
+                >::RANGE,
+            )
+            .expect("Failed to take publisher TirePressureRange#range");
+    futures_join_set.spawn(handle_tire_pressure_range_range_publisher(publisher));
 
     let variant = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::subscriber::Channel::<TirePressure>::PRESSURE;
     wait_for_publisher_to_be_available(comms.as_ref(), variant).await;
@@ -151,6 +163,19 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     Ok(())
 }
 
+async fn handle_tire_pressure_range_range_publisher(
+    publisher: sdv::mw::Publisher<TirePressureRange>,
+) {
+    loop {
+        // TODO: Modify the frequency of publishing messages here.
+        sleep(Duration::from_secs(1)).await;
+        // TODO: Modify the message content here.
+        let message = TirePressureRange::default();
+        info!("Publishing on TirePressureRange#RANGE");
+        publisher.publish(&message).unwrap();
+    }
+}
+
 async fn handle_tire_pressure_pressure_observer(
     mut observer: Pin<Box<dyn Stream<Item = SdvResult<Vec<TirePressure>>> + Send>>,
 ) {
@@ -163,31 +188,34 @@ async fn handle_tire_pressure_pressure_observer(
 async fn create_tire_service_rpc_client_with_retry(
     comms: &dyn sdv::mw::Communicate,
 ) -> com_android_sdv_sample_vsidl_tire_service_rpc::Client {
-    use sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::client;
-
-    info!("Waiting for TireService to be available...");
-    let mut event_stream = sdv::mw::clientlib::create_server_registration_event_stream(
-        comms,
-        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
-    )
-    .await
-    .expect("Failed to create registration event stream");
-
-    while let Some(event) = event_stream.next().await {
-        if event == Availability::Available {
-            info!("TireService is available.");
-            break;
+    let sleep_duration = Duration::from_secs(1);
+    let mut retries = 30;
+    loop {
+        let client = sdv::mw::clientlib::create_rpc_client::<
+            com_android_sdv_sample_vsidl_tire_service_rpc::Client,
+        >(
+            comms,
+            sdv::mw::UnitName::builder()
+                .package_name("com.android.sdv.sample.vsidl")
+                .bundle_name("Manager")
+                .service_unit_name(
+                    com_android_sdv_sample_vsidl_tire_service_rpc::Client::DEFAULT_UNIT_NAME,
+                )
+                .instance_name("instance")
+                .build()
+                .unwrap(),
+            sdv::mw::ClientOptions::default(),
+        )
+        .await;
+        if let Ok(client) = client {
+            return client;
         }
+        retries -= 1;
+        if retries < 0 {
+            panic!("Failed to create client");
+        }
+        sleep(sleep_duration).await;
     }
-
-    info!("Creating client for TireService");
-    sdv::mw::clientlib::create_rpc_client(
-        comms,
-        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
-        sdv::mw::ClientOptions::default(),
-    )
-    .await
-    .expect("Failed to create client")
 }
 
 async fn handle_tire_service_client(client: com_android_sdv_sample_vsidl_tire_service_rpc::Client) {

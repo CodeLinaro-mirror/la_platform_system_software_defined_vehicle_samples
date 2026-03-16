@@ -121,26 +121,26 @@ expected when running on Cuttlefish:
 
 ```
 adb -s 0.0.0.0:6520 shell
-logcat | grep .*authz_service.*com-android-sdv-someip-sample-cuj23-sdv.*
+logcat | grep .*authz_service.*com-sdv-someip-sample-cuj23-sdv.*
 ```
 
 The following logs should appear:
 
 ```
-D SdvServiceManagerServer: sdv_authz::authz_service: instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo/instance#com-android-sdv-someip-sample-cuj23-sdv-payload-unique allows access to instance1:com.android.sdv.someip.SomeIpBroker/default, audit message: Authorization is permitted by ACL AclName("SomeIpBrokerInstance1") include statement AclStatementStr("instance1:com.android.sdv.someip.SomeIpBroker")
-D SdvServiceManagerServer: sdv_authz::authz_service: instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo/instance#com-android-sdv-someip-sample-cuj23-sdv-interface allows access to instance1:com.android.sdv.someip.SomeIpBroker/default, audit message: Authorization is permitted by ACL AclName("SomeIpBrokerInstance1") include statement AclStatementStr("instance1:com.android.sdv.someip.SomeIpBroker")
+D SdvServiceManagerServer: sdv_authz::authz_service: instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo/instance#com-sdv-someip-sample-cuj23-sdv-payload-unique allows access to instance1:com.sdv.someip.SomeIpBroker/default, audit message: Authorization is permitted by ACL AclName("SomeIpBrokerInstance1") include statement AclStatementStr("instance1:com.sdv.someip.SomeIpBroker")
+D SdvServiceManagerServer: sdv_authz::authz_service: instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo/instance#com-sdv-someip-sample-cuj23-sdv-interface allows access to instance1:com.sdv.someip.SomeIpBroker/default, audit message: Authorization is permitted by ACL AclName("SomeIpBrokerInstance1") include statement AclStatementStr("instance1:com.sdv.someip.SomeIpBroker")
 ```
 
 #### VM2
 
 ```
 adb -s 0.0.0.0:6521 shell
-logcat | grep .*authz_service.*com-android-sdv-someip-cuj23-some-ip.*
+logcat | grep .*authz_service.*com-sdv-someip-cuj23-some-ip.*
 ```
 
 The following logs should appear:
 
 ```
-D SdvServiceManagerServer: sdv_authz::authz_service: instance1:com.android.sdv.someip.SomeIpBroker/default#com-android-sdv-someip-cuj23-some-ip-payload-unique allows access to instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar/instance, audit message: Authorization is permitted by ACL AclName("Cuj23BarInstance2") include statement AclStatementStr("instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar")
-D SdvServiceManagerServer: sdv_authz::authz_service: instance1:com.android.sdv.someip.SomeIpBroker/default#com-android-sdv-someip-cuj23-some-ip-interface allows access to instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar/instance, audit message: Authorization is permitted by ACL AclName("Cuj23BarInstance2") include statement AclStatementStr("instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar")
+D SdvServiceManagerServer: sdv_authz::authz_service: instance1:com.sdv.someip.SomeIpBroker/default#com-sdv-someip-cuj23-some-ip-payload-unique allows access to instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar/instance, audit message: Authorization is permitted by ACL AclName("Cuj23BarInstance2") include statement AclStatementStr("instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar")
+D SdvServiceManagerServer: sdv_authz::authz_service: instance1:com.sdv.someip.SomeIpBroker/default#com-sdv-someip-cuj23-some-ip-interface allows access to instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar/instance, audit message: Authorization is permitted by ACL AclName("Cuj23BarInstance2") include statement AclStatementStr("instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Bar")
 ```
