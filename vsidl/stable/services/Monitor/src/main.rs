@@ -83,7 +83,7 @@ impl ServiceBundle for MonitorServiceBundle {
     }
 }
 
-/// Waits until a publisher for the given `channel` becomes available.
+/// Waits until a publisher for the given `descriptor` becomes available.
 ///
 /// This function creates a registration event stream and waits for the first
 /// `Availability::Available` event, indicating that a publisher is ready.
@@ -92,14 +92,14 @@ impl ServiceBundle for MonitorServiceBundle {
 ///
 /// # Arguments
 /// * `comms` - A reference to the `Communicate` trait object for middleware communication.
-/// * `channel` - The subscription channel to wait for.
-pub async fn wait_for_publisher_to_be_available<C: clientlib::subscriber::Channel>(
+/// * `descriptor` - The subscription descriptor to wait for.
+pub async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + Debug>(
     comms: &dyn Communicate,
-    channel: &C,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
 ) -> SdvResult<()> {
-    debug!("Waiting for publisher {channel:#?}");
+    debug!("Waiting for publisher {descriptor:#?}");
     let mut event_stream =
-        clientlib::create_registration_event_stream(comms, channel).await.map_err(|e| {
+        clientlib::create_registration_event_stream(comms, descriptor).await.map_err(|e| {
             error!("unable to generate a registration event: {e:?}");
             e
         })?;
@@ -142,7 +142,9 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    let variant = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::subscriber::Channel::<TirePressure>::PRESSURE;
+    let variant = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::SubscriberDescriptors::<
+        TirePressure,
+    >::PRESSURE;
     if wait_for_publisher_to_be_available(comms.as_ref(), variant).await.is_ok() {
         if let Ok(observer) = clientlib::create_observer(
             comms.as_ref(),
@@ -185,14 +187,13 @@ async fn handle_tire_pressure_pressure_observer(
 async fn create_tire_service_tire_service_rpc_client_with_retry(
     comms: &dyn sdv::mw::Communicate,
 ) -> Option<com_android_sdv_sample_vsidl_tire_service_rpc::Client> {
-    use sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::client;
+    let descriptor = sdv_mw_rs_com_android_sdv_sample_vsidl_monitor::ClientDescriptors::<
+        com_android_sdv_sample_vsidl_tire_service_rpc::Client,
+    >::TIRE_SERVICE;
 
     info!("Waiting for tire-service to be available...");
-    let Ok(mut event_stream) = clientlib::create_server_registration_event_stream(
-        comms,
-        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
-    )
-    .await
+    let Ok(mut event_stream) =
+        clientlib::create_server_registration_event_stream(comms, descriptor).await
     else {
         error!("Failed to create registration event stream for tire-service");
         return None;
@@ -206,13 +207,7 @@ async fn create_tire_service_tire_service_rpc_client_with_retry(
     }
 
     info!("Creating client for tire-service");
-    match clientlib::create_rpc_client(
-        comms,
-        client::Descriptor::<com_android_sdv_sample_vsidl_tire_service_rpc::Client>::TIRE_SERVICE,
-        sdv::mw::ClientOptions::default(),
-    )
-    .await
-    {
+    match clientlib::create_rpc_client(comms, descriptor, sdv::mw::ClientOptions::default()).await {
         Ok(client) => Some(client),
         Err(e) => {
             error!("Failed to create client for tire-service: {e:?}");
