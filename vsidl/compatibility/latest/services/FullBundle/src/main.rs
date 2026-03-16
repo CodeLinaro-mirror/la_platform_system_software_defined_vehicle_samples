@@ -131,9 +131,7 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut _service_bundle =
         sdv_mw_rs_com_android_sdv_sample_compatibility_latest_full_bundle::FullBundle::builder()
             .set_comms(comms.clone())
-            .set_server_com_android_sdv_sample_compatibility_stable_tire_status(Arc::new(
-                TireStatusRpcImpl::new(),
-            ))
+            .set_server_tire_status_front_left(Arc::new(TireStatusRpcImpl::new()))
             .build()
             .await
             .map_err(|e| {

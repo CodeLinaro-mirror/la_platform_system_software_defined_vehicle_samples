@@ -25,7 +25,7 @@ using ::aidl::android::hardware::automotive::vehicle::VehiclePropValue;
 // The directory that contains the VHAL proxy configuration file.
 constexpr char kDefaultConfigDir[] = "/vendor/etc/automotive/sample_vhal_configs/subscriber";
 static const char kFqinStr[] =
-        "vm-cdc:com.google.sdv.vhalproxysubscriber.TirePressurePublisher/default";
+        "vm-cdc:com.android.sdv.sample.vhalproxysubscriber.TirePressurePublisher/default";
 constexpr int kMaxRetryLimit = 1;
 
 int run_subscriber() {

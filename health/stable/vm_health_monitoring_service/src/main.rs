@@ -17,7 +17,10 @@
 
 use com_android_sdv_health_health_monitor_service_rpc::Client as HealthMonitorServiceClient;
 use futures::StreamExt;
-use health_api::health_monitor_service::ListUnhealthyMonitoredServiceBundlesRequest;
+use health_api::health_monitor_service::{
+    ListAllServiceBundlesRequest, ListCrashingServiceBundlesRequest,
+    ListUnhealthyMonitoredServiceBundlesRequest,
+};
 use health_api::health_topic::VmHealth;
 use log::{error, info};
 use sdv_comms::{
@@ -120,6 +123,11 @@ impl VmHealthMonitoringServiceBundleRunner {
                         } else {
                             info!("{fqin} reported: VM is UNHEALTHY");
                         }
+                        if message[0].all_service_bundles_alive {
+                            info!("{fqin} reported: All service bundles are ALIVE");
+                        } else {
+                            info!("{fqin} reported: Not all service bundles are ALIVE");
+                        }
                     }
                 }
                 Err(err) => {
@@ -127,24 +135,57 @@ impl VmHealthMonitoringServiceBundleRunner {
                 }
             };
 
-            let unhealthy_services = comms
-                .client
-                .ListUnhealthyMonitoredServiceBundles(
-                    &ListUnhealthyMonitoredServiceBundlesRequest::new(),
-                )
-                .await;
-            let Ok(unhealthy_services) = unhealthy_services else {
-                error!("Failed to call health monitor agent");
-                continue;
-            };
-            if !unhealthy_services.fqin.is_empty() {
-                info!(
-                    "List of unhealthy services in VM {}: {:?}",
-                    fqin.get_sdv_vm_name(),
-                    unhealthy_services.fqin
-                );
-            }
+            Self::report_unhealthy_monitored_bundles(fqin, comms).await;
+            Self::report_all_bundles(fqin, comms).await;
+            Self::report_crashing_bundles(fqin, comms).await;
         }
+    }
+
+    async fn report_unhealthy_monitored_bundles(
+        fqin: &ServiceFqin,
+        comms: &Arc<HealthMonitorCommsChannel>,
+    ) {
+        let unhealthy_services = comms
+            .client
+            .ListUnhealthyMonitoredServiceBundles(
+                &ListUnhealthyMonitoredServiceBundlesRequest::new(),
+            )
+            .await;
+        let Ok(unhealthy_services) = unhealthy_services else {
+            error!("Failed to call health monitor agent");
+            return;
+        };
+        info!(
+            "List of unhealthy services in VM {}: {:?}",
+            fqin.get_sdv_vm_name(),
+            unhealthy_services.fqin
+        );
+    }
+
+    async fn report_crashing_bundles(fqin: &ServiceFqin, comms: &Arc<HealthMonitorCommsChannel>) {
+        let crashing_services = comms
+            .client
+            .ListCrashingServiceBundles(&ListCrashingServiceBundlesRequest::new())
+            .await;
+        let Ok(crashing_services) = crashing_services else {
+            error!("Failed to call health monitor agent");
+            return;
+        };
+        info!(
+            "List of crashing services in VM {}: {:?}",
+            fqin.get_sdv_vm_name(),
+            crashing_services.fqin
+        );
+    }
+
+    async fn report_all_bundles(fqin: &ServiceFqin, comms: &Arc<HealthMonitorCommsChannel>) {
+        let all_services =
+            comms.client.ListAllServiceBundles(&ListAllServiceBundlesRequest::new()).await;
+        let Ok(all_services) = all_services else {
+            error!("Failed to call health monitor agent");
+            return;
+        };
+        info!("List of all services in VM {}: {:?}", fqin.get_sdv_vm_name(), all_services.fqin);
     }
 
     async fn new_health_monitor_service_units_listener(
