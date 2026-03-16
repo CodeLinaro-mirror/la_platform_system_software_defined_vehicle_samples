@@ -16,7 +16,7 @@
 # proto-message: ServiceBundleConfig
 
 # Service bundle FQIN with instance.
-package_name: "com.sdv.oem.user_preferences"
+package_name: "com.android.sdv.sample.user_preferences"
 service_bundle_name: "UserPreferencesServiceBundle"
 instance: "default"
 

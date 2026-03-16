@@ -16,7 +16,7 @@ use log::{error, info, warn};
 use sdv::mw::SubscribeOptions;
 use sdv::status::SdvStatus;
 use sdv::status::SdvStatusCode;
-use sdv_mw_rs_com_sdv_google_sample_someip_robustness_checker::{subscriber, RobustnessChecker};
+use sdv_mw_rs_com_android_sdv_sample_someip_robustness_checker::{subscriber, RobustnessChecker};
 use someip_messages_catalog::foo_message::FooMessage;
 use someip_messages_catalog::robustness::RobustnessRequest;
 use std::sync::{

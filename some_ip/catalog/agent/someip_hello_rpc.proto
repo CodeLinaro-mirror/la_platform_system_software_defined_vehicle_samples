@@ -14,13 +14,13 @@
 
 syntax = "proto3";
 
-package com.sdv.someip;
+package com.android.sdv.someip;
 
 import "rpc_sample/hello_rpc.proto";
 
 // It's an RPC interface definition (not SDV service bundle instance). Service
 // bundle instances are defined in *.vsidl files.
 service HelloInterface {
-  rpc SayHello(.com.sdv.google.sample.someip.HelloMessageRequest)
-      returns (.com.sdv.google.sample.someip.HelloMessageResponse) {}
+  rpc SayHello(.com.android.sdv.sample.someip.HelloMessageRequest)
+      returns (.com.android.sdv.sample.someip.HelloMessageResponse) {}
 }

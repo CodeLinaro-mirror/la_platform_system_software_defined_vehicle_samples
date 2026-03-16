@@ -17,7 +17,7 @@
 
 # ACL policies for User Preferences Unit Types.
 
-acls { name: "PackagePublic" include: "com.sdv.oem.user_preferences.*" }
+acls { name: "PackagePublic" include: "com.android.sdv.sample.user_preferences.*" }
 
 service_units {
   name: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"

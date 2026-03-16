@@ -86,7 +86,9 @@ async fn setup_server_and_serve_until_cancel(
 ) {
     let _server = MwUpdatableDiagnosticsBundle::new(
         Arc::new(SdvComms { context }),
-        (Diagnostics::create_routine_control_server(Arc::new(PressureRoutineControl {})),),
+        (Diagnostics::routine_control_server_builder()
+            .add_tire_pressurization_handler(Arc::new(PressureRoutineControl {}))
+            .build(),),
     )
     .await;
     cancellation_token.cancelled().await;

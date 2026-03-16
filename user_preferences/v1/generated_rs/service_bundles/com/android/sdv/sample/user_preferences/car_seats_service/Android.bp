@@ -20,25 +20,30 @@ package {
 }
 
 genrule {
-    name: "libcom_sdv_someip_cuj23_some_ip_interface_rpc_rs_src",
+    name: "libsdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service_rs",
     tools: ["extract_catalog_zip"],
-    srcs: [":vsidlc_someip_catalog_protos_with_bp_file"],
-    out: ["lib.rs"],
-    cmd: "$(location extract_catalog_zip) $(in) --rpc com.sdv.someip Cuj23SomeIpInterface",
+    srcs: [":vsidlc_user_preferences_v1_catalog_files"],
+    out: [
+        "service_bundle.rs",
+    ],
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.user_preferences CarSeatsService",
 }
 
 rust_library {
-    name: "libcom_sdv_someip_cuj23_some_ip_interface_rpc_rs",
-    crate_name: "com_sdv_someip_cuj23_some_ip_interface_rpc",
+    name: "libsdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service_rs{service_bundle.rs}",
     srcs: [
-        ":libcom_sdv_someip_cuj23_some_ip_interface_rpc_rs_src",
+        ":libsdv_mw_rs_com_android_sdv_sample_user_preferences_car_seats_service_rs",
     ],
+    use_expansive_default_srcs: false,
     rustlibs: [
+        "libprotobuf",
+        "liblog_rust",
         "libsdv_rs",
-        "libsomeip_messages_catalog",
-    ],
-    proc_macros: [
-        "libasync_trait",
+        "libfutures",
+        "libcom_android_sdv_user_preferences_user_controllable_user_controllable_service_rpc_rs",
+        "libcom_android_sdv_user_preferences_user_preferences_registry_service_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",
