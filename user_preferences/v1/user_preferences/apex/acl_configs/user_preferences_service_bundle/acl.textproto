@@ -38,3 +38,20 @@ service_units {
   name: "com-android-sdv-user-preferences-user-preferences-admin-service"
   acl_names: "PackagePublic"
 }
+
+# Permissions
+
+server {
+  service: "com.android.sdv.user_preferences.UserPreferencesAdminService"
+  channel: "com-android-sdv-user-preferences-user-preferences-admin-service"
+}
+
+server {
+  service: "com.android.sdv.user_preferences.UserPreferencesManagementService"
+  channel: "com-android-sdv-user-preferences-user-preferences-management-service"
+}
+
+server {
+  service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
+  channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
+}

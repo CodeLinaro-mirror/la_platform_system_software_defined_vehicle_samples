@@ -45,3 +45,20 @@ service_units {
   name: "com-android-sdv-sample-apex-provider-tire-pressure-front-right"
   acl_names: "ProviderClients"
 }
+
+# Permissions
+
+publisher {
+  message: "com.android.sdv.sample.apex.provider.TirePressure"
+  topic: "com-android-sdv-sample-apex-provider-tire-pressure-front-left"
+}
+
+publisher {
+  message: "com.android.sdv.sample.apex.provider.TirePressure"
+  topic: "com-android-sdv-sample-apex-provider-tire-pressure-front-right"
+}
+
+server {
+  service: "com.android.sdv.sample.apex.provider.TireStatus"
+  channel: "com-android-sdv-sample-apex-provider-tire-status"
+}
