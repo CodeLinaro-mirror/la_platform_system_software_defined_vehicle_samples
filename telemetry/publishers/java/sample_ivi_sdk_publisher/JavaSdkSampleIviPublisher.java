@@ -19,83 +19,74 @@ package google.sdv.telemetry.java.JavaSdkSampleIviPublisher;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
+import android.os.RemoteException;
 import android.util.Log;
+
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.PublisherMetadata;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.PublisherName;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.Registration;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.Registry;
 
 import com.google.android.sdv.telemetry.schemas.ErrorReportPublisher;
 
-import google.sdv.telemetry.configurable_publisher_sdk.*;
-
 /** JavaSdkSampleIviPublisher */
 public class JavaSdkSampleIviPublisher extends Service {
-    private final String TAG = JavaSdkSampleIviPublisher.class.getSimpleName();
-    private static final String SERVICE_NAME = "JavaSdkSampleIviPublisher";
-    private static final String PUBLISHER_NAME = "java_sdk_sample_ivi_publisher";
+    private static final String TAG = "JavaSdkSampleIviPublisher";
+    private static final PublisherName PUBLISHER_NAME =
+            new PublisherName("java_sdk_sample_ivi_publisher");
 
-    private PublisherImpl publisherInterfaceImpl;
+    private static final PublisherMetadata sMetadata =
+            new PublisherMetadata(
+                    PUBLISHER_NAME,
+                    ErrorReportPublisher.getFileDescriptorSet(),
+                    ErrorReportPublisher.getMessageFullName(),
+                    true // supports on-demand fetching
+                    );
 
-    private ConfigurablePublisherRegistry mRegistry;
-    private Thread publisherThread;
+    private PublisherImpl mPublisher;
+    private Registration mRegistration;
 
+    @Override
     public void onCreate() {
-        this.publisherInterfaceImpl = new PublisherImpl();
-        this.publisherThread = this.publisherInterfaceImpl.publishData();
+        Log.i(TAG, "onCreate()");
         super.onCreate();
-        Log.i(SERVICE_NAME, "on Create of service");
+
+        mPublisher = new PublisherImpl(sMetadata);
+        mPublisher.start();
 
         try {
-            mRegistry = ConfigurablePublisherRegistry.connect();
-        } catch (ConfigurablePublisherRegistryException e) {
-            Log.e(SERVICE_NAME, "Error in connecting to Publisher Registry");
-        }
-
-        PublisherInfoJava pubInfo = getPublisherInfo();
-        try {
-            mRegistry.registerPublisher(pubInfo, publisherInterfaceImpl);
-            Log.i(SERVICE_NAME, "Successfully Registered Publisher with Publisher Registry");
-        } catch (ConfigurablePublisherRegistryException e) {
-            Log.e(SERVICE_NAME, "Error in registering publisher: " + e.getMessage(), e);
+            Registry registry = new Registry();
+            mRegistration = mPublisher.register(registry);
+            Log.i(TAG, "Successfully registered publisher: " + PUBLISHER_NAME);
+        } catch (RemoteException e) {
+            Log.e(TAG, "Failed to register publisher: " + PUBLISHER_NAME, e);
         }
     }
 
+    @Override
     public void onDestroy() {
-        super.onDestroy();
-        try {
-            this.mRegistry.unregisterPublisher(PUBLISHER_NAME);
-            Log.i(SERVICE_NAME, "Unregistered publisher: " + PUBLISHER_NAME);
-        } catch (ConfigurablePublisherRegistryException e) {
-            Log.e(SERVICE_NAME, "Failed to unregister publisher: " + PUBLISHER_NAME, e);
+        Log.i(TAG, "onDestroy()");
+
+        if (mRegistration != null) {
+            try {
+                mRegistration.close();
+                Log.i(TAG, "Successfully unregistered publisher: " + PUBLISHER_NAME);
+            } catch (RemoteException e) {
+                Log.e(TAG, "Failed to unregister publisher: " + PUBLISHER_NAME, e);
+            } finally {
+                mRegistration = null;
+            }
         }
-        this.publisherThread.interrupt();
+        if (mPublisher != null) {
+            mPublisher.stop();
+            mPublisher = null;
+        }
+
+        super.onDestroy();
     }
 
-    /**
-     * Returns the communication channel to the service.
-     *
-     * <p>With the new Configurable Publisher SDK, the publisher registers itself with the registry
-     * service, so there is no need for the registry to bind to this service. Therefore, this method
-     * can return null if no other clients are expected to bind to it.
-     *
-     * @param intent The Intent that was used to bind to this service.
-     * @return Returns null as binding is not required for this service.
-     */
-    public IBinder onBind(final Intent intent) {
-        Log.d(SERVICE_NAME, "onBind: " + intent);
+    @Override
+    public IBinder onBind(Intent intent) {
         return null;
-    }
-
-    private PublisherInfoJava getPublisherInfo() {
-        // 1. Get the file descriptor set byte array from our generated class.
-        byte[] fileDescriptorSet = ErrorReportPublisher.getFileDescriptorSet();
-
-        // 2. Get the root message name from our generated class.
-        String messageFullName = ErrorReportPublisher.getMessageFullName();
-
-        // 3. Create the PublisherInfoJava object.
-        return new PublisherInfoJava(
-                PUBLISHER_NAME,
-                fileDescriptorSet,
-                messageFullName,
-                true // Whether this publisher supports getLatestMessage().
-                );
     }
 }
