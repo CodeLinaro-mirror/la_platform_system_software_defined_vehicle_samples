@@ -43,7 +43,7 @@ This step runs the pre-built ProtoDescriptorGenerator tool. The command reads a 
   --output_file=<PATH_TO_HOME_DIR>/main-swcar-dev/system/software_defined_vehicle/samples/telemetry/publishers/java/sample_ivi_sdk_publisher/com/google/android/sdv/telemetry/schemas/ErrorReportPublisherSchema.java \
   --output_package=com.google.android.sdv.telemetry.schemas \
   --output_class=ErrorReportPublisherSchema \
-  --root_message_name=com.google.sdv.telemetry.samples.ErrorReportData
+  --message_full_name=com.google.sdv.telemetry.samples.ErrorReportData
 ```
 
 ## Package the Generated File into a java_library
@@ -73,7 +73,7 @@ genrule {
         "--output_file $(out) " +
         "--output_package com.google.android.sdv.telemetry.schemas " +
         "--output_class ErrorReportPublisher " +
-        "--root_message_name com.google.sdv.telemetry.samples.ErrorReportData",
+        "--message_full_name com.google.sdv.telemetry.samples.ErrorReportData",
 }
 
 java_library {
