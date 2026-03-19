@@ -95,14 +95,17 @@ public class JavaSdkSampleIviPublisher extends Service {
 
   private PublisherInfoJava getPublisherInfo() {
     // 1. Get the file descriptor set byte array from our generated class.
-    byte[] fileDescriptorSet = ErrorReportPublisher.FILE_DESCRIPTOR_SET;
+    byte[] fileDescriptorSet = ErrorReportPublisher.getFileDescriptorSet();
 
     // 2. Get the root message name from our generated class.
-    String messageTypeName = ErrorReportPublisher.ROOT_MESSAGE_NAME;
+    String messageFullName = ErrorReportPublisher.getMessageFullName();
 
     // 3. Create the PublisherInfoJava object.
-    return new PublisherInfoJava(PUBLISHER_NAME, fileDescriptorSet, messageTypeName,
-                                 true // Whether this publisher supports getLatestMessage().
+    return new PublisherInfoJava(
+      PUBLISHER_NAME,
+      fileDescriptorSet,
+      messageFullName,
+      true // Whether this publisher supports getLatestMessage().
     );
   }
 }
