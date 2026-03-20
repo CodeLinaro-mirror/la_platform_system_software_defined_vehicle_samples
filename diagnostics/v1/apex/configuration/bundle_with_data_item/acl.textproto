@@ -23,3 +23,10 @@ service_units {
   name: "com-android-sdv-diagnostics-data-item-data-item-service"
   acl_names: "DiagnosticsAgentAvailable"
 }
+
+# Permissions
+
+server {
+  service: "com.android.sdv.diagnostics.data_item.DataItemService"
+  channel: "com-android-sdv-diagnostics-data-item-data-item-service"
+}

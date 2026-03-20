@@ -49,7 +49,7 @@ async fn main() -> anyhow::Result<()> {
 
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("ignored")
-        .sdv_package_name("com.sdv.google.sample.someip")
+        .sdv_package_name("com.android.sdv.sample.someip")
         .service_bundle_name("CarlaSomeipClient")
         .service_instance_name("instance1")
         .build()
