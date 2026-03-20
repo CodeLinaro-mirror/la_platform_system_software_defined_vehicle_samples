@@ -22,5 +22,7 @@ publisher {
 
 publisher {
   message: "com.android.sdv.health.QosHeartbeat"
-  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
+  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-2"
 }
+
+publisher { message: "com.android.sdv.health.ServiceHeartbeat" topic: "arbitrary-topic" }

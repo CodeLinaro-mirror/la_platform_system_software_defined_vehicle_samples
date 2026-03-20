@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 //! Qos monitoring sample
+use health_api::health_topic::ServiceHeartbeat;
 use health_api::qos_heartbeat::QosHeartbeat;
 use log::info;
 use protobuf::MessageField;
@@ -69,6 +70,7 @@ async fn main(context: ContextRef) -> SdvResult<()> {
     let (pub_ch1, pub_ch2) = get_mw_publishers(context).await?;
     let task1 = tokio::spawn(publish_frequency_violation_qos_hb(pub_ch1));
     let task2 = tokio::spawn(publish_latency_violation_qos_hb(pub_ch2));
+    let task2 = tokio::spawn(publish_aliveness_hb(pub_ch2));
 
     task1
         .await
@@ -92,28 +94,34 @@ async fn get_mw_publishers(
     let pub2 =
         create_publisher(&mw_comms, PublisherDescriptors::<QosHeartbeat>::QOS_HB_TOPIC_2).await?;
 
-    Ok((pub1, pub2))
+    let pub3 = create_publisher::<Channel<ServiceHeartbeat>>(
+        &mw_comms,
+        Channel::<QosHeartbeat>::ARBITRARY_TOPIC,
+    )
+    .await?;
+
+    Ok((pub1, pub2, pub3))
 }
 
 /// For the purpose of this sample, we are sending QOS HBs that indicate
 /// QOS violations. These consts lead to a QOS violation. See the
 /// health configuration of this bundle, for the thresholds that are violated.
-const PERIOD_BIGGER_THAN_ALLOWED_CH1: Duration = Duration::from_millis(200);
+const PERIOD_BIGGER_THAN_ALLOWED_TOPIC1: Duration = Duration::from_millis(200);
 // Arbitrary, as channel not latency monitored:
-const ARBITRARY_LATENCY_CH1: Duration = Duration::from_millis(999);
+const ARBITRARY_LATENCY_TOPIC1: Duration = Duration::from_millis(999);
 
-const LATENCY_BIGGER_THAN_ALLOWED_CH2: Duration = Duration::from_millis(100);
-const PERIOD_SMALLER_THAN_ALLOWED_CH2: Duration = Duration::from_millis(50);
+const LATENCY_BIGGER_THAN_ALLOWED_TOPIC2: Duration = Duration::from_millis(100);
+const PERIOD_SMALLER_THAN_ALLOWED_TOPIC2: Duration = Duration::from_millis(50);
 
 async fn publish_frequency_violation_qos_hb(publisher: Publisher<QosHeartbeat>) -> SdvResult<()> {
     loop {
         let now = SystemTime::now();
         publisher.publish(&QosHeartbeat {
             timestamp: MessageField(Some(Box::new(now.into()))),
-            data_timestamp: MessageField(Some(Box::new((now - ARBITRARY_LATENCY_CH1).into()))),
+            data_timestamp: MessageField(Some(Box::new((now - ARBITRARY_LATENCY_TOPIC1).into()))),
             ..Default::default()
         })?;
-        tokio::time::sleep(PERIOD_BIGGER_THAN_ALLOWED_CH1).await;
+        tokio::time::sleep(PERIOD_BIGGER_THAN_ALLOWED_TOPIC1).await;
     }
 }
 
@@ -123,10 +131,22 @@ async fn publish_latency_violation_qos_hb(publisher: Publisher<QosHeartbeat>) ->
         publisher.publish(&QosHeartbeat {
             timestamp: MessageField(Some(Box::new(now.into()))),
             data_timestamp: MessageField(Some(Box::new(
-                (now - LATENCY_BIGGER_THAN_ALLOWED_CH2).into(),
+                (now - LATENCY_BIGGER_THAN_ALLOWED_TOPIC2).into(),
             ))),
             ..Default::default()
         })?;
-        tokio::time::sleep(PERIOD_SMALLER_THAN_ALLOWED_CH2).await;
+        tokio::time::sleep(PERIOD_SMALLER_THAN_ALLOWED_TOPIC2).await;
+    }
+}
+
+const PERIOD_SMALLER_THAN_ALLOWED_BY_ALIVENESS: Duration = Duration::from_millis(50);
+async fn publish_aliveness_hb(publisher: Publisher<ServiceHeartbeat>) -> SdvResult<()> {
+    loop {
+        let now = SystemTime::now();
+        publisher.publish(&ServiceHeartbeat {
+            timestamp: MessageField(Some(Box::new(now.into()))),
+            ..Default::default()
+        })?;
+        tokio::time::sleep(PERIOD_SMALLER_THAN_ALLOWED_BY_ALIVENESS).await;
     }
 }

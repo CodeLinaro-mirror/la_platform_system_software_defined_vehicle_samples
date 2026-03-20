@@ -23,9 +23,16 @@ service_bundle {
     topic: "qos-hb-topic-1"
     capacity: 2
   }
+
   publisher {
     message: "com.android.sdv.health.QosHeartbeat"
     topic: "qos-hb-topic-2"
+    capacity: 2
+  }
+
+  publisher {
+    message: "com.android.sdv.health.ServiceHeartbeat"
+    topic: "arbitrary-topic"
     capacity: 2
   }
 }
