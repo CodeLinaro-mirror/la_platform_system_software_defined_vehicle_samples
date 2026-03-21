@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# proto-file: ../../proto/metrics_configuration/metrics_configuration.proto
+# proto-file: ../telemetry/proto/metrics_configuration/metrics_configuration.proto
 # proto-message: MetricsConfig
 
-uuid: "c6005cea-8fde-436a-9f29-c12f06a10c10"
+uuid: "71c3b796-9ea6-4de9-9a6e-21b5cf6e00bf"
 version: 1
 descriptor_protos {
   name: "metrics.proto"
