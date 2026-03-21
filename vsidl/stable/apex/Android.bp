@@ -35,8 +35,9 @@ apex {
         "com.android.sdv.sample.vsidl.manifest",
         // Linker configuration to enable loading library from apex.
         "com.android.sdv.sample.vsidl.linker-config",
-        // ACLs policy file.
-        "com.android.sdv.sample.vsidl.acls.config",
+        // Permissions policy files.
+        "com.android.sdv.sample.vsidl.Manager.permissions.config",
+        "com.android.sdv.sample.vsidl.Monitor.permissions.config",
         // Orchestration configuration.
         "com.android.sdv.sample.manager.orch.config",
         "com.android.sdv.sample.monitor.orch.config",

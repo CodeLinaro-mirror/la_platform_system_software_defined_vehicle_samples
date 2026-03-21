@@ -38,12 +38,12 @@ use sdv::mw::UnitName;
 use anyhow::bail;
 use tokio::time::Duration;
 
-const BENCHMARK_MODE_PROP: &str = "persist.com.sdv.google.sample.someip.benchmark_mode";
-const INTERVAL_PROP: &str = "persist.com.sdv.google.sample.someip.benchmark_interval";
-const MSG_PER_BURST_PROP: &str = "persist.com.sdv.google.sample.someip.benchmark_msg_per_burst";
-const NUM_BURST_PROP: &str = "persist.com.sdv.google.sample.someip.benchmark_num_burst";
-const MSG_SIZES_PROP: &str = "persist.com.sdv.google.sample.someip.message_sizes";
-const USE_GROUP_MESSAGE_PROP: &str = "persist.com.sdv.google.sample.someip.use_group_message";
+const BENCHMARK_MODE_PROP: &str = "persist.com.android.sdv.sample.someip.benchmark_mode";
+const INTERVAL_PROP: &str = "persist.com.android.sdv.sample.someip.benchmark_interval";
+const MSG_PER_BURST_PROP: &str = "persist.com.android.sdv.sample.someip.benchmark_msg_per_burst";
+const NUM_BURST_PROP: &str = "persist.com.android.sdv.sample.someip.benchmark_num_burst";
+const MSG_SIZES_PROP: &str = "persist.com.android.sdv.sample.someip.message_sizes";
+const USE_GROUP_MESSAGE_PROP: &str = "persist.com.android.sdv.sample.someip.use_group_message";
 
 const DEFAULT_INTERVAL: u32 = 0;
 const DEFAULT_NUM_BURSTS: u32 = 500;

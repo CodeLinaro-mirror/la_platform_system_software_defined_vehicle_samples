@@ -42,5 +42,5 @@ genrule {
         "$(genDir) " +
         "$(out)" +
         " '$(locations :libconcal_protos) $(locations :concal_v1_catalog_files)'" +
-        " -- --target-api pdk29",
+        " -- --target-api latest",
 }

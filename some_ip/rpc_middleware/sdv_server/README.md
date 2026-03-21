@@ -54,22 +54,22 @@ See `samples/virtual_ecu/src/samples/sdv_hello/README.md` for instructions to st
 
 Next, make sure that agents that support SOME/IP integration are running:
 
-*  `sdv_someip_stack_agent` - SOME/IP stack implementation
-*  `sdv_someip_broker_agent` - SOME/IP SD broker agent
-*  `rpcagent` - RPC agent
-*  `sdv_sd_agent` - SD agent
+* `sdv_someip_stack_agent` - SOME/IP stack implementation
+* `sdv_someip_broker_agent` - SOME/IP SD broker agent
+* `rpcagent` - RPC agent
+* `sdv_sd_agent` - SD agent
 
 **_Note_** Make sure that network is properly configured. Following setup is expected when running on Cuttlefish:
 
-*  In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.x` and output of `ip route` should contain `224.0.0.0/4 dev eth1 scope link`.
-*  On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1` and output of `ip route` should contain `224.0.0.0/4 dev cvd-ebr scope link`.
+* In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.x` and output of `ip route` should contain `224.0.0.0/4 dev eth1 scope link`.
+* On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1` and output of `ip route` should contain `224.0.0.0/4 dev cvd-ebr scope link`.
 
 ### Start sample
 
 Run sample from adb shell ('adb root' required):
 
 ```
-sdv_service_bundle start local-vm:com.sdv.google.sample.someip.SdvHelloService/default
+sdv_service_bundle start local-vm:com.android.sdv.sample.someip.SdvHelloService/default
 ```
 
 Next, Run the SOME/IP client by following the instructions in `samples/virtual_ecu/src/samples/sdv_hello/README.md`.
@@ -82,8 +82,8 @@ logcat | grep someip_rpc_sdv_server
 The output should resemble the following:
 
 ```
-09-09 13:12:57.481   915   923 I com_sdv_google_sample_someip_SdvHelloService_default: someip_rpc_sdv_server: SdvHello producer service bundle started.
-09-09 13:13:10.974   915   923 I com_sdv_google_sample_someip_SdvHelloService_default: someip_rpc_sdv_server: Received request for SayHello method from Bundle SomeIpBroker. Request: SOME IP service
+09-09 13:12:57.481   915   923 I com_android_sdv_sample_someip_SdvHelloService_default: someip_rpc_sdv_server: SdvHello producer service bundle started.
+09-09 13:13:10.974   915   923 I com_android_sdv_sample_someip_SdvHelloService_default: someip_rpc_sdv_server: Received request for SayHello method from Bundle SomeIpBroker. Request: SOME IP service
 ```
 
 On the SOME/IP client side, you should see the following logs:
