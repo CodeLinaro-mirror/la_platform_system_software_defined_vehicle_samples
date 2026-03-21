@@ -19,7 +19,7 @@ use log::info;
 use protobuf::MessageField;
 use sdv_lifecycle_client::register_service_bundle;
 use sdv_mw_clientlib::create_publisher;
-use sdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle::publisher::Channel;
+use sdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle::PublisherDescriptors;
 use sdv_mw_rs_comms::Publisher;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::SdvResult;
@@ -87,16 +87,10 @@ async fn get_mw_publishers(
 ) -> SdvResult<(Publisher<QosHeartbeat>, Publisher<QosHeartbeat>)> {
     let mw_comms = SdvComms { context };
 
-    let pub1 = create_publisher::<Channel<QosHeartbeat>>(
-        &mw_comms,
-        Channel::<QosHeartbeat>::QOS_HB_TOPIC_1,
-    )
-    .await?;
-    let pub2 = create_publisher::<Channel<QosHeartbeat>>(
-        &mw_comms,
-        Channel::<QosHeartbeat>::QOS_HB_TOPIC_2,
-    )
-    .await?;
+    let pub1 =
+        create_publisher(&mw_comms, PublisherDescriptors::<QosHeartbeat>::QOS_HB_TOPIC_1).await?;
+    let pub2 =
+        create_publisher(&mw_comms, PublisherDescriptors::<QosHeartbeat>::QOS_HB_TOPIC_2).await?;
 
     Ok((pub1, pub2))
 }

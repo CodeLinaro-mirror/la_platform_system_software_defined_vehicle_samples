@@ -106,7 +106,7 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
-    if let Ok(publisher) = clientlib::create_publisher(comms.as_ref(), sdv_mw_rs_com_android_sdv_sample_vsidl_manager::publisher::Channel::<TirePressure>::PRESSURE).await {
+    if let Ok(publisher) = clientlib::create_publisher(comms.as_ref(), sdv_mw_rs_com_android_sdv_sample_vsidl_manager::PublisherDescriptors::<TirePressure>::PRESSURE).await {
         futures_join_set.spawn(handle_tire_pressure_pressure_publisher(publisher));
     } else {
         error!("Failed to create publisher TirePressure#pressure");
