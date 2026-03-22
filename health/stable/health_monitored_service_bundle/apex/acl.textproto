@@ -21,3 +21,13 @@ service_units {
   name: "com-android-sdv-health-service-heartbeat-unique"
   acl_names: "HealthMonitorService"
 }
+
+publisher {
+  message: "com.android.sdv.health.ServiceHeartbeat"
+  topic: "com-android-sdv-health-service-heartbeat-unique"
+}
+
+client {
+  service: "com.android.sdv.health.HealthMonitorRegistrationService"
+  channel: "com-android-sdv-health-health-monitor-registration-service"
+}
