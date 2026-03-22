@@ -47,3 +47,8 @@ client {
   service: "com.android.sdv.vpm.VpmSystemService"
   channel: "com-android-sdv-vpm-vpm-system-service"
 }
+
+subscriber {
+  message: "com.android.sdv.vpm.vehicle.VehicleStateChange"
+  topic: "com-android-sdv-vpm-vehicle-vehicle-state-change-unique"
+}
