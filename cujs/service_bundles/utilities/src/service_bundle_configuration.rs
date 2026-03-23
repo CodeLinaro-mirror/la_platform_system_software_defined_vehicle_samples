@@ -15,7 +15,6 @@
  */
 //! CUJs service bundles runtime configurations.
 
-use sdv::mw::SubscribeOptions;
 use tokio::time;
 
 /// Returns communication interval.
@@ -68,22 +67,6 @@ pub fn get_publications_amount_per_lifetime(var_name: &str) -> usize {
         // If the publication amount is not in the range return DEFAULT.
         _ => DEFAULT,
     }
-}
-
-/// Returns the VM name set by system property "persist.com.android.sdv.sample.bar.communication_partner_vm_name".
-/// This VM name is used for connecting to the RPC server / publisher on the exact VM provided by this name.
-///
-/// If the system property is not set, the default VM name (empty string) is returned.
-pub fn get_communication_partner_vm_name(var_name: &str) -> String {
-    get_property::<String>(var_name, "".to_string())
-}
-
-/// Returns SubscribeOptions built using the VM name configured by `get_communication_partner_vm_name`.
-pub fn get_subscribe_options(var_name: &str) -> SubscribeOptions {
-    SubscribeOptions::builder()
-        .vm_name(get_communication_partner_vm_name(var_name))
-        .build()
-        .expect("Could not build SubscribeOptions")
 }
 
 /// Returns the optional `load` vector of bytes.
