@@ -16,13 +16,18 @@
 # proto-message: AuthzPolicy
 
 publisher {
-  message: "com.android.sdv.health.QosHeartbeat"
-  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
+  message: "com.android.sdv.sample.oem.health.qos_monitoring.QosMonitoredGearboxStatus"
+  topic: "gearbox-status"
 }
 
 publisher {
-  message: "com.android.sdv.health.QosHeartbeat"
-  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-2"
+  message: "com.android.sdv.sample.oem.health.qos_monitoring.QosMonitoredFogLightStatus"
+  topic: "left-fog-light-status"
+}
+
+publisher {
+  message: "com.android.sdv.sample.oem.health.qos_monitoring.QosMonitoredFogLightStatus"
+  topic: "right-fog-light-status"
 }
 
 publisher { message: "com.android.sdv.health.ServiceHeartbeat" topic: "arbitrary-topic" }

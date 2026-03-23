@@ -14,25 +14,26 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.android.sdv.sample.oem.health"
+package: "com.android.sdv.sample.oem.health.qos_monitoring"
 
 service_bundle {
-  name: "QosMonitoredTopicSubscriberBundle"
+  name: "QosMonitoredPublisherBundle"
+
   publisher {
-    message: "com.android.sdv.health.QosHeartbeat"
-    topic: "qos-hb-topic-1"
+    message: "QosMonitoredGearboxStatus"
+    topic: "gearbox-status"
     capacity: 2
   }
 
   publisher {
-    message: "com.android.sdv.health.QosHeartbeat"
-    topic: "qos-hb-topic-2"
+    message: "QosMonitoredFogLightStatus"
+    topic: "left-fog-light-status"
     capacity: 2
   }
 
   publisher {
-    message: "com.android.sdv.health.ServiceHeartbeat"
-    topic: "arbitrary-topic"
+    message: "QosMonitoredFogLightStatus"
+    topic: "right-fog-light-status"
     capacity: 2
   }
 }

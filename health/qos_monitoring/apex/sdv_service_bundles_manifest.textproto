@@ -18,10 +18,18 @@
 # proto-message: SdvServiceBundleManifestEntry
 
 sdv_service_bundle_metadata {
-  name: "QosMonitoredTopicSubscriberBundle"
+  name: "QosMonitoredSubscriberBundle"
   version_number: 0
   version_name: "0.1 Alpha"
   native_library_path: "lib64/libsdv_lm_qos_monitored_topic_subscriber_bundle.so"
-  authorization_policy_path: "etc/authz.textproto"
+  authorization_policy_path: "etc/sub_authz.textproto"
   health_config_path: "etc/health.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "QosMonitoredPublisherBundle"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  native_library_path: "lib64/libsdv_lm_qos_monitored_topic_publisher_bundle.so"
+  authorization_policy_path: "etc/pub_authz.textproto"
 }
