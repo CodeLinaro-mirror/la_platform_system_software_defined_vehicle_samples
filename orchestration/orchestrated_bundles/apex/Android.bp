@@ -28,6 +28,7 @@ apex {
 
         "custom_mode_sample_control_bundle.orch_conf.textproto",
         "custom_mode_sample_consumer_bundle.orch_conf.textproto",
+        "com.android.sdv.sample.orchestrator.permissions",
     ],
     native_shared_libs: [
         "libcustom_mode_sample_control_bundle",
@@ -61,6 +62,15 @@ prebuilt_etc {
     src: "custom_mode_sample_consumer_bundle.orch_conf.textproto",
     filename: "custom_mode_sample_consumer_bundle.orch_conf.textproto",
     installable: false,
+}
+
+// File with the Authz policy of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "com.android.sdv.sample.orchestrator.permissions",
+    src: "permissions.textproto",
+    filename: "permissions.textproto",
+    installable: false,
+    visibility: ["//visibility:private"],
 }
 
 prebuilt_etc {

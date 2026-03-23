@@ -11,12 +11,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
 # proto-file:
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls { name: "Internal" include: "com.android.sdv.sample.oem.diagnostics.SampleBundle" }
-
-acls { name: "Public" include: "com.sdv.oem.diagnostics.*" }
-
-service_units { name: "event" acl_names: "Internal" acl_names: "Public" }
+client {
+  service: "com.android.sdv.orchestrator.CustomStateService"
+  channel: "com-android-sdv-orchestrator-custom-state-service"
+}

@@ -36,3 +36,15 @@ service_units {
   name: "com-android-sdv-update-manager-client-update-manager-listener-service"
   acl_names: "update-manager-agent-acl"
 }
+
+# Permissions
+
+server {
+  service: "com.android.sdv.update_manager.client.UpdateManagerListenerService"
+  channel: "com-android-sdv-update-manager-client-update-manager-listener-service"
+}
+
+client {
+  service: "com.android.sdv.update_manager.UpdateManagerService"
+  channel: "com-android-sdv-update-manager-update-manager-service"
+}

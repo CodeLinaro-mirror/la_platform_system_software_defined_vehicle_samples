@@ -175,3 +175,19 @@ sdv_service_bundle_metadata {
 
   authorization_policy_path: "etc/robustness_acl.textproto"
 }
+
+sdv_service_bundle_metadata {
+  name: "SomeipGroupEventConsumer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/someip_group_event_consumer_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "SideMirrorTestClient"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/side_mirror_test_client_permissions.textproto"
+}
