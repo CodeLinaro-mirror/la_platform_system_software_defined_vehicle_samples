@@ -35,3 +35,15 @@ service_units {
   name: "com-android-sdv-vpm-client-power-notification-service"
   acl_names: "VpmSystemClients"
 }
+
+# Permissions
+
+server {
+  service: "com.android.sdv.vpm.client.PowerNotificationService"
+  channel: "com-android-sdv-vpm-client-power-notification-service"
+}
+
+client {
+  service: "com.android.sdv.vpm.VpmSystemService"
+  channel: "com-android-sdv-vpm-vpm-system-service"
+}
