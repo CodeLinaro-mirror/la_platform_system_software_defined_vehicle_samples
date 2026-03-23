@@ -74,6 +74,10 @@ apex {
         "com.android.sdv.sample.someip.hello_service.acl_policy",
         // ACL policies for RobustnessChecker
         "com.android.sdv.sample.someip.robustness.acl_policy",
+        // Permissions for SomeipGroupEventConsumer
+        "com.android.sdv.sample.someip.someip_group_event_consumer_permissions.textproto",
+        // Permissions for SideMirrorTestClient
+        "com.android.sdv.sample.someip.side_mirror_test_client_permissions.textproto",
     ],
     // Setting the security contexts to files in this APEX bundle.
     file_contexts: "apex_file_contexts",
@@ -171,6 +175,24 @@ prebuilt_etc {
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,
     // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//visibility:private"],
+}
+
+// File with the Permissions policy of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "com.android.sdv.sample.someip.someip_group_event_consumer_permissions.textproto",
+    src: "someip_group_event_consumer_permissions.textproto",
+    filename: "someip_group_event_consumer_permissions.textproto",
+    installable: false,
+    visibility: ["//visibility:private"],
+}
+
+// File with the Permissions policy of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "com.android.sdv.sample.someip.side_mirror_test_client_permissions.textproto",
+    src: "side_mirror_test_client_permissions.textproto",
+    filename: "side_mirror_test_client_permissions.textproto",
+    installable: false,
     visibility: ["//visibility:private"],
 }
 

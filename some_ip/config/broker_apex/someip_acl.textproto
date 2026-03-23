@@ -304,3 +304,43 @@ subscriber {
   topic: "com-android-sdv-health-vm-health-unique"
   message: "com.android.sdv.health.VmHealth"
 }
+
+publisher {
+  message: "com.android.sdv.someip.FirstPart"
+  topic: "com-android-sdv-someip-first-part-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.SecondPart"
+  topic: "com-android-sdv-someip-second-part-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.SideMirrorPosition"
+  topic: "com-android-sdv-someip-side-mirror-position-right"
+}
+
+publisher {
+  message: "com.android.sdv.someip.SideMirrorPosition"
+  topic: "com-android-sdv-someip-side-mirror-position-left"
+}
+
+publisher {
+  message: "com.android.sdv.sample.someip.CounterLoad"
+  topic: "com-android-sdv-sample-someip-counter-load-load"
+}
+
+publisher {
+  message: "com.android.sdv.sample.someip.Overflow"
+  topic: "com-android-sdv-sample-someip-overflow-overflow"
+}
+
+subscriber {
+  message: "com.android.sdv.sample.someip.CounterLoad"
+  topic: "com-android-sdv-sample-someip-counter-load-start-counter"
+}
+
+subscriber {
+  message: "com.android.sdv.sample.someip.CounterLoad"
+  topic: "com-android-sdv-sample-someip-counter-load-load"
+}
