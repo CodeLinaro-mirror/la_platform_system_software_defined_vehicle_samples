@@ -56,7 +56,7 @@ public class JavaSdkSampleIviPublisher extends Service {
 
         try {
             Registry registry = new Registry();
-            mRegistration = mPublisher.register(registry);
+            mRegistration = registry.register(mPublisher);
             Log.i(TAG, "Successfully registered publisher: " + PUBLISHER_NAME);
         } catch (RemoteException e) {
             Log.e(TAG, "Failed to register publisher: " + PUBLISHER_NAME, e);
