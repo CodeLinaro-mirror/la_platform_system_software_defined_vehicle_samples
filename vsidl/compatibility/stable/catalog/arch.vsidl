@@ -22,16 +22,10 @@ service_bundle {
   server {
     service: "TireStatus"
     service_unit_name: "tire-status-front-right"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    channel: "tire-status-front-right"
   }
 
   client {
     service: "TireStatus"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    channel: "tire-status-front-left"
   }
   # -------------- Pub/Sub
 
@@ -39,9 +33,6 @@ service_bundle {
   publisher {
     message: "TirePressure"
     instance: "FRONT_RIGHT"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    capacity: 8
   }
 
   publisher {
@@ -49,9 +40,6 @@ service_bundle {
     instance: "REAR_RIGHT"
     # Custom service_unit_name:
     service_unit_name: "rear-right"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    capacity: 8
   }
 
   subscriber {
@@ -63,10 +51,6 @@ service_bundle {
   # Multipub
   publisher {
     message: "CabinTemp"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    topic: "com-android-sdv-sample-compatibility-stable-cabin-temp-unique"
-    capacity: 8
   }
 }
 
@@ -79,9 +63,5 @@ service_bundle {
 
     # With custom service-unit-name:
     service_unit_name: "custom-multipub-name"
-
-    # TODO(b/491708226): remove when vsidlc compatibility is fixed:
-    topic: "com-android-sdv-sample-compatibility-stable-cabin-temp-unique"
-    capacity: 8
   }
 }
