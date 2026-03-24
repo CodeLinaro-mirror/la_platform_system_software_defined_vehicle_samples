@@ -28,8 +28,9 @@ apex {
         "com.android.sdv.sample.oem.concal.service_bundles_manifest",
         // Linker configuration to enable loading library from apex.
         "com.android.sdv.sample.oem.concal.linker_config",
-        // ACL Policy
-        "com.android.sdv.sample.oem.concal.acl_policy",
+        // Permissions
+        "com.android.sdv.sample.oem.concal.client_permissions",
+        "com.android.sdv.sample.oem.concal.server_permissions",
         // Orchestration config
         "com.android.sdv.sample.oem.concal.sample_oem_concal_client_service_bundle.orchestration",
         // Orchestration config
@@ -97,12 +98,25 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the ACL policy of service bundle is stored in the apex.
+// File with the Permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.android.sdv.sample.oem.concal.acl_policy",
+    name: "com.android.sdv.sample.oem.concal.server_permissions",
     // The source name of the manifest file.
-    src: "acl.textproto",
-    filename: "acl.textproto",
+    src: "server_permissions.textproto",
+    filename: "server_permissions.textproto",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+    // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//visibility:private"],
+}
+
+// File with the Permissions policy of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.concal.client_permissions",
+    // The source name of the manifest file.
+    src: "client_permissions.textproto",
+    filename: "client_permissions.textproto",
     // Disable direct installation of the manifest to one of the partitions.
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,

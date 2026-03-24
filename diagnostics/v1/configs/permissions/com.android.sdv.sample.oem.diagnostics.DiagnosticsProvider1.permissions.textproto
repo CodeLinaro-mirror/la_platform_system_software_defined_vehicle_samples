@@ -17,7 +17,10 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ------------------------------ RPC ------------------------------
+publisher {
+  message: "com.android.sdv.diagnostics.event.Event"
+  topic: "com-android-sdv-diagnosticsevent-event-unique"
+}
 
 server {
   service: "com.android.sdv.diagnostics.data_item.DataItemService"
@@ -36,5 +39,5 @@ server {
 
 server {
   service: "com.android.sdv.diagnostics.fault.FaultListenerService"
-  channel: "com-android-sdv-diagnostics-fault-listener-fault-listener-service"
+  channel: "com-android-sdv-diagnostics-fault-fault-listener-service"
 }

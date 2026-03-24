@@ -15,19 +15,12 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {
-  name: "ConCalClients"
-  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
+client {
+  service: "com.android.sdv.concal.ConCalRegistrationService"
+  channel: "com-android-sdv-concal-con-cal-registration-service"
 }
 
-acls {
-  name: "UpdateAgent"
-  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
-}
-
-service_units { name: "com-android-sdv-concal-con-cal-update-service" acl_names: "UpdateAgent" }
-
-service_units {
-  name: "com-android-sdv-concal-con-cal-registration-service"
-  acl_names: "ConCalClients"
+client {
+  service: "com.android.sdv.concal.ConCalUpdateService"
+  channel: "com-android-sdv-concal-con-cal-update-service"
 }
