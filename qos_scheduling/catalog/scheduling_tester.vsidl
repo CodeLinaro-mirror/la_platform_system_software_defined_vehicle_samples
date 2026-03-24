@@ -40,7 +40,6 @@ service_bundle {
   client {
     service: "SchedulingPerformanceTester"
     channel: "qos-scheduling-tester-normal"
-  
   }
   client {
     service: "SchedulingPerformanceTester"
