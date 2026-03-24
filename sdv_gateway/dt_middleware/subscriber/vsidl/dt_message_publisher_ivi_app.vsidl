@@ -26,13 +26,13 @@ service_bundle {
     name: "SdvCarMonitorTestApp"
 
     publisher {
-        message: "android.sdv.samples.gateway.MirrorPositionAdjust"
+        message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
         service_unit_name: "mirror-position-adjust"
         channel: "MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP"
     }
 
     publisher {
-        message: "android.sdv.samples.gateway.TirePressure"
+        message: "com.android.sdv.samples.gateway.TirePressure"
         service_unit_name: "tire-pressure"
         channel: "TIRE_PRESSURE_INSTANCES_CAR_MONITOR_APP"
     }

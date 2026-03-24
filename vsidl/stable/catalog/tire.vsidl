@@ -14,13 +14,20 @@
 # proto-file: system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.tm"
+package: "com.android.sdv.sample.vsidl"
 
 service_bundle {
   name: "Manager"
 
   publisher {
-    message: "com.sdv.tm.TirePressure"
+    message: "TirePressure"
+    topic: "pressure"
+    capacity: 8
+  }
+
+  server {
+    service: "TireService"
+    channel: "tire-service"
   }
 }
 
@@ -29,9 +36,17 @@ service_bundle {
 
   subscriber {
     message: "TirePressure"
+    topic: "pressure"
   }
 
   publisher {
     message: "TirePressureRange"
+    topic: "range"
+    capacity: 8
+  }
+
+  client {
+    service: "TireService"
+    channel: "tire-service"
   }
 }

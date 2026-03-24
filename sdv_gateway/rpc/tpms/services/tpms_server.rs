@@ -14,7 +14,7 @@
 
 //!  Tpms Server
 
-use android_sdv_samples_gateway_tpms_tpms_rpc::Interface as Tpms;
+use com_android_sdv_samples_gateway_tpms_tpms_rpc::Interface as Tpms;
 use log::info;
 use protobuf::EnumOrUnknown;
 use rand::prelude::SliceRandom;
@@ -23,7 +23,7 @@ use sdv::comms::id::ServiceFqin;
 use sdv::comms::ContextRef;
 use sdv::mw::SdvComms;
 use sdv_log::init_logger;
-use sdv_mw_rs_android_sdv_samples_gateway_tpms_server::TpmsServer;
+use sdv_mw_rs_com_android_sdv_samples_gateway_tpms_server::TpmsServer;
 use stable_sample_tpms_proto::tpms::{
     LowTiresResponse, TirePosition, TpmsState, TpmsStateResponse,
 };
@@ -145,7 +145,7 @@ impl Tpms for TpmsImpl {
 fn create_context() -> ContextRef {
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("android.sdv.samples.gateway")
+        .sdv_package_name("com.android.sdv.samples.gateway")
         .service_bundle_name("TpmsServer")
         .service_instance_name("default")
         .build()

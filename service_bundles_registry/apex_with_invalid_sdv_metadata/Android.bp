@@ -20,7 +20,7 @@ package {
 
 // Apex with invalid sdv service bundles metadata.
 apex {
-    name: "com.sdv.google.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
+    name: "com.android.sdv.sample.service_bundles_registry.apex_with_invalid_sdv_metadata",
     defaults: ["service_bundles_registry_samples@apex_defaults"],
     // The service bundle(s) to be included in the apex.
     native_shared_libs: ["libservice_bundle_cpp_for_service_bundles_registry"],

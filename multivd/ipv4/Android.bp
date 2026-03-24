@@ -23,9 +23,6 @@ cc_defaults {
         "libbase",
         "libutils",
     ],
-    apex_available: [
-        "com.sdv.google.sample.multivd.ipv4",
-    ],
     product_specific: true,
 }
 

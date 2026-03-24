@@ -23,7 +23,7 @@ use sdv::diagnostics::routine::RoutineResponse;
 use sdv::diagnostics::routine::{RoutineHandler, RoutineResult};
 use sdv::mw::SdvComms;
 use sdv::status::SdvStatus;
-use sdv_mw_rs_com_sdv_google_sample_diagnostics_update_updatable_diagnostics_bundle_v2::{
+use sdv_mw_rs_com_android_sdv_sample_diagnostics_update_updatable_diagnostics_bundle_v2::{
     diagnostics::Diagnostics, UpdatableDiagnosticsBundle as MwUpdatableDiagnosticsBundle,
 };
 use std::future::Future;

@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 # Unit Type ACL Policy - Only allow SOME/IP Broker on any VM to publish/serve
 # the unit type
@@ -43,6 +43,9 @@ acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarM
 # Service Unit ACL Policy - Only allow subscribers from the
 # `com.sdv.google.display_safety` package
 acls { name: "VehicleDataClients" include: "com.sdv.google.display_safety.*" }
+
+# Service Unit ACL Policy
+acls { name: "CarlaClients" include: "com.sdv.google.sample.someip.CarlaSomeipClient" }
 
 # ACLs for Unit Types owned by SOME/IP broker and used in integration tests
 # and/or samples
@@ -88,6 +91,10 @@ unit_types { name: "ObjectSensor" acl_names: "BrokerOnlyUnitType" }
 
 unit_types { name: "RobustnessMessage" acl_names: "BrokerOnlyUnitType" }
 
+unit_types { name: "CarlaVehicleSpeed" acl_names: "BrokerOnlyUnitType" }
+
+unit_types { name: "CarlaService" acl_names: "BrokerOnlyUnitType" }
+
 unit_types { name: "RobustnessServer" acl_names: "SampleServiceUnit" }
 
 # ACL for DT Unit Type owned by SOME/IP broker on VM with name "instance1"
@@ -110,6 +117,10 @@ service_units { name: "com-sdv-someip-side-mirror-position-right" acl_names: "Sa
 service_units { name: "com-sdv-someip-hey-interface" acl_names: "SampleServiceUnit" }
 
 service_units { name: "com-sdv-someip-hello-interface" acl_names: "VmInstance1Consumer" }
+
+service_units { name: "com-sdv-carla-generic-command" acl_names: "CarlaClients" }
+
+service_units { name: "com-sdv-carla-vehicle-speed" acl_names: "CarlaClients" }
 
 # ACL for RPC service unit registered by SOME/IP Broker
 service_units { name: "com-sdv-someip-cuj23-some-ip-interface" acl_names: "Cuj23BarInstance2" }

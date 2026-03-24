@@ -23,8 +23,8 @@ rust_ffi_shared {
         "liblog_rust",
 
         // rpc communication with orchestrator:
-        "libsdv_mw_rs_com_sdv_google_sample_orchestration_custom_mode_control_bundle",
-        "libcom_sdv_google_orchestrator_custom_state_service_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_sample_orchestrator_custom_mode_control_bundle",
+        "libcom_android_sdv_orchestrator_custom_state_service_rpc_rs",
         "libsdv_orch_api_stable",
 
         // Tokio coroutines,async.
@@ -35,7 +35,7 @@ rust_ffi_shared {
     ],
     // Allows the library to be available inside APEX.
     apex_available: [
-        "com.sdv.google.sample.orchestration",
+        "com.android.sdv.sample.orchestrator",
     ],
     // Service bundle package is packed into /product apexes.
     product_specific: true,
@@ -53,7 +53,7 @@ rust_ffi_shared {
     ],
     // Allows the library to be available inside APEX.
     apex_available: [
-        "com.sdv.google.sample.orchestration",
+        "com.android.sdv.sample.orchestrator",
     ],
     // Service bundle package is packed into /product apexes.
     product_specific: true,

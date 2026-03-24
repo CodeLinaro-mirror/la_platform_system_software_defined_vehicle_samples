@@ -64,7 +64,7 @@ updated image.
 1.  Run the following command to activate the update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has completed when the client exits and the
@@ -80,7 +80,7 @@ updated image.
     adb reboot
     adb wait-for-device
     adb root
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see the following status:
@@ -149,7 +149,7 @@ updated image.
 1.  Start a rollback with the following command:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client rollback
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client rollback
     ```
 
     The rollback step has completed when the client exits and the following is
@@ -165,7 +165,7 @@ updated image.
     adb reboot
     adb wait-for-device
     adb root
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client status
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client status
     ```
 
     You should see the following status:

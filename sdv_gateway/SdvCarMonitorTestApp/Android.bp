@@ -114,7 +114,7 @@ java_defaults {
         "libsdvgatewayclient-java-sdk",
     ],
     required: [
-        "com.sdv.google.gateway.client",
+        "com.android.sdv.gateway.client",
     ],
 
     privileged: true,

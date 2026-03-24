@@ -25,7 +25,7 @@ sdv_service_bundle_metadata {
 
   orchestration_config_path: "etc/user_preferences_service_bundle/orchestration.textproto"
 
-  access_control_list_policy_path: "etc/user_preferences_service_bundle/acl.textproto"
+  authorization_policy_path: "etc/user_preferences_service_bundle/acl.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -38,7 +38,7 @@ sdv_service_bundle_metadata {
 
   orchestration_config_path: "etc/hvac_service/orchestration.textproto"
 
-  access_control_list_policy_path: "etc/hvac_service/acl.textproto"
+  authorization_policy_path: "etc/hvac_service/acl.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -51,7 +51,7 @@ sdv_service_bundle_metadata {
 
   orchestration_config_path: "etc/hmi_service/orchestration.textproto"
 
-  access_control_list_policy_path: "etc/hmi_service/acl.textproto"
+  authorization_policy_path: "etc/hmi_service/acl.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -64,5 +64,5 @@ sdv_service_bundle_metadata {
 
   orchestration_config_path: "etc/car_seats_service/orchestration.textproto"
 
-  access_control_list_policy_path: "etc/car_seats_service/acl.textproto"
+  authorization_policy_path: "etc/car_seats_service/acl.textproto"
 }

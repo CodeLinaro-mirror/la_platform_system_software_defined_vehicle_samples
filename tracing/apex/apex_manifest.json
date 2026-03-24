@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.google.sample.tracing",
+  "name": "com.android.sdv.sample.tracing",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",

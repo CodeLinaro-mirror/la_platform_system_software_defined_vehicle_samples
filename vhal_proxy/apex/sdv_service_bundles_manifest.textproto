@@ -21,12 +21,12 @@ sdv_service_bundle_metadata {
   # This name must match the Gateway Pub/Sub sample Bundle Name, and should be
   # never used
   # for starting or executing by user(s).
-  name : "TirePressurePublisher"
-  version_number : 1
-  version_name : "1"
+  name: "TirePressurePublisher"
+  version_number: 1
+  version_name: "1"
 
   # Reference the manifest itself to mark this as a config-only declaration.
-  native_library_path : "etc/sdv_service_bundles_manifest.textproto"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
 
-  access_control_list_policy_path : "etc/TirePressurePublisher.textproto"
+  authorization_policy_path: "etc/TirePressurePublisher.textproto"
 }

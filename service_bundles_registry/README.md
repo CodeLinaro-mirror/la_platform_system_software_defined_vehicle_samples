@@ -82,10 +82,10 @@ complex examples.
 3.  Check that apexes are mounted.
 
     ```bash
-    adb shell ls /apex/com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64 | grep service_bundle_cpp || echo 'Bundle NOT FOUND'
+    adb shell ls /apex/com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64 | grep service_bundle_cpp || echo 'Bundle NOT FOUND'
     # Expected "libservice_bundle_cpp_for_service_bundles_registry.so"
 
-    adb shell ls /apex/com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust/lib64 | grep service_bundle_rust || echo 'Bundle NOT FOUND'
+    adb shell ls /apex/com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust/lib64 | grep service_bundle_rust || echo 'Bundle NOT FOUND'
     # Expected "libservice_bundle_rust_for_service_bundles_registry.so"
     ```
 
@@ -109,18 +109,18 @@ complex examples.
 
     ```bash
     # Start SampleCppForServiceBundlesRegistry
-    adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp.SampleCppForServiceBundlesRegistry/instance-1
+    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp.SampleCppForServiceBundlesRegistry/instance-1
     # Expected "Service bundle successfully created"
     adb logcat -d | grep lifecycle_manager: | grep SampleCppForServiceBundlesRegistry
-    # Expected "Executing 'SampleCppForServiceBundlesRegistry' [with ServiceFqin { sdvVmName: "local-vm", sdvPackageName: "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp", serviceBundleName: "SampleCppForServiceBundlesRegistry", serviceInstanceName: "instance-1" }] as library from /apex/com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
+    # Expected "Executing 'SampleCppForServiceBundlesRegistry' [with ServiceFqin { sdvVmName: "local-vm", sdvPackageName: "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp", serviceBundleName: "SampleCppForServiceBundlesRegistry", serviceInstanceName: "instance-1" }] as library from /apex/com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp/lib64/libservice_bundle_cpp_for_service_bundles_registry.so"
     ```
 
 7.  Trigger the Rust sample service bundle binary (protobuf manifest).
 
     ```bash
     # Start SampleRustForServiceBundlesRegistry
-    adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust.SampleRustForServiceBundlesRegistry/instance-1
+    adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust.SampleRustForServiceBundlesRegistry/instance-1
     # Expected "Service bundle successfully created"
     adb logcat -d | grep lifecycle_manager: | grep SampleRustForServiceBundlesRegistry
-    # Expected "Executing 'SampleRustForServiceBundlesRegistry' [with ServiceFqin { sdvVmName: "local-vm", sdvPackageName: "com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust", serviceBundleName: "SampleRustForServiceBundlesRegistry", serviceInstanceName: "instance-1" }] as library from /apex/com.sdv.google.sample.service_bundles_registry.apex_with_one_service_bundle_rust/lib64/libservice_bundle_rust_for_service_bundles_registry.so"
+    # Expected "Executing 'SampleRustForServiceBundlesRegistry' [with ServiceFqin { sdvVmName: "local-vm", sdvPackageName: "com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust", serviceBundleName: "SampleRustForServiceBundlesRegistry", serviceInstanceName: "instance-1" }] as library from /apex/com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust/lib64/libservice_bundle_rust_for_service_bundles_registry.so"
     ```

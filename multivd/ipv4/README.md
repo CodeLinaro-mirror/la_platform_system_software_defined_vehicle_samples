@@ -45,7 +45,7 @@ Sample client and server code communicating over ethernet.
 3.  Start a new terminal and run SDV IPv4 server using root on 1st VM.
 
     ```bash
-    adb -s 0.0.0.0:6520 shell su root apex/com.sdv.google.sample.multivd.ipv4/bin/sdv_sample_multivd_ipv4_server
+    adb -s 0.0.0.0:6520 shell su root sdv_sample_multivd_ipv4_server
     ```
 
 4.  Start a new terminal and expect logs like "multivd-ipv4-server: Received a
@@ -58,7 +58,7 @@ Sample client and server code communicating over ethernet.
 5.  Start a new terminal and run SDV IPv4 client using root on 2nd VM.
 
     ```bash
-    adb -s 0.0.0.0:6521 shell su root apex/com.sdv.google.sample.multivd.ipv4/bin/sdv_sample_multivd_ipv4_client 192.168.98.3
+    adb -s 0.0.0.0:6521 shell su root sdv_sample_multivd_ipv4_client 192.168.98.3
     ```
 
 6.  Start a new terminal and expect logs like "multivd-ipv4-server: Received b

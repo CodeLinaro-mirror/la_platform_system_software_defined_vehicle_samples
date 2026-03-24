@@ -15,7 +15,7 @@
  */
 //! Sample VM Health Monitor.
 
-use com_sdv_google_health_health_monitor_service_rpc::Client as HealthMonitorServiceClient;
+use com_android_sdv_health_health_monitor_service_rpc::Client as HealthMonitorServiceClient;
 use futures::StreamExt;
 use health_api::health_monitor_service::ListUnhealthyMonitoredServiceBundlesRequest;
 use health_api::health_topic::VmHealth;
@@ -28,7 +28,7 @@ use sdv_comms::{
     },
 };
 use sdv_lifecycle_client::register_service_bundle;
-use sdv_mw_rs_com_sdv_sample_oem_health_monitoring_vm_hm_bundle::VmHMBundle;
+use sdv_mw_rs_com_android_sdv_sample_oem_health_monitoring_vm_hm_bundle::VmHMBundle;
 use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_comms::Communicate;
 use sdv_mw_rs_comms::RpcClient;
@@ -151,7 +151,7 @@ impl VmHealthMonitoringServiceBundleRunner {
         sd: Arc<ServiceDiscoveryManager>,
     ) -> SdvResult<UnitChangeEventStream> {
         let unit_type = UnitType::builder()
-            .set_sdv_package_name("com.sdv.google.health")
+            .set_sdv_package_name("com.android.sdv.health")
             .set_service_bundle_name("HealthMonitorServiceBundle")
             .set_unit_type_name("HealthMonitorService")
             .build()?;
@@ -168,7 +168,7 @@ impl VmHealthMonitoringServiceBundleRunner {
         let client = service_bundle
             .create_rpc_client::<HealthMonitorServiceClient>(
                 UnitName::builder()
-                    .package_name("com.sdv.google.health")
+                    .package_name("com.android.sdv.health")
                     .bundle_name("HealthMonitorServiceBundle")
                     .service_unit_name(HealthMonitorServiceClient::DEFAULT_UNIT_NAME)
                     .vm_name(fqin.get_sdv_vm_name())
@@ -214,7 +214,7 @@ impl VmHealthMonitoringServiceBundleRunner {
         service_fqin: &ServiceFqin,
     ) -> SdvResult<ServiceUnitDefinition> {
         let unit_type = UnitType::builder()
-            .set_sdv_package_name("com.sdv.google.health")
+            .set_sdv_package_name("com.android.sdv.health")
             .set_service_bundle_name("HealthMonitorServiceBundle")
             .set_unit_type_name("VmHealth")
             .build()?;

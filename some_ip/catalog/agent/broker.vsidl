@@ -119,6 +119,10 @@ service_bundle {
     }
 
     publisher {
+      message: "CarlaVehicleSpeed"
+    }
+
+    publisher {
       type: "com.android.sdv.sample.foo.FooMessage"
       instance: "SOMEIP"
     }
@@ -147,5 +151,9 @@ service_bundle {
 
     server {
       service: "HelloInterface"
+    }
+
+    server {
+      service: "CarlaService"
     }
 }

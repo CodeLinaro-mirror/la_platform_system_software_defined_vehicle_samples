@@ -50,7 +50,7 @@ Public keys (.avbpubkey) can be pre-installed using `prebuilt_etc` Soong module.
 The following example pre-installs all the public keys in the current directory
 in source tree to `/product/etc/brand_new_apex/` on device.
 
-```
+```android.bp
 prebuilt_etc {
     name: "sdv.brand_new.apex.config",
     srcs: [
@@ -72,15 +72,15 @@ expected.
 The blocklist must be named as `blocklist.json` and follow the
 [schema](https://cs.android.com/android/platform/superproject/main/+/main:system/apex/proto/apex_blocklist.proto).
 The following example indicates any version that is lower than or equal to 2 of
-the APEX `com.sdv.google.some.brand_new.apex` cannot be installed. The blockage
+the APEX `com.android.sdv.some.brand_new.apex` cannot be installed. The blockage
 configuration ensures the removal of any pre-existing malicious packages upon
 system reboot.
 
-```
+```json
 {
   "blocked_apex": [
     {
-      "name": "com.sdv.google.some.brand_new.apex",
+      "name": "com.android.sdv.some.brand_new.apex",
       "version": 2
     }
   ]
@@ -92,7 +92,7 @@ Similar to the trusted public keys, the blocklist can be pre-installed using
 file in the current directory in source tree to `/product/etc/brand_new_apex/`
 on device.
 
-```
+```android.bp
 prebuilt_etc {
     name: "sdv.brand_new.apex.config",
     srcs: [
@@ -103,9 +103,9 @@ prebuilt_etc {
 }
 ```
 
-# Sample of brand-new APEX
+## Sample of brand-new APEX
 
-## Install an allowed brand-new APEX
+### Install an allowed brand-new APEX
 
 1. Open a terminal, build the original image, and start the VM.
 
@@ -124,33 +124,33 @@ prebuilt_etc {
     1. Build the APEX:
 
         ```bash
-        m com.sdv.google.sample.hello.brand_new.allowed
+        m com.android.sdv.sample.hello.brand_new.allowed
         ```
 
     2. Find the APEX file in the build directory:
 
-        - `$OUT/product/apex/com.sdv.google.sample.hello.brand_new.allowed.apex`
+        - `$OUT/product/apex/com.android.sdv.sample.hello.brand_new.allowed.apex`
 
 3. Upload the updated APEX to the device (replacing the apex paths with paths
     from the previous step).
 
     ```bash
     adb shell mkdir /data/mydir
-    adb push $OUT/product/apex/com.sdv.google.sample.hello.brand_new.allowed.apex /data/mydir
+    adb push $OUT/product/apex/com.android.sdv.sample.hello.brand_new.allowed.apex /data/mydir
     ```
 
 4. Run the following command to prepare an update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
-        --apex_path /data/mydir/com.sdv.google.sample.hello.brand_new.allowed.apex
+        --apex_path /data/mydir/com.android.sdv.sample.hello.brand_new.allowed.apex
     ```
 
     The prepare step has started when the following is printed:
 
-    ```
+    ```bash
     Waiting on callback...
     Prepare started
 
@@ -160,12 +160,12 @@ prebuilt_etc {
 5. Run the following command to activate the update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
     ```
 
     The activate pre-reboot step has started when the following is printed:
 
-    ```
+    ```bash
     Waiting on callback...
     Activate pre-reboot started
 
@@ -177,17 +177,17 @@ prebuilt_etc {
     ```bash
     adb reboot
     adb wait-for-device && adb root
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client commit
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client commit
     ```
 
     Finally, ensure that the APEX is installed:
 
     ```bash
     # Expects "Hello APEX 🌍!" printed
-    adb shell /apex/com.sdv.google.sample.brand_new_apex/bin/sdv_hello_apex
+    adb shell /apex/com.android.sdv.sample.brand_new_apex/bin/sdv_hello_apex
     ```
 
-## Install a blocked brand-new APEX
+### Install a blocked brand-new APEX
 
 1. Obtain brand-new APEX artifact
 
@@ -196,32 +196,32 @@ prebuilt_etc {
     1. Build the APEX:
 
         ```bash
-        m com.sdv.google.sample.hello.brand_new.blocked
+        m com.android.sdv.sample.hello.brand_new.blocked
         ```
 
     2. Find the APEX file in the build directory:
 
-        - `$OUT/product/apex/com.sdv.google.sample.hello.brand_new.blocked.apex`
+        - `$OUT/product/apex/com.android.sdv.sample.hello.brand_new.blocked.apex`
 
 2. Upload the APEX to the device (replacing the apex paths with paths from the
     previous step).
 
     ```bash
     adb shell mkdir /data/mydir
-    adb push $OUT/product/apex/com.sdv.google.sample.hello.brand_new.blocked.apex /data/mydir
+    adb push $OUT/product/apex/com.android.sdv.sample.hello.brand_new.blocked.apex /data/mydir
     ```
 
 3. Run the following command to prepare an update:
 
     ```bash
-    adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+    adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
         prepare service-bundle \
         --boot_attempts 2 \
-        --apex_path /data/mydir/com.sdv.google.sample.hello.brand_new.blocked.apex
+        --apex_path /data/mydir/com.android.sdv.sample.hello.brand_new.blocked.apex
     ```
 
     The following error should be found in the output:
 
-    ```
-    Prepare failure, failure reason: FailureReason { error_code: ApexServiceError, error_message: "SdvStatusCode::Internal(13): IApexService::submitStagedSession(1) failed (caused by Status(-8, EX_SERVICE_SPECIFIC): '0: No preinstalled apex found for unverified package com.sdv.google.sample.brand_new_apex')", special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+    ```bash
+    Prepare failure, failure reason: FailureReason { error_code: ApexServiceError, error_message: "SdvStatusCode::Internal(13): IApexService::submitStagedSession(1) failed (caused by Status(-8, EX_SERVICE_SPECIFIC): '0: No preinstalled apex found for unverified package com.android.sdv.sample.brand_new_apex')", special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
     ```

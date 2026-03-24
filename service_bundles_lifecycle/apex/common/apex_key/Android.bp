@@ -17,7 +17,7 @@ package {
 
 // The key for signing Lifecycle sample apex.
 apex_key {
-    name: "com.sdv.google.sample.lifecycle.apex_key",
-    public_key: "com.sdv.google.sample.lifecycle.apex.avbpubkey",
-    private_key: "com.sdv.google.sample.lifecycle.apex.pem",
+    name: "com.android.sdv.sample.lifecycle_key",
+    public_key: "com.android.sdv.sample.lifecycle.avbpubkey",
+    private_key: "com.android.sdv.sample.lifecycle.pem",
 }

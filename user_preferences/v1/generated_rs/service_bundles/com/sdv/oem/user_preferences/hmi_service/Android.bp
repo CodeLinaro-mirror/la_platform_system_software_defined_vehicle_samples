@@ -42,9 +42,9 @@ rust_library {
         "liblog_rust",
         "libsdv_rs",
         "libfutures",
-        "libcom_sdv_google_user_preferences_view_change_notifier_rpc_rs",
-        "libcom_sdv_google_user_preferences_user_preferences_management_service_rpc_rs",
-        "libcom_sdv_google_user_preferences_user_preferences_admin_service_rpc_rs",
+        "libcom_android_sdv_user_preferences_view_change_notifier_rpc_rs",
+        "libcom_android_sdv_user_preferences_user_preferences_management_service_rpc_rs",
+        "libcom_android_sdv_user_preferences_user_preferences_admin_service_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",

@@ -15,12 +15,12 @@
 # proto-message: VsidlEntry
 
 # We use the same package and name from the sample that has the orch config with the custom modes definition.
-package: "com.sdv.google.sample.lifecycle.apex"
+package: "com.android.sdv.sample.lifecycle"
 
 service_bundle {
     name: "LifecycleCppSampleServiceBundle"
 
     client {
-        service: "com.sdv.google.orchestrator.CustomStateService"
+        service: "com.android.sdv.orchestrator.CustomStateService"
     }
 }
