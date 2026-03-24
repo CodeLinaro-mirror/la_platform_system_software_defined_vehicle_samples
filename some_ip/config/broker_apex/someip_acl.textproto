@@ -300,6 +300,11 @@ service_units {
 
 # Permissions
 
+client {
+  service: "com.android.sdv.vsidl_provider.VsidlProviderService"
+  channel: "vsidl-provider-server"
+}
+
 subscriber {
   topic: "com-android-sdv-health-vm-health-unique"
   message: "com.android.sdv.health.VmHealth"
