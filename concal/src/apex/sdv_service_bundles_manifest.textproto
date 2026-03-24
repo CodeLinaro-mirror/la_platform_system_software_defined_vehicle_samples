@@ -11,7 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# proto-file:
+# //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
 # proto-message: SdvServiceBundleManifestEntry
 
 # SDV service bundle metadata definition with mondatory fields.
@@ -24,7 +25,7 @@ sdv_service_bundle_metadata {
   version_name: "0.alpha"
   # Service bundle library path.
   native_library_path: "lib64/libconcal_service_bundle_runner.so"
-  authorization_policy_path: "etc/acl.textproto"
+  authorization_policy_path: "etc/server_permissions.textproto"
   orchestration_config_path: "etc/sample_oem_concal_service_bundle/orchestration.textproto"
 }
 
@@ -38,6 +39,6 @@ sdv_service_bundle_metadata {
   version_name: "0.alpha"
   # Service bundle library path.
   native_library_path: "lib64/libsdv_concal_sample_client.so"
-  authorization_policy_path: "etc/acl.textproto"
+  authorization_policy_path: "etc/client_permissions.textproto"
   orchestration_config_path: "etc/sample_oem_concal_client_service_bundle/orchestration.textproto"
 }
