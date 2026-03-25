@@ -16,14 +16,14 @@
 
 package google.sdv.telemetry.java.JavaSampleIviPublisher;
 
-import android.util.Log;
-
-import com.google.sdv.telemetry.samples.ErrorReportPublisher;
-
+import android.os.RemoteException;
 import google.sdv.telemetry.configurable_publisher.*;
-
-import java.util.ArrayList;
+import android.util.Log;
 import java.util.List;
+import java.util.ArrayList;
+import java.nio.ByteBuffer;
+import java.time.Duration;
+import com.google.sdv.telemetry.samples.ErrorReportPublisher;
 
 public class IPublisherImpl extends IConfigurablePublisher.Stub {
     private static final String SERVICE_NAME = "JavaSampleIviPublisher";
@@ -53,47 +53,48 @@ public class IPublisherImpl extends IConfigurablePublisher.Stub {
 
     @Override
     public IConfigurablePublisherSubscription createSubscription(
-            ISubscriber subscriber, byte[] configuration) {
+            ISubscriber subscriber,
+            byte[] configuration) {
         this.subscriber.add(subscriber);
-        IPublisherSubscriptionImpl subInfo =
-                new IPublisherSubscriptionImpl(subscriber, this.subscriber);
+        IPublisherSubscriptionImpl subInfo = new IPublisherSubscriptionImpl(subscriber,
+                this.subscriber);
         return subInfo;
     }
 
     public Thread publishData() {
-        randomPublisherThread =
-                new Runnable() {
-                    @Override
-                    public void run() {
+        randomPublisherThread = new Runnable() {
+            @Override
+            public void run() {
 
-                        while (!Thread.interrupted()) {
-                            Log.i(
-                                    SERVICE_NAME,
-                                    "Publishing data to " + subscriber.size() + " subscribers");
+                while (!Thread.interrupted()) {
+                    Log.i(SERVICE_NAME, "Publishing data to " + subscriber.size()
+                            + " subscribers");
 
-                            ErrorReportPublisher.ErrorReportData.Builder err =
-                                    ErrorReportPublisher.ErrorReportData.newBuilder();
-                            err.setTimestamp(System.currentTimeMillis());
-                            latestMessage = err.build().toByteArray();
+                    ErrorReportPublisher.ErrorReportData.Builder err =
+                        ErrorReportPublisher.ErrorReportData.newBuilder();
+                    err.setTimestamp(System.currentTimeMillis());
+                    latestMessage = err.build().toByteArray();
 
-                            for (ISubscriber sub : subscriber) {
-                                try {
-                                    sub.sendData(latestMessage);
-                                } catch (Exception e) {
-                                    System.err.println(e);
-                                }
-                            }
-
-                            try {
-                                Thread.sleep(10000);
-                            } catch (Exception e) {
-                                System.err.println(e);
-                            }
+                    for (ISubscriber sub : subscriber) {
+                        try {
+                            sub.sendData(latestMessage);
+                        } catch (Exception e) {
+                            System.err.println(e);
                         }
                     }
-                };
+
+                    try {
+                        Thread.sleep(10000);
+                    } catch (Exception e) {
+                        System.err.println(e);
+                    }
+
+                }
+            }
+        };
         Thread thread = new Thread(randomPublisherThread);
         thread.start();
         return thread;
+
     }
 }

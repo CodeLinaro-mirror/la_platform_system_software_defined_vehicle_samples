@@ -58,7 +58,7 @@ triggers {
   periodic_trigger { interval { seconds: 60 nanos: 0 } }
 }
 
-# ------------------------------- SOURCES --------------------------------------
+# ----------------------------- PUBLISHERS -------------------------------------
 
 sources {
   name: "speed_publisher"
@@ -125,10 +125,14 @@ sources {
 expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names: "speed" } }
 
 # index 1
-expression_nodes { field_leaf_node { source_name: "max_speed_publisher" field_names: "max_speed" } }
+expression_nodes {
+  field_leaf_node { source_name: "max_speed_publisher" field_names: "max_speed" }
+}
 
 # index 2
-expression_nodes { field_leaf_node { source_name: "avg_speed_publisher" field_names: "avg_speed" } }
+expression_nodes {
+  field_leaf_node { source_name: "avg_speed_publisher" field_names: "avg_speed" }
+}
 
 # index 3
 expression_nodes {

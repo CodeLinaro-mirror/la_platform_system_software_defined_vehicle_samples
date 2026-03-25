@@ -33,7 +33,6 @@ apex {
     prebuilts: [
         "com.android.sdv.sample.oem.health.monitoring.manifest",
         "com.android.sdv.sample.oem.health.monitoring.manifest.linker-config",
-        "com.android.sdv.sample.oem.health.monitoring.permissions",
         "VmHMBundle-orch-config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
@@ -44,15 +43,6 @@ apex {
     updatable: true,
     // This module is installed into /product partition.
     product_specific: true,
-}
-
-// File with the Authz permissions of service bundle is stored in the apex.
-prebuilt_etc {
-    name: "com.android.sdv.sample.oem.health.monitoring.permissions",
-    src: "permissions.textproto",
-    filename: "permissions.textproto",
-    installable: false,
-    visibility: ["//visibility:private"],
 }
 
 // File with the orchestration configuration of service bundle is stored in the apex.

@@ -41,7 +41,7 @@ triggers {
   periodic_trigger { interval { seconds: 60 nanos: 0 } }
 }
 
-# ------------------------------- SOURCES --------------------------------------
+# ----------------------------- PUBLISHERS -------------------------------------
 
 sources {
   name: "speed_publisher"
@@ -89,6 +89,7 @@ expression_nodes { field_leaf_node { source_name: "speed_publisher" field_names:
 expression_nodes { combination_node { relational_operator: CONTAINS left_index: 2 right_index: 3 } }
 
 # index 2
+# TODO: NOT A VECTOR?
 expression_nodes {
   field_leaf_node { source_name: "speed_vector_aggregation" field_names: "speed" }
 }

@@ -71,6 +71,7 @@ class MainActivity : ComponentActivity(), ReportReadyListenerCallback, ReportLis
         }
 
         mReportMap = mutableStateMapOf()
+        //TODO: b/444371163: Implement Telemetry Status Listeners
         var callId = getCallId()
         mReportReadyListener = TelemetryReadyReportListener(callId, this)
         mTelemetryService.registerReportReadyListener(callId, mReportReadyListener)

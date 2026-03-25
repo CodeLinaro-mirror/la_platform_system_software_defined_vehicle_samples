@@ -14,6 +14,8 @@
 
 #![allow(missing_docs)]
 
+use com_android_sdv_user_preferences_user_preferences_admin_service_rpc::Client as AdminServiceClient;
+use com_android_sdv_user_preferences_user_preferences_management_service_rpc::Client as ManagementServiceClient;
 use futures::future;
 use futures::stream::StreamExt;
 use hmi_service::HmiServiceImpl;
@@ -24,7 +26,7 @@ use sdv::status::{SdvStatus, SdvStatusCode};
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::sd::ServiceUnitChangeEvent;
 use sdv_comms::sd::{ServiceDiscoveryManager, UnitType};
-use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::ClientDescriptors as HmiServiceDescriptor;
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::client::Descriptor as HmiServiceDescriptor;
 use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::HMIService;
 use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_sdv_comms::SdvComms;
@@ -173,13 +175,16 @@ async fn hmi_service_main(context: ContextRef) -> SdvResult<()> {
     let hmi_service_impl = Arc::new(HmiServiceImpl::new());
 
     let _service = HMIService::new(sdv_comms.clone(), (hmi_service_impl.clone(),)).await?;
-    let admin_service_client = create_rpc_client(
-        sdv_comms.as_ref(),
-        HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_ADMIN_SERVICE,
-        ClientOptions::default(),
-    )
-    .await?;
-    let management_service_client = create_rpc_client(
+    let admin_service_client: AdminServiceClient =
+        create_rpc_client::<HmiServiceDescriptor<AdminServiceClient>>(
+            sdv_comms.as_ref(),
+            HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_ADMIN_SERVICE,
+            ClientOptions::default(),
+        )
+        .await?;
+    let management_service_client: ManagementServiceClient = create_rpc_client::<
+        HmiServiceDescriptor<ManagementServiceClient>,
+    >(
         sdv_comms.as_ref(),
         HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_MANAGEMENT_SERVICE,
         ClientOptions::default(),

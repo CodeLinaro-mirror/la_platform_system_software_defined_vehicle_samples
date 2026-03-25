@@ -43,7 +43,6 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libvsidl_compatibility_test_stable_proto",
-        "libvsidl_v1_stdlib_proto_rs",
         "libcom_android_sdv_sample_compatibility_stable_tire_status_rpc_rs",
         "libsdv_proto_reflection_rs",
     ],

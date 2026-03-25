@@ -24,10 +24,11 @@ sdv_service_bundle_metadata {
   version_name: "1"
   # Service bundle library path.
   native_library_path: "lib64/libcustom_mode_sample_consumer_bundle.so"
-
+  
   # Path to the orchestration config file.
   # Warning: Shall be relative path to the APEX root directory.
   orchestration_config_path: "etc/custom_mode_sample_consumer_bundle.orch_conf.textproto"
+
 }
 
 sdv_service_bundle_metadata {
@@ -39,9 +40,9 @@ sdv_service_bundle_metadata {
   version_name: "1"
   # Service bundle library path.
   native_library_path: "lib64/libcustom_mode_sample_control_bundle.so"
-
+  
   # Path to the orchestration config file.
   # Warning: Shall be relative path to the APEX root directory.
   orchestration_config_path: "etc/custom_mode_sample_control_bundle.orch_conf.textproto"
-  authorization_policy_path: "etc/permissions.textproto"
+
 }

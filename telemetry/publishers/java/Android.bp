@@ -92,11 +92,9 @@ android_app {
     ],
     manifest: "sample_ivi_sdk_publisher/AndroidManifest.xml",
     static_libs: [
-        // keep-sorted start
+        "libsdvconfigurablepublisher-java",
         "error_report_publisher_schema",
         "libprotobuf-java-lite",
-        "libsdv_telemetry_sdk_configurable_publisher_registry_java",
-        // keep-sorted end
     ],
     proto: {
         type: "lite",

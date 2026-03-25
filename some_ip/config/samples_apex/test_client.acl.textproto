@@ -15,32 +15,19 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls { name: "Internal" include: "com.android.sdv.sample.someip.TestClient" }
+acls {name : "Internal" include : "com.android.sdv.sample.someip.TestClient"}
 
-acls { name: "SomeIpBroker" include: "com.android.sdv.someip.SomeIpBroker" }
+acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
 
-unit_types { name: "CounterLoad" acl_names: "Internal" acl_names: "SomeIpBroker" }
+unit_types {
+  name : "CounterLoad"
+  acl_names : "Internal"
+  acl_names : "SomeIpBroker"
+}
 
-unit_types { name: "Overflow" acl_names: "SomeIpBroker" }
+unit_types {name : "Overflow" acl_names : "SomeIpBroker"}
 
 service_units {
-  name: "com-android-sdv-sample-someip-counter-load-start-counter"
-  acl_names: "SomeIpBroker"
-}
-
-# Permissions
-
-publisher {
-  message: "com.android.sdv.sample.someip.CounterLoad"
-  topic: "com-android-sdv-sample-someip-counter-load-start-counter"
-}
-
-subscriber {
-  message: "com.android.sdv.sample.someip.CounterLoad"
-  topic: "com-android-sdv-sample-someip-counter-load-load"
-}
-
-subscriber {
-  message: "com.android.sdv.sample.someip.Overflow"
-  topic: "com-android-sdv-sample-someip-overflow-overflow"
+  name : "com-android-sdv-sample-someip-counter-load-start-counter"
+  acl_names : "SomeIpBroker"
 }

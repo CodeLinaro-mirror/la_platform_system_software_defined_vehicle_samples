@@ -35,10 +35,9 @@ rust_defaults {
         "libprotobuf",
         "librand",
         "libsample_publisher_proto",
-        "libsdv_telemetry_sdk_configurable_publisher_registry_rust",
+        "libsdv_configurable_publisher_rust_wrapper",
         "libsdv_telemetry_utils",
         "libtokio",
-        "libtokio_stream",
         // keep-sorted end
     ],
     vendor: true,
@@ -53,12 +52,6 @@ rust_binary {
 rust_test {
     name: "sdv_telemetry_sample_getter_publisher_unit_tests",
     defaults: ["telemetry_sample_getter_publisher_defaults"],
-    rustlibs: [
-        // keep-sorted start
-        "libgoogletest_rust",
-        "libsdv_telemetry_test_utils",
-        // keep-sorted end
-    ],
     test_suites: [
         // keep-sorted start
         "automotive-sdv-tests",

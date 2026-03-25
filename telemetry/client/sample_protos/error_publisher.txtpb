@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-uuid: "fb4fc117-1b56-4b35-b091-3e90fa2b0775"
+uuid: "32e75e77-041b-4e22-b4a0-83d7de2ec000"
 version: 1
 
 # ------------------------ DESCRIPTOR PROTOS -----------------------------------
@@ -81,7 +81,7 @@ triggers {
   data_trigger { source_name: "error_report_publisher" }
 }
 
-# ------------------------------- SOURCES --------------------------------------
+# ----------------------------- PUBLISHERS -------------------------------------
 
 sources {
   name: "error_report_publisher"

@@ -39,14 +39,13 @@ apex {
         "com.android.sdv.sample.vsidl.Manager.permissions.config",
         "com.android.sdv.sample.vsidl.Monitor.permissions.config",
         // Orchestration configuration.
-        "com_android_sdv_sample_vsidl_orchestration_configurations",
         "com.android.sdv.sample.manager.orch.config",
         "com.android.sdv.sample.monitor.orch.config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.sample.vsidl.apex_key",
-    updatable: true,
-    min_sdk_version: "35",
+    // TODO(b/333868045): make it updatable when all SDV dependencies are ready.
+    updatable: false,
     product_specific: true,
 }
 

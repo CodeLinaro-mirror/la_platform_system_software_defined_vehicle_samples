@@ -36,7 +36,7 @@ use sdv::mw::Availability;
 use sdv::mw::ClientOptions;
 use sdv::mw::SdvComms;
 use sdv_comms::id::ServiceFqin;
-use sdv_mw_rs_com_android_sdv_sample_oem_concal_sample_oem_con_cal_client_service_bundle::ClientDescriptors;
+use sdv_mw_rs_com_android_sdv_sample_oem_concal_sample_oem_con_cal_client_service_bundle::client::Descriptor as ClientDescriptor;
 use sdvtestconcal_proto_rust::rear_view_camera::RearViewCamera;
 use std::mem;
 use std::sync::Arc;
@@ -91,7 +91,7 @@ async fn setup_register_config_rpc(comms: Arc<SdvComms>) -> RegistrationClient {
     log::error!("Tryint ot setup register config rpc");
     let mut availability_stream = create_server_registration_event_stream(
         comms.as_ref(),
-        ClientDescriptors::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
     )
     .await
     .unwrap();
@@ -105,9 +105,9 @@ async fn setup_register_config_rpc(comms: Arc<SdvComms>) -> RegistrationClient {
 
     log::error!("Tryint ot setup register config rpc: after discovery");
 
-    create_rpc_client(
+    create_rpc_client::<ClientDescriptor<RegistrationClient>>(
         comms.as_ref(),
-        ClientDescriptors::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
         ClientOptions::default(),
     )
     .await
@@ -118,7 +118,7 @@ async fn setup_update_config_rpc(comms: Arc<SdvComms>) -> UpdateClient {
     log::error!("Tryint ot setup update config rpc");
     let mut availability_stream = create_server_registration_event_stream(
         comms.as_ref(),
-        ClientDescriptors::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
     )
     .await
     .unwrap();
@@ -132,9 +132,9 @@ async fn setup_update_config_rpc(comms: Arc<SdvComms>) -> UpdateClient {
 
     log::error!("Tryint ot setup update config rpc: after discovery");
 
-    create_rpc_client(
+    create_rpc_client::<ClientDescriptor<UpdateClient>>(
         comms.as_ref(),
-        ClientDescriptors::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
         ClientOptions::default(),
     )
     .await

@@ -16,9 +16,8 @@
 
 package google.sdv.telemetry.java.JavaSampleIviPublisher;
 
-import google.sdv.telemetry.configurable_publisher.*;
-
 import java.util.List;
+import google.sdv.telemetry.configurable_publisher.*;
 
 public class IPublisherSubscriptionImpl extends IConfigurablePublisherSubscription.Stub {
 
@@ -45,4 +44,5 @@ public class IPublisherSubscriptionImpl extends IConfigurablePublisherSubscripti
     public void unsubscribe() {
         subscriptions.remove(sub);
     }
+
 }

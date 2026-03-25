@@ -81,7 +81,7 @@ triggers {
   data_trigger { source_name: "error_report_publisher" }
 }
 
-# ------------------------------- SOURCES --------------------------------------
+# ----------------------------- PUBLISHERS -------------------------------------
 
 sources {
   name: "error_report_publisher"

@@ -28,13 +28,13 @@ use sdv::mw::{clientlib, Availability, Communicate};
 ///
 /// # Arguments
 /// * `comms` - A reference to the `Communicate` trait object for middleware communication.
-/// * `descriptor` - The subscription descriptor to wait for.
-pub async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
+/// * `channel` - The subscription channel to wait for.
+pub async fn wait_for_publisher_to_be_available<C: clientlib::subscriber::Channel>(
     comms: &dyn Communicate,
-    descriptor: &clientlib::SubscriberDescriptor<Proto>,
+    channel: &C,
 ) {
-    debug!("Waiting for publisher {descriptor:#?}");
-    let mut event_stream = clientlib::create_registration_event_stream(comms, descriptor)
+    debug!("Waiting for publisher {channel:#?}");
+    let mut event_stream = clientlib::create_registration_event_stream(comms, channel)
         .await
         .expect("unable to generate a registration event");
 

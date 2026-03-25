@@ -32,7 +32,6 @@ apex {
         "com.android.sdv.sample.apex.consumer.manifest",
         "com.android.sdv.sample.apex.consumer.linker-config",
         "com.android.sdv.sample.apex.consumer.orch.config",
-        "com.android.sdv.sample.apex.consumer.permissions",
         "com.android.sdv.sample.apex.consumer.Consumer-vsidl-config.binpb",
     ],
     key: "com.android.sdv.samples.key",
@@ -54,7 +53,6 @@ apex {
         "com.android.sdv.sample.apex.consumer.manifest.v2",
         "com.android.sdv.sample.apex.consumer.linker-config",
         "com.android.sdv.sample.apex.consumer.orch.config.v2",
-        "com.android.sdv.sample.apex.consumer.permissions",
         "com.android.sdv.sample.apex.consumer.Consumer-vsidl-config.binpb_v2",
     ],
     key: "com.android.sdv.samples.key",
@@ -99,15 +97,6 @@ prebuilt_etc {
     // Disable direct installation of the manifest to one of the partitions.
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,
-}
-
-// File with the Authz policy of service bundle is stored in the apex.
-prebuilt_etc {
-    name: "com.android.sdv.sample.apex.consumer.permissions",
-    src: "permissions.textproto",
-    filename: "permissions.textproto",
-    installable: false,
-    visibility: ["//visibility:private"],
 }
 
 // The linker config to allow libraries in the APEX to be linkable.

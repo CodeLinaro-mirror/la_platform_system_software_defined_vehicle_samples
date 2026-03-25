@@ -18,10 +18,12 @@ package {
 
 apex {
     name: "com.android.sdv.sample.diagnostics_update.v2",
-    key: "com.android.sdv.samples.key",
+    key: "com.android.sdv.sample.diagnostics_update.key",
+    certificate: ":com.android.sdv.sample.diagnostics_update.certificate",
+    manifest: "apex_manifest.json",
     file_contexts: "file_contexts",
     prebuilts: [
-        "com.android.sdv.sample.diagnostics_update.permissions.textproto.v2",
+        "com.android.sdv.sample.diagnostics_update.acl.textproto.v2",
         "com.android.sdv.sample.diagnostics_update.linker_config_file",
         "com.android.sdv.sample.diagnostics_update.updatable_bundle_manifest.v2",
         "com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle-diag-config.binpb-V2",
@@ -36,10 +38,10 @@ apex {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.sample.diagnostics_update.permissions.textproto.v2",
-    src: "permissions.textproto",
-    filename: "permissions.textproto",
-    sub_dir: "permissions",
+    name: "com.android.sdv.sample.diagnostics_update.acl.textproto.v2",
+    src: "acl.textproto",
+    filename: "acl_policy.textproto",
+    sub_dir: "acl",
     installable: false,
 }
 
