@@ -15,10 +15,6 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# Unit Type ACL Policy - Only allow SOME/IP Broker on any VM to publish/serve
-# the unit type
-acls { name: "BrokerOnlyUnitType" include: "com.android.sdv.someip.SomeIpBroker" }
-
 # Unit Type ACL Policy - Only allow SOME/IP Broker on VM with instance name
 # "instance1" to publish/serve the unit type
 acls { name: "Instance1BrokerUnitType" include: "instance1:com.android.sdv.someip.SomeIpBroker" }
@@ -49,51 +45,6 @@ acls { name: "CarlaClients" include: "com.android.sdv.sample.someip.CarlaSomeipC
 
 # ACLs for Unit Types owned by SOME/IP broker and used in integration tests
 # and/or samples
-unit_types { name: "FirstPart" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "SecondPart" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "SideMirrorPosition" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "HeyInterface" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "HelloInterface" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "RawBytesPayload" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "DeepNestedStruct" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "SinglePrimitiveField" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "BenchmarkInterface" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "SeveralPrimitiveFields" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "MultiplePrimitiveFields" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "MixedFieldsSmall" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "MixedFieldsMedium" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "MixedFieldsLarge" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "WheelDirectionTimestamped" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "WheelSpeedTimestamped" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "CombinedWheelMessage" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "WheelTopTimestamped" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "MixedFieldsHuge" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "ObjectSensor" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "RobustnessMessage" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "CarlaVehicleSpeed" acl_names: "BrokerOnlyUnitType" }
-
-unit_types { name: "CarlaService" acl_names: "BrokerOnlyUnitType" }
 
 unit_types { name: "RobustnessServer" acl_names: "SampleServiceUnit" }
 
@@ -323,10 +274,6 @@ publisher {
 publisher {
   message: "com.android.sdv.someip.SideMirrorPosition"
   topic: "com-android-sdv-someip-side-mirror-position-right"
-}
-
-publisher {
-  message: "com.android.sdv.someip.SideMirrorPosition"
   topic: "com-android-sdv-someip-side-mirror-position-left"
 }
 
@@ -342,10 +289,155 @@ publisher {
 
 subscriber {
   message: "com.android.sdv.sample.someip.CounterLoad"
+  topic: "com-android-sdv-sample-someip-counter-load-load"
   topic: "com-android-sdv-sample-someip-counter-load-start-counter"
 }
 
-subscriber {
-  message: "com.android.sdv.sample.someip.CounterLoad"
-  topic: "com-android-sdv-sample-someip-counter-load-load"
+publisher {
+  message: "com.android.sdv.sample.someip.SomeIpTirePressure"
+  topic: "com-android-sdv-sample-someip-some-ip-tire-pressure-rear-right"
+}
+
+publisher {
+  message: "com.android.sdv.sample.someip.SomeIpCompositeTirePressure"
+  topic: "com-android-sdv-sample-someip-some-ip-composite-tire-pressure-unique"
+}
+
+publisher {
+  message: "com.android.sdv.sample.someip.Cuj26SomeIpPayload"
+  topic: "com-android-sdv-sample-someip-cuj26-some-ip-payload-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.Cuj23SomeIpPayload"
+  topic: "com-android-sdv-someip-cuj23-some-ip-payload-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.SeveralPrimitiveFields"
+  topic: "com-android-sdv-someip-several-primitive-fields-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MultiplePrimitiveFields"
+  topic: "com-android-sdv-someip-multiple-primitive-fields-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MixedFieldsSmall"
+  topic: "com-android-sdv-someip-mixed-fields-small-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MixedFieldsMedium"
+  topic: "com-android-sdv-someip-mixed-fields-medium-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MixedFieldsLarge"
+  topic: "com-android-sdv-someip-mixed-fields-large-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MixedFieldsHuge"
+  topic: "com-android-sdv-someip-mixed-fields-huge-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.RawBytesPayload"
+  topic: "com-android-sdv-someip-raw-bytes-payload-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.SinglePrimitiveField"
+  topic: "com-android-sdv-someip-single-primitive-field-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.ObjectSensor"
+  topic: "com-android-sdv-someip-object-sensor-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.DeepNestedStruct"
+  topic: "com-android-sdv-someip-deep-nested-struct-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.MessageOne"
+  topic: "com-android-sdv-someip-message-one-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.WheelDirectionTimestamped"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-front-right"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-front-left"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-rear-right"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-rear-left"
+}
+
+publisher {
+  message: "com.android.sdv.someip.WheelSpeedTimestamped"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-front-right"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-front-left"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-rear-right"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-rear-left"
+}
+
+publisher {
+  message: "com.android.sdv.someip.WheelTopTimestamped"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-front-right"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-front-left"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-rear-right"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-rear-left"
+}
+
+publisher {
+  message: "com.android.sdv.someip.CombinedWheelMessage"
+  topic: "com-android-sdv-someip-combined-wheel-message-unique"
+}
+
+publisher {
+  message: "com.android.sdv.someip.CarlaVehicleSpeed"
+  topic: "com-android-sdv-someip-carla-vehicle-speed-unique"
+}
+
+publisher {
+  message: "com.android.sdv.sample.foo.FooMessage"
+  topic: "com-android-sdv-sample-foo-foo-message-someip"
+}
+
+publisher {
+  message: "com.sdv.google.display_safety.CurrentGear"
+  topic: "com-sdv-google-display-safety-current-gear-current-gear-ext"
+}
+
+publisher {
+  message: "com.sdv.google.display_safety.VehicleSpeed"
+  topic: "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
+}
+
+server {
+  service: "com.android.sdv.someip.BenchmarkInterface"
+  channel: "com-android-sdv-someip-benchmark-interface"
+}
+
+server {
+  service: "com.android.sdv.someip.Cuj23SomeIpInterface"
+  channel: "com-android-sdv-someip-cuj23-some-ip-interface"
+}
+
+server {
+  service: "com.android.sdv.someip.HeyInterface"
+  channel: "com-android-sdv-someip-hey-interface"
+}
+
+server {
+  service: "com.android.sdv.someip.HelloInterface"
+  channel: "com-android-sdv-someip-hello-interface"
+}
+
+server {
+  service: "com.android.sdv.someip.CarlaService"
+  channel: "com-android-sdv-someip-carla-service"
 }
