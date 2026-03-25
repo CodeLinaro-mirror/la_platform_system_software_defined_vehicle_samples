@@ -36,8 +36,6 @@ use sdv_mw_rs_comms::Publisher;
 use sdv_mw_rs_comms::SubscribeOptions;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::SdvResult;
-use sdv_status_rs::SdvStatus;
-use sdv_status_rs::SdvStatusCode;
 use std::mem;
 use std::time::Duration;
 use std::time::SystemTime;
@@ -85,26 +83,12 @@ async fn main(context: ContextRef) -> SdvResult<()> {
     let task3 = tokio::spawn(receive_gearbox_status_and_signal_qos(context));
     let task4 = tokio::spawn(publish_aliveness_hb(context));
 
-    task1
-        .await
-        .map_err(|_| SdvStatus::with_message(SdvStatusCode::Internal, "Tokio join error task1"))
-        .flatten()
-        .inspect_err(|e| error!("error on task1: {e}"))?;
-    task2
-        .await
-        .map_err(|_| SdvStatus::with_message(SdvStatusCode::Internal, "Tokio join error task2"))
-        .flatten()
-        .inspect_err(|e| error!("error on task1: {e}"))?;
-    task3
-        .await
-        .map_err(|_| SdvStatus::with_message(SdvStatusCode::Internal, "Tokio join error task3"))
-        .flatten()
-        .inspect_err(|e| error!("error on task1: {e}"))?;
-    task4
-        .await
-        .map_err(|_| SdvStatus::with_message(SdvStatusCode::Internal, "Tokio join error task4"))
-        .flatten()
-        .inspect_err(|e| error!("error on task1: {e}"))?;
+    tokio::select! {
+        val = task1 => error!("task1 unexpectedly completed with: {:?}", val),
+        val = task2 => error!("task2 unexpectedly completed with: {:?}", val),
+        val = task3 => error!("task3 unexpectedly completed with: {:?}", val),
+        val = task4 => error!("task4 unexpectedly completed with: {:?}", val),
+    }
 
     Ok(())
 }
@@ -123,7 +107,13 @@ async fn receive_left_fog_light_status_and_signal_qos(context: ContextRef) -> Sd
     let mut qos_hb_pub: Option<Publisher<QosHeartbeat>> = None;
 
     while let Some(event) = events.next().await {
-        let event = event?;
+        let event = match event {
+            Ok(e) => e,
+            Err(e) => {
+                error!("Detected err on qos monitored message stream: {:?}", e);
+                continue;
+            }
+        };
         match event {
             QosMonitoringEvent::TopicAvailable(new_qos_hb_pub) => {
                 qos_hb_pub = Some(new_qos_hb_pub);
@@ -131,6 +121,7 @@ async fn receive_left_fog_light_status_and_signal_qos(context: ContextRef) -> Sd
             QosMonitoringEvent::MessageReceived(msg) => {
                 debug!("Received left fog light status message");
                 // Insert business logic here: use msg
+                // ...
 
                 // also publish qos hb, using timestamp in msg:
                 let now = SystemTime::now();
@@ -143,7 +134,7 @@ async fn receive_left_fog_light_status_and_signal_qos(context: ContextRef) -> Sd
                 }
             }
             QosMonitoringEvent::TopicUnavailable => {
-                info!("Left fog light status topic unavailable!");
+                info!(" Left fog light status topic unavailable!");
                 // Decide whether to drop qos heartbeat publisher here.
                 // If dropped, qos monitoring is deregistered
                 // If kept, qos monitoring is still active, and lack of messages received will trigger a qos violation report
@@ -171,7 +162,13 @@ async fn receive_right_fog_light_status_and_signal_qos(context: ContextRef) -> S
     let mut qos_hb_pub: Option<Publisher<QosHeartbeat>> = None;
 
     while let Some(event) = events.next().await {
-        let event = event?;
+        let event = match event {
+            Ok(e) => e,
+            Err(e) => {
+                error!("Detected err on qos monitored message stream: {:?}", e);
+                continue;
+            }
+        };
         match event {
             QosMonitoringEvent::TopicAvailable(new_qos_hb_pub) => {
                 qos_hb_pub = Some(new_qos_hb_pub);
@@ -179,6 +176,7 @@ async fn receive_right_fog_light_status_and_signal_qos(context: ContextRef) -> S
             QosMonitoringEvent::MessageReceived(msg) => {
                 debug!("Received right fog light status message");
                 // Insert business logic here: use msg
+                // ...
 
                 // also publish qos hb, using timestamp in msg:
                 let now = SystemTime::now();
@@ -191,7 +189,7 @@ async fn receive_right_fog_light_status_and_signal_qos(context: ContextRef) -> S
                 }
             }
             QosMonitoringEvent::TopicUnavailable => {
-                debug!("Right fog light status topic unavailable!");
+                info!(" Right fog light status topic unavailable!");
                 // Decide whether to drop qos heartbeat publisher here.
                 // If dropped, qos monitoring is deregistered
                 // If kept, qos monitoring is still active, and lack of messages received will trigger a qos violation report
@@ -220,7 +218,13 @@ async fn receive_gearbox_status_and_signal_qos(context: ContextRef) -> SdvResult
     let mut qos_hb_pub: Option<Publisher<QosHeartbeat>> = None;
 
     while let Some(event) = events.next().await {
-        let event = event?;
+        let event = match event {
+            Ok(e) => e,
+            Err(e) => {
+                error!("Detected err on qos monitored message stream: {:?}", e);
+                continue;
+            }
+        };
         match event {
             QosMonitoringEvent::TopicAvailable(new_qos_hb_pub) => {
                 qos_hb_pub = Some(new_qos_hb_pub);
@@ -228,6 +232,7 @@ async fn receive_gearbox_status_and_signal_qos(context: ContextRef) -> SdvResult
             QosMonitoringEvent::MessageReceived(msg) => {
                 debug!("Received gearbox status message");
                 // Insert business logic here: use msg
+                // ...
 
                 // also publish qos hb, using timestamp in msg:
                 let now = SystemTime::now();
@@ -243,7 +248,7 @@ async fn receive_gearbox_status_and_signal_qos(context: ContextRef) -> SdvResult
                 }
             }
             QosMonitoringEvent::TopicUnavailable => {
-                debug!("Gearbox status topic unavailable!");
+                info!(" Gearbox status topic unavailable!");
                 // Decide whether to drop qos heartbeat publisher here.
                 // If dropped, qos monitoring is deregistered
                 // If kept, qos monitoring is still active, and lack of messages received will trigger a qos violation report

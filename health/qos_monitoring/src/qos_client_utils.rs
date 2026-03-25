@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+//! Util functions, to simplify bundle side setup, when using Qos Monitoring
+
 use crate::Message;
 use futures::stream;
 use futures::Stream;
 use futures::StreamExt;
 use health_api::qos_heartbeat::QosHeartbeat;
+use log::debug;
 use sdv_mw_clientlib::create_observer;
 use sdv_mw_clientlib::create_publisher;
 use sdv_mw_clientlib::create_registration_event_stream;
@@ -49,52 +52,107 @@ pub async fn setup_qos_monitoring<MonitoredMessage: Message + Send + Unpin + 'st
         dyn Stream<Item = SdvResult<QosMonitoringEvent<MonitoredMessage>>> + Send + Unpin + 'static,
     >,
 > {
+    let registration_stream = create_registration_event_stream(&comms, sub_descriptor).await?;
     let shared = Arc::new((comms, subscribe_options));
-    let registration_shared = Arc::clone(&shared);
-    let registration_stream =
-        create_registration_event_stream(&registration_shared.0, sub_descriptor).await?;
 
-    let event_stream = registration_stream
-        .then(move |availability| {
+    let event_stream = stream::unfold(
+        (
+            registration_stream,
+            Option::<
+                Box<
+                    dyn Stream<Item = SdvResult<QosMonitoringEvent<MonitoredMessage>>>
+                        + Send
+                        + Unpin
+                        + 'static,
+                >,
+            >::None,
+        ),
+        move |(mut driver, mut current_inner)| {
             let shared = Arc::clone(&shared);
             async move {
-                let (comms, sub_options) = &*shared;
-                match availability {
-                    Availability::Available => {
-                        let qos_hb_pub = create_publisher::<PublisherDescriptor<QosHeartbeat>>(
-                            comms,
-                            qos_hb_pub_descriptor,
-                        )
-                        .await?;
-                        let first_event = Ok(QosMonitoringEvent::TopicAvailable(qos_hb_pub));
+                loop {
+                    tokio::select! {
+                        // BRANCH A: The Control Signal
+                        // If the registration stream yields, we ALWAYS drop the old inner stream.
+                        maybe_avail = driver.next() => {
+                            match maybe_avail {
+                                Some(availability) => {
+                                    // By assigning a new value to current_inner,
+                                    // the old observer_stream is Dropped and cancelled.
+                                    current_inner = Some(build_inner_stream(
+                                        availability,
+                                        &shared.0,
+                                        &shared.1,
+                                        sub_descriptor,
+                                        qos_hb_pub_descriptor
+                                    ).await);
 
-                        let observer_stream = create_observer::<
-                            SubscriberDescriptor<MonitoredMessage>,
-                        >(
-                            comms, sub_descriptor, sub_options
-                        )
-                        .await?
-                        .pipe(flatten_mw)
-                        .map(|res| res.map(QosMonitoringEvent::MessageReceived));
+                                    // Loop to immediately poll the new inner.
+                                    continue;
+                                }
+                                None => return None, // Driver closed, end the whole stream.
+                            }
+                        }
 
-                        Ok(stream::once(future::ready(first_event))
-                            .chain(observer_stream)
-                            .left_stream())
-                    }
-                    Availability::Unavailable => {
-                        Ok(stream::once(future::ready(Ok(QosMonitoringEvent::TopicUnavailable)))
-                            .right_stream())
+                        // BRANCH B: The Data Signal
+                        // We only poll this if an inner stream actually exists.
+                        Some(item) = async {
+                            match current_inner.as_mut() {
+                                Some(s) => s.next().await,
+                                None => future::pending().await, // Wait for a driver event
+                            }
+                        } => {
+                            // Yield the item to the consumer
+                            return Some((item, (driver, current_inner)));
+                        }
                     }
                 }
             }
-        })
-        .map(|res| match res {
-            Ok(s) => s.left_stream(),
-            Err(e) => stream::once(future::ready(Err(e))).right_stream(),
-        })
-        .flatten();
+        },
+    );
 
     Ok(Box::new(Box::pin(event_stream)))
+}
+
+/// Helper to construct the inner stream based on availability.
+async fn build_inner_stream<MonitoredMessage: Message + Send + Unpin + 'static>(
+    availability: Availability,
+    comms: &SdvComms,
+    sub_options: &SubscribeOptions,
+    sub_desc: &'static SubscriberDescriptor<MonitoredMessage>,
+    pub_desc: &'static PublisherDescriptor<QosHeartbeat>,
+) -> Box<dyn Stream<Item = SdvResult<QosMonitoringEvent<MonitoredMessage>>> + Send + Unpin + 'static>
+{
+    match availability {
+        Availability::Available => {
+            let setup_res = async {
+                // Note: for qos monitoring correctness, it is important to create the qos hb publication here.
+                // That is, when monitored publication is detected as available.
+                // Health monitor agent uses qos hb publication creation, to mark the start of the monitoring.
+                // If qos hb publication registers here, 0 sent messages will correctly lead to a qos
+                // violation report.
+                let qos_hb_pub = create_publisher(comms, pub_desc).await?;
+                let observer = create_observer(comms, sub_desc, sub_options)
+                    .await?
+                    .pipe(flatten_mw)
+                    .map(|res| res.map(QosMonitoringEvent::MessageReceived));
+
+                let first =
+                    stream::once(future::ready(Ok(QosMonitoringEvent::TopicAvailable(qos_hb_pub))));
+                Ok(first.chain(observer))
+            }
+            .await;
+
+            match setup_res {
+                Ok(s) => Box::new(s),
+                Err(e) => Box::new(stream::once(future::ready(Err(e)))),
+            }
+        }
+        Availability::Unavailable => {
+            debug!("Received topic unavailable, mw clientlib stream.");
+            Box::new(stream::once(future::ready(Ok(QosMonitoringEvent::TopicUnavailable))))
+        }
+    }
 }
 
 fn flatten_mw<T: Send>(
