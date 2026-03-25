@@ -44,3 +44,24 @@ service_units { name: "mirror-position-adjust" acl_names: "DTReaders" }
 service_units { name: "tire-pressure" acl_names: "DTReaders" }
 
 service_units { name: "com-android-sdv-sample-foo-foo-message-ivi" acl_names: "DTReaders" }
+
+# Permission to subscribe to the topics published by sdv_dt_mw_publisher_rs in the SDV Core VM
+subscriber {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-native-test-app"
+}
+subscriber {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-native-test-app"
+}
+
+# Permission to publish the topics that sdv_dt_mw_subscriber_rs will subscribe to in the SDV Core
+# VM.
+publisher {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-car-monitor-app"
+}
+publisher {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-car-monitor-app"
+}

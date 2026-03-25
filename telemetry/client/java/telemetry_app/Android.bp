@@ -43,12 +43,12 @@ android_app {
         "androidx.activity_activity-compose",
         "libsdv_telemetry_proto_java",
         "libprotobuf-java-lite",
-        "telemetry_binder_accessor",
+        "libsdv_telemetry_sdk_binder_accessor_java",
     ],
 
     vendor: true,
     sdk_version: "system_current",
-    jni_libs: ["libbinder_accessor"],
+    jni_libs: ["libsdv_telemetry_sdk_binder_accessor_java_jni"],
     use_embedded_native_libs: true,
     jni_uses_platform_apis: true,
 }
