@@ -19,7 +19,7 @@ use futures::StreamExt;
 use log::debug;
 use sdv::mw::{clientlib, Availability, Communicate};
 
-/// Waits until a publisher for the given `channel` becomes available.
+/// Waits until a publisher for the given `descriptor` becomes available.
 ///
 /// This function creates a registration event stream and waits for the first
 /// `Availability::Available` event, indicating that a publisher is ready.

@@ -30,7 +30,8 @@ using ::aidl::android::hardware::automotive::vehicle::IVehicle;
 constexpr char kVhalProxyConfigDir[] = "/vendor/etc/automotive/sdv_vhal_proxy_config/sample";
 constexpr char kDefaultConfigDir[] = "/vendor/etc/automotive/vhalconfig/";
 constexpr char kOverrideConfigDir[] = "/vendor/etc/automotive/sdv_vhal_proxy_config/";
-static const char kFqinStr[] = "vm-cdc:com.google.sdv.vhal_proxy_emulated.VehicleService/default";
+static const char kFqinStr[] =
+        "vm-cdc:com.android.sdv.sample.vhal_proxy_emulated.VehicleService/default";
 constexpr int kThreadCount = 4;
 
 int main() {

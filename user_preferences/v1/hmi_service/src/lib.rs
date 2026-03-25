@@ -24,7 +24,7 @@ use sdv::status::{SdvStatus, SdvStatusCode};
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::sd::ServiceUnitChangeEvent;
 use sdv_comms::sd::{ServiceDiscoveryManager, UnitType};
-use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::ClientDescriptors as HmiServiceDescriptor;
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::ClientDescriptors as HmiClientDescriptors;
 use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::HMIService;
 use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_sdv_comms::SdvComms;
@@ -175,13 +175,13 @@ async fn hmi_service_main(context: ContextRef) -> SdvResult<()> {
     let _service = HMIService::new(sdv_comms.clone(), (hmi_service_impl.clone(),)).await?;
     let admin_service_client = create_rpc_client(
         sdv_comms.as_ref(),
-        HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_ADMIN_SERVICE,
+        HmiClientDescriptors::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_ADMIN_SERVICE,
         ClientOptions::default(),
     )
     .await?;
     let management_service_client = create_rpc_client(
         sdv_comms.as_ref(),
-        HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_MANAGEMENT_SERVICE,
+        HmiClientDescriptors::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_MANAGEMENT_SERVICE,
         ClientOptions::default(),
     )
     .await?;

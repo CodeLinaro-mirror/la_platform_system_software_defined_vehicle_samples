@@ -151,11 +151,7 @@ impl MonitoredServiceBundleRunner {
             let msg = shb.clone();
             publisher.publish(&msg)?;
             info!("Published a heartbeat {shb:?}");
-            thread::sleep(Duration::from_millis(
-                health_config
-                    .period_ms
-                    .ok_or(anyhow!("Invalid health config, no period_ms field"))?,
-            ));
+            thread::sleep(Duration::from_millis(health_config.period_ms));
         }
 
         Self::deregister_health_config(rpc_client).await
