@@ -34,13 +34,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.snapshots.SnapshotStateMap
+import com.android.sdv.telemetry.sdk.binder_accessor.BinderAccessor;
 import google.sdv.telemetryapp.ui.theme.TelemetryAppTheme
 import google.sdv.telemetryapp.ui.TelemetryApp
 import google.sdv.telemetry.ITelemetryService
 import google.sdv.telemetry.ITelemetryReportReadyListener
 import google.sdv.telemetry.MetricsReportInfo
 import google.sdv.telemetry.MetricsReport
-import google.sdv.telemetry.java.Binder.BinderServiceAccessor;
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -137,7 +137,7 @@ class MainActivity : ComponentActivity(), ReportReadyListenerCallback, ReportLis
     fun initTelemetryService(){
 
         System.loadLibrary("binder_accessor");
-        val regService = BinderServiceAccessor
+        val regService = BinderAccessor
             .getService(ITELEMETRY_SERVICE_URI);
 
 
