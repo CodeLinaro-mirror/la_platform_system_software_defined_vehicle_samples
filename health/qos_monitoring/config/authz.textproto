@@ -15,14 +15,12 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls { name: "HealthMonitorService" include: "com.android.sdv.health.HealthMonitorServiceBundle" }
-
-service_units {
-  name: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
-  acl_names: "HealthMonitorService"
+publisher {
+  message: "com.android.sdv.health.QosHeartbeat"
+  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
 }
 
-service_units {
-  name: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-2"
-  acl_names: "HealthMonitorService"
+publisher {
+  message: "com.android.sdv.health.QosHeartbeat"
+  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
 }
