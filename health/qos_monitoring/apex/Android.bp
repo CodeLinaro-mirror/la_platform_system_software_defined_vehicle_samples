@@ -35,12 +35,14 @@ apex {
         "com.android.sdv.sample.oem.health.qos_monitoring.manifest",
         // Linker configuration to enable loading library from apex.
         "com.android.sdv.sample.oem.health.qos_monitoring.linker-config",
-        // Health monitoring configuration
+        // Subscriber bundle orchestration configuration
+        "com.android.sdv.sample.oem.health.qos_monitoring.sub_orch_conf",
+        // Subscriber bundle health monitoring configuration
         "com.android.sdv.sample.oem.health.qos_monitoring.health_config",
-        // ACL policy
-        "com.android.sdv.sample.oem.health.qos_monitoring.pub_authz_policy",
-        // ACL policy
+        // Subscriber bundle permissions policy
         "com.android.sdv.sample.oem.health.qos_monitoring.sub_authz_policy",
+        // Publishing bundle permissions policy
+        "com.android.sdv.sample.oem.health.qos_monitoring.pub_authz_policy",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.sample.oem.health.qos_monitoring.apex_key",
