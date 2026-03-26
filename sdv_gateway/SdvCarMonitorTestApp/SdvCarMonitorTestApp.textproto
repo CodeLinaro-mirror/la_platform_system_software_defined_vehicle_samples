@@ -68,6 +68,8 @@ subscriber {
   topic: "mirror-position-adjust-impl-1"
 }
 
+subscriber { message: "com.android.sdv.sample.foo.FooMessage" topic: "core" }
+
 # Permission to publish the topics that sdv_dt_mw_subscriber_rs will subscribe to in the SDV Core
 # VM.
 publisher {
@@ -81,6 +83,7 @@ publisher {
 publisher {
   message: "com.android.sdv.sample.foo.FooMessage"
   topic: "com-android-sdv-sample-foo-foo-message-ivi"
+  topic: "ivi"
 }
 
 # Permissions related to UserPreferences
