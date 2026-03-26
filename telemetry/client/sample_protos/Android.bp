@@ -33,10 +33,10 @@ genrule {
 }
 
 genrule {
-    name: "sdv_telemetry_sample_data_config_without_service_publishers_binpb",
+    name: "sdv_telemetry_sample_data_config_without_data_sources_binpb",
     defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
-    srcs: ["config_without_service_publishers.txtpb"],
-    out: ["config_without_service_publishers.binpb"],
+    srcs: ["config_without_data_sources.txtpb"],
+    out: ["config_without_data_sources.binpb"],
 }
 
 genrule {
@@ -47,10 +47,10 @@ genrule {
 }
 
 genrule {
-    name: "sdv_telemetry_sample_data_configurable_publisher_getter_binpb",
+    name: "sdv_telemetry_sample_data_configurable_publisher_on_demand_binpb",
     defaults: ["sdv_telemetry_textproto_to_binary_metrics_config_defaults"],
-    srcs: ["configurable_publisher_getter.txtpb"],
-    out: ["configurable_publisher_getter.binpb"],
+    srcs: ["configurable_publisher_on_demand.txtpb"],
+    out: ["configurable_publisher_on_demand.binpb"],
 }
 
 genrule {

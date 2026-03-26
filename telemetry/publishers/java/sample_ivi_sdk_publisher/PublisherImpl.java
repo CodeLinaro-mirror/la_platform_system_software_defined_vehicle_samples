@@ -16,73 +16,87 @@
 
 package google.sdv.telemetry.java.JavaSdkSampleIviPublisher;
 
-import android.os.RemoteException;
 import android.util.Log;
+
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.Publisher;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.PublisherMetadata;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.codec.IgnoreCodec;
+import com.android.sdv.telemetry.sdk.configurable_publisher_registry.codec.ProtobufCodec;
+
 import com.google.sdv.telemetry.samples.ErrorReportPublisher;
-import google.sdv.telemetry.configurable_publisher_sdk.*;
-import java.nio.ByteBuffer;
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
+
 import java.util.Optional;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Flow;
+import java.util.concurrent.SubmissionPublisher;
+import java.util.concurrent.atomic.AtomicReference;
 
-public class PublisherImpl implements ConfigurablePublisher {
-  private static final String SERVICE_NAME = "JavaSdkSampleIviPublisher";
+public class PublisherImpl extends Publisher<ErrorReportPublisher.ErrorReportData, Void> {
+    private static final String TAG = "PublisherImpl";
 
-  private byte[] latestMessage;
-  private final List<Subscriber> subscribers = new CopyOnWriteArrayList<>();
-  private Runnable randomPublisherThread;
+    private final SubmissionPublisher<ErrorReportPublisher.ErrorReportData> mPublisher =
+            new SubmissionPublisher<>();
+    private final AtomicReference<Optional<ErrorReportPublisher.ErrorReportData>> mCurrentMessage =
+            new AtomicReference<>(Optional.empty());
+    private Thread mThread;
 
-  public PublisherImpl() {
-    super();
-  }
+    public PublisherImpl(PublisherMetadata metadata) {
+        super(
+                new ProtobufCodec<>(ErrorReportPublisher.ErrorReportData.parser()),
+                new IgnoreCodec(),
+                metadata);
+    }
 
-  @Override
-  public Optional<byte[]> getLatestMessage(Optional<byte[]> configuration)
-      throws ConfigurablePublisherException {
-    return Optional.ofNullable(latestMessage);
-  }
+    @Override
+    public void subscribe(
+            Optional<Void> config,
+            Flow.Subscriber<ErrorReportPublisher.ErrorReportData> subscriber) {
+        Log.i(TAG, "subscribe()");
+        mPublisher.subscribe(subscriber);
+    }
 
-  @Override
-  public ConfigurablePublisherSubscription createSubscription(
-      Subscriber subscriber, Optional<byte[]> configuration) throws ConfigurablePublisherException {
-    this.subscribers.add(subscriber);
-    ConfigurablePublisherSubscriptionImpl subInfo =
-        new ConfigurablePublisherSubscriptionImpl(subscriber, this.subscribers);
-    return subInfo;
-  }
+    @Override
+    public Optional<ErrorReportPublisher.ErrorReportData> getOnDemand(Optional<Void> config) {
+        Log.i(TAG, "getOnDemand()");
+        return mCurrentMessage.get();
+    }
 
-  public Thread publishData() {
-    randomPublisherThread = new Runnable() {
-      @Override
-      public void run() {
-        while (!Thread.interrupted()) {
-          Log.i(SERVICE_NAME, "Publishing data to " + subscribers.size() + " subscribers");
-
-          ErrorReportPublisher.ErrorReportData.Builder err =
-              ErrorReportPublisher.ErrorReportData.newBuilder();
-          err.setTimestamp(System.currentTimeMillis());
-          latestMessage = err.build().toByteArray();
-
-          for (Subscriber sub : subscribers) {
-            try {
-              sub.sendData(latestMessage);
-            } catch (SubscriberException e) {
-              System.err.println(e);
-            }
-          }
-
-          try {
-            Thread.sleep(10000);
-          } catch (Exception e) {
-            System.err.println(e);
-          }
+    public synchronized void start() {
+        if (mThread != null) {
+            return;
         }
-      }
-    };
-    Thread thread = new Thread(randomPublisherThread);
-    thread.start();
-    return thread;
-  }
+        mThread =
+                new Thread(
+                        () -> {
+                            try {
+                                while (true) {
+                                    ErrorReportPublisher.ErrorReportData message =
+                                            ErrorReportPublisher.ErrorReportData.newBuilder()
+                                                    .setTimestamp(System.currentTimeMillis())
+                                                    .build();
+
+                                    Log.i(
+                                            TAG,
+                                            "Publishing message to "
+                                                    + mPublisher.getSubscribers().size()
+                                                    + " subscribers");
+                                    mCurrentMessage.set(Optional.of(message));
+                                    mPublisher.submit(message);
+
+                                    Thread.sleep(10000);
+                                }
+                            } catch (InterruptedException e) {
+                                Thread.currentThread().interrupt();
+                            }
+                        });
+        mThread.setDaemon(true);
+        mThread.start();
+    }
+
+    public synchronized void stop() {
+        if (mThread != null) {
+            mThread.interrupt();
+            mThread = null;
+        }
+        mPublisher.close();
+    }
 }
