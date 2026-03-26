@@ -4,41 +4,31 @@
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#     http://www.apache.org/licenses/LICENSE-2.0
+#      http://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+#
 # proto-file:
-# //system/software_defined_vehicle/core_services/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
+# //system/software_defined_vehicle/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
 # proto-message: SdvServiceBundleManifestEntry
 
 sdv_service_bundle_metadata {
-  # Service bundle name.
-  # This name should be equal to the service bundle name defined in the VSIDL catalog.
   name: "ComplexMessagePublisher"
-  # Service Bundle Version Number.
-  version_number: 1
-  # Service Bundle Version Name.
-  version_name: "1.0"
-  # Path to the native library to be loaded as service bundle.
-  native_library_path: "lib64/libsample_complex_message_publisher.so"
-  # Path to the ACLs policy file.
-  authorization_policy_path: "etc/acls.textproto"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  authorization_policy_path: "etc/permissions/com.android.sdv.sample.complex.ComplexMessagePublisher.permissions"
+  orchestration_config_path: "etc/orch/complex_message_publisher.config"
+  native_library_path: "lib64/libsdv_lm_complex_message_publisher.so"
 }
-
 sdv_service_bundle_metadata {
-  # Service bundle name.
-  # This name should be equal to the service bundle name defined in the VSIDL catalog.
   name: "ComplexMessageSubscriber"
-  # Service Bundle Version Number.
-  version_number: 1
-  # Service Bundle Version Name.
-  version_name: "1.0"
-  # Path to the native library to be loaded as service bundle.
-  native_library_path: "lib64/libsample_complex_message_subscriber.so"
-  # Path to the ACLs policy file.
-  authorization_policy_path: "etc/acls.textproto"
+  version_number: 0
+  version_name: "0.1 Alpha"
+  authorization_policy_path: "etc/permissions/com.android.sdv.sample.complex.ComplexMessageSubscriber.permissions"
+  orchestration_config_path: "etc/orch/complex_message_subscriber.config"
+  native_library_path: "lib64/libsdv_lm_complex_message_subscriber.so"
 }

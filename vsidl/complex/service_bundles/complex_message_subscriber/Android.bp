@@ -17,7 +17,7 @@ package {
 
 // Subscriber service bundle.
 rust_ffi_shared {
-    name: "libsample_complex_message_subscriber",
+    name: "libsdv_lm_complex_message_subscriber",
     defaults: ["complex_message_service_bundle@defaults"],
     srcs: ["src/lib.rs"],
     rustlibs: [
