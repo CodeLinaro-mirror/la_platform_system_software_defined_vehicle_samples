@@ -22,11 +22,6 @@ import "sdv/vsidl/v1/annotations.proto";
 import "google/protobuf/empty.proto";
 
 message QuxMessage {
-  option (.sdv.vsidl.v1.publication) = {
-    model: MULTI_PUB
-    message_count: 50
-  };
-
   string value = 1 [(.sdv.vsidl.v1.variable_type_max_size) = 10];
   // Optional field with the limit size to 1Mb.
   optional bytes load = 2 [(.sdv.vsidl.v1.variable_type_max_size) = 1000000];

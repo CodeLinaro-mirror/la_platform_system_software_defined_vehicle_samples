@@ -25,6 +25,8 @@ apex {
         "com.android.sdv.sample.bar.service_bundles_manifest",
         // Orchestration configuration.
         "com.android.sdv.sample.bar.orch.config",
+        // Permissions policy files.
+        "com.android.sdv.sample.bar.ServiceBundleBar.permissions.config",
     ],
     // Setting the security contexts to files in this APEX bundle.
     file_contexts: "apex_bar_file_contexts",

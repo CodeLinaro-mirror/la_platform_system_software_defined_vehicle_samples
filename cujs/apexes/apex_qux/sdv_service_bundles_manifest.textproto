@@ -30,4 +30,6 @@ sdv_service_bundle_metadata {
   orchestration_config_path: "etc/orch/qux.config"
   # Path to the ACLs policy file.
   authorization_policy_path: "etc/acls/qux.acl"
+  # Path to the policy file.
+  authorization_policy_path: "etc/permissions/com.android.sdv.sample.qux.ServiceBundleQux.permissions"
 }
