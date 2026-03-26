@@ -25,11 +25,10 @@ use log::{debug, error, info, warn};
 use protobuf::MessageField;
 use rand::Rng;
 use sample::service_bundle_configuration::get_property;
-use sdv::mw::SdvComms;
-use sdv::mw::{ClientOptions, RpcClient, SubscribeOptions, UnitName};
+use sdv::mw::{clientlib, Communicate, SdvComms};
+use sdv::mw::{Availability, ClientOptions, RpcClient, SubscribeOptions};
 use sdv::status::SdvResult;
-use sdv_mw_rs_com_android_sdv_sample_stresstest_sink::subscriber::Variant as SubscriberVariant;
-use sdv_mw_rs_com_android_sdv_sample_stresstest_sink::Sink;
+use sdv_mw_rs_com_android_sdv_sample_stresstest_sink::{ClientDescriptors, SubscriberDescriptors};
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::test_message::test_message::{InnerTestMessage, TestOneof};
@@ -101,13 +100,7 @@ impl ServiceBundle for SinkServiceBundle {
             // Due to async nature of MW/Comms APIs we have to execute a service bundle inside
             // a runtime (Tokio)
             runtime.block_on(async move {
-                // Create a middleware generated service bundle object
-                debug!("Creating service bundle...");
-                let service_bundle =
-                    match Sink::new(Arc::new(SdvComms{context})).await {
-                        Ok(service) => service,
-                        Err(e) => panic!("{e}"),
-                    };
+                let comms = Arc::new(SdvComms{context});
                 // At this point service units (publications / RPC servers offered by a service
                 // bundle) can be already discovered through SD.
                 // Call `sdv_main` which contains a business logic. The function is not supposed to
@@ -115,7 +108,7 @@ impl ServiceBundle for SinkServiceBundle {
                 // lifecycle manager.
                 debug!("Calling sdv_main...");
                 let res = tokio::select! {
-                    res = sdv_main(service_bundle) => res,
+                    res = sdv_main(comms) => res,
                     () = cancellation_token.cancelled() => Err(sdv::status::SdvStatus::new(sdv::status::SdvStatusCode::Cancelled)),
                 };
                 error!("Service bundle loop stopped: {res:?}.");
@@ -141,7 +134,7 @@ impl ServiceBundle for SinkServiceBundle {
 // 'sdv_main' is supposed to serve as an entry point for all the business logic of a service.
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
-async fn sdv_main(mut service_bundle: Sink) -> sdv::status::SdvResult<()> {
+async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let enable_sub_small = get_property::<bool>(SYS_PROP_SUB_SMALL, false);
     let enable_sub_large = get_property::<bool>(SYS_PROP_SUB_LARGE, false);
     let enable_rpc_small = get_property::<bool>(SYS_PROP_RPC_SMALL, false);
@@ -150,66 +143,55 @@ async fn sdv_main(mut service_bundle: Sink) -> sdv::status::SdvResult<()> {
 
     let instance_name =
         get_property::<String>(SYS_PROP_SOURCE_INSTANCE_NAME, String::from("instance"));
-    let subscribe_option =
-        sdv::mw::SubscribeOptions::builder().instance_name(instance_name.clone()).build().unwrap();
+    let subscribe_option = SubscribeOptions::default();
 
     let mut futures_join_set = tokio::task::JoinSet::new();
 
     if enable_sub_small {
-        // Create Small Message Subscriber
-        for variant in SubscriberVariant::<SmallMessage>::ALL_VARIANTS {
-            debug!("Waiting for publisher for variant '{variant:?}'...");
-            wait_for_small_message_publisher_to_be_available(
-                &mut service_bundle,
-                variant,
-                &subscribe_option,
-            )
-            .await;
+        let descriptor = SubscriberDescriptors::<SmallMessage>::SMALL_MESSAGE;
+        debug!("Waiting for publisher for SmallMessage...");
+        wait_for_publisher_to_be_available(comms.as_ref(), descriptor).await?;
 
-            if use_subscriber {
-                // Create Subscriber
-                let subscriber =
-                    service_bundle.create_subscriber(variant, &subscribe_option).await?;
-                debug!("Created subscriber for variant '{variant:?}'");
-                futures_join_set.spawn(read_small_message(subscriber, instance_name.clone()));
-                debug!("Created future for subscriber for variant '{variant:?}'");
-            } else {
-                // Create Observer
-                let subscription =
-                    service_bundle.create_observer(variant, &subscribe_option).await?;
-                debug!("Created observer for variant '{variant:?}'");
-                futures_join_set.spawn(read_small_message(subscription, instance_name.clone()));
-                debug!("Created future for observer for variant '{variant:?}'");
-            }
+        if use_subscriber {
+            // Create Subscriber
+            let subscriber =
+                clientlib::create_subscriber(comms.as_ref(), descriptor, &subscribe_option).await?;
+            debug!("Created subscriber for SmallMessage");
+            futures_join_set.spawn(read_small_message(subscriber, instance_name.clone()));
+            debug!("Created future for subscriber for SmallMessage");
+        } else {
+            // Create Observer
+            let subscription =
+                clientlib::create_observer(comms.as_ref(), descriptor, &subscribe_option).await?;
+            debug!("Created observer for SmallMessage");
+            futures_join_set.spawn(read_small_message(subscription, instance_name.clone()));
+            debug!("Created future for observer for SmallMessage");
         }
     }
 
     if enable_sub_large {
-        // Create Large Message Subscriber
-        let variant = SubscriberVariant::<LargeMessage>::UNIQUE;
-        debug!("Waiting for publisher for variant '{variant:?}'...");
-        wait_for_large_message_publisher_to_be_available(
-            &mut service_bundle,
-            variant,
-            &subscribe_option,
-        )
-        .await;
-        let subscriber = service_bundle.create_observer(variant, &subscribe_option).await?;
-        debug!("Created observer for subscriber for variant '{variant:?}'");
+        let descriptor = SubscriberDescriptors::<LargeMessage>::LARGE_MESSAGE;
+        debug!("Waiting for publisher for LargeMessage...");
+        wait_for_publisher_to_be_available(comms.as_ref(), descriptor).await?;
+        let subscriber =
+            clientlib::create_observer(comms.as_ref(), descriptor, &subscribe_option).await?;
+        debug!("Created observer for LargeMessage");
         futures_join_set.spawn(read_large_message(subscriber, instance_name.clone()));
-        debug!("Created future for subscriber for variant '{variant:?}'");
+        debug!("Created future for subscriber for LargeMessage");
     }
 
     if enable_rpc_small {
+        let descriptor = ClientDescriptors::<SmallMessageRpcClient>::SMALL_MESSAGE_RPC;
         let client =
-            wait_for_small_message_rpc_to_be_available(&service_bundle, instance_name.clone())
+            wait_for_rpc_client_to_be_available(comms.as_ref(), descriptor, instance_name.clone())
                 .await?;
         futures_join_set.spawn(call_small_rpc(client, instance_name.clone()));
     }
 
     if enable_rpc_large {
+        let descriptor = ClientDescriptors::<LargeMessageRpcClient>::LARGE_MESSAGE_RPC;
         let client =
-            wait_for_large_message_rpc_to_be_available(&service_bundle, instance_name.clone())
+            wait_for_rpc_client_to_be_available(comms.as_ref(), descriptor, instance_name.clone())
                 .await?;
         futures_join_set.spawn(call_large_rpc(client, instance_name.clone()));
     }
@@ -286,60 +268,38 @@ fn calculate_elapsed_time(
     current_time.duration_since(start_time)
 }
 
-// Waits for the `variant` to become available on this or cross-VM.
-async fn wait_for_small_message_publisher_to_be_available(
-    mw_service_bundle: &mut Sink,
-    variant: &SubscriberVariant<SmallMessage>,
-    subscribe_option: &SubscribeOptions,
-) {
-    let mut registration_event_stream = mw_service_bundle
-        .create_registration_event_stream(variant, subscribe_option)
-        .await
-        .expect("unable to generate a registration event for SmallMessage subscriber");
-    debug!("Waiting for SmallMessage publisher {variant:#?}");
-    loop {
-        debug!("Waiting for SmallMessage publisher loop.");
-        match registration_event_stream.next().await {
-            Some(sdv::mw::Availability::Available) => break, // Subscription topic registered.
-            Some(sdv::mw::Availability::Unavailable) => {
-                debug!("Still waiting for SmallMessage publisher...");
-            } // Topic unregistered (ignore for now).
-            None => {
-                debug!("Stream terminated.");
-            } // Stream termination (ignore for now).
-        }
-    }
-    debug!("Publisher for SmallMessage found");
-}
+/// Waits for the publisher to become available on this or cross-VM.
+pub async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
+    comms: &dyn Communicate,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
+) -> SdvResult<()> {
+    debug!("Waiting for publisher {descriptor:#?}");
+    let mut event_stream =
+        clientlib::create_registration_event_stream(comms, descriptor).await.map_err(|e| {
+            error!("unable to generate a registration event: {e:?}");
+            e
+        })?;
 
-// Waits for the `variant` to become available on this or cross-VM.
-async fn wait_for_large_message_publisher_to_be_available(
-    mw_service_bundle: &mut Sink,
-    variant: &SubscriberVariant<LargeMessage>,
-    subscribe_option: &SubscribeOptions,
-) {
-    let mut registration_event_stream = mw_service_bundle
-        .create_registration_event_stream(variant, subscribe_option)
-        .await
-        .expect("unable to generate a registration event for LargeMessage subscriber");
-    debug!("Waiting for LargeMessage publisher {variant:#?}");
     loop {
-        debug!("Waiting for LargeMessage publisher loop.");
-        match registration_event_stream.next().await {
-            Some(sdv::mw::Availability::Available) => break, // Subscription topic registered.
-            Some(sdv::mw::Availability::Unavailable) => {
-                debug!("Still waiting for LargeMessage publisher...");
+        debug!("Waiting for publisher loop.");
+        match event_stream.next().await {
+            Some(Availability::Available) => break, // Subscription topic registered.
+            Some(Availability::Unavailable) => {
+                debug!("Still waiting for publisher...");
             } // Topic unregistered (ignore for now).
             None => {
                 debug!("Stream terminated.");
-            } // Stream termination (ignore for now).
+                break;
+            } // Stream termination.
         }
     }
-    debug!("Publisher for LargeMessage found");
+    debug!("Publisher found");
+    Ok(())
 }
 
 #[async_trait]
 trait MessageReader<T> {
+    // ... (rest of trait and impls)
     /// Fetches the next available batch of messages.
     /// Returns `None` if the source is exhausted.
     async fn next_messages(&mut self) -> Option<SdvResult<Vec<T>>>;
@@ -535,68 +495,39 @@ fn setup_frequency_interval(prop_name: &str, message_type_label: &str) -> Option
     }
 }
 
-// Waits for the RPC client to become available on this or cross-VM.
-async fn wait_for_small_message_rpc_to_be_available(
-    mw_service_bundle: &Sink,
+/// Waits for the RPC client to become available on this or cross-VM.
+async fn wait_for_rpc_client_to_be_available<Client: RpcClient>(
+    comms: &dyn Communicate,
+    descriptor: &clientlib::ClientDescriptor<Client>,
     instance_name: String,
-) -> SdvResult<SmallMessageRpcClient> {
+) -> SdvResult<Client> {
     let sleep_duration = Duration::from_secs(1);
     let mut retries = 30;
-    loop {
-        let result = mw_service_bundle
-            .create_rpc_client::<SmallMessageRpcClient>(
-                UnitName::builder()
-                    .package_name("com.android.sdv.sample.stresstest")
-                    .bundle_name("Source")
-                    .service_unit_name(SmallMessageRpcClient::DEFAULT_UNIT_NAME)
-                    .instance_name(instance_name.clone())
-                    .build()
-                    .unwrap(),
-                ClientOptions::default(),
-            )
-            .await;
-        if result.is_ok() {
-            return result;
-        }
-        retries -= 1;
-        if retries < 0 {
-            return result;
-        }
-        // Retry after sleep
-        sleep(sleep_duration).await;
-    }
-}
 
-// Waits for the RPC client to become available on this or cross-VM.
-async fn wait_for_large_message_rpc_to_be_available(
-    mw_service_bundle: &Sink,
-    instance_name: String,
-) -> SdvResult<LargeMessageRpcClient> {
-    let sleep_duration = Duration::from_secs(1);
-    let mut retries = 30;
+    info!("Waiting for {} to be available...", instance_name);
+    let mut event_stream = clientlib::create_server_registration_event_stream(comms, descriptor)
+        .await
+        .map_err(|e| {
+            error!("Failed to create registration event stream: {e:?}");
+            e
+        })?;
+
     loop {
-        let result = mw_service_bundle
-            .create_rpc_client::<LargeMessageRpcClient>(
-                UnitName::builder()
-                    .package_name("com.android.sdv.sample.stresstest")
-                    .bundle_name("Source")
-                    .service_unit_name(LargeMessageRpcClient::DEFAULT_UNIT_NAME)
-                    .instance_name(instance_name.clone())
-                    .build()
-                    .unwrap(),
-                ClientOptions::default(),
-            )
-            .await;
-        if result.is_ok() {
-            return result;
+        match event_stream.next().await {
+            Some(Availability::Available) => break,
+            _ => {
+                retries -= 1;
+                if retries < 0 {
+                    return Err(sdv::status::SdvStatus::new(
+                        sdv::status::SdvStatusCode::DeadlineExceeded,
+                    ));
+                }
+                sleep(sleep_duration).await;
+            }
         }
-        retries -= 1;
-        if retries < 0 {
-            return result;
-        }
-        // Retry after sleep
-        sleep(sleep_duration).await;
     }
+
+    clientlib::create_rpc_client(comms, descriptor, ClientOptions::default()).await
 }
 
 async fn call_small_rpc(client: SmallMessageRpcClient, instance_name: String) {
