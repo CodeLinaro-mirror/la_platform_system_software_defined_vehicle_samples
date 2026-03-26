@@ -22,8 +22,9 @@ import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
 
+import com.android.sdv.telemetry.sdk.binder_accessor.BinderAccessor;
+
 import google.sdv.telemetry.configurable_publisher.*;
-import google.sdv.telemetry.java.Binder.BinderServiceAccessor;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -50,7 +51,7 @@ public class JavaSampleIviPublisher extends Service {
 
         System.loadLibrary("binder_accessor");
 
-        IBinder regService = BinderServiceAccessor.getService(CONF_PUB_REGISTRY_URI);
+        IBinder regService = BinderAccessor.getService(CONF_PUB_REGISTRY_URI);
         mRegistry = IConfigurablePublisherRegistry.Stub.asInterface(regService);
 
         if (mRegistry != null) {

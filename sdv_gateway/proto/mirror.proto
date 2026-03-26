@@ -16,8 +16,6 @@
 
 syntax = "proto3";
 
-import "sdv/vsidl/v1/annotations.proto";
-
 option java_multiple_files = true;
 option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "SideMirrorProto";
@@ -25,18 +23,7 @@ option objc_class_prefix = "SideMirror";
 
 package com.android.sdv.samples.gateway;
 
-enum MirrorPositionAdjustInstances {
-  MIRROR_POSITION_ADJUST_INSTANCES_CAR_MONITOR_APP = 0;
-  MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP = 1;
-};
-
 message MirrorPositionAdjust {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 50
-    instances_enum: "MirrorPositionAdjustInstances"
-  };
-
   enum Position {
     POSITION_LEFT = 0;
     POSITION_RIGHT = 1;
