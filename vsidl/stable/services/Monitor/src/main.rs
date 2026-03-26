@@ -162,7 +162,7 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     if let Some(client) =
         create_tire_service_tire_service_rpc_client_with_retry(comms.as_ref()).await
     {
-        futures_join_set.spawn(handle_tire_service_client(client));
+        futures_join_set.spawn(handle_tire_service_tire_service_client(client));
     }
 
     while let Some(e) = futures_join_set.join_next().await {
@@ -216,7 +216,9 @@ async fn create_tire_service_tire_service_rpc_client_with_retry(
     }
 }
 
-async fn handle_tire_service_client(client: com_android_sdv_sample_vsidl_tire_service_rpc::Client) {
+async fn handle_tire_service_tire_service_client(
+    client: com_android_sdv_sample_vsidl_tire_service_rpc::Client,
+) {
     loop {
         // TODO: Modify the frequency of sending requests here.
         sleep(Duration::from_secs(1)).await;
