@@ -26,18 +26,7 @@ import "google/protobuf/empty.proto";
 // Any change here must be reflected in
 // system/software_defined_vehicle/core_services/samples/some_ip/catalog/robustness/foo_message.proto
 
-enum MessageSource {
-  CORE = 0;
-  IVI = 1;
-};
-
 message FooMessage {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 50
-    instances_enum: "MessageSource"
-  };
-
   uint32 value = 1;
   // Optional field with the limit size to 1Mb.
   optional bytes load = 2 [(.sdv.vsidl.v1.variable_type_max_size) = 1000000];

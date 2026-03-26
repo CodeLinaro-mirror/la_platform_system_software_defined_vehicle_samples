@@ -43,7 +43,6 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libcuj_sample_catalog_proto",
-        "libvsidl_v1_stdlib_proto_rs",
         "libcom_android_sdv_sample_foo_foo_rpc_rpc_rs",
         "libsdv_proto_reflection_rs",
     ],
