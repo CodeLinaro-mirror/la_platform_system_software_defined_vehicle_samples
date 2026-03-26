@@ -30,6 +30,17 @@ apex {
     certificate: ":com.android.sdv.sample.ivi.service.certificate",
     updatable: true,
     min_sdk_version: "35",
+    required: [
+        "IVIServiceBundle-permissions",
+    ],
+}
+
+prebuilt_etc {
+    name: "IVIServiceBundle-permissions",
+    src: "permissions.textproto",
+    sub_dir: "sdv_authz_acls/com.android.sdv.sample.ivi.service",
+    filename: "IVIServiceBundle.textproto",
+    vendor: true,
 }
 
 // V2 target of the APEX, not included in image
