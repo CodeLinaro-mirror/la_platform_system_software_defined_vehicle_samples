@@ -11,16 +11,29 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
-# proto-message: AuthzPolicy
+# proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
 
-publisher {
-  message: "com.android.sdv.health.QosHeartbeat"
-  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
-}
+package: "com.android.sdv.sample.oem.health.qos_monitoring"
 
-publisher {
-  message: "com.android.sdv.health.QosHeartbeat"
-  topic: "com-android-sdv-health-qos-heartbeat-qos-hb-topic-1"
+service_bundle {
+  name: "QosMonitoredPublisherBundle"
+
+  publisher {
+    message: "QosMonitoredGearboxStatus"
+    topic: "gearbox-status"
+    capacity: 2
+  }
+
+  publisher {
+    message: "QosMonitoredFogLightStatus"
+    topic: "left-fog-light-status"
+    capacity: 2
+  }
+
+  publisher {
+    message: "QosMonitoredFogLightStatus"
+    topic: "right-fog-light-status"
+    capacity: 2
+  }
 }

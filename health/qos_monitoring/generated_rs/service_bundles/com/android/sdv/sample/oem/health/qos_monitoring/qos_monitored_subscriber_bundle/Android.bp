@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitoring_qos_monitored_subscriber_bundle_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_qos_sample_catalog_files"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.oem.health QosMonitoredTopicSubscriberBundle",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.oem.health.qos_monitoring QosMonitoredSubscriberBundle",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle",
-    crate_name: "sdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle",
-    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitoring_qos_monitored_subscriber_bundle",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitoring_qos_monitored_subscriber_bundle",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitoring_qos_monitored_subscriber_bundle_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitored_topic_subscriber_bundle_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_oem_health_qos_monitoring_qos_monitored_subscriber_bundle_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [
@@ -42,6 +42,7 @@ rust_library {
         "liblog_rust",
         "libsdv_rs",
         "libfutures",
+        "libqos_sample_protos",
         "libhealth_api",
         "libsdv_proto_reflection_rs",
     ],
