@@ -15,18 +15,12 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {
-  name : "Internal"
-  include : "com.android.sdv.sample.someip.ServiceBundleCuj26"
+publisher {
+  message: "Cuj26SdvPayload"
+  topic: "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
 }
 
-acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
-
-unit_types {name : "Cuj26SdvPayload" acl_names : "Internal"}
-
-unit_types {name : "Cuj26SomeIpPayload" acl_names : "SomeIpBroker"}
-
-service_units {
-  name : "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
-  acl_names : "SomeIpBroker"
+subscriber {
+  message: "Cuj26SomeIpPayload"
+  topic: "com-android-sdv-sample-someip-cuj26-some-ip-payload-unique"
 }

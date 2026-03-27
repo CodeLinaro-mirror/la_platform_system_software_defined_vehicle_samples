@@ -246,6 +246,11 @@ subscriber {
   topic: "com-android-sdv-sample-someip-cuj23-sdv-payload-unique"
 }
 
+subscriber {
+  message: "com.android.sdv.sample.someip.Cuj26SdvPayload"
+  topic: "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
+}
+
 client {
   service: "com.android.sdv.sample.someip.Cuj23SdvInterface"
   channel: "com-android-sdv-sample-someip-cuj23-sdv-interface"
