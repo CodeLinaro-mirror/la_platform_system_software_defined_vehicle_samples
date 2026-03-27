@@ -42,6 +42,7 @@ rust_library {
         "liblog_rust",
         "libsdv_rs",
         "libfutures",
+        "libstable_sample_tpms_proto",
         "libcom_android_sdv_samples_gateway_tpms_tpms_rpc_rs",
     ],
     apex_available: [

@@ -112,7 +112,9 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
         error!("Failed to create publisher TirePressure#pressure");
     }
 
-    std::future::pending::<()>().await;
+    while let Some(e) = futures_join_set.join_next().await {
+        error!("Future joined with result: {e:?}");
+    }
 
     Ok(())
 }
