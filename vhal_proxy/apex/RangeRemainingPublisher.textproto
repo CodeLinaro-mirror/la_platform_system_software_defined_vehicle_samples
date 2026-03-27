@@ -15,6 +15,10 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
 acls { name: "Writer" include: "com.android.sdv.sample.vhal_proxy_emulated.*" }
 
 unit_types { name: "RangeRemaining" acl_names: "Writer" }
