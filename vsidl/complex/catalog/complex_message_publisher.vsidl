@@ -26,9 +26,12 @@ service_bundle {
 
     publisher {
         message: "ComplexMessage"
+        topic: "complex-message"
+        capacity: 50
     }
 
     server {
         service: "ComplexMessageRPC"
+        channel: "complex-message-rpc"
     }
 }
