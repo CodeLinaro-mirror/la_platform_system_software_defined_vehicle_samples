@@ -15,11 +15,11 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ACL policies for User Preferences Unit Types.
-
-acls { name: "PackagePublic" include: "com.android.sdv.sample.user_preferences.*" }
-
-service_units {
-  name: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
-  acl_names: "PackagePublic"
+server {
+  service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+  channel: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
+}
+client {
+  service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
+  channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
 }

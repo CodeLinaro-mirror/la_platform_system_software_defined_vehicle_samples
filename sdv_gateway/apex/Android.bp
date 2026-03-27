@@ -25,9 +25,12 @@ apex {
         // SDV service bundles manifest file.
         "com.android.sdv.samples.gateway.manifest",
         // SDV Gateway sample services ACL policies.
+        "com.android.sdv.samples.gateway.cluster_client.acl_policy",
         "com.android.sdv.samples.gateway.cluster_server.acl_policy",
         "com.android.sdv.samples.gateway.dt_publisher.acl_policy",
         "com.android.sdv.samples.gateway.tpms_server.acl_policy",
+        "com.android.sdv.samples.gateway.sunroof_client.acl_policy",
+        "com.android.sdv.samples.gateway.dt_subscriber.acl_policy",
     ],
     // The sdv_core_cf target is based on vsoc_x86_64
     compile_multilib: "64",
@@ -74,6 +77,19 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
+// File with the ACL policy of ClusterServer service bundle is stored in the apex.
+prebuilt_etc {
+    name: "com.android.sdv.samples.gateway.cluster_client.acl_policy",
+    // The source name of the manifest file.
+    src: "cluster_client_acl.textproto",
+    filename: "cluster_client_acl.textproto",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+    // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//visibility:private"],
+}
+
 // File with the ACL policy of Gateway Pub/Sub sample is stored in the /etc folder.
 prebuilt_etc {
     name: "sdv_dt_publisher_cpp_acl_textproto",
@@ -106,5 +122,21 @@ prebuilt_etc {
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,
     // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//visibility:private"],
+}
+
+prebuilt_etc {
+    name: "com.android.sdv.samples.gateway.sunroof_client.acl_policy",
+    src: "sunroof_client_acl.textproto",
+    filename: "sunroof_client_acl.textproto",
+    installable: false,
+    visibility: ["//visibility:private"],
+}
+
+prebuilt_etc {
+    name: "com.android.sdv.samples.gateway.dt_subscriber.acl_policy",
+    src: "DtSubscriber.textproto",
+    filename: "DtSubscriber.textproto",
+    installable: false,
     visibility: ["//visibility:private"],
 }
