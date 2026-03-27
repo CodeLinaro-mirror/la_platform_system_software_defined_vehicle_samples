@@ -17,10 +17,7 @@
 
 acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp" }
 
-service_units {
-  name: "com-android-sdv-sample-foo-foo-message-someip"
-  acl_names: "IviSubscriber"
-}
+service_units { name: "com-android-sdv-sample-foo-foo-message-someip" acl_names: "IviSubscriber" }
 
 # Service Unit ACL Policy - Only allow subscribers from the
 # `com.sdv.google.display_safety` package
@@ -252,4 +249,9 @@ subscriber {
 client {
   service: "com.android.sdv.sample.someip.Cuj23SdvInterface"
   channel: "com-android-sdv-sample-someip-cuj23-sdv-interface"
+}
+
+client {
+  service: "com.android.sdv.someip.RobustnessServer"
+  channel: "com-android-sdv-someip-robustness-server"
 }
