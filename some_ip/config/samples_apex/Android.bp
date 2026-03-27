@@ -86,8 +86,6 @@ apex {
         "com.android.sdv.sample.someip.sdv_integration_test_server_permissions.textproto",
         // Permissions for ObjectSensorConsumer
         "com.android.sdv.sample.someip.object_sensor_consumer_permissions.textproto",
-        // Permissions for ServiceBundleFoo
-        "com.android.sdv.sample.someip.service_bundle_foo_permissions.textproto",
         // Permissions for ServiceBundleCuj23Bar
         "com.android.sdv.sample.someip.service_bundle_cuj23_bar_permissions.textproto",
         // Permissions for ServiceBundleCuj23Foo
@@ -240,15 +238,6 @@ prebuilt_etc {
     name: "com.android.sdv.sample.someip.object_sensor_consumer_permissions.textproto",
     src: "object_sensor_consumer_permissions.textproto",
     filename: "object_sensor_consumer_permissions.textproto",
-    installable: false,
-    visibility: ["//visibility:private"],
-}
-
-// File with the permissions policy of service bundle is stored in the apex.
-prebuilt_etc {
-    name: "com.android.sdv.sample.someip.service_bundle_foo_permissions.textproto",
-    src: "service_bundle_foo_permissions.textproto",
-    filename: "service_bundle_foo_permissions.textproto",
     installable: false,
     visibility: ["//visibility:private"],
 }
