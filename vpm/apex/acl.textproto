@@ -21,21 +21,6 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ACL policies for VPM Client Unit Types.
-
-# RPC interface ACL: who can implement that interface.
-acls { name: "Internal" include: "com.android.sdv.vpm.client.VpmSystemClient" }
-
-# RPC server ACL: who can discover and connect to the server.
-acls { name: "VpmSystemClients" include: "com.android.sdv.vpm.VpmSystemServiceBundle" }
-
-unit_types { name: "PowerNotificationService" acl_names: "Internal" }
-
-service_units {
-  name: "com-android-sdv-vpm-client-power-notification-service"
-  acl_names: "VpmSystemClients"
-}
-
 # Permissions
 
 server {
