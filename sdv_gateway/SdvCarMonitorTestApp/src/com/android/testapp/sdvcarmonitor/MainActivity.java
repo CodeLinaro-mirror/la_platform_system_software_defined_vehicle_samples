@@ -826,8 +826,8 @@ public class MainActivity extends Activity {
     if (mFooMessagePublisher == null) {
       mFooMessagePublisher =
           registerPublication(
-              "com-android-sdv-sample-foo-foo-message-ivi",
-              /* topicName= */ "",
+              /* service unit name */ "com-android-sdv-sample-foo-foo-message-ivi",
+              /* topicName= */ "ivi",
               new UnitType("com.android.sdv.sample.foo", "ServiceBundleFoo", "FooMessage"),
               "FOO_MESSAGE_VALUE_HOLDER".getBytes());
     }

@@ -21,27 +21,24 @@ use log::{debug, error, info, trace, warn};
 use std::pin::Pin;
 use std::sync::Arc;
 use std::thread::JoinHandle;
-use tokio::sync::Mutex;
 use tokio_util::sync::CancellationToken;
 
 // Utilities.
 use sample::message_formatter_ext::MessageFormatterExt;
 use sample::monitor_publisher_availability;
-use sample::service_bundle_configuration::{
-    create_load, get_communication_interval_or_default, get_communication_partner_vm_name,
-    get_subscribe_options,
-};
+use sample::service_bundle_configuration::{create_load, get_communication_interval_or_default};
 
 // SDV libraries.
-use sdv::mw::{ClientOptions, RpcClient, SdvComms, UnitName};
+use sdv::mw::{ClientOptions, Communicate, SdvComms, SubscribeOptions};
 use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
+use sdv_mw_clientlib as clientlib;
 
 // Generated code and libraries.
 use com_android_sdv_sample_foo_foo_rpc_rpc::Client as FooRpcClient;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
-use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::subscriber::Variant as MwSubscriberVariant;
-use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::ServiceBundleBar as MWServiceBundleBar;
+use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::ClientDescriptors;
+use sdv_mw_rs_com_android_sdv_sample_bar_service_bundle_bar::SubscriberDescriptors;
 
 // System property name for RPC method call interval in ms.
 const SYS_PROP_INTERVAL_MS: &str = "persist.com.android.sdv.sample.bar.rpc_interval_ms";
@@ -52,9 +49,6 @@ const SYS_PROP_LOAD_SIZE: &str = "persist.com.android.sdv.sample.bar.load_size";
 // System property name for value used to fill the load of PubSub messages.
 const SYS_PROP_PAYLOAD_FILLING_VALUE: &str =
     "persist.com.android.sdv.sample.bar.payload_filling_value";
-// System property name for setting VM name of the PubSub / RPC communication partner
-const SYS_PROP_VM_NAME_VAR: &str =
-    "persist.com.android.sdv.sample.bar.communication_partner_vm_name";
 
 /// Service bundle Bar.
 pub struct ServiceBundleBar {
@@ -148,18 +142,13 @@ fn spawn_execution_thread(
         // to execute a service bundle inside a runtime (Tokio).
         runtime.block_on(async move {
             debug!("Starting {} execution loop", context.get_self_fqin());
-            // Create a middleware generated service bundle object.
-            let mw_service_bundle_bar =
-                match MWServiceBundleBar::new(Arc::new(SdvComms{context})).await {
-                    Ok(service) => service,
-                    Err(e) => panic!("Unable to create Middleware ServiceBundleBar: {e}"),
-                };
+            let comms = Arc::new(SdvComms{context});
             // Call `bar_main` which contains a business logic.
             // The function is not supposed to return.
             // The execution must be halted only by `on_stop` request coming from the
             // lifecycle manager.
             let res = tokio::select! {
-                res = bar_main(mw_service_bundle_bar) => res,
+                res = bar_main(comms) => res,
                 () = cancellation_token.cancelled() => Err(SdvStatus::new(SdvStatusCode::Cancelled)),
             };
             debug!("Stopped {} execution loop with result: {res:?}.", context.get_self_fqin());
@@ -175,20 +164,17 @@ fn spawn_execution_thread(
 }
 
 // 'bar_main' is supposed to serve as an entry point for all the business logic of a service.
-async fn bar_main(mw_service_bundle_bar: MWServiceBundleBar) -> SdvResult<()> {
-    // Wrap the middleware service bundle in an Arc<Mutex> for shared access across tasks.
-    let service_bundle_arc = Arc::new(Mutex::new(mw_service_bundle_bar));
-
+async fn bar_main(comms: Arc<dyn Communicate>) -> SdvResult<()> {
     let mut futures_join_set = tokio::task::JoinSet::new();
 
     // -- Pub/Sub --
     // Subscription for all FooMessage variant.
-    for variant_ref in MwSubscriberVariant::<FooMessage>::ALL_VARIANTS {
-        let bundle_arc = service_bundle_arc.clone();
+    for variant_ref in SubscriberDescriptors::<FooMessage>::ALL_VARIANTS {
+        let comms_clone = comms.clone();
         futures_join_set.spawn(monitor_publisher_availability!(
-            bundle_arc,
-            variant_ref,
-            &get_subscribe_options(SYS_PROP_VM_NAME_VAR),
+            comms_clone.as_ref(),
+            *variant_ref,
+            &SubscribeOptions::default(),
             create_observer,
             monitor_topic
         ));
@@ -197,7 +183,7 @@ async fn bar_main(mw_service_bundle_bar: MWServiceBundleBar) -> SdvResult<()> {
 
     // -- RPC --
     // Find RPC service.
-    futures_join_set.spawn(monitor_server_availability_and_rpc(service_bundle_arc.clone()));
+    futures_join_set.spawn(monitor_server_availability_and_rpc(comms.clone()));
 
     let mut main_result = Ok(());
     // Monitor all spawned future for errors.
@@ -213,42 +199,29 @@ async fn bar_main(mw_service_bundle_bar: MWServiceBundleBar) -> SdvResult<()> {
     main_result
 }
 
-async fn monitor_server_availability_and_rpc(
-    mw_service_bundle_bar_mutex: Arc<Mutex<MWServiceBundleBar>>,
-) {
-    let vm_name: String = get_communication_partner_vm_name(SYS_PROP_VM_NAME_VAR);
-    let unit_name = UnitName::builder()
-        .vm_name(&vm_name)
-        .package_name("com.android.sdv.sample.foo")
-        .bundle_name("ServiceBundleFoo")
-        .service_unit_name(FooRpcClient::DEFAULT_UNIT_NAME)
-        .build()
-        .map_err(|e| SdvStatus::with_cause(SdvStatusCode::InvalidArgument, e))
-        .expect("unable to get rpc server unit name");
-    let mut registration_event_stream = {
-        let mut bundle_guard = mw_service_bundle_bar_mutex.lock().await;
-        bundle_guard
-            .create_server_registration_event_stream(unit_name.clone())
-            .await
-            .expect("unable to generate a registration event")
-    };
+async fn monitor_server_availability_and_rpc(comms: Arc<dyn Communicate>) {
+    let descriptor = ClientDescriptors::<FooRpcClient>::MAIN;
 
-    info!("Monitoring availability for {unit_name}");
+    let mut registration_event_stream =
+        clientlib::create_server_registration_event_stream(comms.as_ref(), descriptor)
+            .await
+            .expect("unable to generate a registration event");
+
+    info!("Monitoring availability for {descriptor:#?}");
     let mut monitor_handle: Option<tokio::task::JoinHandle<()>> = None;
 
     loop {
         match registration_event_stream.next().await {
             Some(sdv::mw::Availability::Available) => {
-                info!("{unit_name} became Available.");
+                info!("{descriptor:#?} became Available.");
                 if let Some(handle) = monitor_handle.take() {
-                    debug!("Aborting previous monitor_handle task for {unit_name}.");
+                    debug!("Aborting previous monitor_handle task for {descriptor:#?}.");
                     handle.abort();
                 }
 
-                let bundle_guard = mw_service_bundle_bar_mutex.lock().await;
-                let foo_rpc_client_result = bundle_guard
-                    .create_rpc_client::<FooRpcClient>(unit_name.clone(), ClientOptions::default())
-                    .await;
+                let options = ClientOptions::default();
+                let foo_rpc_client_result =
+                    clientlib::create_rpc_client(comms.as_ref(), descriptor, options).await;
 
                 match foo_rpc_client_result {
                     Ok(foo_rpc_client) => {
@@ -256,20 +229,22 @@ async fn monitor_server_availability_and_rpc(
                         debug!("RPC calling started");
                     }
                     Err(e) => {
-                        error!("Failed to create rpc client for {unit_name} after availability: {e}. Will retry on next 'Available' event.");
+                        error!("Failed to create rpc client for {descriptor:#?} after availability: {e}. Will retry on next 'Available' event.");
                         // monitor_handle remains None
                     }
                 }
             }
             Some(sdv::mw::Availability::Unavailable) => {
-                info!("{unit_name} became Unavailable.");
+                info!("{descriptor:#?} became Unavailable.");
                 if let Some(handle) = monitor_handle.take() {
-                    debug!("Aborting monitor_handle task for {unit_name} due to unavailability.");
+                    debug!(
+                        "Aborting monitor_handle task for {descriptor:#?} due to unavailability."
+                    );
                     handle.abort();
                 }
             }
             None => {
-                warn!("Registration event stream for {unit_name} terminated. Stopping monitoring for this variant.");
+                warn!("Registration event stream for {descriptor:#?} terminated. Stopping monitoring for this variant.");
                 if let Some(handle) = monitor_handle.take() {
                     handle.abort();
                 }
