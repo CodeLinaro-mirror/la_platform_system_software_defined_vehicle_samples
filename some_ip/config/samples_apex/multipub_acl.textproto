@@ -15,9 +15,12 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
+publisher {
+  message: "com.android.sdv.someip.Temperature"
+  topic: "com-android-sdv-someip-temperature-unique"
+}
 
-service_units {
-  name : "com-android-sdv-someip-temperature-unique"
-  acl_names : "SomeIpBroker"
+server {
+  service: "com.android.sdv.sample.someip.Cuj23SdvInterface"
+  channel: "com-android-sdv-sample-someip-cuj23-sdv-interface"
 }

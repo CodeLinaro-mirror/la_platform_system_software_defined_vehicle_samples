@@ -1,0 +1,105 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
+
+publisher {
+  message: "com.android.sdv.someip.Temperature"
+  topic: "com-android-sdv-someip-temperature-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.RawBytesPayload"
+  topic: "com-android-sdv-someip-raw-bytes-payload-unique"
+}
+client {
+  service: "com.android.sdv.someip.BenchmarkInterface"
+  channel: "com-android-sdv-someip-benchmark-interface"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelDirectionTimestamped"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-front-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelDirectionTimestamped"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-front-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelDirectionTimestamped"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-rear-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelDirectionTimestamped"
+  topic: "com-android-sdv-someip-wheel-direction-timestamped-rear-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelSpeedTimestamped"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-front-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelSpeedTimestamped"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-front-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelSpeedTimestamped"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-rear-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelSpeedTimestamped"
+  topic: "com-android-sdv-someip-wheel-speed-timestamped-rear-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelTopTimestamped"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-front-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelTopTimestamped"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-front-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelTopTimestamped"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-rear-left"
+}
+subscriber {
+  message: "com.android.sdv.someip.WheelTopTimestamped"
+  topic: "com-android-sdv-someip-wheel-top-timestamped-rear-right"
+}
+subscriber {
+  message: "com.android.sdv.someip.MixedFieldsHuge"
+  topic: "com-android-sdv-someip-mixed-fields-huge-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.MixedFieldsLarge"
+  topic: "com-android-sdv-someip-mixed-fields-large-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.MixedFieldsMedium"
+  topic: "com-android-sdv-someip-mixed-fields-medium-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.MixedFieldsSmall"
+  topic: "com-android-sdv-someip-mixed-fields-small-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.MultiplePrimitiveFields"
+  topic: "com-android-sdv-someip-multiple-primitive-fields-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.SeveralPrimitiveFields"
+  topic: "com-android-sdv-someip-several-primitive-fields-unique"
+}
+subscriber {
+  message: "com.android.sdv.someip.SinglePrimitiveField"
+  topic: "com-android-sdv-someip-single-primitive-field-unique"
+}
