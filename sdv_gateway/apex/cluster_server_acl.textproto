@@ -16,6 +16,12 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
+server { service: "com.android.sdv.samples.gateway.cluster.Cluster" allow_all_channels: true }
+
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
 acls { name: "ClusterServers" include: "com.android.sdv.samples.gateway.ClusterServer" }
 
 acls {
@@ -31,5 +37,3 @@ service_units {
   name: "com-android-sdv-samples-gateway-cluster-cluster"
   acl_names: "ClusterClients"
 }
-
-server { service: "com.android.sdv.samples.gateway.cluster.Cluster" allow_all_channels: true }
