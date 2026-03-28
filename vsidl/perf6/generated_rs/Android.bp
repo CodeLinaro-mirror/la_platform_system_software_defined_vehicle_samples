@@ -42,5 +42,5 @@ genrule {
         "$(genDir) " +
         "$(out)" +
         " '$(locations :sdv_test_messages) $(locations :system_software_defined_vehicle_core_services_common_protos_com_android_sdv_test_messages)'" +
-        " -- --target-api pdk29",
+        " -- --target-api latest",
 }

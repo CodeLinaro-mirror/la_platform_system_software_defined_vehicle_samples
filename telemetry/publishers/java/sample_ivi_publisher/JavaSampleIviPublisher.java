@@ -49,8 +49,6 @@ public class JavaSampleIviPublisher extends Service {
         super.onCreate();
         Log.i(SERVICE_NAME, "on Create of service");
 
-        System.loadLibrary("binder_accessor");
-
         IBinder regService = BinderAccessor.getService(CONF_PUB_REGISTRY_URI);
         mRegistry = IConfigurablePublisherRegistry.Stub.asInterface(regService);
 

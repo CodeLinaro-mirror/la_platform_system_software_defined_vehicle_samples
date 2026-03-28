@@ -69,7 +69,7 @@ apex {
         // ACL policies for RearTireService
         "com.android.sdv.sample.someip.rear_tire.acl_policy",
         // ACL policies for ServiceBundleCuj26
-        "com.android.sdv.sample.someip.cuj26.acl_policy",
+        "com.android.sdv.sample.someip.service_bundle_cuj26_permissions.textproto",
         // ACL policies for SdvHelloService
         "com.android.sdv.sample.someip.hello_service.acl_policy",
         // ACL policies for RobustnessChecker
@@ -117,16 +117,12 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the ACL policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.android.sdv.sample.someip.cuj26.acl_policy",
-    // The source name of the manifest file.
-    src: "cuj26_acl.textproto",
-    filename: "cuj26_acl.textproto",
-    // Disable direct installation of the manifest to one of the partitions.
-    // The manifest will be used only inside of service bundles registry apexes.
+    name: "com.android.sdv.sample.someip.service_bundle_cuj26_permissions.textproto",
+    src: "service_bundle_cuj26_permissions.textproto",
+    filename: "service_bundle_cuj26_permissions.textproto",
     installable: false,
-    // Reduce prebuilt visibility to avoid adding it in another APEX.
     visibility: ["//visibility:private"],
 }
 
@@ -194,7 +190,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.someip_group_event_consumer_permissions.textproto",
     src: "someip_group_event_consumer_permissions.textproto",
@@ -203,7 +199,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.side_mirror_test_client_permissions.textproto",
     src: "side_mirror_test_client_permissions.textproto",
@@ -212,7 +208,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.some_ip_benchmark.textproto",
     src: "some_ip_benchmark_permissions.textproto",
@@ -221,7 +217,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.hey_service_client_permissions.textproto",
     src: "hey_service_client_permissions.textproto",
@@ -230,7 +226,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.sdv_integration_test_server_permissions.textproto",
     src: "sdv_integration_test_server_permissions.textproto",
@@ -239,7 +235,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.object_sensor_consumer_permissions.textproto",
     src: "object_sensor_consumer_permissions.textproto",
@@ -248,7 +244,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.service_bundle_foo_permissions.textproto",
     src: "service_bundle_foo_permissions.textproto",
@@ -257,7 +253,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.service_bundle_cuj23_bar_permissions.textproto",
     src: "service_bundle_cuj23_bar_permissions.textproto",
@@ -266,7 +262,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.service_bundle_cuj23_foo_permissions.textproto",
     src: "service_bundle_cuj23_foo_permissions.textproto",
@@ -275,7 +271,7 @@ prebuilt_etc {
     visibility: ["//visibility:private"],
 }
 
-// File with the Permissions policy of service bundle is stored in the apex.
+// File with the permissions policy of service bundle is stored in the apex.
 prebuilt_etc {
     name: "com.android.sdv.sample.someip.byte_forwarding_consumer_permissions.textproto",
     src: "byte_forwarding_consumer_permissions.textproto",

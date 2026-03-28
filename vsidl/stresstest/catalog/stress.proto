@@ -42,11 +42,6 @@ service LargeMessageRPC {
 }
 
 message SmallMessage {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 50
-  };
-
   // Identifier to see how many messages are sent / received.
   // Starts at 0 and then counts up by one for every sent message.
   uint32 id = 1;
@@ -57,11 +52,6 @@ message SmallMessage {
 }
 
 message LargeMessage {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 2
-  };
-
   // Identifier to see how many messages are sent / received.
   // Starts at 0 and then counts up by one for every sent message.
   uint32 id = 1;

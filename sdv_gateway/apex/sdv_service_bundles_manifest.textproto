@@ -29,6 +29,18 @@ sdv_service_bundle_metadata {
   authorization_policy_path: "etc/cluster_server_acl.textproto"
 }
 
+sdv_service_bundle_metadata {
+  name: "ClusterClient"
+  version_number: 1
+  version_name: "1"
+
+  # Reference the manifest itself to mark matadata as a config-only declaration.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+
+  # Path to the Update Manger client ACLs policy file.
+  authorization_policy_path: "etc/cluster_client_acl.textproto"
+}
+
 # This is a config-only metadata and the `DtPublisher` should
 # be never started or executed by user(s).
 sdv_service_bundle_metadata {
@@ -54,4 +66,27 @@ sdv_service_bundle_metadata {
 
   # Path to the Update Manger client ACLs policy file.
   authorization_policy_path: "etc/tpms_server_acl.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "SunroofClient"
+  version_number: 1
+  version_name: "1"
+
+  # Reference the manifest itself to mark matadata as a config-only declaration.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+
+  # Path to the Update Manger client ACLs policy file.
+  authorization_policy_path: "etc/sunroof_client_acl.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "DtSubscriber"
+  version_number: 1
+  version_name: "1"
+
+  # Reference the manifest itself to mark metadata as a config-only declaration.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+
+  authorization_policy_path: "etc/DtSubscriber.textproto"
 }

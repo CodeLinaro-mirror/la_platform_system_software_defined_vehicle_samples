@@ -12,19 +12,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# system/software_defined_vehicle/health_monitor/catalog/health_monitor_config.proto
+# system/software_defined_vehicle/health_monitor/catalog/health_config.proto
 # proto-message: ServiceBundleHealthConfiguration
 
 instance_config {
   key: "instance1"
   value {
+    health_config { initial_delay_ms: 100 period_ms: 100 num_periods: 2 task_duration_ms: 100 }
+
     qos_config {
-      key: "qos-hb-topic-1"
+      key: "qos-hb-left-fog-light-status"
       value { qos_period_threshold_ms: 100 }
     }
 
     qos_config {
-      key: "qos-hb-topic-2"
+      key: "qos-hb-right-fog-light-status"
+      value { qos_period_threshold_ms: 100 qos_latency_threshold_ms: 50 }
+    }
+
+    qos_config {
+      key: "qos-hb-gearbox-status"
       value { qos_period_threshold_ms: 100 qos_latency_threshold_ms: 50 }
     }
   }
