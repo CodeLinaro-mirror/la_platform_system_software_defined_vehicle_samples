@@ -47,6 +47,7 @@ rust_ffi_shared {
         "libuser_preferences_utils_stable",
         // Contains service bundle interface definitions and helper macros.
         "libsdv_lifecycle_client_rust",
+        "libsdv_mw_clientlib",
     ],
     proc_macros: [
         "libasync_trait",

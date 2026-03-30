@@ -20,15 +20,19 @@ service_bundle {
   name: "SampleOemConCalServiceBundle"
   server {
     service: "com.android.sdv.concal.ConCalRegistrationService"
+    channel: "com-android-sdv-concal-con-cal-registration-service"
   }
   server {
     service: "com.android.sdv.concal.ConCalUpdateService"
+    channel: "com-android-sdv-concal-con-cal-update-service"
   }
   server {
     service: "com.android.sdv.concal.calib.server.ConCalCalibrationService"
+    channel: "com-android-sdv-concal-calib-server-con-cal-calibration-service"
   }
   server {
     service: "com.android.sdv.concal.calib.ConCalCalibrationNotificationService"
+    channel: "com-android-sdv-concal-calib-con-cal-calibration-notification-service"
   }
 }
 
@@ -36,8 +40,10 @@ service_bundle {
   name: "SampleOemConCalClientServiceBundle"
   client {
     service: "com.android.sdv.concal.ConCalRegistrationService"
+    channel: "com-android-sdv-concal-con-cal-registration-service"
   }
   client {
     service: "com.android.sdv.concal.ConCalUpdateService"
+    channel: "com-android-sdv-concal-con-cal-update-service"
   }
 }
