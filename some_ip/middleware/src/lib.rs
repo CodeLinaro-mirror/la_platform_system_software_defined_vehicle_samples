@@ -152,18 +152,21 @@ async fn rear_tire_service_main(context: ContextRef) -> sdv::status::SdvResult<(
     let sdv_comms = SdvComms { context };
     let mut someip_service = RearTireService::new(Arc::new(sdv_comms)).await?;
 
+    info!("Waiting for SomeIpTirePressure::REAR_RIGHT publisher");
     let mut tp_observer = wait_for_observer(
         &mut someip_service,
         subscriber::Variant::<SomeIpTirePressure>::REAR_RIGHT,
     )
     .await?;
 
+    info!("Waiting for SomeIpCompositeTirePressure::REAR_RIGHT publisher");
     let mut ctp_observer = wait_for_observer(
         &mut someip_service,
         subscriber::Variant::<SomeIpCompositeTirePressure>::REAR_RIGHT,
     )
     .await?;
 
+    info!("Publishers created!");
     tokio::spawn(async move {
         loop {
             match tp_observer.next().await {
