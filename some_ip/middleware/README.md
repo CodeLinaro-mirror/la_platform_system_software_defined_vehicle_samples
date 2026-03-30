@@ -89,7 +89,7 @@ adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.someip.RearTi
 Observe results in `logcat` output in another shell by running:
 
 ```
-logcat | grep middleware_someip
+logcat | grep middleware_someip_sample
 ```
 
 The output should resemble the following:
