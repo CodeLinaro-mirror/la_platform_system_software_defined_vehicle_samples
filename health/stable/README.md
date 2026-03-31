@@ -48,7 +48,7 @@ by the sample health monitoring service.
     ```bash
     adb root
 
-    adb shell sdv_service_bundle start instance1:com.sdv.sample_oem.health.monitored.SampleHMBundle/first-instance
+    adb shell sdv_service_bundle start instance1:com.android.sdv.sample.oem.health.monitored.SampleHMBundle/first-instance
     ```
 
     At start, the service bundle registers at Health Monitor and starts
@@ -86,7 +86,7 @@ by the sample health monitoring service.
     ```
 
     Monitored sevice `bash adb shell sdv_service_bundle create
-    instance1:com.sdv.sample_oem.health.monitored.SampleHMBundle/first-instance`
+    instance1:com.android.sdv.sample.oem.health.monitored.SampleHMBundle/first-instance`
 
     > **Note:** executing *sdv_service_bundle create* will call onStop of the
     > service bundle if and only if the service was already started. If not,

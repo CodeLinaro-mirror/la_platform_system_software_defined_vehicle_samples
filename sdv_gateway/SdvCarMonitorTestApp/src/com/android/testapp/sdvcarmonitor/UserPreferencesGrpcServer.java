@@ -30,7 +30,7 @@ public class UserPreferencesGrpcServer {
   private static final String USER_PREFERENCES_IDENTITY_KEY =
       "LIBSDVGATEWAY-7890123456\0\0\0\0\0\0\0\0";
   private static final String USER_PREFERENCES_SERVICE_UNIT_NAME =
-      "com-sdv-google-user-preferences-view-change-notifier";
+      "com-android-sdv-user-preferences-view-change-notifier";
   private final SdvGatewayClient mGatewayClient;
   private final Object mProcessNetworkLock;
   private Server server;
@@ -82,7 +82,7 @@ public class UserPreferencesGrpcServer {
           Log.d(TAG, "UserPreferencesGrpcServer thread started");
           UnitType unitType =
               new UnitType(
-                  "com.sdv.google.user_preferences",
+                  "com.android.sdv.user_preferences",
                   "UserPreferencesServiceBundle",
                   "view.ChangeNotifier");
 

@@ -12,20 +12,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 acls {
     name: "Readers"
-    include: "android.sdv.samples.gateway.DtSubscriber"
-    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.sdv.samples.gateway.DtSubscriber"
+    include: "com.android.sdv.samples.gateway.NativeTestApp"
     include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
 acls {
     name: "Writers"
-    include: "android.sdv.samples.gateway.DtPublisher"
-    include: "android.sdv.samples.gateway.NativeTestApp"
+    include: "com.android.sdv.samples.gateway.DtPublisher"
+    include: "com.android.sdv.samples.gateway.NativeTestApp"
     include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 

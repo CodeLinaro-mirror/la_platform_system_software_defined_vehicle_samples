@@ -12,14 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 # ACL policies for service units of bundle with data item.
 
 acls { name: "DiagnosticsAgent" include: "com.sdv.oem.diagnostics.DiagnosticsAgent" }
 
 service_units {
-  name: "com-sdv-google-diagnostics-event-event-overheating"
+  name: "com-android-sdv-diagnostics-event-event-overheating"
   acl_names: "DiagnosticsAgent"
 }

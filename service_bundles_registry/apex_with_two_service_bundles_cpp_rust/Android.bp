@@ -20,7 +20,7 @@ package {
 
 // Apex with two service bundles: C++ and Rust.
 apex {
-    name: "com.sdv.google.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
+    name: "com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust",
     defaults: ["service_bundles_registry_samples@apex_defaults"],
     // The service bundle(s) to be included in the apex.
     native_shared_libs: [

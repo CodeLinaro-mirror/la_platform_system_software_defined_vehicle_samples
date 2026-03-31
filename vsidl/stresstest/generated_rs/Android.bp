@@ -25,7 +25,7 @@ genrule {
         ":system_software_defined_vehicle_core_services_samples_vsidl_stresstest_catalog",
         ":sdv_vsidl_v1_protos",
         ":sdv_test_messages",
-        ":system_software_defined_vehicle_core_services_common_protos_com_sdv_google_test_messages",
+        ":system_software_defined_vehicle_core_services_common_protos_com_android_sdv_test_messages",
     ],
     tools: [
         "vsidlc",
@@ -41,6 +41,6 @@ genrule {
         "'$(locations :system_software_defined_vehicle_core_services_samples_vsidl_stresstest_catalog)' " +
         "$(genDir) " +
         "$(out)" +
-        " '$(locations :sdv_test_messages) $(locations :system_software_defined_vehicle_core_services_common_protos_com_sdv_google_test_messages)'" +
+        " '$(locations :sdv_test_messages) $(locations :system_software_defined_vehicle_core_services_common_protos_com_android_sdv_test_messages)'" +
         " -- --target-api pdk29",
 }

@@ -19,32 +19,32 @@
 //! This file was generated using the following command:
 //! vsidl_rc_generator --catalog-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/apex_v2/ --output-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/apex_v2/generated_rc_build_targets/Android.bp --variant runtime-config-prebuilts  --dependency-catalog-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1 --dependency-catalog-path ${ANDROID_BUILD_TOP}/system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/common/proto    --filegroup libdiagnostics_update_sample_catalog_files
 
-// Pre-compiled file with Diagnostics declaration for com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle.
+// Pre-compiled file with Diagnostics declaration for com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle.
 //
-// Usage: add the following line to com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle manifest declaration:
 // + diagnostics_config_path: "etc/vsidl_provider/UpdatableDiagnosticsBundle-diag-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle-diag-config.binpb-V2",
+    name: "com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle-diag-config.binpb-V2",
     filename: "UpdatableDiagnosticsBundle-diag-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2{diagnostics-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2{diagnostics-config.binpb}",
     installable: false,
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle.
 //
-// Usage: add the following line to com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle manifest declaration:
+// Usage: add the following line to com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/UpdatableDiagnosticsBundle-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle-vsidl-config.binpb-V2",
+    name: "com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle-vsidl-config.binpb-V2",
     filename: "UpdatableDiagnosticsBundle-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle_V2",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -57,7 +57,7 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --dependency-catalog-path system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/common/proto" +
-        " --package-name com.sdv.google.sample.diagnostics_update" +
+        " --package-name com.android.sdv.sample.diagnostics_update" +
         " --service-bundle-name UpdatableDiagnosticsBundle",
     out: [
         "diagnostics-config.binpb",

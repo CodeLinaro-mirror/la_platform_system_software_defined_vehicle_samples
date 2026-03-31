@@ -15,17 +15,14 @@
 # proto-message: ServiceBundleConfig
 
 # Service bundle FQIN with instance.
-package_name: "com.sdv.oem.sample.diagnostics"
+package_name: "com.android.sdv.sample.oem.diagnostics"
 service_bundle_name: "DiagnosticsSampleWithEvent"
 instance: "instance"
 
 state {
-    condition {
+  condition {
 
-    }
+  }
 
-    instances_states {
-        started: "instance"
-    }
+  instances_states { started: "instance" }
 }
-

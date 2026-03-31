@@ -135,7 +135,7 @@ int main(int /* argc */, char** /* argv */) {
     LOG(INFO) << "Creating TirePressure Publisher";
 
     std::string serializedTireFileDescriptorProto = getSerializedDescriptorProto(
-            android::sdv::samples::gateway::TirePressure::descriptor());
+            com::android::sdv::samples::gateway::TirePressure::descriptor());
     auto [tirePublisher, tirePubUnitId] =
             CreateSamplePublisher(context, kTireUnitTypeStr, kTireUnitNameStr,
                                   serializedTireFileDescriptorProto);
@@ -143,7 +143,7 @@ int main(int /* argc */, char** /* argv */) {
 
     LOG(INFO) << "Creating MirrorPositionAdjust Publisher";
     std::string serializedMirrorFileDescriptorProto = getSerializedDescriptorProto(
-            android::sdv::samples::gateway::MirrorPositionAdjust::descriptor());
+            com::android::sdv::samples::gateway::MirrorPositionAdjust::descriptor());
     auto [mirrorPublisher, mirrorPubUnitId] =
             CreateSamplePublisher(context, kMirrorUnitTypeStr, kMirrorUnitNameStr,
                                   serializedMirrorFileDescriptorProto);
@@ -156,8 +156,8 @@ int main(int /* argc */, char** /* argv */) {
     // Forever loop to keep publishing messages to the queue when the test service is running
     while (true) {
         // Publish tire pressure info
-        auto tireProto = std::make_unique<android::sdv::samples::gateway::TirePressure>(
-                android::sdv::samples::gateway::TirePressure());
+        auto tireProto = std::make_unique<com::android::sdv::samples::gateway::TirePressure>(
+                com::android::sdv::samples::gateway::TirePressure());
         // Generate a random number between 30 and 50 (inclusive)
         // Explanation of the calculation:
         // - std::rand() % 21:  Produces a random number between 0 and 20.
@@ -167,19 +167,21 @@ int main(int /* argc */, char** /* argv */) {
         tireProto->set_pressure(pressureValue);
         if (pressureValue % 2 == 0) {
             tireProto->set_location(
-                    android::sdv::samples::gateway::TirePressure_Location_FRONT_LEFT);
+                    com::android::sdv::samples::gateway::TirePressure_Location_FRONT_LEFT);
         } else {
             tireProto->set_location(
-                    android::sdv::samples::gateway::TirePressure_Location_FRONT_RIGHT);
+                    com::android::sdv::samples::gateway::TirePressure_Location_FRONT_RIGHT);
         }
         serializeAndPublishMessage(std::move(tireProto), &tirePublisher);
 
         std::this_thread::sleep_for(std::chrono::seconds(3));
 
         // Publish mirror position adjust info
-        auto mirrorProto = std::make_unique<android::sdv::samples::gateway::MirrorPositionAdjust>(
-                android::sdv::samples::gateway::MirrorPositionAdjust());
-        mirrorProto->set_axis(android::sdv::samples::gateway::MirrorPositionAdjust_Axis_AXIS_X);
+        auto mirrorProto =
+                std::make_unique<com::android::sdv::samples::gateway::MirrorPositionAdjust>(
+                        com::android::sdv::samples::gateway::MirrorPositionAdjust());
+        mirrorProto->set_axis(
+                com::android::sdv::samples::gateway::MirrorPositionAdjust_Axis_AXIS_X);
         const float randomIntensity = (float)(rand()) / (float)(RAND_MAX);
         mirrorProto->set_intensity(randomIntensity);
         serializeAndPublishMessage(std::move(mirrorProto), &mirrorPublisher);

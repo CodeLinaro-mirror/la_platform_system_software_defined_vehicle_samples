@@ -29,14 +29,14 @@ aidl_interface {
             enabled: true,
             apex_available: [
                 "//apex_available:platform",
-                "com.sdv.google.sample.tracing",
+                "com.android.sdv.sample.tracing",
             ],
         },
         rust: {
             enabled: true,
             apex_available: [
                 "//apex_available:platform",
-                "com.sdv.google.sample.tracing",
+                "com.android.sdv.sample.tracing",
             ],
         },
         java: {

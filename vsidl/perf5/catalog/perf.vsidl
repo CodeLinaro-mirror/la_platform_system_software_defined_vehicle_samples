@@ -20,23 +20,25 @@ service_bundle {
   name: "PerfFirst"
 
   publisher {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessage"
-    channel: "ONE"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
+    topic: "repeated-one"
+    capacity: 8
   }
 
   publisher {
-    message: "com.sdv.google.test_messages.SmallTestMessage"
-    channel: "ONE"
+    message: "com.android.sdv.test_messages.SmallTestMessage"
+    topic: "small-one"
+    capacity: 8
   }
 
   subscriber {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessage"
-    channel: "TWO"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
+    topic: "repeated-two"
   }
 
   subscriber {
-    message: "com.sdv.google.test_messages.SmallTestMessage"
-    channel: "TWO"
+    message: "com.android.sdv.test_messages.SmallTestMessage"
+    topic: "small-two"
   }
 }
 
@@ -44,22 +46,24 @@ service_bundle {
   name: "PerfSecond"
 
   publisher {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessage"
-    channel: "TWO"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
+    topic: "repeated-two"
+    capacity: 8
   }
 
   publisher {
-    message: "com.sdv.google.test_messages.SmallTestMessage"
-    channel: "TWO"
+    message: "com.android.sdv.test_messages.SmallTestMessage"
+    topic: "small-two"
+    capacity: 8
   }
 
   subscriber {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessage"
-    channel: "ONE"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
+    topic: "repeated-one"
   }
 
   subscriber {
-    message: "com.sdv.google.test_messages.SmallTestMessage"
-    channel: "ONE"
+    message: "com.android.sdv.test_messages.SmallTestMessage"
+    topic: "small-one"
   }
 }

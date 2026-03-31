@@ -56,7 +56,7 @@ adb logcat | grep sdv_diagnostics_agent
 Using root, because the binary is on the `/product` partition.
 
 ```bash
-adb -s <VM address> shell su root sdv_service_bundle start local-vm:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/default
+adb -s <VM address> shell su root sdv_service_bundle start local-vm:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/default
 ```
 
 Diagnostics provider 1 registers RPC servers for diagnostics interfaces as well
@@ -86,24 +86,24 @@ Logs at boot, before launching sample binary:
 11-26 08:11:38.650   331   372 I sdv_diagnostics_agent: main: Starting interaction with DataItems
 11-26 08:11:38.650   331   371 I sdv_diagnostics_agent: main: Starting interaction with IoControls
 11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Starting interaction with RoutineControls
-11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-sdv-google-diagnostics-routine-control-routine-control-service")
+11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-android-sdv-diagnostics-routine-control-routine-control-service")
 11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Starting interaction with FaultListeners
-11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-sdv-google-diagnostics-fault-fault-listener-service")
-11-26 08:11:38.650   331   372 I sdv_diagnostics_agent: main: Listening for service units registration by type : com.sdv.google.diagnostics.DiagnosticsManager#data_item.DataItemService
-11-26 08:11:38.650   331   371 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-sdv-google-diagnostics-io-control-io-control-service")
+11-26 08:11:38.650   331   373 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-android-sdv-diagnostics-fault-fault-listener-service")
+11-26 08:11:38.650   331   372 I sdv_diagnostics_agent: main: Listening for service units registration by type : com.android.sdv.diagnostics.DiagnosticsManager#data_item.DataItemService
+11-26 08:11:38.650   331   371 I sdv_diagnostics_agent: main: Waiting for service unit: Some("com-android-sdv-diagnostics-io-control-io-control-service")
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: main: Service unit change received: Registered(
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:     ServiceUnitDefinition(
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:         0x00007176abadf540,
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:     ),
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: )
-11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsSampleWithDataItem/instance / com-sdv-google-diagnostics-data-item-data-item-service
-11-26 08:11:40.180   331   370 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsSampleWithDataItem/instance : com-sdv-google-diagnostics-data-item-data-item-service
-11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: main: Diagnostics declaration of a instance1:com.sdv.oem.sample.diagnostics.DiagnosticsSampleWithDataItem/instance : Some(
+11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem/instance / com-android-sdv-diagnostics-data-item-data-item-service
+11-26 08:11:40.180   331   370 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem/instance : com-android-sdv-diagnostics-data-item-data-item-service
+11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: main: Diagnostics declaration of a instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem/instance : Some(
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:     DiagnosticsDeclaration {
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:         data_item: [
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:             DataItem {
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                 id: "pressure",
-11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                 message_name: "com.sdv.oem.sample.diagnostics.Pressure",
+11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                 message_name: "com.android.sdv.sample.oem.diagnostics.Pressure",
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                 is_writable: false,
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                 special_fields: SpecialFields {
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent:                     unknown_fields: UnknownFields {
@@ -130,7 +130,7 @@ Logs at boot, before launching sample binary:
 11-26 08:11:40.180   331   370 D sdv_diagnostics_agent: )
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent: main: Trying to read data item: DataItem {
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     id: "pressure",
-11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     message_name: "com.sdv.oem.sample.diagnostics.Pressure",
+11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     message_name: "com.android.sdv.sample.oem.diagnostics.Pressure",
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     is_writable: false,
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     special_fields: SpecialFields {
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:         unknown_fields: UnknownFields {
@@ -141,11 +141,11 @@ Logs at boot, before launching sample binary:
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:         },
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent:     },
 11-26 08:11:40.197   331   370 D sdv_diagnostics_agent: }
-11-26 08:11:40.197   331   370 D sdv_diagnostics_agent: main: Performing RPC call: com.sdv.google.diagnostics.DiagnosticsManager#data_item.DataItemService:ReadDataItem
-11-26 08:11:40.203   331   370 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.sdv.google.diagnostics.data_item.DataItemService/
+11-26 08:11:40.197   331   370 D sdv_diagnostics_agent: main: Performing RPC call: com.android.sdv.diagnostics.DiagnosticsManager#data_item.DataItemService:ReadDataItem
+11-26 08:11:40.203   331   370 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.android.sdv.diagnostics.data_item.DataItemService/
 11-26 08:11:40.282   331   373 I sdv_diagnostics_agent: main: Response for RPC call [ReadDataItem]: Ok(ReadDataItemResponse { value: [13, 51, 51, 200, 66], response_code: POSITIVE_RESPONSE, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })
-11-26 08:11:40.285   331   373 D sdv_diagnostics_agent: main: Read data item: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsSampleWithDataItem/instance#pressure, proto_value: [13, 51, 51, 200, 66], uds_value [66, 200, 51, 51]
-11-26 08:11:40.671   331   372 I sdv_diagnostics_agent: main: Subscribing to new event: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsSampleWithEvent/instance#overheating-event
+11-26 08:11:40.285   331   373 D sdv_diagnostics_agent: main: Read data item: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem/instance#pressure, proto_value: [13, 51, 51, 200, 66], uds_value [66, 200, 51, 51]
+11-26 08:11:40.671   331   372 I sdv_diagnostics_agent: main: Subscribing to new event: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEvent/instance#overheating-event
 11-26 08:11:40.872   331   372 I sdv_diagnostics_agent: main: Subscribe to event with msg size: 26
 11-26 08:11:40.872   331   372 I sdv_diagnostics_agent: main: Available to read: 1
 11-26 08:11:40.872   331   372 I sdv_diagnostics_agent: main: Event received: Ok(
@@ -199,25 +199,25 @@ After launching sample binary:
 11-28 10:04:20.034   327   378 D sdv_diagnostics_agent:         0x00007811a33419e0,
 11-28 10:04:20.034   327   378 D sdv_diagnostics_agent:     ),
 11-28 10:04:20.034   327   378 D sdv_diagnostics_agent: )
-11-28 10:04:20.034   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance / com-sdv-google-diagnostics-event-event-lowpressure
-11-28 10:04:20.034   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : com-sdv-google-diagnostics-event-event-lowpressure
+11-28 10:04:20.034   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance / com-android-sdv-diagnostics-event-event-lowpressure
+11-28 10:04:20.034   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : com-android-sdv-diagnostics-event-event-lowpressure
 11-28 10:04:20.036   327   378 D sdv_diagnostics_agent: main: Service unit change received: Registered(
 11-28 10:04:20.036   327   378 D sdv_diagnostics_agent:     ServiceUnitDefinition(
 11-28 10:04:20.036   327   378 D sdv_diagnostics_agent:         0x00007811a3343c90,
 11-28 10:04:20.036   327   378 D sdv_diagnostics_agent:     ),
 11-28 10:04:20.036   327   378 D sdv_diagnostics_agent: )
-11-28 10:04:20.036   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance / pressure-change-publisher
-11-28 10:04:20.036   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : pressure-change-publisher
+11-28 10:04:20.036   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance / pressure-change-publisher
+11-28 10:04:20.036   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : pressure-change-publisher
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: main: Service unit change received: Registered(
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:     ServiceUnitDefinition(
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:         0x00007811a3345160,
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:     ),
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: )
-11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance / com-sdv-google-diagnostics-data-item-data-item-service
-11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : com-sdv-google-diagnostics-data-item-data-item-service
-11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: sdv_config_provider::vsidl_provider: VSIDL: using fallback for instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance
-11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: sdv_config_provider::vsidl_provider: VSIDL: using fallback for instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance
-11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: main: Diagnostics declaration of a instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : Some(
+11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: main: Service unit registered: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance / com-android-sdv-diagnostics-data-item-data-item-service
+11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : com-android-sdv-diagnostics-data-item-data-item-service
+11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: sdv_config_provider::vsidl_provider: VSIDL: using fallback for instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance
+11-28 10:04:20.039   327   378 I sdv_diagnostics_agent: sdv_config_provider::vsidl_provider: VSIDL: using fallback for instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance
+11-28 10:04:20.039   327   378 D sdv_diagnostics_agent: main: Diagnostics declaration of a instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : Some(
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:     DiagnosticsDeclaration {
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:         data_item: [],
 11-28 10:04:20.039   327   378 D sdv_diagnostics_agent:         io_control: [],
@@ -238,24 +238,24 @@ After launching sample binary:
 11-28 10:04:20.046   327   378 I sdv_diagnostics_agent:         0x00007811a3341c30,
 11-28 10:04:20.046   327   378 I sdv_diagnostics_agent:     ),
 11-28 10:04:20.046   327   378 I sdv_diagnostics_agent: )
-11-28 10:04:20.046   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : com-sdv-google-diagnostics-routine-control-routine-control-service
-11-28 10:04:20.046   327   378 D sdv_diagnostics_agent: main: Performing RPC call: com.sdv.google.diagnostics.DiagnosticsManager#routine_control.RoutineControlService:StartRoutine
+11-28 10:04:20.046   327   378 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : com-android-sdv-diagnostics-routine-control-routine-control-service
+11-28 10:04:20.046   327   378 D sdv_diagnostics_agent: main: Performing RPC call: com.android.sdv.diagnostics.DiagnosticsManager#routine_control.RoutineControlService:StartRoutine
 11-28 10:04:20.048   327   374 I sdv_diagnostics_agent: main: Event received: Registered(
 11-28 10:04:20.048   327   374 I sdv_diagnostics_agent:     ServiceUnitDefinition(
 11-28 10:04:20.048   327   374 I sdv_diagnostics_agent:         0x00007811a334d530,
 11-28 10:04:20.048   327   374 I sdv_diagnostics_agent:     ),
 11-28 10:04:20.048   327   374 I sdv_diagnostics_agent: )
-11-28 10:04:20.048   327   374 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : com-sdv-google-diagnostics-io-control-io-control-service
-11-28 10:04:20.048   327   374 D sdv_diagnostics_agent: main: Performing RPC call: com.sdv.google.diagnostics.DiagnosticsManager#io_control.IoControlService:FreezeCurrentState
-11-28 10:04:20.049   327   378 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.sdv.google.diagnostics.routine_control.RoutineControlService/
-11-28 10:04:20.049   327   378 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.sdv.google.diagnostics.io_control.IoControlService/
+11-28 10:04:20.048   327   374 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : com-android-sdv-diagnostics-io-control-io-control-service
+11-28 10:04:20.048   327   374 D sdv_diagnostics_agent: main: Performing RPC call: com.android.sdv.diagnostics.DiagnosticsManager#io_control.IoControlService:FreezeCurrentState
+11-28 10:04:20.049   327   378 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.android.sdv.diagnostics.routine_control.RoutineControlService/
+11-28 10:04:20.049   327   378 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.android.sdv.diagnostics.io_control.IoControlService/
 11-28 10:04:20.049   327   375 I sdv_diagnostics_agent: main: Event received: Registered(
 11-28 10:04:20.049   327   375 I sdv_diagnostics_agent:     ServiceUnitDefinition(
 11-28 10:04:20.049   327   375 I sdv_diagnostics_agent:         0x00007811a3342570,
 11-28 10:04:20.049   327   375 I sdv_diagnostics_agent:     ),
 11-28 10:04:20.049   327   375 I sdv_diagnostics_agent: )
-11-28 10:04:20.049   327   375 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.sdv.oem.sample.diagnostics.DiagnosticsProvider1/instance : com-sdv-google-diagnostics-fault-fault-listener-service
-11-28 10:04:20.049   327   375 D sdv_diagnostics_agent: main: Performing RPC call: com.sdv.google.diagnostics.DiagnosticsManager#fault_listener.FaultListenerService:OnFaultStatusChange
+11-28 10:04:20.049   327   375 I sdv_diagnostics_agent: main: Discovered unit: instance1:com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1/instance : com-android-sdv-diagnostics-fault-fault-listener-service
+11-28 10:04:20.049   327   375 D sdv_diagnostics_agent: main: Performing RPC call: com.android.sdv.diagnostics.DiagnosticsManager#fault_listener.FaultListenerService:OnFaultStatusChange
 11-28 10:04:20.049   327   374 I sdv_diagnostics_agent: main: Available to read: 1
 11-28 10:04:20.050   327   374 I sdv_diagnostics_agent: main: Event received: Ok(
 11-28 10:04:20.050   327   374 I sdv_diagnostics_agent:     Event {
@@ -271,7 +271,7 @@ After launching sample binary:
 11-28 10:04:20.050   327   374 I sdv_diagnostics_agent:         },
 11-28 10:04:20.050   327   374 I sdv_diagnostics_agent:     },
 11-28 10:04:20.050   327   374 I sdv_diagnostics_agent: )
-11-28 10:04:20.052   327   375 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.sdv.google.diagnostics.fault.FaultListenerService/
+11-28 10:04:20.052   327   375 D sdv_diagnostics_agent: sdv_comms::rpc::client: Client's request path was set to: /com.android.sdv.diagnostics.fault.FaultListenerService/
 11-28 10:04:20.072   327   378 I sdv_diagnostics_agent: main: Response for RPC call [StartRoutine]: Ok(RoutineControlResponse { routine_info: 0, response: [], response_code: POSITIVE_RESPONSE, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })
 11-28 10:04:20.079   327   374 I sdv_diagnostics_agent: main: Response for RPC call [OnFaultStatusChange]: Ok(OnFaultStatusChangeResponse { special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })
 11-28 10:04:20.082   327   373 I sdv_diagnostics_agent: main: Response for RPC call [FreezeCurrentState]: Ok(IoControlResponse { value: [13, 51, 51, 200, 66], response_code: POSITIVE_RESPONSE, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })

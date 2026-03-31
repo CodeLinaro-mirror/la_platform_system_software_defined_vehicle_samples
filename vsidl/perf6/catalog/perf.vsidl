@@ -20,7 +20,7 @@ service_bundle {
   name: "PerfFirst"
 
   publisher {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessageMultiPub"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessageMultiPub"
   }
 }
 
@@ -28,6 +28,6 @@ service_bundle {
   name: "PerfSecond"
 
   subscriber {
-    message: "com.sdv.google.test_messages.RepeatedNestedTestMessageMultiPub"
+    message: "com.android.sdv.test_messages.RepeatedNestedTestMessageMultiPub"
   }
 }

@@ -11,26 +11,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 acls {
-    name: "ConCalClients"
-    include: "com.sdv.oem.sample.concal.SampleOemConCalClientServiceBundle"
+  name: "ConCalClients"
+  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
 }
 
 acls {
-    name: "UpdateAgent"
-    include: "com.sdv.oem.sample.concal.SampleOemConCalClientServiceBundle"
+  name: "UpdateAgent"
+  include: "com.android.sdv.sample.oem.concal.SampleOemConCalClientServiceBundle"
 }
 
+service_units { name: "com-android-sdv-concal-con-cal-update-service" acl_names: "UpdateAgent" }
 
 service_units {
-    name: "com-sdv-google-concal-con-cal-update-service"
-    acl_names: "UpdateAgent"
-}
-
-service_units {
-    name: "com-sdv-google-concal-con-cal-registration-service"
-    acl_names: "ConCalClients"
+  name: "com-android-sdv-concal-con-cal-registration-service"
+  acl_names: "ConCalClients"
 }

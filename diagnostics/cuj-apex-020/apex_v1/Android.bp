@@ -17,17 +17,17 @@ package {
 }
 
 apex {
-    name: "com.sdv.google.sample.diagnostics_update",
-    key: "com.sdv.google.sample.diagnostics_update.key",
-    certificate: ":com.sdv.google.sample.diagnostics_update.certificate",
+    name: "com.android.sdv.sample.diagnostics_update",
+    key: "com.android.sdv.sample.diagnostics_update.key",
+    certificate: ":com.android.sdv.sample.diagnostics_update.certificate",
     manifest: "apex_manifest.json",
     file_contexts: "file_contexts",
     prebuilts: [
-        "com.sdv.google.sample.diagnostics_update.acl.textproto",
-        "com.sdv.google.sample.diagnostics_update.linker_config_file",
-        "com.sdv.google.sample.diagnostics_update.updatable_bundle_manifest",
-        "com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle-diag-config.binpb",
-        "com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle-vsidl-config.binpb",
+        "com.android.sdv.sample.diagnostics_update.acl.textproto",
+        "com.android.sdv.sample.diagnostics_update.linker_config_file",
+        "com.android.sdv.sample.diagnostics_update.updatable_bundle_manifest",
+        "com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle-diag-config.binpb",
+        "com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle-vsidl-config.binpb",
     ],
     native_shared_libs: [
         "libupdatable_diagnostics_bundle",
@@ -38,7 +38,7 @@ apex {
 }
 
 prebuilt_etc {
-    name: "com.sdv.google.sample.diagnostics_update.acl.textproto",
+    name: "com.android.sdv.sample.diagnostics_update.acl.textproto",
     src: "acl.textproto",
     filename: "acl_policy.textproto",
     sub_dir: "acl",
@@ -46,7 +46,7 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.sdv.google.sample.diagnostics_update.updatable_bundle_manifest",
+    name: "com.android.sdv.sample.diagnostics_update.updatable_bundle_manifest",
     src: "updatable_bundle_manifest.textproto",
     // filename needs to be the one defined below. One bundle manifest per apex file, containing
     // a bundle_metadata for each bundle in the apex

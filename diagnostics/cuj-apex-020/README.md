@@ -92,7 +92,7 @@ diff '--color=auto' -r '--exclude=Android.bp' '--exclude=README.md' '--exclude=g
 diff '--color=auto' -r '--exclude=Android.bp' '--exclude=README.md' '--exclude=generated_rs' '--exclude=src' apex_v1/updatable_diagnostics_bundle.vsidl apex_v2/updatable_diagnostics_bundle.vsidl
 8a9,11
 >     build_cfg {
->         target_name: "com_sdv_google_sample_diagnostics_update_updatable_diagnostics_bundle_v2"
+>         target_name: "com_android_sdv_sample_diagnostics_update_updatable_diagnostics_bundle_v2"
 >     }
 18c21,27
 <                 response: "TirePressureSimple"
@@ -110,7 +110,7 @@ Above illustrates that no change in proto definitions was required for updating
 diagnostics schema.
 
 Additionally, sample uses `sdv_update_manager_client` defined in update manager
-sample `com.sdv.google.sample.update_manager.client`, as it provides a CLI for
+sample `com.android.sdv.sample.update_manager.client`, as it provides a CLI for
 interacting with the update manager
 
 ## Sample execution
@@ -126,7 +126,7 @@ adb wait-for-device && adb root
 ### Launch diagnostics reporting service bundle
 
 ```bash
-adb shell sdv_service_bundle start instance1:com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle/instance1
+adb shell sdv_service_bundle start instance1:com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle/instance1
 ```
 
 ### Inspect DiagnosticManager logcat output
@@ -145,7 +145,7 @@ unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size:
 ### Build v2 of the diagnostics service bundle
 
 ```bash
-m com.sdv.google.sample.diagnostics_update.v2
+m com.android.sdv.sample.diagnostics_update.v2
 ```
 
 Build output, the built apex, should reside in:
@@ -168,18 +168,18 @@ adb shell mkdir data/mydir
 ```
 
 ```bash
-adb push ${ANDROID_BUILD_TOP}/out/target/product/sdv_core_cf/product/apex/com.sdv.google.sample.diagnostics_update.v2.apex /data/mydir/
+adb push ${ANDROID_BUILD_TOP}/out/target/product/sdv_core_cf/product/apex/com.android.sdv.sample.diagnostics_update.v2.apex /data/mydir/
 ```
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client \
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client \
   prepare service-bundle \
   --boot_attempts 2 \
-  --apex_path /data/mydir/com.sdv.google.sample.diagnostics_update.v2.apex
+  --apex_path /data/mydir/com.android.sdv.sample.diagnostics_update.v2.apex
 ```
 
 ```bash
-adb shell /apex/com.sdv.google.sample.update_manager.client/bin/sdv_update_manager_client activate
+adb shell /apex/com.android.sdv.sample.update_manager.client/bin/sdv_update_manager_client activate
 ```
 
 ```bash
@@ -190,7 +190,7 @@ adb wait-for-device && adb root
 ### Launch diagnostics reporting service bundle post update
 
 ```bash
-adb shell sdv_service_bundle start instance1:com.sdv.google.sample.diagnostics_update.UpdatableDiagnosticsBundle/instance1
+adb shell sdv_service_bundle start instance1:com.android.sdv.sample.diagnostics_update.UpdatableDiagnosticsBundle/instance1
 ```
 
 ### Inspect DiagnosticManager logcat output post update

@@ -31,21 +31,17 @@ is configured.
 
 ## SELinux permissions
 
-All native and Java applications using the respective SDV Gateway client library
-require networking permissions and the SELinux `sdv_gateway_client` attribute:
+Native and Java applications require specific SELinux permissions to use the
+features within the SDV Gateway client library. These permissions can be granted
+via the `sdv_gateway_client_domain()` SELinux macro.
 
 ```selinux
-# Use the SDV Gateway AIDL service
-typeattribute my_oem_sdv_gateway_client_app sdv_gateway_client;
-# Network permissions
-net_domain(my_oem_sdv_gateway_client_app);
+sdv_gateway_client_domain(my_oem_sdv_gateway_client_app)
 ```
 
 Where the `my_oem_sdv_gateway_client_app` domain is defined by the OEM for the
-Java applications allowed to use the SDV Gateway. The SDV Gateway should only be
-used from system and privileged applications. Java applications using the SDV
-Gateway client library must also have `net_domain` (for granting networking
-SELinux permissions).
+Java application. The SDV Gateway should only be used from system and privileged
+applications.
 
 ## Build the SDV VM
 
@@ -84,19 +80,14 @@ cvd create -base_instance_num=1 --config=sdv_core_instance1
 Expect some output finishing with `VIRTUAL_DEVICE_BOOT_COMPLETED` to know that
 the VM is ready to be used.
 
-In this way, the VM is started with TLS enabled for RPC using a pre-provisioned
-vvmtruststore (i.e., in locked, secure mode).
-
-Make sure that the companion IVI VM is also started in locked mode so that the
-communication can happen.
-
-### Alternatively: Run the SDV VM in unlocked SDV boot mode with insecure (TLS disabled) RPC
-
-Alternatively, the SDV VM can be started in Boot Mode unlocked by using:
-
-```bash
-cvd create -base_instance_num=1 --config=sdv_core_instance1 --extra_kernel_cmdline='androidboot.sdv.boot_mode=unlocked'
-```
+This command starts the VM using the preconfigured `instance1` values from the
+SDV development mesh (see `device/google/sdv/sdv_core_cf/config/Android.bp` for
+details). Although this configuration uses test secrets, it is set to `locked`
+SDV boot mode—the production configuration where TLS is enabled for RPC. In
+contrast, TLS is disabled in `unlocked` SDV boot mode. Ensure the companion IVI
+VM is also started in `locked` SDV boot mode to enable communication. For more
+information, see
+[Mesh status and provisioning](https://docs.partner.android.com/automotive/sdv/workstreams/core/vm-attestation/provisioning).
 
 ## Run the IVI VM in an IVI terminal
 
@@ -111,19 +102,10 @@ Notice the message `Point your browser to https://localhost:8444 to interact
 with the device`. After you launch the App you can navigate to that URL to see
 its UI and changes.
 
-In this way, the VM is started with TLS enabled for RPC using a pre-provisioned
-vvmtruststore (i.e., in locked, secure mode).
-
-Make sure that the companion IVI VM is also started in locked mode so that the
-communication can happen.
-
-### Alternatively: Run the IVI VM in unlocked SDV boot mode with insecure (TLS disabled) RPC
-
-Alternatively, the IVI VM can be started in Boot Mode unlocked by using:
-
-```bash
-cvd create -base_instance_num=2 --config=sdv_ivi_instance2 --extra_kernel_cmdline='androidboot.sdv.boot_mode=unlocked'
-```
+Similarly to the first VM, this command starts the VM using the preconfigured
+`instance2` values from the SDV development mesh that is set to `locked` SDV
+boot mode. Ensure the companion SDV Core VM is also started in `locked` SDV boot
+mode to enable communication.
 
 ## Launch gRPC servers
 
@@ -165,23 +147,33 @@ adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.sdv.oem.user_pre
 
 ### Logcat Verification
 
-This logcat + grep command: `bash adb -s 0.0.0.0:6520 logcat | grep
-com_sdv_oem_user_preferences_CarSeatsService_default`
+This logcat + grep command:
 
-Should print: `I com_sdv_oem_user_preferences_CarSeatsService_default:
-user_controllable_service_impl: Registering settings group with name:
-DRIVER_SEAT, I com_sdv_oem_user_preferences_CarSeatsService_default: Version: 1
-I com_sdv_oem_user_preferences_CarSeatsService_default: sdv_car_seats_service:
-Started service bundle`
+```bash
+adb -s 0.0.0.0:6520 logcat | grep com_sdv_oem_user_preferences_CarSeatsService_default
+```
 
-This logcat + grep command: `bash adb -s 0.0.0.0:6520 logcat | grep
-com_sdv_oem_user_preferences_HvacService_default`
+Should print:
 
-Should print: `I com_sdv_oem_user_preferences_HvacService_default:
-user_controllable_service_impl: Registering settings group with name: HVAC, I
-com_sdv_oem_user_preferences_HvacService_default: Version: 1 I
-com_sdv_oem_user_preferences_HvacService_default: sdv_hvac_service: Started
-service bundle`
+```bash
+I com_sdv_oem_user_preferences_CarSeatsService_default: user_controllable_service_impl: Registering settings group with name: DRIVER_SEAT,
+I com_sdv_oem_user_preferences_CarSeatsService_default: Version: 1
+I com_sdv_oem_user_preferences_CarSeatsService_default: sdv_car_seats_service: Started service bundle
+```
+
+This logcat + grep command:
+
+```bash
+adb -s 0.0.0.0:6520 logcat | grep com_sdv_oem_user_preferences_HvacService_default
+```
+
+Should print:
+
+```bash
+I com_sdv_oem_user_preferences_HvacService_default: user_controllable_service_impl: Registering settings group with name: HVAC,
+I com_sdv_oem_user_preferences_HvacService_default: Version: 1
+I com_sdv_oem_user_preferences_HvacService_default: sdv_hvac_service: Started service bundle
+```
 
 ### Verification
 
@@ -323,8 +315,14 @@ notification.
 
 ## Publishing data through data tunnel
 
-1.  Start the UI `bash aae device screen 0.0.0.0:6521`
+1.  Start the UI
+
+    ```bash
+    aae device screen 0.0.0.0:6521
+    ```
+
 2.  Start the test app from the UI
+
 3.  Run the following cmd to start the subscriber
 
     ```bash
@@ -343,10 +341,10 @@ notification.
     press the publish button and should be able to see logs similar to the
     following:
 
-```bash
-06-06 17:21:38.922   375   379 I dt_mw_subscriber: main: Subscribed message from {...} received: TirePressure {...
-06-06 17:21:38.922   375   379 I dt_mw_subscriber: main: Subscribed message from {...} received: MirrorPositionAdjust {...
-```
+    ```bash
+    06-06 17:21:38.922   375   379 I dt_mw_subscriber: main: Subscribed message from {...} received: TirePressure {...
+    06-06 17:21:38.922   375   379 I dt_mw_subscriber: main: Subscribed message from {...} received: MirrorPositionAdjust {...
+    ```
 
 ## Stop / restart SDV Gateway Client
 
@@ -397,7 +395,7 @@ notification.
     05-23 12:33:00.657  5207  5207 I libsdvgatewayclient: Registered publication, id = 2
     05-23 12:33:00.657  5207  5207 I libsdvgatewayclient: Registered service unit, name = mirror-position-adjust
     05-23 12:33:00.659  5207  5207 I libsdvgatewayclient: Registered publication, id = 3
-    05-23 12:33:00.671   788   802 I sdv_gateway: Server created successfully for: android-sdv-samples-gateway-sunroof-sunroof at port 4849
+    05-23 12:33:00.671   788   802 I sdv_gateway: Server created successfully for: com-android-sdv-samples-gateway-sunroof-sunroof at port 4849
     ```
 
 3.  The services and publishers provided by SdvCarMonitorTestApp should be

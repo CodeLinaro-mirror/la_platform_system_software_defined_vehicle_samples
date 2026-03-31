@@ -21,7 +21,7 @@ option java_package = "com.android.sdv.sdvgrpclibrary";
 option java_outer_classname = "SunroofProto";
 option objc_class_prefix = "Sunroof";
 
-package android.sdv.samples.gateway.sunroof;
+package com.android.sdv.samples.gateway.sunroof;
 
 import "google/protobuf/empty.proto";
 

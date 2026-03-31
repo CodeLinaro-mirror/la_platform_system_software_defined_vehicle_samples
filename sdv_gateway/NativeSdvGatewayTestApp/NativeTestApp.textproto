@@ -12,21 +12,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 acls {
     name: "MirrorPositionAdjustReaders"
-    include: "android.sdv.samples.gateway.DtSubscriber"
+    include: "com.android.sdv.samples.gateway.DtSubscriber"
 }
 
 acls {
     name: "SunroofClients"
-    include: "android.sdv.samples.gateway.SunroofClient"
+    include: "com.android.sdv.samples.gateway.SunroofClient"
 }
 
 service_units {
-    name: "android-sdv-samples-gateway-sunroof-sunroof"
+    name: "com-android-sdv-samples-gateway-sunroof-sunroof"
     acl_names: "SunroofClients"
 }
 

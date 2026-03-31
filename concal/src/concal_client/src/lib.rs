@@ -16,8 +16,8 @@
 
 //! ConCal Sample Client
 
-use com_sdv_google_concal_con_cal_registration_service_rpc::Client as RegistrationClient;
-use com_sdv_google_concal_con_cal_update_service_rpc::Client as UpdateClient;
+use com_android_sdv_concal_con_cal_registration_service_rpc::Client as RegistrationClient;
+use com_android_sdv_concal_con_cal_update_service_rpc::Client as UpdateClient;
 use concal_api::concal_registration_service::*;
 use concal_api::concal_update_service::*;
 use concal_api::config_override::config_override_key_value::Value;
@@ -37,7 +37,7 @@ use sdv::mw::UnitName;
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::sd::ServiceUnitChangeEvent;
 use sdv_comms::sd::{ServiceDiscoveryManager, UnitNameDiscoveryArgs};
-use sdv_mw_rs_com_sdv_oem_sample_concal_sample_oem_con_cal_client_service_bundle::SampleOemConCalClientServiceBundle;
+use sdv_mw_rs_com_android_sdv_sample_oem_concal_sample_oem_con_cal_client_service_bundle::SampleOemConCalClientServiceBundle;
 use sdvtestconcal_proto_rust::rear_view_camera::RearViewCamera;
 use std::mem;
 use std::sync::Arc;
@@ -91,7 +91,7 @@ async fn setup_register_config_rpc(context: ContextRef) -> RegistrationClient {
     let sdv_comms = SdvComms { context };
     let sd = ServiceDiscoveryManager::new(context);
     let unit_name_args = UnitNameDiscoveryArgs::new_builder()
-        .set_sdv_package_name("com.sdv.oem.sample.concal")
+        .set_sdv_package_name("com.android.sdv.sample.oem.concal")
         .set_service_bundle_name("SampleOemConCalServiceBundle")
         .set_service_unit_name(RegistrationClient::DEFAULT_UNIT_NAME)
         .build()
@@ -103,7 +103,7 @@ async fn setup_register_config_rpc(context: ContextRef) -> RegistrationClient {
         if let ServiceUnitChangeEvent::Registered(sud) = event {
             let service_identity = sud.get_service_bundle_identity();
             let fqin = service_identity.get_fqin();
-            if fqin.get_sdv_package_name() == "com.sdv.oem.sample.concal"
+            if fqin.get_sdv_package_name() == "com.android.sdv.sample.oem.concal"
                 && fqin.get_service_bundle_name() == "SampleOemConCalServiceBundle"
                 && fqin.get_service_instance_name() == "default"
             {
@@ -117,7 +117,7 @@ async fn setup_register_config_rpc(context: ContextRef) -> RegistrationClient {
     service_bundle
         .create_rpc_client::<RegistrationClient>(
             UnitName::builder()
-                .package_name("com.sdv.oem.sample.concal")
+                .package_name("com.android.sdv.sample.oem.concal")
                 .bundle_name("SampleOemConCalServiceBundle")
                 .service_unit_name(RegistrationClient::DEFAULT_UNIT_NAME)
                 .build()
@@ -134,7 +134,7 @@ async fn setup_update_config_rpc(context: ContextRef) -> UpdateClient {
     service_bundle
         .create_rpc_client::<UpdateClient>(
             UnitName::builder()
-                .package_name("com.sdv.oem.sample.concal")
+                .package_name("com.android.sdv.sample.oem.concal")
                 .bundle_name("SampleOemConCalServiceBundle")
                 .service_unit_name(UpdateClient::DEFAULT_UNIT_NAME)
                 .build()

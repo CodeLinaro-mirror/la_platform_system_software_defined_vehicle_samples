@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package com.sdv.google.sample.apex.provider;
+package com.android.sdv.sample.apex.provider;
 
 import "google/protobuf/any.proto";
 
