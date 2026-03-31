@@ -29,7 +29,7 @@ sdv_service_bundle_metadata {
   vsidl_schemas_path: "etc/vsidl_provider/"
                       "ServiceBundleCuj26-vsidl-config.binpb"
   # Path to ACL policy path
-  authorization_policy_path: "etc/cuj26_acl.textproto"
+  authorization_policy_path: "etc/service_bundle_cuj26_permissions.textproto"
 }
 
 sdv_service_bundle_metadata {

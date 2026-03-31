@@ -39,13 +39,15 @@ The example consist of
 ## How to run VHAL Proxy JSON generator
 
 ```
-cd $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services
-m vhal_json_generator && vhal_json_generator --catalog-path samples/vsidl/vhal_proxy_integration/catalog/ --output-path samples/vsidl/vhal_proxy_integration/golden/
+vhal_json_generator \
+    --catalog-path $ANDROID_BUILD_TOP/system/software_defined_vehicle/samples/vhal_proxy/vhal_proxy_integration/catalog \
+    --output-path <DEFINE_OUTPUT_PATH_HERE> \
+    --ignore E609 \
+    --ignore E504
 ```
 
 ## How to test VHAL Proxy JSON generator
 
-Golden tests for VHAL Proxy JSON generator is configured to be a unit test which can be run via `atest sdv_core_core_services_unit_vsidl_vhal_proxy_json_generator_test`.
+Golden tests for VHAL Proxy JSON generator is configured to be a unit test which can be run via `atest sdv_core_tools_unit_vhal_json_generator_test`.
 
-If the test fails because of expected change, the golden file can be updated via `$ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/vhal_json_generator/tests/test_goldens.py -u`.
-
+If the test fails because of expected change, the golden file can be updated via `ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/vhal_json_generator/tests/test_goldens.py -u`.
