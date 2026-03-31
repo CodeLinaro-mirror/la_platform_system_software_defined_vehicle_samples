@@ -172,7 +172,7 @@ async fn read_test_message<M: protobuf::Message>(
     mut subscription: std::pin::Pin<
         Box<dyn futures::stream::Stream<Item = sdv::status::SdvResult<Vec<M>>> + Send>,
     >,
-    publisher: Option<sdv::mw::Publisher<M>>,
+    mut publisher: Option<sdv::mw::Publisher<M>>,
 ) {
     // Reading incoming messages and logging them
     while let Some(Ok(message)) = subscription.next().await {
@@ -180,8 +180,8 @@ async fn read_test_message<M: protobuf::Message>(
 
         info!("Sending back received message...");
         // Go though publications and publish a message each second
-        if let Some(publisher) = &publisher {
-            match publisher.publish_batch(&message) {
+        if let Some(publisher) = &mut publisher {
+            match publisher.publish_batch_buffered(&message) {
                 Ok(_) => info!("Publisher has sent message"),
                 Err(e) => warn!("Error while sending the TestMessage: {e:?}"),
             };
