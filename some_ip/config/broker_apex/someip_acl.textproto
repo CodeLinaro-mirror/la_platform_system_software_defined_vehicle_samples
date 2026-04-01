@@ -15,37 +15,6 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp" }
-
-service_units {
-  name: "com-android-sdv-sample-foo-foo-message-someip"
-  acl_names: "IviSubscriber"
-}
-
-# Service Unit ACL Policy - Only allow subscribers from the
-# `com.sdv.google.display_safety` package
-acls { name: "VehicleDataClients" include: "com.sdv.google.display_safety.*" }
-
-# Service Unit ACL Policy
-acls { name: "CarlaClients" include: "com.android.sdv.sample.someip.CarlaSomeipClient" }
-
-# ACLs for Unit Types owned by SOME/IP broker and used in integration tests
-# and/or samples
-
-service_units { name: "com-sdv-carla-generic-command" acl_names: "CarlaClients" }
-
-service_units { name: "com-sdv-carla-vehicle-speed" acl_names: "CarlaClients" }
-
-service_units {
-  name: "com-sdv-google-display-safety-current-gear-current-gear-ext"
-  acl_names: "VehicleDataClients"
-}
-
-service_units {
-  name: "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
-  acl_names: "VehicleDataClients"
-}
-
 # Permissions
 
 client {
@@ -249,7 +218,49 @@ subscriber {
   topic: "com-android-sdv-sample-someip-cuj23-sdv-payload-unique"
 }
 
+subscriber {
+  message: "com.android.sdv.sample.someip.Cuj26SdvPayload"
+  topic: "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
+}
+
 client {
   service: "com.android.sdv.sample.someip.Cuj23SdvInterface"
   channel: "com-android-sdv-sample-someip-cuj23-sdv-interface"
+}
+
+client {
+  service: "com.android.sdv.someip.RobustnessServer"
+  channel: "com-android-sdv-someip-robustness-server"
+}
+
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
+acls { name: "IviSubscriber" include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp" }
+
+service_units { name: "com-android-sdv-sample-foo-foo-message-someip" acl_names: "IviSubscriber" }
+
+# Service Unit ACL Policy - Only allow subscribers from the
+# `com.sdv.google.display_safety` package
+acls { name: "VehicleDataClients" include: "com.sdv.google.display_safety.*" }
+
+# Service Unit ACL Policy
+acls { name: "CarlaClients" include: "com.android.sdv.sample.someip.CarlaSomeipClient" }
+
+# ACLs for Unit Types owned by SOME/IP broker and used in integration tests
+# and/or samples
+
+service_units { name: "com-sdv-carla-generic-command" acl_names: "CarlaClients" }
+
+service_units { name: "com-sdv-carla-vehicle-speed" acl_names: "CarlaClients" }
+
+service_units {
+  name: "com-sdv-google-display-safety-current-gear-current-gear-ext"
+  acl_names: "VehicleDataClients"
+}
+
+service_units {
+  name: "com-sdv-google-display-safety-vehicle-speed-vehicle-speed-ext"
+  acl_names: "VehicleDataClients"
 }

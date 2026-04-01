@@ -28,10 +28,34 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "com.android.sdv.sample.oem.health.qos_monitoring.authz_policy",
+    name: "com.android.sdv.sample.oem.health.qos_monitoring.sub_orch_conf",
     // The source name of the manifest file.
-    src: "authz.textproto",
-    filename: "authz.textproto",
+    src: "sub_orch_config.textproto",
+    filename: "sub_orch_config.textproto",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+    // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//system/software_defined_vehicle/samples/health/qos_monitoring/apex"],
+}
+
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.health.qos_monitoring.sub_authz_policy",
+    // The source name of the manifest file.
+    src: "sub_authz.textproto",
+    filename: "sub_authz.textproto",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+    // Reduce prebuilt visibility to avoid adding it in another APEX.
+    visibility: ["//system/software_defined_vehicle/samples/health/qos_monitoring/apex"],
+}
+
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.health.qos_monitoring.pub_authz_policy",
+    // The source name of the manifest file.
+    src: "pub_authz.textproto",
+    filename: "pub_authz.textproto",
     // Disable direct installation of the manifest to one of the partitions.
     // The manifest will be used only inside of service bundles registry apexes.
     installable: false,

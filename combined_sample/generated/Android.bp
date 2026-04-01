@@ -54,7 +54,8 @@ genrule {
         " --dependency-catalog-path system/software_defined_vehicle/health_monitor/catalog" +
         " --dependency-catalog-path system/software_defined_vehicle/orchestration/engine/stable/vsidl" +
         " --dependency-catalog-path system/software_defined_vehicle/update_manager/catalog" +
-        " --package-name com.sdv.google.sample.combined",
+        " --package-name com.sdv.google.sample.combined" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -105,7 +106,8 @@ genrule {
         " --dependency-catalog-path system/software_defined_vehicle/orchestration/engine/stable/vsidl" +
         " --dependency-catalog-path system/software_defined_vehicle/update_manager/catalog" +
         " --package-name com.sdv.google.sample.combined" +
-        " --service-bundle-name SampleServiceWithAllDependencies",
+        " --service-bundle-name SampleServiceWithAllDependencies" +
+        " --target-api pdk29",
     out: [
         "diagnostics-config.binpb",
         "vsidl-config.binpb",
@@ -154,7 +156,8 @@ genrule {
         " --dependency-catalog-path system/software_defined_vehicle/health_monitor/catalog" +
         " --dependency-catalog-path system/software_defined_vehicle/orchestration/engine/stable/vsidl" +
         " --dependency-catalog-path system/software_defined_vehicle/update_manager/catalog" +
-        " --output-path $(genDir) ",
+        " --output-path $(genDir) " +
+        " --target-api pdk29",
     out: [
         "someip-config.binpb",
         "vsidl-config.binpb",

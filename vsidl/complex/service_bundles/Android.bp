@@ -22,7 +22,7 @@ rust_defaults {
         "sdv@rust_defaults",
         "sdv_tracing@rust_defaults",
     ],
-    crate_name: "sample",
+    crate_name: "sdv_lm_complex_message",
     rustlibs: [
         // Sample VSIDL catalog.
         "libcomplex_message_sample_catalog_proto",

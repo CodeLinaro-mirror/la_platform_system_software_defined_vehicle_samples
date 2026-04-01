@@ -135,8 +135,6 @@ class MainActivity : ComponentActivity(), ReportReadyListenerCallback, ReportLis
     }
 
     fun initTelemetryService(){
-
-        System.loadLibrary("binder_accessor");
         val regService = BinderAccessor
             .getService(ITELEMETRY_SERVICE_URI);
 

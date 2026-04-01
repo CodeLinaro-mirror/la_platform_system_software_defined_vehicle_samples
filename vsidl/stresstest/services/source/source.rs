@@ -21,8 +21,8 @@ use protobuf::MessageField;
 use rand::Rng;
 use sample::service_bundle_configuration::get_property;
 use sdv::comms::id::ServiceFqin;
-use sdv::mw::SdvComms;
-use sdv_mw_rs_com_android_sdv_sample_stresstest_source::publisher::Variant;
+use sdv::mw::{clientlib, Communicate, SdvComms};
+use sdv_mw_rs_com_android_sdv_sample_stresstest_source::PublisherDescriptors;
 use sdv_mw_rs_com_android_sdv_sample_stresstest_source::Source;
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
@@ -86,23 +86,14 @@ impl ServiceBundle for SourceServiceBundle {
             // Due to async nature of MW/Comms APIs we have to execute a service bundle inside
             // a runtime (Tokio)
             runtime.block_on(async move {
-                // Create a middleware generated service bundle object
-                debug!("Creating service bundle...");
-                let service_bundle =
-                    match Source::new(Arc::new(SdvComms{context}), (
-                            Arc::new(SmallMessageRPCImpl::new()),
-                            Arc::new(LargeMessageRPCImpl::new()),
-                        ) ).await {
-                        Ok(service) => service,
-                        Err(e) => panic!("{e}"),
-                    };
+                let comms = Arc::new(SdvComms{context});
                 // Call `sdv_main` which contains a business logic. The function is not supposed to
                 // return. The execution must be halted only by on_stop request coming from the
                 // lifecycle manager.
                 // At this point the service bundle units can be already discovered through SD.
                 debug!("Calling sdv_main...");
                 let res = tokio::select! {
-                    res = sdv_main(service_bundle) => res,
+                    res = sdv_main(comms) => res,
                     () = cancellation_token.cancelled() => Err(sdv::status::SdvStatus::new(sdv::status::SdvStatusCode::Cancelled)),
                 };
                 error!("Service bundle loop stopped: {res:?}.");
@@ -128,23 +119,45 @@ impl ServiceBundle for SourceServiceBundle {
 // 'sdv_main' is supposed to serve as an entry point for all the business logic of a service.
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
-async fn sdv_main(mut service_bundle: Source) -> sdv::status::SdvResult<()> {
+async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let enable_pub_small = get_property::<bool>(SYS_PROP_PUB_SMALL, false);
     let enable_pub_large = get_property::<bool>(SYS_PROP_PUB_LARGE, false);
     let enable_rpc_small = get_property::<bool>(SYS_PROP_RPC_SMALL, false);
     let enable_rpc_large = get_property::<bool>(SYS_PROP_RPC_LARGE, false);
 
+    debug!("Creating service bundle...");
+    let _service_bundle = Source::builder()
+        .set_comms(comms.clone())
+        .set_server_small_message_rpc(Arc::new(SmallMessageRPCImpl::new()))
+        .set_server_large_message_rpc(Arc::new(LargeMessageRPCImpl::new()))
+        .build()
+        .await
+        .map_err(|e| {
+            error!("Failed to build service bundle: {e}");
+            sdv::status::SdvStatus::with_message(
+                sdv::status::SdvStatusCode::Internal,
+                e.to_string(),
+            )
+        })?;
+
     let mut futures_join_set = tokio::task::JoinSet::new();
 
     if enable_pub_small {
-        for variant in Variant::<SmallMessage>::ALL_VARIANTS {
-            // Spawn a different publisher thread per variant
-            spawn_publisher_small_msg(&mut service_bundle, &mut futures_join_set, variant).await;
+        let descriptor = PublisherDescriptors::<SmallMessage>::SMALL_MESSAGE;
+        if let Ok(publisher) = clientlib::create_publisher(comms.as_ref(), descriptor).await {
+            futures_join_set.spawn(publish_small_message(publisher, 0));
+        } else {
+            error!("Failed to create publisher SmallMessage");
         }
     }
 
     if enable_pub_large {
-        spawn_publisher_large_msg(&mut service_bundle, &mut futures_join_set).await;
+        let descriptor = PublisherDescriptors::<LargeMessage>::LARGE_MESSAGE;
+        if let Ok(publisher) = clientlib::create_publisher(comms.as_ref(), descriptor).await {
+            futures_join_set.spawn(publish_large_message(publisher));
+        } else {
+            error!("Failed to create publisher LargeMessage");
+        }
     }
 
     if enable_rpc_small || enable_rpc_large {
@@ -198,32 +211,6 @@ fn setup_frequency_interval(prop_name: &str, message_type_label: &str) -> Option
         );
         None // No timer needed for max speed
     }
-}
-
-async fn spawn_publisher_small_msg(
-    service_bundle: &mut Source,
-    futures_join_set: &mut tokio::task::JoinSet<()>,
-    variant: &Variant<SmallMessage>,
-) {
-    debug!("Spawning Small Message Publisher {variant:?}");
-    // Take ownership of publication from service bundle and put it in an array.
-    let publisher: sdv::mw::Publisher<SmallMessage> =
-        service_bundle.take_publisher(variant).expect("Must not be taken");
-    futures_join_set.spawn(publish_small_message(publisher, variant.id));
-    debug!("Created futures for publishers {variant:?}");
-}
-
-async fn spawn_publisher_large_msg(
-    service_bundle: &mut Source,
-    futures_join_set: &mut tokio::task::JoinSet<()>,
-) {
-    debug!("Spawning LargeMessage publisher...");
-    // Take ownership of publication from service bundle and put it in an array.
-    let variant = Variant::<LargeMessage>::UNIQUE;
-    let publisher: sdv::mw::Publisher<LargeMessage> =
-        service_bundle.take_publisher(variant).expect("Must not be taken");
-    futures_join_set.spawn(publish_large_message(publisher));
-    debug!("Created futures for large message publisher.");
 }
 
 /// Repeatedly publish small messages at a specified frequency (stress test)

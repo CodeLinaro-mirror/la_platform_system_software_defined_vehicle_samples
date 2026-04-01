@@ -19,6 +19,7 @@ use futures::stream::Stream;
 use futures::StreamExt;
 use log::{debug, error, info, trace, warn};
 use protobuf::MessageField;
+use sdv::mw::Communicate;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::thread::JoinHandle;
@@ -27,7 +28,7 @@ use tokio::time;
 use tokio_util::sync::CancellationToken;
 
 // SDV libraries.
-use sdv::mw::{ClientOptions, RpcClient, SdvComms, SubscribeOptions, UnitName};
+use sdv::mw::{clientlib, Availability, ClientOptions, SdvComms, SubscribeOptions};
 use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
@@ -35,8 +36,10 @@ use com_android_sdv_sample_complex_complex_message_rpc_rpc::Client as ComplexMes
 use complex_message_sample_catalog_proto::complex_message::complex_message::InnerMessage;
 use complex_message_sample_catalog_proto::complex_message::{ComplexMessage, MyEnum, MyMessage};
 use complex_message_sample_catalog_proto::complex_message_rpc::GetComplexMessageRequest;
-use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber::subscriber::Variant as MwComplexMessageSubscriberVariant;
 use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber::ComplexMessageSubscriber as MWComplexMessageSubscriber;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_subscriber::{
+    ClientDescriptors, SubscriberDescriptors,
+};
 
 /// ComplexMessageSubscriber service bundle.
 pub struct ComplexMessageSubscriber {
@@ -130,18 +133,13 @@ fn spawn_execution_thread(
         // to execute a service bundle inside a runtime (Tokio).
         runtime.block_on(async move {
             debug!("Starting {} execution loop", context.get_self_fqin());
-            // Create a middleware generated service bundle object.
-            let mw_complex_message_subscriber =
-                match MWComplexMessageSubscriber::new(Arc::new(SdvComms{context})).await {
-                    Ok(service) => service,
-                    Err(e) => panic!("Unable to create Middleware ComplexMessageSubscriber: {e}"),
-                };
             // Call `complex_message_subscriber_main` which contains a business logic.
             // The function is not supposed to return.
             // The execution must be halted only by `on_stop` request coming from the
             // lifecycle manager.
+            let comms = Arc::new(SdvComms { context });
             let res = tokio::select! {
-                res = complex_message_subscriber_main(mw_complex_message_subscriber) => res,
+                res = complex_message_subscriber_main(comms) => res,
                 () = cancellation_token.cancelled() => Err(SdvStatus::new(SdvStatusCode::Cancelled)),
             };
             debug!("Stopped {} execution loop with result: {res:?}.", context.get_self_fqin());
@@ -157,30 +155,32 @@ fn spawn_execution_thread(
 }
 
 // 'complex_message_subscriber_main' is supposed to serve as an entry point for all the business logic of a service.
-async fn complex_message_subscriber_main(
-    mut mw_complex_message_subscriber: MWComplexMessageSubscriber,
-) -> SdvResult<()> {
+async fn complex_message_subscriber_main(comms: Arc<dyn Communicate>) -> SdvResult<()> {
+    // Create a middleware generated service bundle object.
+    let _mw_complex_message_subscriber =
+        MWComplexMessageSubscriber::builder().set_comms(comms.clone()).build().await.map_err(
+            |e| {
+                error!("Failed to build service bundle: {e}");
+                SdvStatus::with_message(SdvStatusCode::Internal, e.to_string())
+            },
+        )?;
+
     let mut futures_join_set = tokio::task::JoinSet::new();
 
     // -- Pub/Sub --
-    // Subscription for all ComplexMessage variant.
-    let variants = MwComplexMessageSubscriberVariant::<ComplexMessage>::ALL_VARIANTS;
-    // Create a vector of futures for every variant of a message.
-    for variant in variants {
-        wait_for_publisher_to_be_available(&mut mw_complex_message_subscriber, variant).await;
-        time::sleep(Duration::from_secs(15)).await;
-        let sub = mw_complex_message_subscriber
-            .create_observer(variant, &SubscribeOptions::default())
+    let descriptor = SubscriberDescriptors::<ComplexMessage>::COMPLEX_MESSAGE;
+    wait_for_publisher_to_be_available(comms.as_ref(), descriptor).await?;
+    time::sleep(Duration::from_secs(15)).await;
+    let observer =
+        clientlib::create_observer(comms.as_ref(), descriptor, &SubscribeOptions::default())
             .await?;
-        // Monitor any subscription event.
-        futures_join_set.spawn(monitor_topic(sub));
-    }
+    // Monitor any subscription event.
+    futures_join_set.spawn(monitor_topic(observer));
     debug!("Publications observer started");
 
     // -- RPC --
     // Find RPC service. Retries for max 30 secs if server cannot be found immediately.
-    let complex_message_rpc_client =
-        wait_for_rpc_to_be_available(&mw_complex_message_subscriber).await?;
+    let complex_message_rpc_client = wait_for_rpc_to_be_available(comms.as_ref()).await?;
     futures_join_set.spawn(monitor_rpc(complex_message_rpc_client));
     debug!("RPC calling started");
 
@@ -198,55 +198,58 @@ async fn complex_message_subscriber_main(
     main_result
 }
 
-// Waits for the `variant` to become available on this or cross-VM.
-async fn wait_for_publisher_to_be_available(
-    mw_service_bundle: &mut MWComplexMessageSubscriber,
-    variant: &MwComplexMessageSubscriberVariant<ComplexMessage>,
-) {
-    let mut registration_event_stream = mw_service_bundle
-        .create_registration_event_stream(variant, &SubscribeOptions::default())
-        .await
-        .expect("unable to generate a registration event");
-    debug!("Waiting for publisher {variant:#?}");
+// Waits for the `descriptor` to become available on this or cross-VM.
+async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
+    comms: &dyn Communicate,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
+) -> SdvResult<()> {
+    debug!("Waiting for publisher {descriptor:#?}");
+    let mut event_stream =
+        clientlib::create_registration_event_stream(comms, descriptor).await.map_err(|e| {
+            error!("unable to generate a registration event: {e:?}");
+            e
+        })?;
+
     loop {
-        match registration_event_stream.next().await {
-            Some(sdv::mw::Availability::Available) => break, // Subscription topic registered.
-            Some(sdv::mw::Availability::Unavailable) => {}   // Topic unregistered (ignore for now).
-            None => {}                                       // Stream termination (ignore for now).
+        debug!("Waiting for publisher loop.");
+        match event_stream.next().await {
+            Some(Availability::Available) => break, // Subscription topic registered.
+            Some(Availability::Unavailable) => {
+                debug!("Still waiting for publisher...");
+            } // Topic unregistered (ignore for now).
+            None => {
+                debug!("Stream terminated.");
+                break;
+            } // Stream termination.
         }
     }
     debug!("Publisher found");
+    Ok(())
 }
 
 // Waits for the RPC client to become available on this or cross-VM.
 async fn wait_for_rpc_to_be_available(
-    mw_service_bundle: &MWComplexMessageSubscriber,
+    comms: &dyn Communicate,
 ) -> SdvResult<ComplexMessageRpcClient> {
-    let sleep_duration = Duration::from_secs(1);
-    let mut retries = 30;
-    loop {
-        let result = mw_service_bundle
-            .create_rpc_client::<ComplexMessageRpcClient>(
-                UnitName::builder()
-                    .vm_name("")
-                    .package_name("com.android.sdv.sample.complex")
-                    .bundle_name("ComplexMessagePublisher")
-                    .service_unit_name(ComplexMessageRpcClient::DEFAULT_UNIT_NAME)
-                    .build()
-                    .unwrap(),
-                ClientOptions::default(),
-            )
-            .await;
-        if result.is_ok() {
-            return result;
+    let descriptor = ClientDescriptors::<ComplexMessageRpcClient>::COMPLEX_MESSAGE_RPC;
+
+    info!("Waiting for COMPLEX_MESSAGE_RPC to be available...");
+    let mut event_stream = clientlib::create_server_registration_event_stream(comms, descriptor)
+        .await
+        .map_err(|e| {
+            error!("Failed to create registration event stream for COMPLEX_MESSAGE_RPC: {e:?}");
+            e
+        })?;
+
+    while let Some(event) = event_stream.next().await {
+        if event == Availability::Available {
+            info!("COMPLEX_MESSAGE_RPC is available.");
+            break;
         }
-        retries -= 1;
-        if retries < 0 {
-            return result;
-        }
-        // Retry after sleep
-        time::sleep(sleep_duration).await;
     }
+
+    info!("Creating client for COMPLEX_MESSAGE_RPC");
+    clientlib::create_rpc_client(comms, descriptor, ClientOptions::default()).await
 }
 
 fn get_communication_interval() -> time::Interval {
