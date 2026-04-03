@@ -47,7 +47,8 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher/catalog" +
         " --output-path $(genDir) " +
-        " --package-name com.sdv.telemetry.sample",
+        " --package-name com.sdv.telemetry.sample" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -79,7 +80,8 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher/catalog" +
         " --output-path $(genDir) " +
         " --package-name com.sdv.telemetry.sample" +
-        " --service-bundle-name TireSensorsReader",
+        " --service-bundle-name TireSensorsReader" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -108,7 +110,8 @@ genrule {
     cmd: "$(location vsidl_rc_generator) " +
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/telemetry/publishers/rust/middleware_publisher/catalog" +
-        " --output-path $(genDir) ",
+        " --output-path $(genDir) " +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],

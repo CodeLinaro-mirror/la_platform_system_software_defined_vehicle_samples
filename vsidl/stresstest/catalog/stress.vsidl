@@ -21,18 +21,24 @@ service_bundle {
 
   publisher {
     message: "SmallMessage"
+    topic: "small-message"
+    capacity: 50
   }
 
   publisher {
     message: "LargeMessage"
+    topic: "large-message"
+    capacity: 2
   }
 
   server {
     service: "SmallMessageRPC"
+    channel: "small-message-rpc"
   }
 
   server {
     service: "LargeMessageRPC"
+    channel: "large-message-rpc"
   }
 }
 
@@ -41,17 +47,21 @@ service_bundle {
 
   subscriber {
     message: "SmallMessage"
+    topic: "small-message"
   }
 
   subscriber {
     message: "LargeMessage"
+    topic: "large-message"
   }
 
   client {
     service: "SmallMessageRPC"
+    channel: "small-message-rpc"
   }
 
   client {
     service: "LargeMessageRPC"
+    channel: "large-message-rpc"
   }
 }

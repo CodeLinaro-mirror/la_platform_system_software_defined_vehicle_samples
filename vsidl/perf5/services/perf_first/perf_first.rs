@@ -22,7 +22,9 @@ use protobuf::MessageField;
 use rand::Rng;
 use sample::service_bundle_configuration::get_property;
 use sdv::mw::{clientlib, Communicate, SdvComms, SubscribeOptions};
-use sdv_mw_rs_com_android_sdv_sample_perf5_perf_first::{publisher, subscriber};
+use sdv_mw_rs_com_android_sdv_sample_perf5_perf_first::{
+    PublisherDescriptors, SubscriberDescriptors,
+};
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::small_test_message::{SmallTestMessage, Timestamp};
@@ -125,14 +127,14 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     if !disable_sub {
         if use_small_test_message {
             spawn_subscribers(
-                subscriber::Channel::<SmallTestMessage>::SMALL_TWO,
+                SubscriberDescriptors::<SmallTestMessage>::SMALL_TWO,
                 comms.as_ref(),
                 &mut subscriber_futures_join_set,
             )
             .await?;
         } else {
             spawn_subscribers(
-                subscriber::Channel::<RepeatedNestedTestMessage>::REPEATED_TWO,
+                SubscriberDescriptors::<RepeatedNestedTestMessage>::REPEATED_TWO,
                 comms.as_ref(),
                 &mut subscriber_futures_join_set,
             )
@@ -159,7 +161,7 @@ async fn spawn_publishers(
 ) {
     debug!("Creating publishers...");
     if use_small_test_message {
-        let one_variant = publisher::Channel::<SmallTestMessage>::SMALL_ONE;
+        let one_variant = PublisherDescriptors::<SmallTestMessage>::SMALL_ONE;
         let publishers: Vec<sdv::mw::Publisher<SmallTestMessage>> =
             vec![clientlib::create_publisher(comms, one_variant).await.unwrap()];
 
@@ -173,7 +175,7 @@ async fn spawn_publishers(
 
         publisher_futures_join_set.spawn(publish_messages(publishers, message_creator));
     } else {
-        let one_variant = publisher::Channel::<RepeatedNestedTestMessage>::REPEATED_ONE;
+        let one_variant = PublisherDescriptors::<RepeatedNestedTestMessage>::REPEATED_ONE;
         let publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessage>> =
             vec![clientlib::create_publisher(comms, one_variant).await.unwrap()];
 
@@ -182,25 +184,26 @@ async fn spawn_publishers(
     debug!("Created futures for publishers.");
 }
 
-async fn spawn_subscribers<C: sdv::mw::clientlib::subscriber::Channel>(
-    channel: &C,
+async fn spawn_subscribers<Proto: protobuf::Message + std::fmt::Debug>(
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
     comms: &dyn Communicate,
     subscriber_futures_join_set: &mut tokio::task::JoinSet<()>,
 ) -> sdv::status::SdvResult<()> {
-    debug!("Waiting for publisher for variant '{channel:?}'...");
-    sample_perf5_utils::wait_for_publisher_to_be_available(comms, channel).await;
+    debug!("Waiting for publisher for variant '{descriptor:?}'...");
+    sample_perf5_utils::wait_for_publisher_to_be_available(comms, descriptor).await;
 
     // Add event-based subscriber
-    let observer = clientlib::create_observer(comms, channel, &SubscribeOptions::default()).await?;
-    debug!("Created observer for subscriber for variant '{channel:?}'");
+    let observer =
+        clientlib::create_observer(comms, descriptor, &SubscribeOptions::default()).await?;
+    debug!("Created observer for subscriber for variant '{descriptor:?}'");
     subscriber_futures_join_set.spawn(read_test_message(observer));
-    debug!("Created future for subscriber for variant '{channel:?}'");
+    debug!("Created future for subscriber for variant '{descriptor:?}'");
 
     // Add polling subscriber
-    let sub = clientlib::create_subscriber(comms, channel, &SubscribeOptions::default()).await?;
-    debug!("Created subscriber for variant '{channel:?}'");
+    let sub = clientlib::create_subscriber(comms, descriptor, &SubscribeOptions::default()).await?;
+    debug!("Created subscriber for variant '{descriptor:?}'");
     subscriber_futures_join_set.spawn(read_test_message_using_polling(sub));
-    debug!("Created future for subscriber for variant '{channel:?}'");
+    debug!("Created future for subscriber for variant '{descriptor:?}'");
     Ok(())
 }
 
@@ -218,13 +221,15 @@ async fn read_test_message(
     }
 }
 
-async fn read_test_message_using_polling(subscriber: sdv::mw::Subscriber<impl protobuf::Message>) {
+async fn read_test_message_using_polling(
+    mut subscriber: sdv::mw::Subscriber<impl protobuf::Message>,
+) {
     let mut interval = tokio::time::interval(tokio::time::Duration::from_millis(1000));
     loop {
         interval.tick().await;
         info!("Reading test message...");
         let span = tracing::info_span!("Poll next message").entered();
-        let read_result = subscriber.read_next_messages(1);
+        let read_result = subscriber.read_next_messages_buffered(1);
         span.exit();
         match read_result {
             Ok(_) => info!("Received test message using polling"),
@@ -300,7 +305,7 @@ fn create_small_test_message(id: u32) -> SmallTestMessage {
 }
 
 // Start publishing messages.
-async fn publish_messages<M, F>(publishers: Vec<sdv::mw::Publisher<M>>, mut message_creator: F)
+async fn publish_messages<M, F>(mut publishers: Vec<sdv::mw::Publisher<M>>, mut message_creator: F)
 where
     M: protobuf::Message + Send + 'static,
     F: FnMut() -> M + Send + 'static,
@@ -314,8 +319,8 @@ where
         let message = message_creator();
 
         // Go though publications and publish the same message
-        for publisher in &publishers {
-            match publisher.publish(&message) {
+        for publisher in &mut publishers {
+            match publisher.publish_buffered(&message) {
                 Ok(_) => info!("Publisher has sent message"),
                 Err(e) => warn!("Error while sending the TestMessage: {e:?}"),
             };

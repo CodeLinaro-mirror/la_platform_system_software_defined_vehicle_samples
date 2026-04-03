@@ -36,6 +36,7 @@ rust_ffi_shared {
         "liblog_rust",
         "libprotobuf",
         "libvsidl_compatibility_test_stable_proto",
+        "libvsidl_v1_stdlib_proto_rs",
         "libcom_android_sdv_sample_compatibility_stable_tire_status_rpc_rs",
         "libsdv_status_rs",
         "librand",

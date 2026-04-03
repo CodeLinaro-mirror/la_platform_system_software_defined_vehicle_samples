@@ -26,12 +26,17 @@ service_bundle {
 
     publisher {
         message: "FooMessage"
-        channel: "CORE"
+        topic: "core"
+        capacity: 50
     }
 
     server {
         service: "FooRPC"
+        channel: "main"
     }
 
-    subscriber { message: "com.android.sdv.sample.qux.QuxMessage" }
+    subscriber {
+        message: "com.android.sdv.sample.qux.QuxMessage"
+        topic: "unique"
+    }
 }

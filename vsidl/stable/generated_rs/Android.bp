@@ -39,5 +39,5 @@ genrule {
         "'$(locations :vsidl_stable_catalog)' " +
         "$(genDir) " +
         "$(out)" +
-        " -- --target-api latest",
+        " -- --target-api pdk29",
 }

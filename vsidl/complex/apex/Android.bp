@@ -16,45 +16,50 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
+// Apex to store the com.android.sdv.sample.complex sample.
 apex {
     name: "com.android.sdv.sample.complex",
-    manifest: "apex_manifest.json",
-    key: "com.android.sdv.sample.complex.key",
-    certificate: ":com.android.sdv.sample.complex.certificate",
     native_shared_libs: [
-        "libsample_complex_message_publisher",
-        "libsample_complex_message_subscriber",
+        "libsdv_lm_complex_message_publisher",
+        "libsdv_lm_complex_message_subscriber",
     ],
-    // The sdv_core_cf target is based on vsoc_x86_64
+    // Security contexts to files in the APEX.
     file_contexts: "file_contexts",
-    // Optional, see prebuilt_etc below
+    // Json manifest file describing meta info of this APEX bundle.
+    // The 'name' filed from this json is used for mounting point.
+    manifest: "apex_manifest.json",
+    // Control whether this module compiles for 32-bit, 64-bit, or both.
+    compile_multilib: "both",
     prebuilts: [
         // SDV service bundles manifest file.
-        "com.android.sdv.sample.complex.service_bundles_manifest",
-        // ACLs policy file.
-        "com.android.sdv.sample.complex.acls.config",
+        "com.android.sdv.sample.complex.manifest",
         // Linker configuration to enable loading library from apex.
-        "com.android.sdv.sample.complex.linker_config",
+        "com.android.sdv.sample.complex.linker-config",
+        // Permissions policy files.
+        "com.android.sdv.sample.complex.ComplexMessagePublisher.permissions.config",
+        "com.android.sdv.sample.complex.ComplexMessageSubscriber.permissions.config",
+        // Orchestration configuration.
+        "com_android_sdv_sample_complex_orchestration_configurations",
+        "com.android.sdv.sample.complex_message_publisher.orch.config",
+        "com.android.sdv.sample.complex_message_subscriber.orch.config",
     ],
-    updatable: false,
-    product_specific: true,
+    // Name of the apex_key module that provides the private key to sign the APEX bundle.
+    key: "com.android.sdv.sample.complex.apex_key",
+    updatable: true,
     min_sdk_version: "35",
+    product_specific: true,
 }
 
+// The key for signing the apex.
 apex_key {
-    name: "com.android.sdv.sample.complex.key",
+    name: "com.android.sdv.sample.complex.apex_key",
     public_key: "com.android.sdv.sample.complex.avbpubkey",
     private_key: "com.android.sdv.sample.complex.pem",
 }
 
-android_app_certificate {
-    name: "com.android.sdv.sample.complex.certificate",
-    certificate: "com.android.sdv.sample.complex",
-}
-
 // SDV manifest file with the metadata information about service bundles stored in the apex.
 prebuilt_etc {
-    name: "com.android.sdv.sample.complex.service_bundles_manifest",
+    name: "com.android.sdv.sample.complex.manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -64,22 +69,9 @@ prebuilt_etc {
     installable: false,
 }
 
-// File with the ACL policy of service bundle is stored in the apex.
-prebuilt_etc {
-    name: "com.android.sdv.sample.complex.acls.config",
-    // The source name of the manifest file.
-    src: "acls.textproto",
-    filename: "acls.textproto",
-    // Disable direct installation of the manifest to one of the partitions.
-    // The manifest will be used only inside of service bundles registry apexes.
-    installable: false,
-    // Reduce prebuilt visibility to avoid adding it in another APEX.
-    visibility: ["//visibility:private"],
-}
-
-// The linker config to allow SDV service bundle libraries to be linkable from apex.
+// The linker config to allow libraries for the apex to be linkable.
 linker_config {
-    name: "com.android.sdv.sample.complex.linker_config",
+    name: "com.android.sdv.sample.complex.linker-config",
     src: "linker.config.json",
     // Disable direct installation of the linker config to one of the partitions.
     // The linker configuration will be used only inside of service bundles registry apexes.

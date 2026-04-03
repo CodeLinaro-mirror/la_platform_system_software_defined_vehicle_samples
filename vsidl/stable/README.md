@@ -16,20 +16,21 @@
 
 # VSIDL+Middleware based sample packed into an APEX and launched through the Lifecycle Manager
 
-The sample consists of two service bundles named `Manager` and `Monitor`. They
-are part of the same package `com.android.sdv.sample.vsidl` and packed into a
-single APEX. Those service bundles are implemented as shared libraries rather
-than executables. They are launched by SDV's lifecycle manager on-demand
-(currently with the shell command).
+The sample consists of two service bundles named `ManagerLegacy` and
+`MonitorLegacy`. They are part of the same package
+`com.android.sdv.sample.vsidl` and packed into a single APEX. Those service
+bundles are implemented as shared libraries rather than executables. They are
+launched by SDV's lifecycle manager on-demand (currently with the shell
+command).
 
-From the catalog you may notice that the `Manager` service bundle declares a
-Unit Type (FQN: `com.android.sdv.sample.vsidl.Manager#TirePressure`) which
+From the catalog you may notice that the `ManagerLegacy` service bundle declares
+a Unit Type (FQN: `com.android.sdv.sample.vsidl.Manager#TirePressure`) which
 corresponds to a protobuf message `com.android.sdv.sample.vsidl.TirePressure`.
 Furthermore it publishes two variants of that unit type: FRONT_LEFT,
 FRONT_RIGHT. Or with respect to the new comm stack terms we may say that the
 service bundle has two service units of the same [unit] type. The second service
-bundle - `Monitor` - subscribes to those aforementioned service units and logs
-every message received.
+bundle - `MonitorLegacy` - subscribes to those aforementioned service units and
+logs every message received.
 
 ## Folder structure
 
@@ -46,7 +47,7 @@ The following command could be used to generate a middleware for the sample:
 
 ```bash
 croot system/software_defined_vehicle/samples/vsidl/stable/
-vsidlc --catalog-path catalog/ --output-path . --genrule --services --apex --target-api latest -p
+vsidlc --catalog-path catalog/ --output-path . --genrule -p --target-api pdk29
 ```
 
 ## Build
@@ -62,7 +63,7 @@ m installclean && m
 To start a Cuttlefish device, run the following command:
 
 ```bash
-sdv-cf create --instance_name=instance1
+sdv-cf create --instance_name=instance1 --authz_enable=lenient
 ```
 
 ## Running service bundles
@@ -76,15 +77,15 @@ adb root
 Service bundles may be started on a device with the following commands:
 
 ```bash
-adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.Manager/instance
-adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.Monitor/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.ManagerLegacy/instance
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.vsidl.MonitorLegacy/instance
 ```
 
 You may observe each message received by the subscribing service bundle being
 logged:
 
 ```bash
-adb logcat *:F com_android_sdv_sample_vsidl_Manager_instance:* com_android_sdv_sample_vsidl_Monitor_instance:*
+adb logcat *:F com_android_sdv_sample_vsidl_ManagerLegacy_instance:* com_android_sdv_sample_vsidl_MonitorLegacy_instance:*
 ```
 
 **NOTE:** The logic of service bundle does not implement the full lifecycle flow

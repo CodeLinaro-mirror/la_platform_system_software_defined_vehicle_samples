@@ -17,30 +17,21 @@
 package: "com.android.sdv.sample.vsidl"
 
 service_bundle {
-  name: "Manager"
+  name: "ManagerLegacy"
 
   publisher {
     message: "TirePressure"
-    topic: "pressure"
-    capacity: 8
-  }
-
-  server {
-    service: "TireService"
-    channel: "tire-service"
   }
 }
 
 service_bundle {
-  name: "Monitor"
+  name: "MonitorLegacy"
 
   subscriber {
     message: "TirePressure"
-    topic: "pressure"
   }
 
-  client {
-    service: "TireService"
-    channel: "tire-service"
+  publisher {
+    message: "TirePressureRange"
   }
 }

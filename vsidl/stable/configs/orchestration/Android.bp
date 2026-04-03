@@ -15,27 +15,27 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// Orchestration configuration for Manager service bundle.
+// Orchestration configuration for ManagerLegacy service bundle.
 prebuilt_etc {
-    name: "com.android.sdv.sample.manager.orch.config",
-    src: "manager_config.textproto",
+    name: "com.android.sdv.sample.manager_legacy.orch.config",
+    src: "manager_legacy_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
     // Filename is used in sdv service bundle metadata manifest.
-    filename: "manager.config",
+    filename: "manager_legacy.config",
     // Disable direct installation of the configuration to one of the partitions.
     // The configuration will be used only inside of service bundles registry apexes.
     installable: false,
 }
 
-// Orchestration configuration for Monitor service bundle.
+// Orchestration configuration for MonitorLegacy service bundle.
 prebuilt_etc {
-    name: "com.android.sdv.sample.monitor.orch.config",
-    src: "monitor_config.textproto",
+    name: "com.android.sdv.sample.monitor_legacy.orch.config",
+    src: "monitor_legacy_config.textproto",
     // Subdirectory under which the file(s) to be installed into.
     sub_dir: "orch",
     // Filename is used in sdv service bundle metadata manifest.
-    filename: "monitor.config",
+    filename: "monitor_legacy.config",
     // Disable direct installation of the configuration to one of the partitions.
     // The configuration will be used only inside of service bundles registry apexes.
     installable: false,

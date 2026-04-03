@@ -34,6 +34,29 @@ rust_protobuf {
         "//apex_available:platform",
         "//apex_available:anyapex",
     ],
+    min_sdk_version: "35",
+}
+
+rust_protobuf {
+    name: "libstable_sample_tire_range_proto",
+    crate_name: "stable_sample_tire_range_proto",
+    protos: [
+        "tire_range.proto",
+    ],
+    source_stem: "stable_sample_tire_range_source",
+    rustlibs: [
+        "libvsidl_v1_stdlib_proto_rs",
+    ],
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+    vendor_available: true,
+    product_available: true,
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    min_sdk_version: "35",
 }
 
 filegroup {

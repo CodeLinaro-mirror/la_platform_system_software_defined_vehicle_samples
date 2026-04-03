@@ -11,25 +11,24 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# See <https://source.android.com/docs/security/features/selinux/concepts#security_contexts>
 #
 # proto-file:
 # //system/software_defined_vehicle/service_bundles_registry/proto/sdv_service_bundles_manifest.proto
 # proto-message: SdvServiceBundleManifestEntry
 
 sdv_service_bundle_metadata {
-  name: "Manager"
+  name: "ManagerLegacy"
   version_number: 0
   version_name: "0.1 Alpha"
-  authorization_policy_path: "etc/permissions/com.android.sdv.sample.vsidl.Manager.permissions"
-  orchestration_config_path: "etc/orch/manager.config"
-  native_library_path: "lib64/libsdv_lm_manager.so"
+  authorization_policy_path: "etc/acls/com.android.sdv.sample.vsidl.acl"
+  orchestration_config_path: "etc/orch/manager_legacy.config"
+  native_library_path: "lib64/libsdv_lm_manager_legacy.so"
 }
 sdv_service_bundle_metadata {
-  name: "Monitor"
+  name: "MonitorLegacy"
   version_number: 0
   version_name: "0.1 Alpha"
-  authorization_policy_path: "etc/permissions/com.android.sdv.sample.vsidl.Monitor.permissions"
-  orchestration_config_path: "etc/orch/monitor.config"
-  native_library_path: "lib64/libsdv_lm_monitor.so"
+  authorization_policy_path: "etc/acls/com.android.sdv.sample.vsidl.acl"
+  orchestration_config_path: "etc/orch/monitor_legacy.config"
+  native_library_path: "lib64/libsdv_lm_monitor_legacy.so"
 }

@@ -16,36 +16,38 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {
-    name: "Readers"
-    include: "com.android.sdv.samples.gateway.DtSubscriber"
-    include: "com.android.sdv.samples.gateway.NativeTestApp"
-    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+publisher {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-native-test-app"
 }
+
+publisher {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-native-test-app"
+}
+
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
 
 acls {
-    name: "Writers"
-    include: "com.android.sdv.samples.gateway.DtPublisher"
-    include: "com.android.sdv.samples.gateway.NativeTestApp"
-    include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
+  name: "Readers"
+  include: "com.android.sdv.samples.gateway.DtSubscriber"
+  include: "com.android.sdv.samples.gateway.NativeTestApp"
+  include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
-unit_types {
-    name: "MirrorPositionAdjust"
-    acl_names: "Writers"
+acls {
+  name: "Writers"
+  include: "com.android.sdv.samples.gateway.DtPublisher"
+  include: "com.android.sdv.samples.gateway.NativeTestApp"
+  include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
 }
 
-unit_types {
-    name: "TirePressure"
-    acl_names: "Writers"
-}
+unit_types { name: "MirrorPositionAdjust" acl_names: "Writers" }
 
-service_units {
-    name: "mirror"
-    acl_names: "Readers"
-}
+unit_types { name: "TirePressure" acl_names: "Writers" }
 
-service_units {
-    name: "tire"
-    acl_names: "Readers"
-}
+service_units { name: "mirror" acl_names: "Readers" }
+
+service_units { name: "tire" acl_names: "Readers" }

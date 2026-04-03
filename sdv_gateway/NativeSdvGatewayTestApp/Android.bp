@@ -46,13 +46,12 @@ cc_binary {
         "-Werror",
     ],
     apex_available: [
-        "com.android.sdv.comms_samples",
         "//apex_available:platform",
     ],
     init_rc: ["sdv_gateway_client_native_test_service.rc"],
     visibility: [
-        "//system/software_defined_vehicle/sdv_gateway/sdv_comms_for_ivi/samples_apex",
         "//device/google/sdv",
+        "//vendor:__subpackages__",
     ],
     vendor: true,
     min_sdk_version: "35",

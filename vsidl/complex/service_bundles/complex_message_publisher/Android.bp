@@ -17,7 +17,7 @@ package {
 
 // Publisher service bundle
 rust_ffi_shared {
-    name: "libsample_complex_message_publisher",
+    name: "libsdv_lm_complex_message_publisher",
     defaults: ["complex_message_service_bundle@defaults"],
     srcs: ["src/lib.rs"],
     rustlibs: [

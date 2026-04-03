@@ -55,3 +55,11 @@ cc_binary {
     ],
     defaults: ["sdv_gateway_grpc_sample@defaults"],
 }
+
+prebuilt_etc {
+    name: "sdv_user_preferences_client_cpp-permissions-product",
+    src: "UserPreferencesAdminServiceClient.textproto",
+    filename_from_src: true,
+    sub_dir: "sdv_authz_acls/com.android.sdv.user_preferences",
+    product_specific: true,
+}

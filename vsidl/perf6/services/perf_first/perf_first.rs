@@ -19,7 +19,7 @@
 use log::{debug, error, info, warn};
 use protobuf::MessageField;
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_android_sdv_sample_perf6_perf_first::PerfFirst;
+use sdv::mw::{clientlib, Communicate};
 use sdv_proto_test_messages::nested_test_message::NestedTestMessage;
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessageMultiPub;
 use sdv_proto_test_messages::test_message::test_message::{InnerTestMessage, TestOneof};
@@ -53,7 +53,8 @@ impl ServiceBundle for PerfFirstServiceBundle {
         // Create a cancellation token and pass it down the thread to a runtime
         let cancellation_token = CancellationToken::new();
         self.cancellation_token = Some(cancellation_token.clone());
-        let Ok(runtime) = tokio::runtime::Builder::new_current_thread().enable_time().build()
+        let Ok(runtime) =
+            tokio::runtime::Builder::new_current_thread().enable_time().enable_io().build()
         else {
             panic!("Failed to start the runtime!");
         };
@@ -63,20 +64,14 @@ impl ServiceBundle for PerfFirstServiceBundle {
             // Due to async nature of MW/Comms APIs we have to execute a service bundle inside
             // a runtime (Tokio)
             runtime.block_on(async move {
-                // Create a middleware generated service bundle object
-                debug!("Creating service bundle...");
-                let service_bundle =
-                    match PerfFirst::new(Arc::new(SdvComms{context})).await {
-                        Ok(service) => service,
-                        Err(e) => panic!("{e}"),
-                    };
+                let comms = Arc::new(SdvComms { context });
                 // Call `sdv_main` which contains a business logic. The function is not supposed to
                 // return. The execution must be halted only by on_stop request coming from the
                 // lifecycle manager.
                 // At this point the service bundle units can be already discovered through SD.
                 debug!("Calling sdv_main...");
                 let res = tokio::select! {
-                    res = sdv_main(service_bundle) => res,
+                    res = sdv_main(comms) => res,
                     () = cancellation_token.cancelled() => Err(sdv::status::SdvStatus::new(sdv::status::SdvStatusCode::Cancelled)),
                 };
                 error!("Service bundle loop stopped: {res:?}.");
@@ -102,20 +97,21 @@ impl ServiceBundle for PerfFirstServiceBundle {
 // 'sdv_main' is supposed to serve as an entry point for all the business logic of a service.
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
-async fn sdv_main(mut service_bundle: PerfFirst) -> sdv::status::SdvResult<()> {
+async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut publisher_futures_join_set = tokio::task::JoinSet::new();
 
     debug!("Getting publishers...");
-    // Take ownership of publication from service bundle and put it in an array.
-    let publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>> =
-        sdv_mw_rs_com_android_sdv_sample_perf6_perf_first::publisher::Variant::<
+    // Create publication from comms and put it in an array.
+    let publisher = clientlib::create_publisher(
+        comms.as_ref(),
+        sdv_mw_rs_com_android_sdv_sample_perf6_perf_first::PublisherDescriptors::<
             RepeatedNestedTestMessageMultiPub,
-        >::ALL_VARIANTS
-            .iter()
-            .map(|v| service_bundle.take_publisher(*v).expect("Must not be taken"))
-            .collect();
-    debug!("Found {} publisher(s).", publishers.len());
-    publisher_futures_join_set.spawn(publish_test_message(publishers));
+        >::PERF6_MULTI_PUB,
+    )
+    .await?;
+
+    debug!("Found publisher.");
+    publisher_futures_join_set.spawn(publish_test_message(vec![publisher]));
     debug!("Created futures for publishers.");
 
     while let Some(e) = publisher_futures_join_set.join_next().await {
@@ -168,16 +164,16 @@ fn create_message() -> RepeatedNestedTestMessageMultiPub {
 
 // Start publishing messages.
 async fn publish_test_message(
-    publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>>,
+    mut publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>>,
 ) {
     let mut interval = tokio::time::interval(tokio::time::Duration::from_millis(1000));
     loop {
         interval.tick().await;
         info!("Publishing test message...");
         // Go though publications and publish a message each second
-        for publisher in &publishers {
+        for publisher in &mut publishers {
             let message = create_message();
-            match publisher.publish(&message) {
+            match publisher.publish_buffered(&message) {
                 Ok(_) => info!("Publisher has sent message"),
                 Err(e) => warn!("Error while sending the RepeatedNestedTestMessageMultiPub {e:?}"),
             };

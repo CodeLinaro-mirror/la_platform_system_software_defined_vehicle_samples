@@ -21,103 +21,66 @@ telemetry service using ABI stable C APIs.
 
 ## Telemetry Service
 
-The telemetry service is written using rust and uses tokio runtime to handle
-asynchronous API calls. It implements the aidl-generated trait defined in
-`ITelemetryService.aidl`. The service is registered as an async binder service
+The telemetry service is written using Rust and uses Tokio Runtime to handle
+asynchronous API calls. It implements the AIDL-generated trait defined in
+`ITelemetryService.aidl`. The service is registered as an async Binder service
 using the `sdv_telemetry_service_agent` executable.
-
-Run the client application with the paths to the serialized or textproto configs
-passed as a command line argument.
 
 ## How to Use Sample Telemetry Client Application
 
-### In terminal window 1
+1. Lunch your preferred target.
 
-#### Lunch Target
+   Core:
 
-For Core:
+   ```bash
+   lunch sdv_core_cf-trunk_staging-userdebug
+   ```
 
-```bash
-lunch sdv_core_cf-trunk_staging-userdebug
-```
+   IVI:
 
-For IVI:
+   ```bash
+   lunch sdv_ivi_cf-trunk_staging-userdebug
+   ```
 
-```bash
-lunch sdv_ivi_cf-trunk_staging-userdebug
-```
+2. Create Cuttlefish VM.
 
-### Start Guest
+    ```bash
+    cvd create
+    adb root
+    ```
 
-```bash
-cvd create
-adb root
-```
+3. Upload metrics configuration.
 
-Push **each** metrics configuration to the vm either in binary format or as
-textproto following legacy proto2 format.
+   Push **each** metrics configuration to the VM either in binary format or as
+   textproto following legacy proto2 format. You can find sample metrics configuration in
+   [sample_protos](sample_protos) directory.
 
-```bash
-adb push [config-path-on-host] data/local/tmp/[config-file-name]
-```
+   ```bash
+   adb push [config-path-on-host] /data/local/tmp/[config-file-name]
+   ```
 
-Start logcat
+4. Start logcat.
 
-```bash
-adb logcat | grep -i 'telemetry'
-```
+   ```bash
+   adb logcat | grep -i 'telemetry'
+   ```
 
-### In terminal window 2
+5. Run sample telemetry client application.
 
-Start sample telemetry client application with the paths to each config **on the
-vm** (e.g. `data/local/tmp/metrics_config.textproto`)
+   Open new terminal window and start sample telemetry client application with the paths to each
+config **on the VM** (e.g. `/data/local/tmp/metrics_config.textproto`):
 
-```bash
-adb shell telemetry_rust_c_client <path_to_config> ... <path_to_config>
-```
+   ```bash
+   adb shell telemetry_rust_c_client <path_to_config> ... <path_to_config>
+   ```
 
-For each passed metrics config you should see logs about the success/failure of
-adding and activating the config similar to the following logs.
+6. Check the logs.
 
-```bash
-SdvTelemetryService: sdv_telemetry: addMetricsConfig: MetricsConfig { ... }
+   For each passed metrics config you should see logs about the success/failure of adding and
+   activating the config similar to the following logs.
 
-SdvTelemetryService: sdv_telemetry: activateMetricsConfig: ...
-```
+   ```bash
+   SdvTelemetryService: sdv_telemetry: addMetricsConfig: MetricsConfig { ... }
 
-## How to use sample publishers
-
-In a seperate terminal window, run the desired publisher after starting the vm
-and before start the client application. Terminate the publisher using `CTRL +
-C` once the application is done.
-
-```bash
-adb root
-adb shell telemetry_sample_publisher
-```
-
-The following sample publishers binaries exist.
-
-Data tunnel publishers:
-
-`dt_telemetry_sample_publisher`
-[proto](../publishers/rust/sample_publisher/sample_publisher.proto)
-
-`telemetry_sample_data_tunnel_publisher_speed`
-[proto](../publishers/rust/data_tunnel_publisher_speed/speed_publisher.proto)
-
-`telemetry_sample_data_tunnel_publisher_tire_pressure`
-[proto](../publishers/rust/data_tunnel_publisher_tire_pressure/tire_pressure_publisher.proto)
-
-`telemetry_sample_data_tunnel_publisher_error_report`
-[proto](../publishers/rust/data_tunnel_publisher_error_report/error_report_publisher.proto)
-
-Configurable publisher:
-
-`telemetry_sample_publisher`
-[proto](../publishers/rust/sample_publisher/sample_publisher.proto)
-
-Publisher supporting getter-type subscription:
-
-`telemetry_sample_getter_publisher`
-[proto](../publishers/rust/sample_publisher/sample_publisher.proto)
+   SdvTelemetryService: sdv_telemetry: activateMetricsConfig: ...
+   ```
