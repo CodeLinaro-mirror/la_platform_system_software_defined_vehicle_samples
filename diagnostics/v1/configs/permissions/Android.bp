@@ -1,0 +1,148 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Permissions policy for DiagnosticsProvider1 service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider1.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsProvider2 service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider2.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider2.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsProvider2.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithDataItem service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithDataItem.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithEvent service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEvent.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEvent.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEvent.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithEcuReset service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEcuReset.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEcuReset.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithEcuReset.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithAuthentication service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithAuthentication.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithAuthentication.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithAuthentication.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithSecurityAccess service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithSecurityAccess.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithSecurityAccess.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithSecurityAccess.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsSampleWithFileTransfer service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithFileTransfer.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithFileTransfer.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsSampleWithFileTransfer.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsGenerationTestWithManyServersAndHandlers service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestWithManyServersAndHandlers.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestWithManyServersAndHandlers.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestWithManyServersAndHandlers.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for DiagnosticsGenerationTestForEventNameSupport service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestForEventNameSupport.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestForEventNameSupport.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.DiagnosticsGenerationTestForEventNameSupport.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for SampleBundle service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.oem.diagnostics.SampleBundle.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.oem.diagnostics.SampleBundle.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.oem.diagnostics.SampleBundle.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}

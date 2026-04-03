@@ -20,4 +20,5 @@ sdv_service_bundle_metadata {
   version_name: "1.0 Beta"
   native_library_path: "lib64/liboem_sample_vm_health_monitoring_service_bundle.so"
   orchestration_config_path: "etc/config/orchestration/VmHMBundle-orch-config.textproto"
+  authorization_policy_path: "etc/permissions.textproto"
 }

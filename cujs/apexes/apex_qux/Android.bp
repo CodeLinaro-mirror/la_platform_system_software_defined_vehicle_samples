@@ -25,8 +25,8 @@ apex {
         "com.android.sdv.sample.qux.service_bundles_manifest",
         // Orchestration configuration.
         "com.android.sdv.sample.qux.orch.config",
-        // ACLs policy file.
-        "com.android.sdv.sample.qux.acls.config",
+        // Permissions policy files.
+        "com.android.sdv.sample.qux.ServiceBundleQux.permissions.config",
     ],
     // Setting the security contexts to files in this APEX bundle.
     file_contexts: "apex_file_contexts",

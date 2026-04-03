@@ -16,22 +16,42 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-acls {
-    name: "MirrorPositionAdjustReaders"
-    include: "com.android.sdv.samples.gateway.DtSubscriber"
+subscriber {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-native-test-app"
 }
 
-acls {
-    name: "SunroofClients"
-    include: "com.android.sdv.samples.gateway.SunroofClient"
+subscriber {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-car-monitor-app"
 }
+
+server {
+  service: "com.android.sdv.samples.gateway.sunroof.Sunroof"
+  channel: "com-android-sdv-samples-gateway-sunroof-sunroof"
+}
+
+client {
+  service: "com.android.sdv.samples.gateway.cluster.Cluster"
+  channel: "com-android-sdv-samples-gateway-cluster-cluster"
+}
+
+publisher {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-impl-1"
+}
+
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
+acls { name: "MirrorPositionAdjustReaders" include: "com.android.sdv.samples.gateway.DtSubscriber" }
+
+acls { name: "SunroofClients" include: "com.android.sdv.samples.gateway.SunroofClient" }
 
 service_units {
-    name: "com-android-sdv-samples-gateway-sunroof-sunroof"
-    acl_names: "SunroofClients"
+  name: "com-android-sdv-samples-gateway-sunroof-sunroof"
+  acl_names: "SunroofClients"
 }
 
-service_units {
-    name: "mirror-position-adjust-impl-1"
-    acl_names: "MirrorPositionAdjustReaders"
-}
+service_units { name: "mirror-position-adjust-impl-1" acl_names: "MirrorPositionAdjustReaders" }

@@ -147,31 +147,6 @@ android_app {
 }
 
 android_app {
-    name: "SdvCarMonitorTestApp_vendor",
-    defaults: ["SdvCarMonitorTestApp@java_defaults"],
-
-    resource_dirs: ["res/vendor"],
-    manifest: "AndroidManifest_vendor.xml",
-
-    vendor: true,
-    min_sdk_version: "35",
-    sdk_version: "current",
-    target_sdk_version: "35",
-
-    // Privileged permission needs to be granted for
-    // `android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS`
-    required: [
-        "allowed_privapp_com.android.testapp.sdvcarmonitor_vendor",
-        "allowed_dangerous_permissions_com.android.testapp.sdvcarmonitor_vendor",
-    ],
-    // Permission android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS requires
-    // the app to be either privileged or signed with platform key.
-    // 'privileged' doesn't work here because the permission is not a
-    // vendorPrivileged permission and cannot be granted to privileged vendor apps.
-    certificate: "platform",
-}
-
-android_app {
     name: "SdvCarMonitorTestApp_product",
     defaults: ["SdvCarMonitorTestApp@java_defaults"],
 
@@ -208,12 +183,4 @@ prebuilt_etc {
     sub_dir: "sdv_authz_acls/com.android.testapp.sdvcarmonitor",
     src: "SdvCarMonitorTestApp.textproto",
     filename_from_src: true,
-}
-
-prebuilt_etc {
-    name: "sdv_car_monitor_test_app_acl_policy_vendor",
-    sub_dir: "sdv_authz_acls/com.android.testapp.sdvcarmonitor",
-    src: "SdvCarMonitorTestApp.textproto",
-    filename_from_src: true,
-    vendor: true,
 }

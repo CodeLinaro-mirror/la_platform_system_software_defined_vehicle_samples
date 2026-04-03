@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.google.sdv.sample.qos_scheduling;
+
+// Request to start a scheduling performance test
+message SchedulingPerformanceTestRequest {}
+
+// Response from the scheduling performance test
+message SchedulingPerformanceTestResponse {
+  int32 counter = 1;
+}
+
+// Scheduling performance tester service
+service SchedulingPerformanceTester {
+  rpc StartSchedulingPerformanceTest(SchedulingPerformanceTestRequest)
+      returns (SchedulingPerformanceTestResponse);
+}

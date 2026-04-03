@@ -33,11 +33,6 @@ enum MyEnum {
 }
 
 message ComplexMessage {
-  option (.sdv.vsidl.v1.publication) = {
-    model: SINGLE_PUB
-    message_count: 50
-  };
-
   uint32 value = 1;
 
   MyMessage my_message = 2;

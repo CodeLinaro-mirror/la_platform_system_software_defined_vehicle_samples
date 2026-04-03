@@ -36,7 +36,7 @@ const LOG_TAG: &str = "SdvRangeRemaining";
 const SERVICE_FQIN: &str =
     "sdv-vm:com.android.sdv.sample.vsidl_vhal_proxy_integration.SdvRangeRemaining/instance";
 
-const PACKAGE_NAME: &str = "com.google.sdv.vhal_proxy_emulated";
+const PACKAGE_NAME: &str = "com.android.sdv.sample.vhal_proxy_emulated";
 const SERVICE_BUNDLE_NAME: &str = "VehicleService";
 const UNIT_NAME: &str = "sdv-sample-vhal-proxy-range-remaining";
 const FIELD_NAME: &str = ".com.android.sdv.sample.vsidl_vhal_proxy_integration.RangeRemaining";

@@ -16,6 +16,80 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
+# Permission to subscribe to the topics published by sdv_dt_mw_publisher_rs in the SDV Core VM
+subscriber {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-native-test-app"
+}
+subscriber {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-native-test-app"
+}
+subscriber {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-car-monitor-app"
+}
+subscriber {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-car-monitor-app"
+}
+
+subscriber {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-impl-1"
+}
+
+# Permission to publish the topics that sdv_dt_mw_subscriber_rs will subscribe to in the SDV Core
+# VM.
+publisher {
+  message: "com.android.sdv.samples.gateway.TirePressure"
+  topic: "tire-pressure-instances-car-monitor-app"
+}
+publisher {
+  message: "com.android.sdv.samples.gateway.MirrorPositionAdjust"
+  topic: "mirror-position-adjust-instances-car-monitor-app"
+}
+publisher {
+  message: "com.android.sdv.sample.foo.FooMessage"
+  topic: "com-android-sdv-sample-foo-foo-message-ivi"
+}
+
+# Permissions related to UserPreferences
+
+client {
+  service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+  channel: "com-android-sdv-user-preferences-user-controllable-user-controllable-service"
+}
+client {
+  service: "com.android.sdv.user_preferences.UserPreferencesAdminService"
+  channel: "com-android-sdv-user-preferences-user-preferences-admin-service"
+}
+client {
+  service: "com.android.sdv.user_preferences.UserPreferencesManagementService"
+  channel: "com-android-sdv-user-preferences-user-preferences-management-service"
+}
+client {
+  service: "com.android.sdv.samples.gateway.cluster.Cluster"
+  channel: "com-android-sdv-samples-gateway-cluster-cluster"
+}
+client {
+  service: "com.android.sdv.samples.gateway.tpms.Tpms"
+  channel: "com-android-sdv-samples-gateway-tpms-tpms"
+}
+
+server {
+  service: "com.android.sdv.user_preferences.view.ChangeNotifier"
+  channel: "com-android-sdv-user-preferences-view-change-notifier"
+}
+server {
+  service: "com.android.sdv.samples.gateway.sunroof.Sunroof"
+  channel: "com-android-sdv-samples-gateway-sunroof-sunroof"
+}
+
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
 acls { name: "SunroofClients" include: "com.android.sdv.samples.gateway.SunroofClient" }
 
 acls {

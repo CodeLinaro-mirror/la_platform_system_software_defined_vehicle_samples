@@ -44,7 +44,6 @@ rust_binary {
     srcs: ["subscriber/src/main.rs"],
     rustlibs: [
         "libsdv_gateway_dt_samples_proto",
-        "libsdv_mw_rs_com_android_sdv_samples_gateway_dt_subscriber",
         // Common SDV modules
         "libsdv_rs",
         "libsdv_log_rust",

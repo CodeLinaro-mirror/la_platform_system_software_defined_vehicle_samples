@@ -24,7 +24,13 @@ service_bundle {
     # Ref: https://docs.partner.android.com/automotive/sdv/workstreams/core/service-bundle-metadata
     name: "ComplexMessageSubscriber"
 
-    subscriber { message: "com.android.sdv.sample.complex.ComplexMessage" }
+    subscriber {
+        message: "ComplexMessage"
+        topic: "complex-message"
+    }
 
-    client { service: "com.android.sdv.sample.complex.ComplexMessageRPC" }
+    client {
+        service: "ComplexMessageRPC"
+        channel: "complex-message-rpc"
+    }
 }
