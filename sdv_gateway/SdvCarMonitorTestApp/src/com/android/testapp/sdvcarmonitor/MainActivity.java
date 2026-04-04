@@ -33,7 +33,6 @@ import com.android.sdv.sdvgrpclibrary.ClusterGrpc;
 import com.android.sdv.sdvgrpclibrary.CreateUserRequest;
 import com.android.sdv.sdvgrpclibrary.DrivingState;
 import com.android.sdv.sdvgrpclibrary.DrivingStateResponse;
-import com.android.sdv.sdvgrpclibrary.HealthCheckState;
 import com.android.sdv.sdvgrpclibrary.HealthCheckStateResponse;
 import com.android.sdv.sdvgrpclibrary.ListUsersRequest;
 import com.android.sdv.sdvgrpclibrary.ListUsersResponse;
@@ -56,13 +55,10 @@ import com.android.sdv.sdvgrpclibrary.TpmsStateResponse;
 import com.android.sdv.sdvgrpclibrary.User;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesAdminServiceGrpc;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesManagementServiceGrpc;
-import com.google.errorprone.annotations.FormatMethod;
-import com.google.errorprone.annotations.FormatString;
 import com.google.protobuf.Empty;
 import google.sdv.gateway.client.ClientNotificationType;
 import google.sdv.gateway.client.Publisher;
 import google.sdv.gateway.client.PublisherUnitMetadata;
-import google.sdv.gateway.client.RpcChannelDescriptor;
 import google.sdv.gateway.client.SdvGatewayClient;
 import google.sdv.gateway.client.SdvGatewayRuntimeException;
 import google.sdv.gateway.client.SdvGatewayStatusCode;
@@ -449,7 +445,18 @@ public class MainActivity extends Activity {
       mUserPreferencesGrpcServer = null;
     }
 
-    closeGrpcClients();
+    if (mClusterGrpcClient != null) {
+      mClusterGrpcClient.close();
+    }
+    if (mTpmsGrpcClient != null) {
+      mTpmsGrpcClient.close();
+    }
+    if (mUserPreferencesAdminGrpcClient != null) {
+      mUserPreferencesAdminGrpcClient.close();
+    }
+    if (mUserPreferencesManagementGrpcClient != null) {
+      mUserPreferencesManagementGrpcClient.close();
+    }
 
     stopPublishers();
     stopSubscribers();
@@ -936,7 +943,97 @@ public class MainActivity extends Activity {
               + ", cannot start communication with SDV");
     }
 
-    createGrpcClients();
+    mClusterGrpcClient =
+        new GrpcClient<ClusterGrpc.ClusterBlockingStub>(
+            mGatewayClient,
+            mProcessNetworkLock,
+            mExecutorService,
+            (managedChannel) -> {
+              return ClusterGrpc.newBlockingStub(managedChannel);
+            }, /*grpcServerListener*/
+            null);
+    mClusterGrpcClient.connectToRpcServerByNameAsync(
+        "com.android.sdv.samples.gateway", // packageName
+        "ClusterServer", // serviceBundleName
+        "com-android-sdv-samples-gateway-cluster-cluster"); // serviceUnitName
+
+    mTpmsGrpcClient =
+        new GrpcClient<TpmsGrpc.TpmsBlockingStub>(
+            mGatewayClient,
+            mProcessNetworkLock,
+            mExecutorService,
+            (managedChannel) -> {
+              return TpmsGrpc.newBlockingStub(managedChannel);
+            }, /*grpcServerListener*/
+            null);
+    mTpmsGrpcClient.connectToRpcServerByNameAsync(
+        "com.android.sdv.samples.gateway", // packageName
+        "TpmsServer", // serviceBundleName
+        "com-android-sdv-samples-gateway-tpms-tpms"); // serviceUnitName
+
+    mUserPreferencesAdminGrpcClient =
+        new GrpcClient<UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub>(
+            mGatewayClient,
+            mProcessNetworkLock,
+            mExecutorService,
+            (managedChannel) -> {
+              return UserPreferencesAdminServiceGrpc.newBlockingStub(managedChannel);
+            },
+            new GrpcClient.Listener<
+                UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub>() {
+              @Override
+              public void onServerRegistered(
+                  UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub
+                      clientStub,
+                  String vmName) {
+                createIfNotExistentAndSelectUser(clientStub, DEFAULT_USER_ID);
+              }
+
+              @Override
+              public void onServerRegisteredWithError() {}
+
+              @Override
+              public void onServerUnregistered() {}
+            });
+    mUserPreferencesAdminGrpcClient.connectToRpcServerByNameAsync(
+        "com.android.sdv.sample.user_preferences", // packageName
+        "UserPreferencesServiceBundle", // serviceBundleName
+        "com-android-sdv-user-preferences-user-preferences-admin-service"); // serviceUnitName
+
+    mUserPreferencesManagementGrpcClient =
+        new GrpcClient<
+            UserPreferencesManagementServiceGrpc.UserPreferencesManagementServiceBlockingStub>(
+            mGatewayClient,
+            mProcessNetworkLock,
+            mExecutorService,
+            (managedChannel) -> {
+              return UserPreferencesManagementServiceGrpc.newBlockingStub(managedChannel);
+            },
+            new GrpcClient.Listener<
+                UserPreferencesManagementServiceGrpc
+                    .UserPreferencesManagementServiceBlockingStub>() {
+              @Override
+              public void onServerRegistered(
+                  UserPreferencesManagementServiceGrpc.UserPreferencesManagementServiceBlockingStub
+                      clientStub,
+                  String vmName) {
+                mCarSeatServiceFqin = vmName + CAR_SEATS_SERVICE_FQIN_SUFFIX;
+                mHvacServiceFqin = vmName + HVAC_SERVICE_FQIN_SUFFIX;
+                mIsCarSeatServiceSubscribed.set(false);
+                mIsHvacServiceSubscribed.set(false);
+                scheduleGetInitialSettingsAndSubscribe();
+              }
+
+              @Override
+              public void onServerRegisteredWithError() {}
+
+              @Override
+              public void onServerUnregistered() {}
+            });
+    mUserPreferencesManagementGrpcClient.connectToRpcServerByNameAsync(
+        "com.android.sdv.sample.user_preferences", // packageName
+        "UserPreferencesServiceBundle", // serviceBundleName
+        "com-android-sdv-user-preferences-user-preferences-management-service"); // serviceUnitName
   }
 
   // Stop communicating with SDV.
@@ -949,100 +1046,10 @@ public class MainActivity extends Activity {
       Log.d(TAG, "Stopping car monitor thread");
     }
 
-    closeGrpcClients();
-  }
-
-  private void createGrpcClients() {
-    closeGrpcClients();
-
-    mClusterGrpcClient = new GrpcClient.Builder<ClusterGrpc.ClusterBlockingStub>()
-        .setGatewayClient(mGatewayClient)
-        .setProcessNetworkLock(mProcessNetworkLock)
-        .setExecutor(mExecutorService)
-        .setServiceFullName("com.android.sdv.samples.gateway.cluster.Cluster")
-        .setChannelName("com-android-sdv-samples-gateway-cluster-cluster")
-        .setStubFactory(managedChannel -> ClusterGrpc.newBlockingStub(managedChannel))
-        .build();
-
-    mTpmsGrpcClient = new GrpcClient.Builder<TpmsGrpc.TpmsBlockingStub>()
-        .setGatewayClient(mGatewayClient)
-        .setProcessNetworkLock(mProcessNetworkLock)
-        .setExecutor(mExecutorService)
-        .setServiceFullName("com.android.sdv.samples.gateway.tpms.Tpms")
-        .setChannelName("com-android-sdv-samples-gateway-tpms-tpms")
-        .setStubFactory(managedChannel -> TpmsGrpc.newBlockingStub(managedChannel))
-        .build();
-
-    mUserPreferencesAdminGrpcClient =
-        new GrpcClient.Builder<
-            UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub>()
-        .setGatewayClient(mGatewayClient)
-        .setProcessNetworkLock(mProcessNetworkLock)
-        .setExecutor(mExecutorService)
-        .setServiceFullName("com.android.sdv.user_preferences.UserPreferencesAdminService")
-        .setChannelName("com-android-sdv-user-preferences-user-preferences-admin-service")
-        .setStubFactory(managedChannel ->
-            UserPreferencesAdminServiceGrpc.newBlockingStub(managedChannel))
-        .setListener(new GrpcClient.Listener<>() {
-          @Override
-          public void onConnected(
-              UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub stub,
-              String vmName) {
-            createIfNotExistentAndSelectUser(stub, DEFAULT_USER_ID);
-          }
-
-          @Override
-          public void onDisconnected() {}
-        })
-        .build();
-
-    mUserPreferencesManagementGrpcClient =
-        new GrpcClient.Builder<
-            UserPreferencesManagementServiceGrpc.UserPreferencesManagementServiceBlockingStub>()
-        .setGatewayClient(mGatewayClient)
-        .setProcessNetworkLock(mProcessNetworkLock)
-        .setExecutor(mExecutorService)
-        .setServiceFullName("com.android.sdv.user_preferences.UserPreferencesManagementService")
-        .setChannelName("com-android-sdv-user-preferences-user-preferences-management-service")
-        .setStubFactory(
-            managedChannel ->
-                UserPreferencesManagementServiceGrpc.newBlockingStub(managedChannel))
-        .setListener(new GrpcClient.Listener<>() {
-          @Override
-          public void onConnected(
-              UserPreferencesManagementServiceGrpc.UserPreferencesManagementServiceBlockingStub
-                  stub,
-              String vmName) {
-            mCarSeatServiceFqin = vmName + CAR_SEATS_SERVICE_FQIN_SUFFIX;
-            mHvacServiceFqin = vmName + HVAC_SERVICE_FQIN_SUFFIX;
-            mIsCarSeatServiceSubscribed.set(false);
-            mIsHvacServiceSubscribed.set(false);
-            scheduleGetInitialSettingsAndSubscribe();
-          }
-
-          @Override
-          public void onDisconnected() {}
-        })
-        .build();
-  }
-
-  private void closeGrpcClients() {
-    if (mClusterGrpcClient != null) {
-      mClusterGrpcClient.close();
-      mClusterGrpcClient = null;
-    }
-    if (mTpmsGrpcClient != null) {
-      mTpmsGrpcClient.close();
-      mTpmsGrpcClient = null;
-    }
-    if (mUserPreferencesAdminGrpcClient != null) {
-      mUserPreferencesAdminGrpcClient.close();
-      mUserPreferencesAdminGrpcClient = null;
-    }
-    if (mUserPreferencesManagementGrpcClient != null) {
-      mUserPreferencesManagementGrpcClient.close();
-      mUserPreferencesManagementGrpcClient = null;
-    }
+    mClusterGrpcClient.close();
+    mTpmsGrpcClient.close();
+    mUserPreferencesAdminGrpcClient.close();
+    mUserPreferencesManagementGrpcClient.close();
   }
 
   /**
@@ -1271,10 +1278,22 @@ public class MainActivity extends Activity {
     switch (notificationType) {
       case ClientNotificationType.RpcAvailabilityChanged:
         unregisterAndStopGrpcServers();
+        // RPC client stubs are long lived and blocking. Shutdown the channels to allow clients to
+        // fail early.
+        mClusterGrpcClient.clearChannelAndStub();
+        mTpmsGrpcClient.clearChannelAndStub();
+        mUserPreferencesAdminGrpcClient.clearChannelAndStub();
+        mUserPreferencesManagementGrpcClient.clearChannelAndStub();
+
         if (mGatewayClient.isProcessBoundToSdvRpcNetworkInterface()) {
           createAndRunGrpcServers();
+
+          // Re-create the channels and stubs to allow clients to reconnect.
+          mClusterGrpcClient.createChannelAndStub();
+          mTpmsGrpcClient.createChannelAndStub();
+          mUserPreferencesAdminGrpcClient.createChannelAndStub();
+          mUserPreferencesManagementGrpcClient.createChannelAndStub();
         }
-        createGrpcClients();
         break;
       default:
         break;
@@ -1414,74 +1433,157 @@ public class MainActivity extends Activity {
   }
 
   private void updateDtNotificationCountText(int count) {
-    updateStatusText(
-        mDtNotificationCountText,
-        "Notifications received from Data Tunnel publications: %d",
-        count);
+    String displayTextDtNotificationCount =
+        String.format("Notifications received from Data Tunnel publications: %d", count);
+    Log.d(TAG, displayTextDtNotificationCount);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mDtNotificationCountText.setText(displayTextDtNotificationCount);
+          }
+        });
   }
 
   private void updateTirePressureMessageText(String message) {
-    updateStatusText(mTirePressureMessageText, "Tire pressure received:\n%s", message);
+    String displayTirePressureLastMessage = String.format("Tire pressure received:\n%s", message);
+    Log.d(TAG, displayTirePressureLastMessage);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mTirePressureMessageText.setText(displayTirePressureLastMessage);
+          }
+        });
   }
 
   private void updateMirrorAdjustMessageText(String message) {
-    updateStatusText(mMirrorAdjustMessageText, "Mirror adjust received:\n%s", message);
+    String displayMirrorAdjustLastMessage = String.format("Mirror adjust received:\n%s", message);
+    Log.d(TAG, displayMirrorAdjustLastMessage);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mMirrorAdjustMessageText.setText(displayMirrorAdjustLastMessage);
+          }
+        });
   }
 
   private void updateFooMessageDisplay(String mode, String message) {
-    updateStatusText(mFooMessageDisplay, "Foo message (%s) received:\n%s", mode, message);
+    String displayFooMessageLastMessage =
+        String.format("Foo message (%s) received:\n%s", mode, message);
+    Log.d(TAG, displayFooMessageLastMessage);
+    runOnUiThread(() -> mFooMessageDisplay.setText(displayFooMessageLastMessage));
   }
 
   private void updateDrivingStateText(DrivingState state) {
-    if (state == null) return;
-    String text;
-    switch (state) {
-      case DRIVING_STATE_PARK: text = "Parked"; break;
-      case DRIVING_STATE_REVERSE: text = "Reverse"; break;
-      case DRIVING_STATE_NEUTRAL: text = "Neutral"; break;
-      case DRIVING_STATE_DRIVE: text = "Drive"; break;
-      case DRIVING_STATE_LOW: text = "Low"; break;
-      default: text = "Unknown";
+    if (state == null) {
+      return;
     }
-    updateStatusText(mDrivingState, "Driving State: %s", text);
+    String drivingStateText;
+    switch (state) {
+      case DRIVING_STATE_PARK:
+        drivingStateText = "Parked";
+        break;
+      case DRIVING_STATE_REVERSE:
+        drivingStateText = "Reverse";
+        break;
+      case DRIVING_STATE_NEUTRAL:
+        drivingStateText = "Neutral";
+        break;
+      case DRIVING_STATE_DRIVE:
+        drivingStateText = "Drive";
+        break;
+      case DRIVING_STATE_LOW:
+        drivingStateText = "Low";
+        break;
+      default:
+        drivingStateText = "Unknown";
+    }
+    String displayText = String.format("Driving State: %s", drivingStateText);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mDrivingState.setText(displayText);
+          }
+        });
   }
 
+  // TODO(b/318738675): Add additional tests to test TPMS Textboxes functionality.
   private void updateTpmsText(TpmsState state, List<TirePosition> lowTires) {
-    if (state == null) return;
-    updateStatusText(mTpmsState, "Tpms State: %s", tpmsToString(state));
+    if (state == null) {
+      return;
+    }
+    String displayTextTpmsState = String.format("Tpms State: %s", tpmsToString(state));
+
+    // Convert TirePosition enums to strings, join them with a comma separator,
+    // and display the result
     String lowTiresText =
-        lowTires.stream().map(this::tirePositionToString).collect(Collectors.joining(", "));
-    updateStatusText(mTpmsTiresLow, "%s", lowTiresText);
+        lowTires.stream()
+            .map(tirePosition -> tirePositionToString(tirePosition))
+            .collect(Collectors.joining(", "));
+
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mTpmsState.setText(displayTextTpmsState);
+            mTpmsTiresLow.setText(lowTiresText);
+          }
+        });
   }
 
   private void updateHealthCheckText(HealthCheckStateResponse state) {
-    if (state == null) return;
-    StringBuilder builder = new StringBuilder(state.getMessage()).append("\n");
-    if (state.getValid()) {
-      HealthCheckState hcs = state.getHealthCheckState();
-      builder.append("Engine temperature: ").append(hcs.getEngineTemperature()).append("\n")
-             .append("Oil level: ").append(oilLevelToString(hcs.getOilLevel())).append("\n")
-             .append("Coolant level: ").append(hcs.getCoolantLevel()).append("%\n")
-             .append("Fuel level: ").append(hcs.getFuelLevel()).append("%\n");
+    if (state == null) {
+      return;
     }
+
+    StringBuilder builder = new StringBuilder();
+    builder.append(state.getMessage()).append("\n");
+
+    if (state.getValid()) {
+      builder.append(
+          String.format(
+              "Engine temperature: %s\n", state.getHealthCheckState().getEngineTemperature()));
+      builder.append(
+          String.format(
+              "Oil level: %s\n", oilLevelToString(state.getHealthCheckState().getOilLevel())));
+      builder.append(
+          String.format("Coolant level: %s%%\n", state.getHealthCheckState().getCoolantLevel()));
+      builder.append(
+          String.format("Fuel level: %s%%\n", state.getHealthCheckState().getFuelLevel()));
+    }
+
     builder.append("End of health check response.\n");
-    updateStatusText(mHealthCheckResult, "%s", builder.toString());
+    String healthCheckText = builder.toString();
+
+    Log.d(TAG, healthCheckText);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mHealthCheckResult.setText(healthCheckText);
+          }
+        });
   }
 
   private void updateCarSeatPositionUI(long carSeatPosition) {
-    updateStatusText(
-        mCarSeatPosition,
-        "%s %d",
-        getResources().getString(R.string.car_seat_position_prefix),
-        carSeatPosition);
+    final String displayCarSeatPosition =
+        String.format(
+            "%s %d", getResources().getString(R.string.car_seat_position_prefix), carSeatPosition);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mCarSeatPosition.setText(displayCarSeatPosition);
+          }
+        });
   }
 
   private void updateHvacTemperatureUI(long hvacTemperature) {
-    updateStatusText(
-        mHvacTemperature,
-        "%s %d",
-        getResources().getString(R.string.hvac_temperature_prefix),
-        hvacTemperature);
+    final String displayHvacTemperature =
+        String.format(
+            "%s %d", getResources().getString(R.string.hvac_temperature_prefix), hvacTemperature);
+    runOnUiThread(
+        new Runnable() {
+          public void run() {
+            mHvacTemperature.setText(displayHvacTemperature);
+          }
+        });
   }
 
   public void createIfNotExistentAndSelectUser(
@@ -1797,14 +1899,6 @@ public class MainActivity extends Activity {
     e.printStackTrace(pw);
     pw.flush();
     Log.e(TAG, String.format("Failed... : %n%s", sw));
-  }
-
-  @FormatMethod
-  private void updateStatusText(TextView view, @FormatString String format, Object... args) {
-    if (view == null) return;
-    String text = (args.length == 0) ? format : String.format(format, args);
-    Log.d(TAG, text);
-    runOnUiThread(() -> view.setText(text));
   }
 
   // Broadcast receiver to handle events from test framework using adb commands.

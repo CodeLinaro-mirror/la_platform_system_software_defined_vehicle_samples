@@ -221,15 +221,13 @@ async fn read_test_message(
     }
 }
 
-async fn read_test_message_using_polling(
-    mut subscriber: sdv::mw::Subscriber<impl protobuf::Message>,
-) {
+async fn read_test_message_using_polling(subscriber: sdv::mw::Subscriber<impl protobuf::Message>) {
     let mut interval = tokio::time::interval(tokio::time::Duration::from_millis(1000));
     loop {
         interval.tick().await;
         info!("Reading test message...");
         let span = tracing::info_span!("Poll next message").entered();
-        let read_result = subscriber.read_next_messages_buffered(1);
+        let read_result = subscriber.read_next_messages(1);
         span.exit();
         match read_result {
             Ok(_) => info!("Received test message using polling"),
@@ -305,7 +303,7 @@ fn create_small_test_message(id: u32) -> SmallTestMessage {
 }
 
 // Start publishing messages.
-async fn publish_messages<M, F>(mut publishers: Vec<sdv::mw::Publisher<M>>, mut message_creator: F)
+async fn publish_messages<M, F>(publishers: Vec<sdv::mw::Publisher<M>>, mut message_creator: F)
 where
     M: protobuf::Message + Send + 'static,
     F: FnMut() -> M + Send + 'static,
@@ -319,8 +317,8 @@ where
         let message = message_creator();
 
         // Go though publications and publish the same message
-        for publisher in &mut publishers {
-            match publisher.publish_buffered(&message) {
+        for publisher in &publishers {
+            match publisher.publish(&message) {
                 Ok(_) => info!("Publisher has sent message"),
                 Err(e) => warn!("Error while sending the TestMessage: {e:?}"),
             };

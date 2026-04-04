@@ -164,16 +164,16 @@ fn create_message() -> RepeatedNestedTestMessageMultiPub {
 
 // Start publishing messages.
 async fn publish_test_message(
-    mut publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>>,
+    publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessageMultiPub>>,
 ) {
     let mut interval = tokio::time::interval(tokio::time::Duration::from_millis(1000));
     loop {
         interval.tick().await;
         info!("Publishing test message...");
         // Go though publications and publish a message each second
-        for publisher in &mut publishers {
+        for publisher in &publishers {
             let message = create_message();
-            match publisher.publish_buffered(&message) {
+            match publisher.publish(&message) {
                 Ok(_) => info!("Publisher has sent message"),
                 Err(e) => warn!("Error while sending the RepeatedNestedTestMessageMultiPub {e:?}"),
             };

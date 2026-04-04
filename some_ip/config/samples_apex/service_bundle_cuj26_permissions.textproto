@@ -16,11 +16,11 @@
 # proto-message: AuthzPolicy
 
 publisher {
-  message: "com.android.sdv.sample.someip.Cuj26SdvPayload"
+  message: "Cuj26SdvPayload"
   topic: "com-android-sdv-sample-someip-cuj26-sdv-payload-unique"
 }
 
 subscriber {
-  message: "com.android.sdv.sample.someip.Cuj26SomeIpPayload"
+  message: "Cuj26SomeIpPayload"
   topic: "com-android-sdv-sample-someip-cuj26-some-ip-payload-unique"
 }
