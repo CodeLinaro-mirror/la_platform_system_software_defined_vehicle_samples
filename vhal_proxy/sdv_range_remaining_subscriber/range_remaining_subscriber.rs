@@ -43,6 +43,8 @@ const FIELD_NAME: &str = ".com.android.sdv.sample.vsidl_vhal_proxy_integration.R
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    binder::ProcessState::start_thread_pool();
+
     // `wrapped_main` is used solely to make sure that any errors are logged via `error!` so that
     // they show up in logs.
     wrapped_main().await.inspect_err(|err| {

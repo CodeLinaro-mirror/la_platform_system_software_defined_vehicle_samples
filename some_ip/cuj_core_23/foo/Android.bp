@@ -21,8 +21,8 @@ rust_ffi_shared {
     crate_name: "cuj23_someip_foo_sample",
     srcs: ["src/lib.rs"],
     rustlibs: [
-        "libsdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_foo",
-        "libcom_sdv_google_sample_someip_cuj23_sdv_interface_rpc_rs",
+        "libsdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_foo",
+        "libcom_android_sdv_sample_someip_cuj23_sdv_interface_rpc_rs",
         "libsomeip_messages_catalog",
         "libtokio",
         "libsdv_rs",
@@ -36,5 +36,5 @@ rust_ffi_shared {
     min_sdk_version: "35",
     product_specific: true,
     // Allows the library to be available inside of the related APEX.
-    apex_available: ["com.sdv.google.sample.someip"],
+    apex_available: ["com.android.sdv.sample.someip"],
 }

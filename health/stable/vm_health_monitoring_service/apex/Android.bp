@@ -33,6 +33,7 @@ apex {
     prebuilts: [
         "com.android.sdv.sample.oem.health.monitoring.manifest",
         "com.android.sdv.sample.oem.health.monitoring.manifest.linker-config",
+        "VmHMBundle-orch-config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.samples.key",
@@ -42,6 +43,16 @@ apex {
     updatable: true,
     // This module is installed into /product partition.
     product_specific: true,
+}
+
+// File with the orchestration configuration of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "VmHMBundle-orch-config",
+    src: "VmHMBundle-orch-config.textproto",
+    filename: "VmHMBundle-orch-config.textproto",
+    sub_dir: "config/orchestration",
+    // The configuration will be used only inside of service bundles apexes.
+    installable: false,
 }
 
 // SDV manifest file with the metadata information about service bundles stored in the apex.

@@ -136,13 +136,13 @@ separate SDV terminals:
 Launch the Car Seat Service:
 
 ```bash
-adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.sdv.oem.user_preferences.CarSeatsService/default
+adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.android.sdv.sample.user_preferences.CarSeatsService/default
 ```
 
 Launch the HVAC Service:
 
 ```bash
-adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.sdv.oem.user_preferences.HvacService/default
+adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.android.sdv.sample.user_preferences.HvacService/default
 ```
 
 ### Logcat Verification
@@ -150,29 +150,29 @@ adb -s 0.0.0.0:6520 shell sdv_service_bundle start local-vm:com.sdv.oem.user_pre
 This logcat + grep command:
 
 ```bash
-adb -s 0.0.0.0:6520 logcat | grep com_sdv_oem_user_preferences_CarSeatsService_default
+adb -s 0.0.0.0:6520 logcat | grep com_android_sdv_sample_user_preferences_CarSeatsService_default
 ```
 
 Should print:
 
 ```bash
-I com_sdv_oem_user_preferences_CarSeatsService_default: user_controllable_service_impl: Registering settings group with name: DRIVER_SEAT,
-I com_sdv_oem_user_preferences_CarSeatsService_default: Version: 1
-I com_sdv_oem_user_preferences_CarSeatsService_default: sdv_car_seats_service: Started service bundle
+I com_android_sdv_sample_user_preferences_CarSeatsService_default: user_controllable_service_impl: Registering settings group with name: DRIVER_SEAT,
+I com_android_sdv_sample_user_preferences_CarSeatsService_default: Version: 1
+I com_android_sdv_sample_user_preferences_CarSeatsService_default: sdv_car_seats_service: Started service bundle
 ```
 
 This logcat + grep command:
 
 ```bash
-adb -s 0.0.0.0:6520 logcat | grep com_sdv_oem_user_preferences_HvacService_default
+adb -s 0.0.0.0:6520 logcat | grep com_android_sdv_sample_user_preferences_HvacService_default
 ```
 
 Should print:
 
 ```bash
-I com_sdv_oem_user_preferences_HvacService_default: user_controllable_service_impl: Registering settings group with name: HVAC,
-I com_sdv_oem_user_preferences_HvacService_default: Version: 1
-I com_sdv_oem_user_preferences_HvacService_default: sdv_hvac_service: Started service bundle
+I com_android_sdv_sample_user_preferences_HvacService_default: user_controllable_service_impl: Registering settings group with name: HVAC,
+I com_android_sdv_sample_user_preferences_HvacService_default: Version: 1
+I com_android_sdv_sample_user_preferences_HvacService_default: sdv_hvac_service: Started service bundle
 ```
 
 ### Verification

@@ -1,0 +1,80 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
+# proto-message: VsidlEntry
+package: "com.android.sdv.sample.compatibility.latest"
+
+service_bundle {
+  name: "FullBundle"
+
+  # -------------- RPC
+  server {
+    service: "com.android.sdv.sample.compatibility.stable.TireStatus"
+    channel: "tire-status-front-left"
+  }
+
+  client {
+    service: "com.android.sdv.sample.compatibility.stable.TireStatus"
+    channel: "tire-status-front-right"
+  }
+
+  # -------------- Pub/Sub
+  publisher {
+    message: "com.android.sdv.sample.compatibility.stable.TirePressure"
+    topic: "front-left"
+    capacity: 8
+    # The instance attribute is required so that VSIDLC PDK29 knows that this publisher only publishes on FRONT_LEFT instance,
+    # to satisfy E307: "multiple publishers for Channel"
+    # This is required for running `vsidlc -d ../latest` in the stable dir.
+    instance: "FRONT_LEFT"
+  }
+
+  publisher {
+    message: "com.android.sdv.sample.compatibility.stable.TirePressure"
+    topic: "rear-left"
+    capacity: 8
+    # With custom service_unit_name:
+    service_unit_name: "rear-left"
+    # The instance attribute is required so that VSIDLC PDK29 knows that this publisher only publishes on FRONT_LEFT instance,
+    # to satisfy E307: "multiple publishers for Channel"
+    # This is required for running `vsidlc -d ../latest` in the stable dir.
+    instance: "REAR_LEFT"
+  }
+
+  subscriber {
+    message: "com.android.sdv.sample.compatibility.stable.TirePressure"
+    # This is a subscriber to a PDK29 publisher. The topic is automatically set to the auto-generated service_unit_name.
+    topic: "com-android-sdv-sample-compatibility-stable-tire-pressure-front-right"
+
+    # The instance attribute is required so that VSIDLC PDK29 knows that this subscriber only subscribes to FRONT_RIGHT instance,
+    # e.g. to satisfy E504: "no publisher for channel ..."
+    instance: "FRONT_RIGHT"
+  }
+
+  subscriber {
+    message: "com.android.sdv.sample.compatibility.stable.TirePressure"
+    # This is a subscriber to a PDK29 publisher. The topic is automatically set to the user-defined service_unit_name.
+    topic: "rear-right"
+
+    # The instance attribute is required so that VSIDLC PDK29 knows that this subscriber only subscribes to FRONT_RIGHT instance,
+    # e.g. to satisfy E504: "no publisher for channel ..."
+    instance: "REAR_RIGHT"
+  }
+
+  # Multipub subscriber
+  subscriber {
+    message: "com.android.sdv.sample.compatibility.stable.CabinTemp"
+    topic: "com-android-sdv-sample-compatibility-stable-cabin-temp-unique"
+  }
+}

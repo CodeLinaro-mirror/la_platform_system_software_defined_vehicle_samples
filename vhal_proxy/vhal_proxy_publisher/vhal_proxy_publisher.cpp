@@ -26,7 +26,8 @@ using ::aidl::android::hardware::automotive::vehicle::VehiclePropValue;
 
 // The directory that contains the VHAL proxy configuration file.
 constexpr char kDefaultConfigDir[] = "/vendor/etc/automotive/sample_vhal_configs/publisher";
-static const char kFqinStr[] = "vm-name:com.google.vhal_tests.VhalPropertyPublisher/instance";
+static const char kFqinStr[] =
+        "vm-name:com.android.sdv.sample.vhal_tests.VhalPropertyPublisher/instance";
 constexpr int32_t kPropertyId = 34567;
 constexpr int32_t kAreaId = 1;
 constexpr int kMaxRetryLimit = 1;

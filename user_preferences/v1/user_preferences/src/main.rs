@@ -24,7 +24,7 @@ use registry_service_impl::RegistryServiceImpl;
 use rpc_client_factory::RpcClientFactoryImpl;
 use rusqlite::Connection;
 use sdv_comms::sd::ServiceDiscoveryManager;
-use sdv_mw_rs_com_sdv_oem_user_preferences_user_preferences_service_bundle::UserPreferencesServiceBundle;
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_user_preferences_service_bundle::UserPreferencesServiceBundle;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use settings_change_propagator_impl::SettingsChangePropagatorImpl;
 use std::path::PathBuf;

@@ -18,6 +18,7 @@ rust_binary {
     rustlibs: [
         // keep-sorted start
         "libanyhow",
+        "libbinder_rs",
         "libcxx",
         "libfutures",
         "liblibc",

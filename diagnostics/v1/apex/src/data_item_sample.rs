@@ -66,7 +66,9 @@ impl ServiceBundle for DiagnosticsSampleWithDataItemRunner {
                 let comms = Arc::new(SdvComms { context });
                 let service_bundle = DiagnosticsSampleWithDataItem::new(
                     comms.clone(),
-                    (Diagnostics::create_data_item_server(Arc::new(PressureDataItem {})),),
+                    (Diagnostics::data_item_server_builder()
+                        .add_pressure_handler(Arc::new(PressureDataItem {}))
+                        .build(),),
                 )
                 .await;
 

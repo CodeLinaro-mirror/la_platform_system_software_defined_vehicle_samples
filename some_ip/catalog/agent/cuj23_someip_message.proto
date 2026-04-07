@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package com.sdv.someip;
+package com.android.sdv.someip;
 
 import "sdv/vsidl/v1/annotations.proto";
 import "google/protobuf/empty.proto";

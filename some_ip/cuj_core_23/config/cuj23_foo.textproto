@@ -18,31 +18,28 @@
 # Unit Type ACL Policy - Only allow ServiceBundleCuj23Foo on "instance2" to
 # publish and service the unit type
 acls {
-  name : "SdvUnitType"
-  include : "instance2:com.sdv.google.sample.someip.ServiceBundleCuj23Foo"
+  name: "SdvUnitType"
+  include: "instance2:com.android.sdv.sample.someip.ServiceBundleCuj23Foo"
 }
 
 # Service Unit ACL Policy - Only allow subscribers and clients for this service
 # unit from SOME/IP broker on "instance1"
-acls {
-  name : "SomeIpBrokerInstance1"
-  include : "instance1:com.sdv.someip.SomeIpBroker"
-}
+acls { name: "SomeIpBrokerInstance1" include: "instance1:com.android.sdv.someip.SomeIpBroker" }
 
 # ACL for DT Unit Type owned by ServiceBundleCuj23Foo
-unit_types {name : "Cuj23SdvPayload" acl_names : "SdvUnitType"}
+unit_types { name: "Cuj23SdvPayload" acl_names: "SdvUnitType" }
 
 # ACL for RPC Unit Type owned by ServiceBundleCuj23Foo
-unit_types {name : "Cuj23SdvInterface" acl_names : "SdvUnitType"}
+unit_types { name: "Cuj23SdvInterface" acl_names: "SdvUnitType" }
 
 # ACL for DT service unit registered by ServiceBundleCuj23Foo
 service_units {
-  name : "com-sdv-google-sample-someip-cuj23-sdv-payload-unique"
-  acl_names : "SomeIpBrokerInstance1"
+  name: "com-android-sdv-sample-someip-cuj23-sdv-payload-unique"
+  acl_names: "SomeIpBrokerInstance1"
 }
 
 # ACL for RPC service unit registered by ServiceBundleCuj23Foo
 service_units {
-  name : "com-sdv-google-sample-someip-cuj23-sdv-interface"
-  acl_names : "SomeIpBrokerInstance1"
+  name: "com-android-sdv-sample-someip-cuj23-sdv-interface"
+  acl_names: "SomeIpBrokerInstance1"
 }

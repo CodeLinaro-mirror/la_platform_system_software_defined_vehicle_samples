@@ -14,12 +14,12 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.sdv.google.sample.someip"
+package: "com.android.sdv.sample.someip"
 
 some_ip_mapping {
   sdv_type_mapping {
     unit_type {
-      package_name: "com.sdv.someip"
+      package_name: "com.android.sdv.someip"
       service_bundle_name: "SomeIpBroker"
       type_name: "Temperature"
     }
