@@ -41,5 +41,5 @@ genrule {
         "$(genDir) " +
         "$(out)" +
         " '$(locations :cuj_sample_catalog_proto_files)'" +
-        " -- --target-api pdk29",
+        " -- --target-api latest",
 }

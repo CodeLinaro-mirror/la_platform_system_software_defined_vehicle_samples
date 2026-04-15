@@ -26,17 +26,17 @@ service_bundle {
 
     publisher {
         message: "MirrorPositionAdjust"
-        service_unit_name: "mirror"
         # The publisher will be running on SDV Core VM using the same package name as
         # the NativeSdvGatewayTestApp running on IVI VM, so assigning the same instance
         # name to them.
-        channel: "MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP"
+        topic: "mirror-position-adjust-instances-native-test-app"
+        capacity: 8
     }
 
     publisher {
         message: "TirePressure"
-        service_unit_name: "tire"
-        channel: "TIRE_PRESSURE_INSTANCES_NATIVE_TEST_APP"
+        topic: "tire-pressure-instances-native-test-app"
+        capacity: 8
     }
 
     register_reflection_metadata: true

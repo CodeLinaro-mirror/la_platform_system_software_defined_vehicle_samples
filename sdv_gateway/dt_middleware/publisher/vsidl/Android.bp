@@ -17,11 +17,6 @@ package {
 }
 
 filegroup {
-    name: "sdv_gateway_dt_middleware_publisher_vsidl_catalog",
-    srcs: ["**/*"],
+    name: "sdv_gateway_dt_middleware_publisher_vsidl",
+    srcs: ["dt_message_publisher.vsidl"],
 }
-
-// This file is to make vsidlc accept the vsidl file.
-// The proto file and rust_protobuf target is located in ../../proto
-// To re-generate the code, run:
-// vsidlc -c '.' -d '../../../proto' -o '../'

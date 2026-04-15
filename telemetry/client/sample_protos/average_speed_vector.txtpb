@@ -46,7 +46,7 @@ triggers {
   periodic_trigger { interval { seconds: 10 nanos: 0 } }
 }
 
-# ----------------------------- PUBLISHERS -------------------------------------
+# ------------------------------- SOURCES --------------------------------------
 
 sources {
   name: "speed_publisher"

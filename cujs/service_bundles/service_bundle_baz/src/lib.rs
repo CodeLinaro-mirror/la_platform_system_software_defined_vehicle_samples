@@ -19,7 +19,6 @@ use log::{debug, error, info, trace, warn};
 use std::sync::Arc;
 use std::thread::JoinHandle;
 use std::time::Duration;
-use tokio::sync::Mutex;
 use tokio_util::sync::CancellationToken;
 
 // Utilities.
@@ -28,15 +27,16 @@ use sample::monitor_publisher_availability;
 use sample::service_bundle_configuration::{create_load, get_communication_interval_or_default};
 
 // SDV libraries.
-use sdv::mw::{ClientOptions, RpcClient, SdvComms, SubscribeOptions, UnitName};
+use sdv::mw::{ClientOptions, Communicate, SdvComms, SubscribeOptions};
 use sdv::status::{SdvStatus, SdvStatusCode};
+use sdv_mw_clientlib as clientlib;
 
 // Generated code and libraries.
 use com_android_sdv_sample_foo_foo_rpc_rpc::Client;
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
-use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::subscriber::Variant as MwSubscriberVariant;
-use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::ServiceBundleBaz as MWServiceBundleBaz;
+use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::ClientDescriptors;
+use sdv_mw_rs_com_android_sdv_sample_baz_service_bundle_baz::SubscriberDescriptors;
 
 // System property name for RPC method call interval in ms.
 const SYS_PROP_INTERVAL_MS: &str = "persist.com.android.sdv.sample.baz.rpc_interval_ms";
@@ -144,18 +144,13 @@ fn spawn_execution_thread(
         // to execute a service bundle inside a runtime (Tokio).
         runtime.block_on(async move {
             debug!("Starting {} execution loop", context.get_self_fqin());
-            // Create a middleware generated service bundle object.
-            let mw_service_bundle_baz =
-                match MWServiceBundleBaz::new(Arc::new(SdvComms{context})).await {
-                    Ok(service) => service,
-                    Err(e) => panic!("Unable to create Middleware ServiceBundleBaz: {e}"),
-                };
+            let comms = Arc::new(SdvComms{context});
             // Call `baz_main` which contains a business logic.
             // The function is not supposed to return.
             // The execution must be halted only by `on_stop` request coming from the
             // lifecycle manager.
             let res = tokio::select! {
-                res = baz_main(mw_service_bundle_baz) => res,
+                res = baz_main(comms) => res,
                 () = cancellation_token.cancelled() => Err(SdvStatus::new(SdvStatusCode::Cancelled)),
             };
             debug!("Stopped {} execution loop with result: {res:?}.", context.get_self_fqin());
@@ -171,20 +166,17 @@ fn spawn_execution_thread(
 }
 
 // 'baz_main' is supposed to serve as an entry point for all the business logic of a service.
-async fn baz_main(mw_service_bundle_baz: MWServiceBundleBaz) -> sdv::status::SdvResult<()> {
-    // Wrap the middleware service bundle in an Arc<Mutex> for shared access across tasks.
-    let service_bundle_arc = Arc::new(Mutex::new(mw_service_bundle_baz));
-
+async fn baz_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut futures_join_set = tokio::task::JoinSet::new();
 
     // -- Pub/Sub --
     // Subscription for all FooMessage variant.
 
-    for variant_ref in MwSubscriberVariant::<FooMessage>::ALL_VARIANTS {
-        let bundle_arc = service_bundle_arc.clone();
+    for variant_ref in SubscriberDescriptors::<FooMessage>::ALL_VARIANTS {
+        let comms_clone = comms.clone();
         futures_join_set.spawn(monitor_publisher_availability!(
-            bundle_arc,
-            variant_ref,
+            comms_clone.as_ref(),
+            *variant_ref,
             &SubscribeOptions::default(),
             create_subscriber,
             monitor_topic_at_constant_interval
@@ -194,7 +186,7 @@ async fn baz_main(mw_service_bundle_baz: MWServiceBundleBaz) -> sdv::status::Sdv
 
     // -- RPC --
     // Find RPC service. Retries for max 5 secs if server cannot be found immediately.
-    let foo_rpc_client = wait_for_rpc_server_to_be_available(&service_bundle_arc).await?;
+    let foo_rpc_client = wait_for_rpc_server_to_be_available(comms.clone()).await?;
 
     // Calling `FooRPC` method communication interval defined by the system property.
     let interval =
@@ -223,28 +215,16 @@ async fn baz_main(mw_service_bundle_baz: MWServiceBundleBaz) -> sdv::status::Sdv
 
 // This is an helper function that waits for the server to be available
 async fn wait_for_rpc_server_to_be_available(
-    mw_service_bundle_baz_mutex: &Arc<Mutex<MWServiceBundleBaz>>,
+    comms: Arc<dyn Communicate>,
 ) -> sdv::status::SdvResult<com_android_sdv_sample_foo_foo_rpc_rpc::Client> {
     let sleep_duration = Duration::from_millis(200);
     let mut retries = 6 * 25; // 25 * 200ms = 5000ms = 5 secs
+    let descriptor = ClientDescriptors::<com_android_sdv_sample_foo_foo_rpc_rpc::Client>::MAIN;
 
     loop {
-        let client_result = {
-            let bundle_guard = mw_service_bundle_baz_mutex.lock().await;
-            bundle_guard
-                .create_rpc_client::<com_android_sdv_sample_foo_foo_rpc_rpc::Client>(
-                    UnitName::builder()
-                        .package_name("com.android.sdv.sample.foo")
-                        .bundle_name("ServiceBundleFoo")
-                        .service_unit_name(
-                            com_android_sdv_sample_foo_foo_rpc_rpc::Client::DEFAULT_UNIT_NAME,
-                        )
-                        .build()
-                        .unwrap(),
-                    ClientOptions::default(),
-                )
-                .await
-        };
+        let client_result =
+            clientlib::create_rpc_client(comms.as_ref(), descriptor, ClientOptions::default())
+                .await;
         if client_result.is_ok() {
             debug!("ServiceBundleFoo RPC Server Available.");
             return client_result;

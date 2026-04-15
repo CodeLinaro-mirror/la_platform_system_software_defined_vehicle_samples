@@ -57,3 +57,19 @@ rust_binary {
     product_specific: true,
     vendor_available: true,
 }
+
+prebuilt_etc {
+    name: "sdv_mw_cluster_client-permissions-product",
+    src: "permissions/ClusterClient.textproto",
+    filename_from_src: true,
+    sub_dir: "sdv_authz_acls/com.android.sdv.samples.gateway",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "sdv_mw_cluster_server-permissions-product",
+    src: "permissions/ClusterServer.textproto",
+    filename_from_src: true,
+    sub_dir: "sdv_authz_acls/com.android.sdv.samples.gateway",
+    product_specific: true,
+}

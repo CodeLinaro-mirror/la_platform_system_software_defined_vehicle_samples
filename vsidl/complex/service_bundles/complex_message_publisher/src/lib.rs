@@ -15,7 +15,7 @@
  */
 //! ComplexMessagePublisher service bundle.
 
-use log::{debug, info, trace, warn};
+use log::{debug, error, info, trace, warn};
 use protobuf::MessageField;
 use std::sync::Arc;
 use std::thread::JoinHandle;
@@ -25,7 +25,7 @@ use tracing::instrument;
 
 // SDV libraries.
 use sdv::comms::id::ServiceFqin;
-use sdv::mw::SdvComms;
+use sdv::mw::{clientlib, Communicate, SdvComms};
 use sdv::status::{SdvStatus, SdvStatusCode};
 
 // Generated code and libraries.
@@ -34,8 +34,8 @@ use complex_message_sample_catalog_proto::complex_message::{ComplexMessage, MyEn
 use complex_message_sample_catalog_proto::complex_message_rpc::{
     GetComplexMessageRequest, GetComplexMessageResponse,
 };
-use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher::publisher::Variant as MWComplexMessagePublisherVariant;
 use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher::ComplexMessagePublisher as MwComplexMessagePublisher;
+use sdv_mw_rs_com_android_sdv_sample_complex_complex_message_publisher::PublisherDescriptors;
 
 /// ComplexMessagePublisher service bundle.
 pub struct ComplexMessagePublisher {
@@ -148,20 +148,13 @@ fn spawn_execution_thread(
         // to execute a service bundle inside a runtime (Tokio).
         runtime.block_on(async move {
             debug!("Starting {} execution loop", context.get_self_fqin());
-            // Create a middleware generated service bundle object.
-            let mw_complex_message_publisher =
-                match MwComplexMessagePublisher::new(
-                    Arc::new(SdvComms{context}),
-                    (Arc::new(ComplexMessageRPCImpl::new()), )).await {
-                    Ok(service) => service,
-                    Err(e) => panic!("Unable to create Middleware ComplexMessagePublisher: {e}"),
-                };
             // Call `complex_message_publisher_main` which contains a business logic.
             // The function is not supposed to return.
             // The execution must be halted only by `on_stop` request coming from the
             // lifecycle manager.
+            let comms = Arc::new(SdvComms { context });
             let res = tokio::select! {
-                res = complex_message_publisher_main(mw_complex_message_publisher) => res,
+                res = complex_message_publisher_main(comms) => res,
                 () = cancellation_token.cancelled() => Err(SdvStatus::new(SdvStatusCode::Cancelled)),
             };
             debug!("Stopped {} execution loop with result: {res:?}.", context.get_self_fqin());
@@ -178,18 +171,31 @@ fn spawn_execution_thread(
 
 // 'complex_message_publisher_main' is supposed to serve as an entry point for all the business logic of a service.
 #[instrument(skip_all)]
-async fn complex_message_publisher_main(
-    mut mw_complex_message_publisher: MwComplexMessagePublisher,
-) -> sdv::status::SdvResult<()> {
+async fn complex_message_publisher_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
+    // Create a middleware generated service bundle object.
+    let _mw_complex_message_publisher = MwComplexMessagePublisher::builder()
+        .set_comms(comms.clone())
+        .set_server_complex_message_rpc(Arc::new(ComplexMessageRPCImpl::new()))
+        .build()
+        .await
+        .map_err(|e| {
+            error!("Failed to build service bundle: {e}");
+            SdvStatus::with_message(SdvStatusCode::Internal, e.to_string())
+        })?;
+
     let mut futures_join_set = tokio::task::JoinSet::new();
+
     // -- Publication of ComplexMessages --
-    // Take ownership of publications from service bundle and put them in an array.
-    let publishers: Vec<sdv::mw::Publisher<ComplexMessage>> =
-        MWComplexMessagePublisherVariant::<ComplexMessage>::ALL_VARIANTS
-            .iter()
-            .map(|v| mw_complex_message_publisher.take_publisher(*v).expect("Must not be taken"))
-            .collect();
-    futures_join_set.spawn(publish_messages(publishers));
+    if let Ok(publisher) = clientlib::create_publisher(
+        comms.as_ref(),
+        PublisherDescriptors::<ComplexMessage>::COMPLEX_MESSAGE,
+    )
+    .await
+    {
+        futures_join_set.spawn(publish_messages(publisher));
+    } else {
+        error!("Failed to create publisher ComplexMessage#COMPLEX_MESSAGE");
+    }
 
     let mut main_result = Ok(());
     while let Some(result) = futures_join_set.join_next().await {
@@ -206,7 +212,7 @@ async fn complex_message_publisher_main(
 
 // Start publishing messages.
 #[instrument(skip_all)]
-async fn publish_messages(publishers: Vec<sdv::mw::Publisher<ComplexMessage>>) {
+async fn publish_messages(publisher: sdv::mw::Publisher<ComplexMessage>) {
     let mut interval = get_communication_interval();
     let message = ComplexMessage {
         value: 42,
@@ -231,12 +237,10 @@ async fn publish_messages(publishers: Vec<sdv::mw::Publisher<ComplexMessage>>) {
 
     loop {
         interval.tick().await;
-        for publisher in &publishers {
-            match publisher.publish(&message) {
-                Ok(_) => info!("Sent {message:#?}"),
-                Err(e) => warn!("Error to sent the ComplexMessage: {e:?}"),
-            };
-        }
+        match publisher.publish(&message) {
+            Ok(_) => info!("Sent {message:#?}"),
+            Err(e) => warn!("Error to sent the ComplexMessage: {e:?}"),
+        };
     }
 }
 

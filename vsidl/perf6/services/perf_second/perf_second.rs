@@ -19,7 +19,7 @@
 use futures::StreamExt;
 use log::{debug, error, info, warn};
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::PerfSecond;
+use sdv::mw::{clientlib, Availability, Communicate};
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessageMultiPub;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
@@ -49,7 +49,8 @@ impl ServiceBundle for PerfSecondServiceBundle {
         // Create a cancellation token and pass it down the thread to a runtime
         let cancellation_token = CancellationToken::new();
         self.cancellation_token = Some(cancellation_token.clone());
-        let Ok(runtime) = tokio::runtime::Builder::new_current_thread().enable_time().build()
+        let Ok(runtime) =
+            tokio::runtime::Builder::new_current_thread().enable_time().enable_io().build()
         else {
             panic!("Failed to start the runtime!");
         };
@@ -59,13 +60,7 @@ impl ServiceBundle for PerfSecondServiceBundle {
             // Due to async nature of MW/Comms APIs we have to execute a service bundle inside
             // a runtime (Tokio)
             runtime.block_on(async move {
-                // Create a middleware generated service bundle object
-                debug!("Creating service bundle...");
-                let service_bundle =
-                    match PerfSecond::new(Arc::new(SdvComms{context})).await {
-                        Ok(service) => service,
-                        Err(e) => panic!("{e}"),
-                    };
+                let comms = Arc::new(SdvComms { context });
                 // At this point service units (publications / RPC servers offered by a service
                 // bundle) can be already discovered through SD.
                 // Call `sdv_main` which contains a business logic. The function is not supposed to
@@ -73,7 +68,7 @@ impl ServiceBundle for PerfSecondServiceBundle {
                 // lifecycle manager.
                 debug!("Calling sdv_main...");
                 let res = tokio::select! {
-                    res = sdv_main(service_bundle) => res,
+                    res = sdv_main(comms) => res,
                     () = cancellation_token.cancelled() => Err(sdv::status::SdvStatus::new(sdv::status::SdvStatusCode::Cancelled)),
                 };
                 error!("Service bundle loop stopped: {res:?}.");
@@ -99,23 +94,23 @@ impl ServiceBundle for PerfSecondServiceBundle {
 // 'sdv_main' is supposed to serve as an entry point for all the business logic of a service.
 // The code above might be replace by a single macro which should be used to annotated this
 // function.
-async fn sdv_main(mut service_bundle: PerfSecond) -> sdv::status::SdvResult<()> {
+async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut subscriber_futures_join_set = tokio::task::JoinSet::new();
 
-    let variants = sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::subscriber::Variant::<
+    let variant = sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::SubscriberDescriptors::<
         RepeatedNestedTestMessageMultiPub,
-    >::ALL_VARIANTS;
+    >::PERF6_MULTI_PUB;
 
     // Create a vector of futures of `read_test_message` for every variant of a message
-    for variant in variants {
-        debug!("Waiting for publisher for variant '{variant:?}'...");
-        wait_for_publisher_to_be_available(&mut service_bundle, variant).await;
-        let sub =
-            service_bundle.create_observer(variant, &sdv::mw::SubscribeOptions::default()).await?;
-        debug!("Created observer for subscriber for variant '{variant:?}'");
-        subscriber_futures_join_set.spawn(read_test_message(sub));
-        debug!("Created future for subscriber for variant '{variant:?}'");
-    }
+    debug!("Waiting for publisher for variant '{variant:?}'...");
+    wait_for_publisher_to_be_available(comms.as_ref(), variant).await?;
+    let sub =
+        clientlib::create_observer(comms.as_ref(), variant, &sdv::mw::SubscribeOptions::default())
+            .await?;
+    debug!("Created observer for subscriber for variant '{variant:?}'");
+    subscriber_futures_join_set.spawn(read_test_message(sub));
+    debug!("Created future for subscriber for variant '{variant:?}'");
+
     while let Some(e) = subscriber_futures_join_set.join_next().await {
         // One of the futures has completed which indicates an abnormal behavior.
         // Initiating a resubscription could be performed at such a case.
@@ -125,31 +120,32 @@ async fn sdv_main(mut service_bundle: PerfSecond) -> sdv::status::SdvResult<()> 
 }
 
 // Waits for the `variant` to become available on this or cross-VM.
-#[allow(dead_code)]
-async fn wait_for_publisher_to_be_available(
-    mw_service_bundle: &mut PerfSecond,
-    variant: &sdv_mw_rs_com_android_sdv_sample_perf6_perf_second::subscriber::Variant<
-        RepeatedNestedTestMessageMultiPub,
-    >,
-) {
-    let mut registration_event_stream = mw_service_bundle
-        .create_registration_event_stream(variant, &sdv::mw::SubscribeOptions::default())
-        .await
-        .expect("unable to generate a registration event");
-    debug!("Waiting for publisher {variant:#?}");
+async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
+    comms: &dyn Communicate,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
+) -> sdv::status::SdvResult<()> {
+    debug!("Waiting for publisher {descriptor:#?}");
+    let mut event_stream =
+        clientlib::create_registration_event_stream(comms, descriptor).await.map_err(|e| {
+            error!("unable to generate a registration event: {e:?}");
+            e
+        })?;
+
     loop {
         debug!("Waiting for publisher loop.");
-        match registration_event_stream.next().await {
-            Some(sdv::mw::Availability::Available) => break, // Subscription topic registered.
-            Some(sdv::mw::Availability::Unavailable) => {
+        match event_stream.next().await {
+            Some(Availability::Available) => break, // Subscription topic registered.
+            Some(Availability::Unavailable) => {
                 debug!("Still waiting for publisher...");
             } // Topic unregistered (ignore for now).
             None => {
                 debug!("Stream terminated.");
-            } // Stream termination (ignore for now).
+                break;
+            } // Stream termination.
         }
     }
     debug!("Publisher found");
+    Ok(())
 }
 
 async fn read_test_message(
