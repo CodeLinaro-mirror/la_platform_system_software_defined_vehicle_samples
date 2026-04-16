@@ -21,12 +21,14 @@ use futures::stream::StreamExt;
 use hmi_service::HmiServiceImpl;
 use log::{debug, error, info, trace, warn};
 use protobuf::Enum;
+use sdv::mw::clientlib::create_rpc_client;
 use sdv::status::{SdvStatus, SdvStatusCode};
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::sd::ServiceUnitChangeEvent;
 use sdv_comms::sd::{ServiceDiscoveryManager, UnitType};
-use sdv_mw_rs_com_sdv_oem_user_preferences_hmi_service::HMIService;
-use sdv_mw_rs_comms::{ClientOptions, RpcClient, UnitName};
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::client::Descriptor as HmiServiceDescriptor;
+use sdv_mw_rs_com_android_sdv_sample_user_preferences_hmi_service::HMIService;
+use sdv_mw_rs_comms::ClientOptions;
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::SdvResult;
 use std::sync::Arc;
@@ -166,33 +168,28 @@ fn spawn_execution_thread(
 }
 
 async fn hmi_service_main(context: ContextRef) -> SdvResult<()> {
-    let sdv_coms = Arc::new(SdvComms { context });
+    let sdv_comms = Arc::new(SdvComms { context });
 
     let hvac_service_fqin = get_hvac_service_fqin(context).await?;
 
     let hmi_service_impl = Arc::new(HmiServiceImpl::new());
-    let service = HMIService::new(sdv_coms, (hmi_service_impl.clone(),)).await?;
 
-    let admin_service_client: AdminServiceClient = service
-        .create_rpc_client::<AdminServiceClient>(
-            UnitName::builder()
-                .package_name("com.sdv.oem.user_preferences")
-                .bundle_name("UserPreferencesServiceBundle")
-                .service_unit_name(AdminServiceClient::DEFAULT_UNIT_NAME)
-                .build()?,
+    let _service = HMIService::new(sdv_comms.clone(), (hmi_service_impl.clone(),)).await?;
+    let admin_service_client: AdminServiceClient =
+        create_rpc_client::<HmiServiceDescriptor<AdminServiceClient>>(
+            sdv_comms.as_ref(),
+            HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_ADMIN_SERVICE,
             ClientOptions::default(),
         )
         .await?;
-    let management_service_client: ManagementServiceClient = service
-        .create_rpc_client::<ManagementServiceClient>(
-            UnitName::builder()
-                .package_name("com.sdv.oem.user_preferences")
-                .bundle_name("UserPreferencesServiceBundle")
-                .service_unit_name(ManagementServiceClient::DEFAULT_UNIT_NAME)
-                .build()?,
-            ClientOptions::default(),
-        )
-        .await?;
+    let management_service_client: ManagementServiceClient = create_rpc_client::<
+        HmiServiceDescriptor<ManagementServiceClient>,
+    >(
+        sdv_comms.as_ref(),
+        HmiServiceDescriptor::COM_ANDROID_SDV_USER_PREFERENCES_USER_PREFERENCES_MANAGEMENT_SERVICE,
+        ClientOptions::default(),
+    )
+    .await?;
 
     let user_id = 1_i32;
     info!("Creating an ephemeral user");
@@ -416,7 +413,7 @@ async fn get_hvac_service_fqin(context: ContextRef) -> SdvResult<ServiceFqin> {
         if let ServiceUnitChangeEvent::Registered(sud) = unit_change_event {
             let service_identity = sud.get_service_bundle_identity();
             let fqin = service_identity.get_fqin();
-            if fqin.get_sdv_package_name() == "com.sdv.oem.user_preferences"
+            if fqin.get_sdv_package_name() == "com.android.sdv.sample.user_preferences"
                 && fqin.get_service_bundle_name() == "HvacService"
                 && fqin.get_service_instance_name() == "default"
             {

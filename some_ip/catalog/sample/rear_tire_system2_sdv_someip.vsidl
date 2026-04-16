@@ -14,12 +14,12 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/someip/v1/someip.proto
 # proto-message: SomeIpMapping
 
-package: "com.sdv.google.sample.someip"
+package: "com.android.sdv.sample.someip"
 
 some_ip_mapping {
   sdv_type_mapping {
     unit_type {
-      package_name: "com.sdv.google.sample.someip"
+      package_name: "com.android.sdv.sample.someip"
       service_bundle_name: "RearTireService"
       type_name: "SomeIpCompositeTirePressure"
     }
@@ -53,9 +53,9 @@ some_ip_mapping {
     }
     service_unit_mapping {
       service_unit_id {
-        package_name: "com.sdv.google.sample.someip"
+        package_name: "com.android.sdv.sample.someip"
         service_bundle_name: "RearTireService"
-        service_unit_name: "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-left"
+        service_unit_name: "com-android-sdv-sample-someip-some-ip-composite-tire-pressure-rear-left"
       }
       instance_id: 0x1
     }

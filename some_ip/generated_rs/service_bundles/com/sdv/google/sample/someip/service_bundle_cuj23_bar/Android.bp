@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_someip_catalog_protos_with_bp_file"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.google.sample.someip ServiceBundleCuj23Bar",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.someip ServiceBundleCuj23Bar",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar",
-    crate_name: "sdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar",
-    crate_root: ":libsdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_google_sample_someip_service_bundle_cuj23_bar_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_someip_service_bundle_cuj23_bar_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [
@@ -44,7 +44,7 @@ rust_library {
         "libfutures",
         "libsomeip_messages_catalog",
         "libvsidl_v1_stdlib_proto_rs",
-        "libcom_sdv_someip_cuj23_some_ip_interface_rpc_rs",
+        "libcom_android_sdv_someip_cuj23_some_ip_interface_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",

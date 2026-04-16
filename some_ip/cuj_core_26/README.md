@@ -53,63 +53,62 @@ the SDV service bundle).
 ***Note*** Make sure that network is properly configured. Following setup is
 expected when running on Cuttlefish:
 
--   In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.3`
+- In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.3`
     and output of `ip route` should contain `224.0.0.0/4 dev eth1 scope link`.
--   On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
+- On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
     and output of `ip route` should contain `224.0.0.0/4 dev cvd-ebr scope
     link`.
 
 ### Start sample
 
--   SDV image should be deployed with SOME/IP agents enabled. To start such
+- SDV image should be deployed with SOME/IP agents enabled. To start such
     image locally:
 
 ```bash
 cvd create --extra_kernel_cmdline="androidboot.sdv.someip.enable=true"
 ```
 
--   Restart `adb` with root permissions, if you haven't already: `adb root`
+- Restart `adb` with root permissions, if you haven't already: `adb root`
 
--   Set the appropriate orchestrator config for the sample and restart the VM:
+- Set the appropriate orchestrator config for the sample and restart the VM:
     `adb shell setprop persist.sdv.orchestrator_config_path
     "etc/orch/cuj26_vm_orch.config" adb reboot`
 
--   `ServiceBundleCuj26` should now be started. You can verify this by checking
+- `ServiceBundleCuj26` should now be started. You can verify this by checking
     the logs via `logcat | grep sample_cuj_26`. The output should resemble the
     following:
 
-```
-12-12 16:20:03.083   586   586 D com_sdv_google_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Creating instance1:com.sdv.google.sample.someip.ServiceBundleCuj26/instance.
-12-12 16:20:03.083   586   586 D com_sdv_google_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Starting instance1:com.sdv.google.sample.someip.ServiceBundleCuj26/instance.
-12-12 16:20:03.122   586   592 D com_sdv_google_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Waiting for CUJ26 SOME/IP publisher
-12-12 16:20:03.388   586   592 D com_sdv_google_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Published payload susccessfully
-12-12 16:20:03.641   586   592 D com_sdv_google_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Published payload susccessfully
-...
-```
+    ```bash
+    12-12 16:20:03.083   586   586 D com_android_sdv_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Creating instance1:com.android.sdv.sample.someip.ServiceBundleCuj26/instance.
+    12-12 16:20:03.083   586   586 D com_android_sdv_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Starting instance1:com.android.sdv.sample.someip.ServiceBundleCuj26/instance.
+    12-12 16:20:03.122   586   592 D com_android_sdv_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Waiting for CUJ26 SOME/IP publisher
+    12-12 16:20:03.388   586   592 D com_android_sdv_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Published payload susccessfully
+    12-12 16:20:03.641   586   592 D com_android_sdv_sample_someip_ServiceBundleCuj26_instance: cuj26_someip_sample: Published payload susccessfully
+    ...
+    ```
 
--   After starting the external counterpart
-    (`samples/virtual_ecu/src/samples/cuj-core-26/README.md`), the following
-    logs should start to appear: ``` 12-12 16:20:07.554 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+- After starting the external counterpart (`samples/virtual_ecu/src/samples/cuj-core-26/README.md`), the following logs should start to appear:
+
+    ```bash
+    12-12 16:20:07.554 586 592 D
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: CUJ26 SOME/IP payload publisher is registered! 12-12
     16:20:07.811 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: So far received 1 messages successfully! 12-12
     16:20:07.811 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: Message has value 42 and payload length 300000 12-12
     16:20:08.058 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: So far received 2 messages successfully! 12-12
     16:20:08.058 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: Message has value 42 and payload length 300000 12-12
     16:20:08.306 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: So far received 3 messages successfully! 12-12
     16:20:08.306 586 592 D
-    com_sdv_google_sample_someip_ServiceBundleCuj26_instance:
+    com_android_sdv_sample_someip_ServiceBundleCuj26_instance:
     cuj26_someip_sample: Message has value 42 and payload length 300000
-
-```
-```
+    ```

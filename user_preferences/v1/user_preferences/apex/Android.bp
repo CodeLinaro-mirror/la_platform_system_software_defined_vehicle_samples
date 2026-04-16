@@ -23,33 +23,33 @@ package {
 // within their own APEXes. For the configuration APEX containing the
 // ACL policy and manifest, refer to com.android.sdv.user_preferences.
 apex {
-    name: "com.sdv.oem.user_preferences",
+    name: "com.android.sdv.sample.user_preferences",
     manifest: "apex_manifest.json",
-    key: "com.sdv.oem.user_preferences.key",
-    certificate: ":com.sdv.oem.user_preferences.certificate",
+    key: "com.android.sdv.sample.user_preferences.key",
+    certificate: ":com.android.sdv.sample.user_preferences.certificate",
     file_contexts: "file_contexts",
     updatable: false,
     prebuilts: [
         // SDV Manifest - used by SBR
-        "com.sdv.oem.user_preferences.manifest",
+        "com.android.sdv.sample.user_preferences.manifest",
         // ACL Policy
-        "com.sdv.oem.user_preferences.hvac_service.acl_policy",
+        "com.android.sdv.sample.user_preferences.hvac_service.acl_policy",
         // ACL Policy
-        "com.sdv.oem.user_preferences.user_preferences_service_bundle.acl_policy",
+        "com.android.sdv.sample.user_preferences.user_preferences_service_bundle.acl_policy",
         // ACL Policy
-        "com.sdv.oem.user_preferences.hmi_service.acl_policy",
+        "com.android.sdv.sample.user_preferences.hmi_service.acl_policy",
         // ACL Policy
-        "com.sdv.oem.user_preferences.car_seats_service.acl_policy",
+        "com.android.sdv.sample.user_preferences.car_seats_service.acl_policy",
         // Orchestration config
-        "com.sdv.oem.user_preferences.user_preferences_service_bundle.orchestration",
+        "com.android.sdv.sample.user_preferences.user_preferences_service_bundle.orchestration",
         // Orchestration config
-        "com.sdv.oem.user_preferences.hvac_service.orchestration",
+        "com.android.sdv.sample.user_preferences.hvac_service.orchestration",
         // Orchestration config
-        "com.sdv.oem.user_preferences.hmi_service.orchestration",
+        "com.android.sdv.sample.user_preferences.hmi_service.orchestration",
         // Orchestration config
-        "com.sdv.oem.user_preferences.car_seats_service.orchestration",
+        "com.android.sdv.sample.user_preferences.car_seats_service.orchestration",
         // Linker configuration to enable loading library from apex.
-        "com.sdv.oem.user_preferences.linker_config",
+        "com.android.sdv.sample.user_preferences.linker_config",
     ],
     native_shared_libs: [
         // User Preferences Implementation
@@ -62,19 +62,19 @@ apex {
 }
 
 apex_key {
-    name: "com.sdv.oem.user_preferences.key",
-    public_key: "com.sdv.oem.user_preferences.avbpubkey",
-    private_key: "com.sdv.oem.user_preferences.pem",
+    name: "com.android.sdv.sample.user_preferences.key",
+    public_key: "com.android.sdv.sample.user_preferences.avbpubkey",
+    private_key: "com.android.sdv.sample.user_preferences.pem",
 }
 
 android_app_certificate {
-    name: "com.sdv.oem.user_preferences.certificate",
-    certificate: "com.sdv.oem.user_preferences",
+    name: "com.android.sdv.sample.user_preferences.certificate",
+    certificate: "com.android.sdv.sample.user_preferences",
 }
 
 // SDV manifest file.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.manifest",
+    name: "com.android.sdv.sample.user_preferences.manifest",
     // The source name of the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -88,7 +88,7 @@ prebuilt_etc {
 
 // File with the ACL policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.hvac_service.acl_policy",
+    name: "com.android.sdv.sample.user_preferences.hvac_service.acl_policy",
     // The source name of the manifest file.
     src: "acl_configs/hvac_service/acl.textproto",
     sub_dir: "hvac_service",
@@ -102,7 +102,7 @@ prebuilt_etc {
 
 // File with the ACL policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.user_preferences_service_bundle.acl_policy",
+    name: "com.android.sdv.sample.user_preferences.user_preferences_service_bundle.acl_policy",
     // The source name of the manifest file.
     src: "acl_configs/user_preferences_service_bundle/acl.textproto",
     sub_dir: "user_preferences_service_bundle",
@@ -116,7 +116,7 @@ prebuilt_etc {
 
 // File with the ACL policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.hmi_service.acl_policy",
+    name: "com.android.sdv.sample.user_preferences.hmi_service.acl_policy",
     // The source name of the manifest file.
     src: "acl_configs/hmi_service/acl.textproto",
     sub_dir: "hmi_service",
@@ -130,7 +130,7 @@ prebuilt_etc {
 
 // File with the ACL policy of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.car_seats_service.acl_policy",
+    name: "com.android.sdv.sample.user_preferences.car_seats_service.acl_policy",
     // The source name of the manifest file.
     src: "acl_configs/car_seats_service/acl.textproto",
     sub_dir: "car_seats_service",
@@ -144,7 +144,7 @@ prebuilt_etc {
 
 // File with the Orchestration configuration of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.user_preferences_service_bundle.orchestration",
+    name: "com.android.sdv.sample.user_preferences.user_preferences_service_bundle.orchestration",
     src: "orch_configs/user_preferences_service_bundle/orchestration.textproto",
     sub_dir: "user_preferences_service_bundle",
     filename: "orchestration.textproto",
@@ -157,7 +157,7 @@ prebuilt_etc {
 
 // File with the Orchestration configuration of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.hvac_service.orchestration",
+    name: "com.android.sdv.sample.user_preferences.hvac_service.orchestration",
     src: "orch_configs/hvac_service/orchestration.textproto",
     sub_dir: "hvac_service",
     filename: "orchestration.textproto",
@@ -170,7 +170,7 @@ prebuilt_etc {
 
 // File with the Orchestration configuration of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.hmi_service.orchestration",
+    name: "com.android.sdv.sample.user_preferences.hmi_service.orchestration",
     src: "orch_configs/hmi_service/orchestration.textproto",
     sub_dir: "hmi_service",
     filename: "orchestration.textproto",
@@ -183,7 +183,7 @@ prebuilt_etc {
 
 // File with the Orchestration configuration of service bundle is stored in the apex.
 prebuilt_etc {
-    name: "com.sdv.oem.user_preferences.car_seats_service.orchestration",
+    name: "com.android.sdv.sample.user_preferences.car_seats_service.orchestration",
     src: "orch_configs/car_seats_service/orchestration.textproto",
     sub_dir: "car_seats_service",
     filename: "orchestration.textproto",
@@ -196,7 +196,7 @@ prebuilt_etc {
 
 // The linker config to allow libraries for the apex to be linkable.
 linker_config {
-    name: "com.sdv.oem.user_preferences.linker_config",
+    name: "com.android.sdv.sample.user_preferences.linker_config",
     src: "linker.config.json",
     // Disable direct installation of the prebuilt to one of the partitions.
     // The linker configuration is used only inside of an apex.

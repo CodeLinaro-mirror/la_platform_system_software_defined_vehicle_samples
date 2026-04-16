@@ -56,17 +56,17 @@ SOME/IP server.
 
 Next, make sure that agents that support SOME/IP integration are running:
 
-*   `sdv_someip_stack_agent` - SOME/IP stack implementation
-*   `sdv_someip_broker_agent` - SOME/IP SD broker agent
-*   `rpcagent` - RPC agent
-*   `sdv_sd_agent` - SD agent
+* `sdv_someip_stack_agent` - SOME/IP stack implementation
+* `sdv_someip_broker_agent` - SOME/IP SD broker agent
+* `rpcagent` - RPC agent
+* `sdv_sd_agent` - SD agent
 
 ***Note*** Make sure that network is properly configured. Following setup is
 expected when running on Cuttlefish:
 
-*   In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.x`
+* In the SDV VM the `eth1` interface should have IPv4 address `192.168.98.x`
     and output of `ip route` should contain `224.0.0.0/4 dev eth1 scope link`.
-*   On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
+* On the host the `cvd-ebr` interface should have IPv4 address `192.168.98.1`
     and output of `ip route` should contain `224.0.0.0/4 dev cvd-ebr scope
     link`.
 
@@ -81,7 +81,7 @@ adb root
 Run sample from adb shell:
 
 ```
-sdv_service_bundle start local-vm:com.sdv.google.sample.someip.HelloService/default
+sdv_service_bundle start local-vm:com.android.sdv.sample.someip.HelloService/default
 ```
 
 Observe results in logcat output by running:
@@ -93,8 +93,8 @@ logcat | grep someip_rpc_someip_server
 The output should resemble the following:
 
 ```
-09-10 09:36:06.754   903   911 I com_sdv_google_sample_someip_HelloService_default: someip_rpc_someip_server: Hello consumer service bundle started.
-09-10 09:36:06.822   903   911 I com_sdv_google_sample_someip_HelloService_default: someip_rpc_someip_server: Responses fetched from hello service supplier service bundle: 1st: "Hello SDV Application", 2nd: ....
+09-10 09:36:06.754   903   911 I com_android_sdv_sample_someip_HelloService_default: someip_rpc_someip_server: Hello consumer service bundle started.
+09-10 09:36:06.822   903   911 I com_android_sdv_sample_someip_HelloService_default: someip_rpc_someip_server: Responses fetched from hello service supplier service bundle: 1st: "Hello SDV Application", 2nd: ....
 ```
 
 ## SOME/IP

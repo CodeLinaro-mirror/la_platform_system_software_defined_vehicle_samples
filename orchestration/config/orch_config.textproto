@@ -37,6 +37,8 @@ service_bundle_config {
     retry_config { max_retries: 0 }
   }
 
+  group_mapping { group: "monitoring_and_monitored_bundles_started" instance: "crashed-restarted" }
+
   state {
     condition {
       or {
@@ -74,6 +76,11 @@ service_bundle_config {
     condition { custom_state { mode: "E2E-TESTS" state: "crash-notify" } }
     instances_states { started: "crashed-notification" }
   }
+}
+
+state {
+  condition { custom_state { mode: "E2E-TESTS" state: "monitoring-and-monitored-bundles-start" } }
+  groups_states { started: "monitoring_and_monitored_bundles_started" }
 }
 
 service_bundle_config {
