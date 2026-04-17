@@ -44,6 +44,7 @@ rust_library {
         "libfutures",
         "libstresstest_catalog_proto",
         "libvsidl_v1_stdlib_proto_rs",
+        "libsdv_proto_test_messages",
         "libcom_android_sdv_sample_stresstest_small_message_rpc_rpc_rs",
         "libcom_android_sdv_sample_stresstest_large_message_rpc_rpc_rs",
     ],

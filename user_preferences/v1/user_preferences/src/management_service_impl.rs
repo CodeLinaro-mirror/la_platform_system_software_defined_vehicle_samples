@@ -25,7 +25,7 @@ use crate::settings_retrieval_utils::{
 };
 use crate::subscriptions_manager_impl::SubscriptionsManager;
 use async_trait::async_trait;
-use com_sdv_google_user_preferences_user_preferences_management_service_rpc::Interface as ManagementService;
+use com_android_sdv_user_preferences_user_preferences_management_service_rpc::Interface as ManagementService;
 use itertools::Itertools;
 use log::{error, info, warn};
 use sdv_comms::id::ServiceFqin;

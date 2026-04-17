@@ -19,15 +19,15 @@
 # SDV service bundle manifest to configure Update Manager Client.
 # Update Manager Client is not expected to be executed by SDV Orchestration and should not be referenced in this manifest.
 sdv_service_bundle_metadata {
-    # Update manager client name.
-    name: "UpdateManagerClient"
-    version_number: 1
-    version_name: "1"
+  # Update manager client name.
+  name: "UpdateManagerClient"
+  version_number: 1
+  version_name: "1"
 
-    # Reference the manifest itself to mark matadata as a config-only declaration.
-    # Update Manager client is used as a CLI and not expected to be visible to SDV Orchestration.
-    native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  # Reference the manifest itself to mark matadata as a config-only declaration.
+  # Update Manager client is used as a CLI and not expected to be visible to SDV Orchestration.
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
 
-    # Path to the Update Manger client ACLs policy file.
-    access_control_list_policy_path: "etc/acl.textproto"
+  # Path to the Update Manger client ACLs policy file.
+  authorization_policy_path: "etc/acl.textproto"
 }

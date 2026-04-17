@@ -21,7 +21,7 @@ use sdv::diagnostics::{
 };
 use sdv::mw::SdvComms;
 use sdv_dump::DumpBinderConnection;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_provider1::{
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_provider1::{
     diagnostics::Diagnostics, DiagnosticsProvider1,
 };
 use std::future;
@@ -227,13 +227,19 @@ async fn diagnostics_provider1_service_main(ctx: ContextRef) -> sdv::status::Sdv
     let service = DiagnosticsProvider1::new(
         Arc::new(sdv_comms),
         (
-            Diagnostics::create_data_item_server(
-                Arc::new(PressureDataItem {}),
-                Arc::new(LowPressureThresholdDataItem {}),
-            ),
-            Diagnostics::create_routine_control_server(Arc::new(PressurizationRoutine {})),
-            Diagnostics::create_io_control_server(Arc::new(PressureIoControl {})),
-            Diagnostics::create_fault_listener_server(Arc::new(LowPressureFault {})),
+            Diagnostics::data_item_server_builder()
+                .add_pressure_handler(Arc::new(PressureDataItem {}))
+                .add_low_pressure_threshold_handler(Arc::new(LowPressureThresholdDataItem {}))
+                .build(),
+            Diagnostics::routine_control_server_builder()
+                .add_pressurization_handler(Arc::new(PressurizationRoutine {}))
+                .build(),
+            Diagnostics::io_control_server_builder()
+                .add_pressure_handler(Arc::new(PressureIoControl {}))
+                .build(),
+            Diagnostics::fault_listener_server_builder()
+                .add_lowpressure_handler(Arc::new(LowPressureFault {}))
+                .build(),
         ),
     )
     .await

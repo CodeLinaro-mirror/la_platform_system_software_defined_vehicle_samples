@@ -15,7 +15,7 @@
 #![allow(missing_docs)]
 
 use sdv::mw::SdvComms;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_provider2::DiagnosticsProvider2;
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_provider2::DiagnosticsProvider2;
 use std::sync::Arc;
 
 use diagnostics_v1_sample_catalog::messages::OverheatingData;

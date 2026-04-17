@@ -23,7 +23,7 @@ use sdv::diagnostics::routine::RoutineResponse;
 use sdv::diagnostics::routine::{RoutineHandler, RoutineResult};
 use sdv::mw::SdvComms;
 use sdv::status::SdvStatus;
-use sdv_mw_rs_com_sdv_google_sample_diagnostics_update_updatable_diagnostics_bundle_v2::{
+use sdv_mw_rs_com_android_sdv_sample_diagnostics_update_updatable_diagnostics_bundle_v2::{
     diagnostics::Diagnostics, UpdatableDiagnosticsBundle as MwUpdatableDiagnosticsBundle,
 };
 use std::future::Future;
@@ -87,10 +87,10 @@ async fn setup_server_and_serve_until_cancel(
 ) {
     let _server = MwUpdatableDiagnosticsBundle::new(
         Arc::new(SdvComms { context }),
-        (Diagnostics::create_routine_control_server(
-            Arc::new(PressureRoutineControl {}),
-            Arc::new(TemperatureRoutineControl {}),
-        ),),
+        (Diagnostics::routine_control_server_builder()
+            .add_tire_pressurization_handler(Arc::new(PressureRoutineControl {}))
+            .add_seat_temperature_check_routine_handler(Arc::new(TemperatureRoutineControl {}))
+            .build(),),
     )
     .await;
     cancellation_token.cancelled().await;

@@ -36,7 +36,7 @@ cc_defaults {
     ],
     apex_available: [
         "//apex_available:platform",
-        "com.google.sdv.comms",
+        "com.android.sdv.comms",
     ],
     product_specific: true,
     vendor_available: true,

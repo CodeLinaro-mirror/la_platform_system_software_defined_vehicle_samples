@@ -12,15 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 acls {
   name : "Internal"
-  include : "com.sdv.google.sample.someip.RearTireService"
+  include : "com.android.sdv.sample.someip.RearTireService"
 }
 
-acls {name : "SomeIpBroker" include : "com.sdv.someip.SomeIpBroker"}
+acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
 
 unit_types {
   name : "SomeIpTirePressure"
@@ -35,12 +35,12 @@ unit_types {
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-some-ip-tire-pressure-rear-left"
+  name : "com-android-sdv-sample-someip-some-ip-tire-pressure-rear-left"
   acl_names : "SomeIpBroker"
 }
 
 service_units {
-  name : "com-sdv-google-sample-someip-some-ip-composite-tire-pressure-rear-"
+  name : "com-android-sdv-sample-someip-some-ip-composite-tire-pressure-rear-"
          "left"
   acl_names : "SomeIpBroker"
 }

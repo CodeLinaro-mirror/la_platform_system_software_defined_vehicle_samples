@@ -14,20 +14,14 @@
 # proto-file: system/software_defined_vehicle/orchestration/distributed_config/src/protos/service_bundle_config.proto
 # proto-message: ServiceBundleConfig
 
-package_name: "com.sdv.google.sample.orchestration"
+package_name: "com.android.sdv.sample.orchestrator"
 service_bundle_name: "OrchestratedServiceBundle"
 instance: "my-instance"
 
-# logic to be read as: bundle1 is started when TIRE_PRESSURE has a state value of 'front-left', destroyed otherwise
+# logic to be read as: bundle1 is started when TIRE_PRESSURE has a state value of 'front-left',
+# destroyed otherwise
 state {
-    condition {
-        custom_state {
-            mode: "TIRE_PRESSURE"
-            state: "front-left"
-        }
-    }
+  condition { custom_state { mode: "TIRE_PRESSURE" state: "front-left" } }
 
-    instances_states {
-        started: "my-instance"
-    }
+  instances_states { started: "my-instance" }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "com.sdv.oem.sample.diagnostics",
+  "name": "com.android.sdv.sample.oem.diagnostics",
   "version": 1,
   "requireNativeLibs": [
     "libsdv_comms_ctx_ffi.so",

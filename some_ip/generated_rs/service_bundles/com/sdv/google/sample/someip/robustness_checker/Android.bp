@@ -20,21 +20,21 @@ package {
 }
 
 genrule {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_robustness_checker_rs",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_robustness_checker_rs",
     tools: ["extract_catalog_zip"],
     srcs: [":vsidlc_someip_catalog_protos_with_bp_file"],
     out: [
         "service_bundle.rs",
     ],
-    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.sdv.google.sample.someip RobustnessChecker",
+    cmd: "$(location extract_catalog_zip) $(in) --service-bundle com.android.sdv.sample.someip RobustnessChecker",
 }
 
 rust_library {
-    name: "libsdv_mw_rs_com_sdv_google_sample_someip_robustness_checker",
-    crate_name: "sdv_mw_rs_com_sdv_google_sample_someip_robustness_checker",
-    crate_root: ":libsdv_mw_rs_com_sdv_google_sample_someip_robustness_checker_rs{service_bundle.rs}",
+    name: "libsdv_mw_rs_com_android_sdv_sample_someip_robustness_checker",
+    crate_name: "sdv_mw_rs_com_android_sdv_sample_someip_robustness_checker",
+    crate_root: ":libsdv_mw_rs_com_android_sdv_sample_someip_robustness_checker_rs{service_bundle.rs}",
     srcs: [
-        ":libsdv_mw_rs_com_sdv_google_sample_someip_robustness_checker_rs",
+        ":libsdv_mw_rs_com_android_sdv_sample_someip_robustness_checker_rs",
     ],
     use_expansive_default_srcs: false,
     rustlibs: [
@@ -43,7 +43,8 @@ rust_library {
         "libsdv_rs",
         "libfutures",
         "libsomeip_messages_catalog",
-        "libcom_sdv_someip_robustness_server_rpc_rs",
+        "libvsidl_v1_stdlib_proto_rs",
+        "libcom_android_sdv_someip_robustness_server_rpc_rs",
     ],
     apex_available: [
         "//apex_available:platform",

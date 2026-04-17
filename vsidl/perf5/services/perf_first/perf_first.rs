@@ -125,14 +125,14 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     if !disable_sub {
         if use_small_test_message {
             spawn_subscribers(
-                subscriber::Channel::<SmallTestMessage>::TWO,
+                subscriber::Channel::<SmallTestMessage>::SMALL_TWO,
                 comms.as_ref(),
                 &mut subscriber_futures_join_set,
             )
             .await?;
         } else {
             spawn_subscribers(
-                subscriber::Channel::<RepeatedNestedTestMessage>::TWO,
+                subscriber::Channel::<RepeatedNestedTestMessage>::REPEATED_TWO,
                 comms.as_ref(),
                 &mut subscriber_futures_join_set,
             )
@@ -159,7 +159,7 @@ async fn spawn_publishers(
 ) {
     debug!("Creating publishers...");
     if use_small_test_message {
-        let one_variant = publisher::Channel::<SmallTestMessage>::ONE;
+        let one_variant = publisher::Channel::<SmallTestMessage>::SMALL_ONE;
         let publishers: Vec<sdv::mw::Publisher<SmallTestMessage>> =
             vec![clientlib::create_publisher(comms, one_variant).await.unwrap()];
 
@@ -173,7 +173,7 @@ async fn spawn_publishers(
 
         publisher_futures_join_set.spawn(publish_messages(publishers, message_creator));
     } else {
-        let one_variant = publisher::Channel::<RepeatedNestedTestMessage>::ONE;
+        let one_variant = publisher::Channel::<RepeatedNestedTestMessage>::REPEATED_ONE;
         let publishers: Vec<sdv::mw::Publisher<RepeatedNestedTestMessage>> =
             vec![clientlib::create_publisher(comms, one_variant).await.unwrap()];
 

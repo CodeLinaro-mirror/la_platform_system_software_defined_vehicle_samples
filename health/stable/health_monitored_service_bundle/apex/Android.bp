@@ -35,6 +35,7 @@ apex {
         "com.android.sdv.sample.oem.health.monitored.manifest",
         "com.android.sdv.sample.oem.health.monitored.manifest.linker-config",
         "com.android.sdv.sample.oem.health.monitored.acl_policy",
+        "SampleHMBundle-orch-config",
     ],
     // Name of the apex_key module that provides the private key to sign the APEX bundle.
     key: "com.android.sdv.samples.key",
@@ -44,6 +45,16 @@ apex {
     updatable: true,
     // This module is installed into /product partition.
     product_specific: true,
+}
+
+// File with the orchestration configuration of service bundle is stored in the apex.
+prebuilt_etc {
+    name: "SampleHMBundle-orch-config",
+    src: "SampleHMBundle-orch-config.textproto",
+    filename: "SampleHMBundle-orch-config.textproto",
+    sub_dir: "config/orchestration",
+    // The configuration will be used only inside of service bundles apexes.
+    installable: false,
 }
 
 // Global VM config related to SampleHMBundle, used in HM suspend to RAM testing

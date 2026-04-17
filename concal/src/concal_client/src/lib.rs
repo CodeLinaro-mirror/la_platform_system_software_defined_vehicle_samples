@@ -16,8 +16,8 @@
 
 //! ConCal Sample Client
 
-use com_sdv_google_concal_con_cal_registration_service_rpc::Client as RegistrationClient;
-use com_sdv_google_concal_con_cal_update_service_rpc::Client as UpdateClient;
+use com_android_sdv_concal_con_cal_registration_service_rpc::Client as RegistrationClient;
+use com_android_sdv_concal_con_cal_update_service_rpc::Client as UpdateClient;
 use concal_api::concal_registration_service::*;
 use concal_api::concal_update_service::*;
 use concal_api::config_override::config_override_key_value::Value;
@@ -30,14 +30,13 @@ use protobuf::descriptor::FileDescriptorSet;
 use protobuf::well_known_types::any::Any;
 use protobuf::MessageFull;
 use protobuf::{Message, MessageField};
+use sdv::mw::clientlib::create_rpc_client;
+use sdv::mw::clientlib::create_server_registration_event_stream;
+use sdv::mw::Availability;
 use sdv::mw::ClientOptions;
-use sdv::mw::RpcClient;
 use sdv::mw::SdvComms;
-use sdv::mw::UnitName;
 use sdv_comms::id::ServiceFqin;
-use sdv_comms::sd::ServiceUnitChangeEvent;
-use sdv_comms::sd::{ServiceDiscoveryManager, UnitNameDiscoveryArgs};
-use sdv_mw_rs_com_sdv_oem_sample_concal_sample_oem_con_cal_client_service_bundle::SampleOemConCalClientServiceBundle;
+use sdv_mw_rs_com_android_sdv_sample_oem_concal_sample_oem_con_cal_client_service_bundle::client::Descriptor as ClientDescriptor;
 use sdvtestconcal_proto_rust::rear_view_camera::RearViewCamera;
 use std::mem;
 use std::sync::Arc;
@@ -72,8 +71,9 @@ impl ServiceBundle for ExampleConcalBundle {
             .unwrap();
         let context = self.context;
         runtime.spawn(async move {
-            let registration_client = setup_register_config_rpc(context).await;
-            let update_client = setup_update_config_rpc(context).await;
+            let sdv_comms = Arc::new(SdvComms { context });
+            let registration_client = setup_register_config_rpc(sdv_comms.clone()).await;
+            let update_client = setup_update_config_rpc(sdv_comms).await;
             info!("Initialised MW ConCal RPC bindings.");
 
             sample_concal_main(fqin, registration_client, update_client).await
@@ -87,62 +87,58 @@ impl ServiceBundle for ExampleConcalBundle {
     }
 }
 
-async fn setup_register_config_rpc(context: ContextRef) -> RegistrationClient {
-    let sdv_comms = SdvComms { context };
-    let sd = ServiceDiscoveryManager::new(context);
-    let unit_name_args = UnitNameDiscoveryArgs::new_builder()
-        .set_sdv_package_name("com.sdv.oem.sample.concal")
-        .set_service_bundle_name("SampleOemConCalServiceBundle")
-        .set_service_unit_name(RegistrationClient::DEFAULT_UNIT_NAME)
-        .build()
-        .unwrap();
+async fn setup_register_config_rpc(comms: Arc<SdvComms>) -> RegistrationClient {
+    log::error!("Tryint ot setup register config rpc");
+    let mut availability_stream = create_server_registration_event_stream(
+        comms.as_ref(),
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
+    )
+    .await
+    .unwrap();
 
-    let mut unit_name_stream =
-        sd.subscribe_service_unit_change_by_name(&unit_name_args).await.unwrap();
-    while let Some(event) = unit_name_stream.next().await {
-        if let ServiceUnitChangeEvent::Registered(sud) = event {
-            let service_identity = sud.get_service_bundle_identity();
-            let fqin = service_identity.get_fqin();
-            if fqin.get_sdv_package_name() == "com.sdv.oem.sample.concal"
-                && fqin.get_service_bundle_name() == "SampleOemConCalServiceBundle"
-                && fqin.get_service_instance_name() == "default"
-            {
-                break;
-            }
+    loop {
+        let event = availability_stream.next().await;
+        if let Some(Availability::Available) = event {
+            break;
         }
     }
 
-    let service_bundle =
-        SampleOemConCalClientServiceBundle::new(Arc::new(sdv_comms)).await.unwrap();
-    service_bundle
-        .create_rpc_client::<RegistrationClient>(
-            UnitName::builder()
-                .package_name("com.sdv.oem.sample.concal")
-                .bundle_name("SampleOemConCalServiceBundle")
-                .service_unit_name(RegistrationClient::DEFAULT_UNIT_NAME)
-                .build()
-                .unwrap(),
-            ClientOptions::default(),
-        )
-        .await
-        .expect("Failed to create an RPC client")
+    log::error!("Tryint ot setup register config rpc: after discovery");
+
+    create_rpc_client::<ClientDescriptor<RegistrationClient>>(
+        comms.as_ref(),
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_REGISTRATION_SERVICE,
+        ClientOptions::default(),
+    )
+    .await
+    .expect("Failed to create an RPC client")
 }
 
-async fn setup_update_config_rpc(context: ContextRef) -> UpdateClient {
-    let service_bundle =
-        SampleOemConCalClientServiceBundle::new(Arc::new(SdvComms { context })).await.unwrap();
-    service_bundle
-        .create_rpc_client::<UpdateClient>(
-            UnitName::builder()
-                .package_name("com.sdv.oem.sample.concal")
-                .bundle_name("SampleOemConCalServiceBundle")
-                .service_unit_name(UpdateClient::DEFAULT_UNIT_NAME)
-                .build()
-                .unwrap(),
-            ClientOptions::default(),
-        )
-        .await
-        .expect("Failed to create an RPC client")
+async fn setup_update_config_rpc(comms: Arc<SdvComms>) -> UpdateClient {
+    log::error!("Tryint ot setup update config rpc");
+    let mut availability_stream = create_server_registration_event_stream(
+        comms.as_ref(),
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
+    )
+    .await
+    .unwrap();
+
+    loop {
+        let event = availability_stream.next().await;
+        if let Some(Availability::Available) = event {
+            break;
+        }
+    }
+
+    log::error!("Tryint ot setup update config rpc: after discovery");
+
+    create_rpc_client::<ClientDescriptor<UpdateClient>>(
+        comms.as_ref(),
+        ClientDescriptor::COM_ANDROID_SDV_CONCAL_CON_CAL_UPDATE_SERVICE,
+        ClientOptions::default(),
+    )
+    .await
+    .expect("Failed to create an RPC client")
 }
 
 async fn sample_concal_main(

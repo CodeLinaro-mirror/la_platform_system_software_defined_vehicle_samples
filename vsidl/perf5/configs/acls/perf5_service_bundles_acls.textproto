@@ -12,38 +12,38 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 # ------------------------ Discovering ------------------------
 
 # Both PerfFirst and PerfSecond may discover RepeatedNestedTestMessage#ONE
 acls {
-  name: "com-sdv-google-test-messages-acls"
+  name: "com-android-sdv-test-messages-acls"
   include: "*:com.android.sdv.sample.perf5.PerfFirst"
   include: "*:com.android.sdv.sample.perf5.PerfSecond"
 }
 
 # RepeatedNestedTestMessage#ONE Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-repeated-nested-test-message-one"
-  acl_names: "com-sdv-google-test-messages-acls"
+  name: "com-android-sdv-test-messages-repeated-nested-test-message-repeated-one"
+  acl_names: "com-android-sdv-test-messages-acls"
 }
 
 # RepeatedNestedTestMessage#TWO Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-repeated-nested-test-message-two"
-  acl_names: "com-sdv-google-test-messages-acls"
+  name: "com-android-sdv-test-messages-repeated-nested-test-message-repeated-two"
+  acl_names: "com-android-sdv-test-messages-acls"
 }
 
 # SmallTestMessage#ONE Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-small-test-message-one"
-  acl_names: "com-sdv-google-test-messages-acls"
+  name: "com-android-sdv-test-messages-small-test-message-small-one"
+  acl_names: "com-android-sdv-test-messages-acls"
 }
 
 # SmallTestMessage#TWO Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-small-test-message-two"
-  acl_names: "com-sdv-google-test-messages-acls"
+  name: "com-android-sdv-test-messages-small-test-message-small-two"
+  acl_names: "com-android-sdv-test-messages-acls"
 }

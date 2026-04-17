@@ -24,8 +24,8 @@ use sdv_lifecycle_client::register_service_bundle;
 use diagnostics_v1_sample_catalog::messages::*;
 use sdv::diagnostics::data_item::ReadOnlyDataItemHandler;
 use sdv::diagnostics::DiagnosticsResult;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_data_item::diagnostics::Diagnostics;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_data_item::DiagnosticsSampleWithDataItem;
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_sample_with_data_item::diagnostics::Diagnostics;
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_sample_with_data_item::DiagnosticsSampleWithDataItem;
 
 register_service_bundle!(DiagnosticsSampleWithDataItemRunner);
 struct DiagnosticsSampleWithDataItemRunner {
@@ -66,7 +66,9 @@ impl ServiceBundle for DiagnosticsSampleWithDataItemRunner {
                 let comms = Arc::new(SdvComms { context });
                 let service_bundle = DiagnosticsSampleWithDataItem::new(
                     comms.clone(),
-                    (Diagnostics::create_data_item_server(Arc::new(PressureDataItem {})),),
+                    (Diagnostics::data_item_server_builder()
+                        .add_pressure_handler(Arc::new(PressureDataItem {}))
+                        .build(),),
                 )
                 .await;
 

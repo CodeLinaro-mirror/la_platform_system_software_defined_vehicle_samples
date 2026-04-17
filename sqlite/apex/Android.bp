@@ -17,7 +17,7 @@ package {
 }
 
 apex {
-    name: "com.sdv.google.sample.sqlite",
+    name: "com.android.sdv.sample.sqlite",
     native_shared_libs: [
         "libsqlite_cpp_sample_service_bundle",
         "libsqlite_rust_sample_service_bundle",
@@ -28,9 +28,9 @@ apex {
     file_contexts: "file_contexts",
     prebuilts: [
         // SDV service bundles manifest file.
-        "com.sdv.google.sample.sqlite.sdv_manifest",
+        "com.android.sdv.sample.sqlite.sdv_manifest",
         // Linker configuration to enable loading library from apex.
-        "com.sdv.google.sample.sqlite.linker-config",
+        "com.android.sdv.sample.sqlite.linker-config",
     ],
     updatable: true,
     min_sdk_version: "35",
@@ -41,7 +41,7 @@ apex {
 
 // SDV manifest file with the metadata information about the service bundles stored in the APEX.
 prebuilt_etc {
-    name: "com.sdv.google.sample.sqlite.sdv_manifest",
+    name: "com.android.sdv.sample.sqlite.sdv_manifest",
     // The source path to the manifest file.
     src: "sdv_service_bundles_manifest.textproto",
     // The name of the installed file shall be `sdv_service_bundles_manifest.textproto`.
@@ -53,7 +53,7 @@ prebuilt_etc {
 
 // The linker config to allow libraries in the APEX to be linked from outside of the APEX.
 linker_config {
-    name: "com.sdv.google.sample.sqlite.linker-config",
+    name: "com.android.sdv.sample.sqlite.linker-config",
     src: "linker.config.json",
     // Disable the direct installation of the manifest to any of the partitions.
     // The linker configuration will only be used inside of service bundle APEXes.

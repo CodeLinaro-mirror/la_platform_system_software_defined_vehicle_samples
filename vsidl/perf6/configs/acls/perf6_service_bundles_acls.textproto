@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 # ------------------------ Discovering ------------------------
 
@@ -25,6 +25,6 @@ acls {
 
 # RepeatedNestedTestMessageMultiPub Pub/Sub service unit (i.e. publisher).
 service_units {
-  name: "com-sdv-google-test-messages-repeated-nested-test-message-multi-pub-unique"
+  name: "com-android-sdv-test-messages-repeated-nested-test-message-multi-pub-unique"
   acl_names: "repeated-nested-test-message-multi-pub-acl"
 }

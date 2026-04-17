@@ -18,7 +18,7 @@ sdv_service_bundle_metadata {
   name: "UnitTypeOwner"
   version_number: 0
   version_name: "0.1 Alpha"
-  access_control_list_policy_path: "etc/acls/test_messages.acl"
+  authorization_policy_path: "etc/acls/test_messages.acl"
   # The following is a placeholder to pass the MetadataValidityFilter
   # by providing a file that exists. Since it's not a library, it will
   # not be possible to actually start the service bundle. This is OK,

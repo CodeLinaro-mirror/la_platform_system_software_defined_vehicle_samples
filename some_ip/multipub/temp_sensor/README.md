@@ -63,11 +63,11 @@ adb root
 The bundle with `publisher_id=1` can be started in the following manner:
 
 ```
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.someip.TemperatureSensor/instance1
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.someip.TemperatureSensor/instance1
 ```
 
 For `publisher_id=2`: `adb shell sdv_service_bundle start
-local-vm:com.sdv.google.sample.someip.TemperatureSensor/instance2`
+local-vm:com.android.sdv.sample.someip.TemperatureSensor/instance2`
 
 The SOME/IP counterpart defined in
 `virtual_ecu/src/integration_test/temperature-tester` expects two publishers

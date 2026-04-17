@@ -19,10 +19,10 @@
 mod update_manager_listener_service_impl;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use com_sdv_google_update_manager_update_manager_service_rpc::Client as UpdateManagerServiceClient;
+use com_android_sdv_update_manager_update_manager_service_rpc::Client as UpdateManagerServiceClient;
 use sdv_comms::id::ServiceFqin;
 use sdv_comms::ContextRef;
-use sdv_mw_rs_com_sdv_google_sample_update_manager_client_update_manager_client::UpdateManagerClient;
+use sdv_mw_rs_com_android_sdv_sample_update_manager_client_update_manager_client::UpdateManagerClient;
 use sdv_mw_rs_comms::{ClientOptions, RpcClient, UnitName};
 use sdv_mw_rs_sdv_comms::SdvComms;
 use sdv_status_rs::{derive, SdvResult, SdvStatus, SdvStatusCode};
@@ -732,7 +732,7 @@ async fn main() -> SdvResult<()> {
 
     let fqin = ServiceFqin::builder()
         .sdv_vm_name("vm")
-        .sdv_package_name("com.sdv.google.sample.update_manager.client")
+        .sdv_package_name("com.android.sdv.sample.update_manager.client")
         .service_bundle_name("UpdateManagerClient")
         .service_instance_name("instance1")
         .build()
@@ -756,7 +756,7 @@ async fn main() -> SdvResult<()> {
         .create_rpc_client::<UpdateManagerServiceClient>(
             UnitName::builder()
                 .vm_name(comms.context.get_self_fqin().get_sdv_vm_name())
-                .package_name("com.sdv.google.update_manager")
+                .package_name("com.android.sdv.update_manager")
                 .bundle_name("UpdateManagerAgent")
                 .service_unit_name(UpdateManagerServiceClient::DEFAULT_UNIT_NAME)
                 .build()

@@ -12,12 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # proto-file:
-# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
-acls {name : "SomeIpBroker" include : "com.sdv.someip.SomeIpBroker"}
+acls {name : "SomeIpBroker" include : "com.android.sdv.someip.SomeIpBroker"}
 
 service_units {
-  name : "com-sdv-someip-temperature-unique"
+  name : "com-android-sdv-someip-temperature-unique"
   acl_names : "SomeIpBroker"
 }

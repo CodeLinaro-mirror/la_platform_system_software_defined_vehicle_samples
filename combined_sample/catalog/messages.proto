@@ -39,7 +39,7 @@ message OverheatingData {
 }
 
 message ConcalUsage {
-  .com.sdv.google.concal.ConfigId id = 1;
+  .com.android.sdv.concal.ConfigId id = 1;
 }
 
 message VpmUsage {
@@ -47,19 +47,19 @@ message VpmUsage {
 }
 
 message DiagUsage {
-  .com.sdv.google.diagnostics.event.Event event = 1;
+  .com.android.sdv.diagnostics.event.Event event = 1;
 }
 
 message UserPreferencesUsage {
-  .com.sdv.google.user_preferences.User user = 1;
+  .com.android.sdv.user_preferences.User user = 1;
 }
 
 message UpdateUsage {
-  .com.sdv.google.update_manager.UpdateState state = 1;
+  .com.android.sdv.update_manager.UpdateState state = 1;
 }
 
 message OrchUsage {
-  .com.sdv.google.orchestrator.SetCustomStateRequest request = 1;
+  .com.android.sdv.orchestrator.SetCustomStateRequest request = 1;
 }
 
 message HealthUsage {

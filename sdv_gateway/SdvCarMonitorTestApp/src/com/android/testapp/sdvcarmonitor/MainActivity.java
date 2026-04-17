@@ -28,6 +28,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import com.android.sdv.sample.foo.FooMessage;
 import com.android.sdv.sdvgrpclibrary.ClusterGrpc;
 import com.android.sdv.sdvgrpclibrary.CreateUserRequest;
 import com.android.sdv.sdvgrpclibrary.DrivingState;
@@ -55,7 +56,6 @@ import com.android.sdv.sdvgrpclibrary.User;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesAdminServiceGrpc;
 import com.android.sdv.sdvgrpclibrary.UserPreferencesManagementServiceGrpc;
 import com.google.protobuf.Empty;
-import com.android.sdv.sample.foo.FooMessage;
 import google.sdv.gateway.client.ClientNotificationType;
 import google.sdv.gateway.client.Publisher;
 import google.sdv.gateway.client.PublisherUnitMetadata;
@@ -108,9 +108,9 @@ public class MainActivity extends Activity {
   // These suffixes are completed when the app connects to the User Preferences Service and
   // retrieves the vmName (instance name) where it is running.
   private static final String CAR_SEATS_SERVICE_FQIN_SUFFIX =
-      ":com.sdv.oem.user_preferences.CarSeatsService/default";
+      ":com.android.sdv.sample.user_preferences.CarSeatsService/default";
   private static final String HVAC_SERVICE_FQIN_SUFFIX =
-      ":com.sdv.oem.user_preferences.HvacService/default";
+      ":com.android.sdv.sample.user_preferences.HvacService/default";
   private static final String CAR_SEATS_SETTINGS_GROUP_NAME = "DRIVER_SEAT";
   private static final String SEAT_POSITION = "SEAT_POSITION";
   private static final String HVAC_SETTINGS_GROUP_NAME = "HVAC";
@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
 
   private static final String FOO_SOMEIP_SERVICE_UNIT =
       "com-android-sdv-sample-foo-foo-message-someip";
-  private static final String FOO_SOMEIP_PACKAGE = "com.sdv.someip";
+  private static final String FOO_SOMEIP_PACKAGE = "com.android.sdv.someip";
   private static final String FOO_SOMEIP_SERVICE_BUNDLE = "SomeIpBroker";
 
   // Broadcast receiver for Test App events
@@ -340,8 +340,8 @@ public class MainActivity extends Activity {
 
   private void startSdvFunctions() {
     if (mGatewayClient != null) {
-        Log.w(TAG, "starting SDV functions failed: mGatewayClient != null");
-        return;
+      Log.w(TAG, "starting SDV functions failed: mGatewayClient != null");
+      return;
     }
     mGatewayClient = new SdvGatewayClient();
     mGatewayClient.setClientNotificationListener(
@@ -430,8 +430,8 @@ public class MainActivity extends Activity {
 
   private void stopSdvFunctions() {
     if (mGatewayClient == null) {
-        Log.w(TAG, "stopping SDV functions failed: mGatewayClient == null");
-        return;
+      Log.w(TAG, "stopping SDV functions failed: mGatewayClient == null");
+      return;
     }
     if (mSunroofGrpcServer != null) {
       mSunroofGrpcServer.stop();
@@ -474,7 +474,7 @@ public class MainActivity extends Activity {
     if (mTirePressureDiscovery == null) {
       mTirePressureDiscovery =
           subscribeToPublicationWhenAvailable(
-              "android.sdv.samples.gateway",
+              "com.android.sdv.samples.gateway",
               "DtPublisher",
               "tire",
               mTirePressureSubscription,
@@ -514,7 +514,7 @@ public class MainActivity extends Activity {
     if (mMirrorAdjustDiscovery == null) {
       mMirrorAdjustDiscovery =
           subscribeToPublicationWhenAvailable(
-              "android.sdv.samples.gateway",
+              "com.android.sdv.samples.gateway",
               "DtPublisher",
               "mirror",
               mMirrorAdjustSubscription,
@@ -797,7 +797,7 @@ public class MainActivity extends Activity {
       mTirePressurePublisher =
           registerPublication(
               "tire-pressure",
-              new UnitType("android.sdv.samples.gateway", "DtPublisher", "TirePressure"),
+              new UnitType("com.android.sdv.samples.gateway", "DtPublisher", "TirePressure"),
               "TIRE_PRESSURE_TOPIC_VALUE_HOLDER".getBytes());
     }
 
@@ -805,7 +805,8 @@ public class MainActivity extends Activity {
       mMirrorAdjustPublisher =
           registerPublication(
               "mirror-position-adjust",
-              new UnitType("android.sdv.samples.gateway", "DtPublisher", "MirrorPositionAdjust"),
+              new UnitType(
+                  "com.android.sdv.samples.gateway", "DtPublisher", "MirrorPositionAdjust"),
               "MIRROR_POSITION_ADJ_VALUE_HOLDER".getBytes());
     }
     if (mFooMessagePublisher == null) {
@@ -937,9 +938,9 @@ public class MainActivity extends Activity {
             }, /*grpcServerListener*/
             null);
     mClusterGrpcClient.connectToRpcServerByNameAsync(
-        "android.sdv.samples.gateway", // packageName
+        "com.android.sdv.samples.gateway", // packageName
         "ClusterServer", // serviceBundleName
-        "android-sdv-samples-gateway-cluster-cluster"); // serviceUnitName
+        "com-android-sdv-samples-gateway-cluster-cluster"); // serviceUnitName
 
     mTpmsGrpcClient =
         new GrpcClient<TpmsGrpc.TpmsBlockingStub>(
@@ -951,9 +952,9 @@ public class MainActivity extends Activity {
             }, /*grpcServerListener*/
             null);
     mTpmsGrpcClient.connectToRpcServerByNameAsync(
-        "android.sdv.samples.gateway", // packageName
+        "com.android.sdv.samples.gateway", // packageName
         "TpmsServer", // serviceBundleName
-        "android-sdv-samples-gateway-tpms-tpms"); // serviceUnitName
+        "com-android-sdv-samples-gateway-tpms-tpms"); // serviceUnitName
 
     mUserPreferencesAdminGrpcClient =
         new GrpcClient<UserPreferencesAdminServiceGrpc.UserPreferencesAdminServiceBlockingStub>(
@@ -980,9 +981,9 @@ public class MainActivity extends Activity {
               public void onServerUnregistered() {}
             });
     mUserPreferencesAdminGrpcClient.connectToRpcServerByNameAsync(
-        "com.sdv.oem.user_preferences", // packageName
+        "com.android.sdv.sample.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
-        "com-sdv-google-user-preferences-user-preferences-admin-service"); // serviceUnitName
+        "com-android-sdv-user-preferences-user-preferences-admin-service"); // serviceUnitName
 
     mUserPreferencesManagementGrpcClient =
         new GrpcClient<
@@ -1015,9 +1016,9 @@ public class MainActivity extends Activity {
               public void onServerUnregistered() {}
             });
     mUserPreferencesManagementGrpcClient.connectToRpcServerByNameAsync(
-        "com.sdv.oem.user_preferences", // packageName
+        "com.android.sdv.sample.user_preferences", // packageName
         "UserPreferencesServiceBundle", // serviceBundleName
-        "com-sdv-google-user-preferences-user-preferences-management-service"); // serviceUnitName
+        "com-android-sdv-user-preferences-user-preferences-management-service"); // serviceUnitName
   }
 
   // Stop communicating with SDV.

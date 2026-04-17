@@ -17,8 +17,9 @@
 # proto-message: Catalog
 #
 # This is the catalog update file for VPM
-# proto-file: //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/acl_policy.proto
-# proto-message: AclPolicy
+# proto-file:
+# //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
+# proto-message: AuthzPolicy
 
 # ACL policies for VPM Client Unit Types.
 

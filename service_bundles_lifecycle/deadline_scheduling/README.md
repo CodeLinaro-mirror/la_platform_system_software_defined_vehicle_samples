@@ -37,7 +37,7 @@ an example on how to use CPU affinity, see details further.
 adb root
 
 # Starts LifecycleRustDeadlineSchedServiceBundle service bundle (emulates the orchestrator calling `startService` method on the Lifecycle Manager API).
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleRustDeadlineSchedServiceBundle/instance-1
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.lifecycle.LifecycleRustDeadlineSchedServiceBundle/instance-1
 
 # Gather sample logs.
 adb shell logcat *:F oem_deadline_sched_se..:*
@@ -70,7 +70,7 @@ This sample shows CPU affinity changes.
 adb root
 
 # Starts LifecycleRustDeadlineSchedServiceBundle service bundle (emulates the orchestrator calling `startService` method on the Lifecycle Manager API).
-adb shell sdv_service_bundle start local-vm:com.sdv.google.sample.lifecycle.apex.LifecycleRustAffinitySchedServiceBundle/instance-1
+adb shell sdv_service_bundle start local-vm:com.android.sdv.sample.lifecycle.LifecycleRustAffinitySchedServiceBundle/instance-1
 
 # Gather sample logs.
 adb shell logcat *:F oem_deadline_sched_se..:*

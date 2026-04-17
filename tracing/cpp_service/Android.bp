@@ -20,7 +20,7 @@ cc_defaults {
     name: "sdv_tracing_sample@cc_defaults",
     product_specific: true,
     apex_available: [
-        "com.sdv.google.sample.tracing",
+        "com.android.sdv.sample.tracing",
     ],
     min_sdk_version: "35",
 }

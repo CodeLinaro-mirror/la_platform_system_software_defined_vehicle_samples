@@ -22,17 +22,17 @@ service_bundle {
 
     # Dependency on Diagnostics
     server {
-        service: "com.sdv.google.diagnostics.data_item.DataItemService"
+        service: "com.android.sdv.diagnostics.data_item.DataItemService"
     }
 
     # Dependency on ConCal
     server {
-        service: "com.sdv.google.concal.calib.client.CalibratableService"
+        service: "com.android.sdv.concal.calib.client.CalibratableService"
     }
 
     # Dependency on User Preferences.
     server {
-        service: "com.sdv.google.user_preferences.view.ChangeNotifier"
+        service: "com.android.sdv.user_preferences.view.ChangeNotifier"
     }
 
     # Dependency on VPM.
@@ -47,12 +47,12 @@ service_bundle {
 
     # Dependency on Orchestration.
     server {
-        service: "com.sdv.google.orchestrator.CustomStateService"
+        service: "com.android.sdv.orchestrator.CustomStateService"
     }
 
     # Dependency on Update Manager.
     server {
-        service: "com.sdv.google.update_manager.client.UpdateManagerListenerService"
+        service: "com.android.sdv.update_manager.client.UpdateManagerListenerService"
     }
 
     diagnostics_declaration {

@@ -21,22 +21,24 @@ service_bundle {
 
   publisher {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
-    channel: "ONE"
+    topic: "repeated-one"
+    capacity: 8
   }
 
   publisher {
     message: "com.android.sdv.test_messages.SmallTestMessage"
-    channel: "ONE"
+    topic: "small-one"
+    capacity: 8
   }
 
   subscriber {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
-    channel: "TWO"
+    topic: "repeated-two"
   }
 
   subscriber {
     message: "com.android.sdv.test_messages.SmallTestMessage"
-    channel: "TWO"
+    topic: "small-two"
   }
 }
 
@@ -45,21 +47,23 @@ service_bundle {
 
   publisher {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
-    channel: "TWO"
+    topic: "repeated-two"
+    capacity: 8
   }
 
   publisher {
     message: "com.android.sdv.test_messages.SmallTestMessage"
-    channel: "TWO"
+    topic: "small-two"
+    capacity: 8
   }
 
   subscriber {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessage"
-    channel: "ONE"
+    topic: "repeated-one"
   }
 
   subscriber {
     message: "com.android.sdv.test_messages.SmallTestMessage"
-    channel: "ONE"
+    topic: "small-one"
   }
 }

@@ -24,7 +24,7 @@ use sdv_lifecycle_client::register_service_bundle;
 use diagnostics_v1_api::event::{operation_cycle::*, *};
 use diagnostics_v1_sample_catalog::messages::*;
 use sdv::diagnostics::fault_listener::FaultListenerHandler;
-use sdv_mw_rs_com_sdv_oem_sample_diagnostics_diagnostics_sample_with_event::{
+use sdv_mw_rs_com_android_sdv_sample_oem_diagnostics_diagnostics_sample_with_event::{
     diagnostics::Diagnostics, publisher::Variant, DiagnosticsSampleWithEvent,
 };
 
@@ -66,9 +66,11 @@ impl ServiceBundle for DiagnosticsSampleWithEventRunner {
                 let comms = Arc::new(SdvComms { context });
                 let service_bundle = DiagnosticsSampleWithEvent::new(
                     comms.clone(),
-                    (Diagnostics::create_fault_listener_server(Arc::new(
-                        OverheatingFaultListener {},
-                    )),),
+                    (Diagnostics::fault_listener_server_builder()
+                        .add_overheating_handler(Arc::new(
+                            OverheatingFaultListener {},
+                        ))
+                        .build(),),
                 )
                 .await;
 

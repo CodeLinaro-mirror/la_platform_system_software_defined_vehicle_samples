@@ -15,12 +15,12 @@
 # proto-file: //system/software_defined_vehicle/vsidl/language/src/protos/sdv/vsidl/v1/syntax.proto
 # proto-message: VsidlEntry
 
-package: "com.sdv.google.sample.diagnostics_update"
+package: "com.android.sdv.sample.diagnostics_update"
 
 service_bundle {
     name: "UpdatableDiagnosticsBundle"
     server {
-        service: "com.sdv.google.diagnostics.routine_control.RoutineControlService"
+        service: "com.android.sdv.diagnostics.routine_control.RoutineControlService"
         service_unit_name: "tire-pressurization-routine"
     }
 

@@ -54,21 +54,21 @@ genrule {
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.someip.
 //
-// Usage: add the following line to com.sdv.google.sample.someip manifest declaration
+// Usage: add the following line to com.android.sdv.someip manifest declaration
 // for each service bundle that is using this shared file:
 // + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip-vsidl-config.binpb",
+    name: "com.android.sdv.someip-vsidl-config.binpb",
     filename: "vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_apex_com.sdv.google.sample.someip{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_apex_com.android.sdv.someip{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_apex_com.sdv.google.sample.someip",
+    name: "generate_vsidl_files_single_apex_com.android.sdv.someip",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -80,27 +80,27 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip",
+        " --package-name com.android.sdv.someip",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.someip.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.
 //
-// Usage: add the following line to com.sdv.someip manifest declaration
+// Usage: add the following line to com.android.sdv.sample.someip manifest declaration
 // for each service bundle that is using this shared file:
 // + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.someip-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip-vsidl-config.binpb",
     filename: "vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_apex_com.sdv.someip{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_apex_com.android.sdv.sample.someip{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_apex_com.sdv.someip",
+    name: "generate_vsidl_files_single_apex_com.android.sdv.sample.someip",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -112,27 +112,27 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.someip",
+        " --package-name com.android.sdv.sample.someip",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.someip.SomeIpBroker.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.someip.SomeIpBroker.
 //
-// DEPRECATED: you should use "com.sdv.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.someip.SomeIpBroker manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.someip.SomeIpBroker manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SomeIpBroker-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.someip.SomeIpBroker-vsidl-config.binpb",
+    name: "com.android.sdv.someip.SomeIpBroker-vsidl-config.binpb",
     filename: "SomeIpBroker-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.someip.SomeIpBroker{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.someip.SomeIpBroker{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.someip.SomeIpBroker",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.someip.SomeIpBroker",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -144,28 +144,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.someip" +
+        " --package-name com.android.sdv.someip" +
         " --service-bundle-name SomeIpBroker",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.ServiceBundleCuj23Foo.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.CarlaSomeipClient.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.ServiceBundleCuj23Foo manifest declaration:
-// + vsidl_schemas_path: "etc/vsidl_provider/ServiceBundleCuj23Foo-vsidl-config.binpb"
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.CarlaSomeipClient manifest declaration:
+// + vsidl_schemas_path: "etc/vsidl_provider/CarlaSomeipClient-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.ServiceBundleCuj23Foo-vsidl-config.binpb",
-    filename: "ServiceBundleCuj23Foo-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.CarlaSomeipClient-vsidl-config.binpb",
+    filename: "CarlaSomeipClient-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj23Foo{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.CarlaSomeipClient{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj23Foo",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.CarlaSomeipClient",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -177,28 +177,61 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
+        " --service-bundle-name CarlaSomeipClient",
+    out: [
+        "vsidl-config.binpb",
+    ],
+}
+
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.ServiceBundleCuj23Foo.
+//
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.ServiceBundleCuj23Foo manifest declaration:
+// + vsidl_schemas_path: "etc/vsidl_provider/ServiceBundleCuj23Foo-vsidl-config.binpb"
+prebuilt_etc {
+    name: "com.android.sdv.sample.someip.ServiceBundleCuj23Foo-vsidl-config.binpb",
+    filename: "ServiceBundleCuj23Foo-vsidl-config.binpb",
+    sub_dir: "vsidl_provider",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj23Foo{vsidl-config.binpb}",
+    installable: false,
+}
+
+genrule {
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj23Foo",
+    tools: ["vsidl_rc_generator"],
+    srcs: [
+        ":sdv_v1_catalog_files",
+        ":sdv_vsidl_v1_protos",
+        ":someip_catalog_protos_with_bp_file",
+    ],
+    cmd: "$(location vsidl_rc_generator) " +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
+        " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
+        " --output-path $(genDir) " +
+        " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name ServiceBundleCuj23Foo",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.ServiceBundleCuj23Bar.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.ServiceBundleCuj23Bar.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.ServiceBundleCuj23Bar manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.ServiceBundleCuj23Bar manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/ServiceBundleCuj23Bar-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.ServiceBundleCuj23Bar-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.ServiceBundleCuj23Bar-vsidl-config.binpb",
     filename: "ServiceBundleCuj23Bar-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj23Bar{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj23Bar{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj23Bar",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj23Bar",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -210,28 +243,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name ServiceBundleCuj23Bar",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.ServiceBundleCuj26.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.ServiceBundleCuj26.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.ServiceBundleCuj26 manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.ServiceBundleCuj26 manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/ServiceBundleCuj26-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.ServiceBundleCuj26-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.ServiceBundleCuj26-vsidl-config.binpb",
     filename: "ServiceBundleCuj26-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj26{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj26{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ServiceBundleCuj26",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ServiceBundleCuj26",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -243,28 +276,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name ServiceBundleCuj26",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.ObjectSensorConsumer.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.ObjectSensorConsumer.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.ObjectSensorConsumer manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.ObjectSensorConsumer manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/ObjectSensorConsumer-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.ObjectSensorConsumer-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.ObjectSensorConsumer-vsidl-config.binpb",
     filename: "ObjectSensorConsumer-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ObjectSensorConsumer{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ObjectSensorConsumer{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.ObjectSensorConsumer",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.ObjectSensorConsumer",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -276,28 +309,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name ObjectSensorConsumer",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.SomeipGroupEventConsumer.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.SomeipGroupEventConsumer.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.SomeipGroupEventConsumer manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.SomeipGroupEventConsumer manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SomeipGroupEventConsumer-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.SomeipGroupEventConsumer-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.SomeipGroupEventConsumer-vsidl-config.binpb",
     filename: "SomeipGroupEventConsumer-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SomeipGroupEventConsumer{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SomeipGroupEventConsumer{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SomeipGroupEventConsumer",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SomeipGroupEventConsumer",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -309,28 +342,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name SomeipGroupEventConsumer",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.TestClient.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.TestClient.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.TestClient manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.TestClient manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/TestClient-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.TestClient-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.TestClient-vsidl-config.binpb",
     filename: "TestClient-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.TestClient{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.TestClient{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.TestClient",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.TestClient",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -342,28 +375,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name TestClient",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.HeyServiceClient.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.HeyServiceClient.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.HeyServiceClient manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.HeyServiceClient manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/HeyServiceClient-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.HeyServiceClient-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.HeyServiceClient-vsidl-config.binpb",
     filename: "HeyServiceClient-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.HeyServiceClient{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.HeyServiceClient{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.HeyServiceClient",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.HeyServiceClient",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -375,28 +408,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name HeyServiceClient",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.SideMirrorTestClient.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.SideMirrorTestClient.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.SideMirrorTestClient manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.SideMirrorTestClient manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SideMirrorTestClient-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.SideMirrorTestClient-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.SideMirrorTestClient-vsidl-config.binpb",
     filename: "SideMirrorTestClient-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SideMirrorTestClient{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SideMirrorTestClient{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SideMirrorTestClient",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SideMirrorTestClient",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -408,28 +441,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name SideMirrorTestClient",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.TemperatureSensor.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.TemperatureSensor.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.TemperatureSensor manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.TemperatureSensor manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/TemperatureSensor-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.TemperatureSensor-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.TemperatureSensor-vsidl-config.binpb",
     filename: "TemperatureSensor-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.TemperatureSensor{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.TemperatureSensor{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.TemperatureSensor",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.TemperatureSensor",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -441,28 +474,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name TemperatureSensor",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.SdvIntegrationTestServer.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.SdvIntegrationTestServer.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.SdvIntegrationTestServer manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.SdvIntegrationTestServer manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SdvIntegrationTestServer-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.SdvIntegrationTestServer-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.SdvIntegrationTestServer-vsidl-config.binpb",
     filename: "SdvIntegrationTestServer-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SdvIntegrationTestServer{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SdvIntegrationTestServer{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SdvIntegrationTestServer",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SdvIntegrationTestServer",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -474,28 +507,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name SdvIntegrationTestServer",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.SomeIpBenchmark.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.SomeIpBenchmark.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.SomeIpBenchmark manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.SomeIpBenchmark manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SomeIpBenchmark-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.SomeIpBenchmark-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.SomeIpBenchmark-vsidl-config.binpb",
     filename: "SomeIpBenchmark-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SomeIpBenchmark{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SomeIpBenchmark{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SomeIpBenchmark",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SomeIpBenchmark",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -507,7 +540,7 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name SomeIpBenchmark",
     out: [
         "vsidl-config.binpb",
@@ -547,21 +580,21 @@ genrule {
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.RobustnessChecker.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.RobustnessChecker.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.RobustnessChecker manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.RobustnessChecker manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/RobustnessChecker-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.RobustnessChecker-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.RobustnessChecker-vsidl-config.binpb",
     filename: "RobustnessChecker-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.RobustnessChecker{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.RobustnessChecker{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.RobustnessChecker",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.RobustnessChecker",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -573,28 +606,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name RobustnessChecker",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.HelloService.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.HelloService.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.HelloService manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.HelloService manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/HelloService-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.HelloService-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.HelloService-vsidl-config.binpb",
     filename: "HelloService-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.HelloService{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.HelloService{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.HelloService",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.HelloService",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -606,28 +639,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name HelloService",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.SdvHelloService.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.SdvHelloService.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.SdvHelloService manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.SdvHelloService manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/SdvHelloService-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.SdvHelloService-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.SdvHelloService-vsidl-config.binpb",
     filename: "SdvHelloService-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SdvHelloService{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SdvHelloService{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.SdvHelloService",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.SdvHelloService",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -639,28 +672,28 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name SdvHelloService",
     out: [
         "vsidl-config.binpb",
     ],
 }
 
-// Pre-compiled file with VSIDL schemas for com.sdv.google.sample.someip.RearTireService.
+// Pre-compiled file with VSIDL schemas for com.android.sdv.sample.someip.RearTireService.
 //
-// DEPRECATED: you should use "com.sdv.google.sample.someip-vsidl-config.binpb" prebuilt_etc instead
-// Usage: add the following line to com.sdv.google.sample.someip.RearTireService manifest declaration:
+// DEPRECATED: you should use "com.android.sdv.sample.someip-vsidl-config.binpb" prebuilt_etc instead
+// Usage: add the following line to com.android.sdv.sample.someip.RearTireService manifest declaration:
 // + vsidl_schemas_path: "etc/vsidl_provider/RearTireService-vsidl-config.binpb"
 prebuilt_etc {
-    name: "com.sdv.google.sample.someip.RearTireService-vsidl-config.binpb",
+    name: "com.android.sdv.sample.someip.RearTireService-vsidl-config.binpb",
     filename: "RearTireService-vsidl-config.binpb",
     sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.RearTireService{vsidl-config.binpb}",
+    src: ":generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.RearTireService{vsidl-config.binpb}",
     installable: false,
 }
 
 genrule {
-    name: "generate_vsidl_files_single_bundle_com.sdv.google.sample.someip.RearTireService",
+    name: "generate_vsidl_files_single_bundle_com.android.sdv.sample.someip.RearTireService",
     tools: ["vsidl_rc_generator"],
     srcs: [
         ":sdv_v1_catalog_files",
@@ -672,7 +705,7 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.sdv.google.sample.someip" +
+        " --package-name com.android.sdv.sample.someip" +
         " --service-bundle-name RearTireService",
     out: [
         "vsidl-config.binpb",
