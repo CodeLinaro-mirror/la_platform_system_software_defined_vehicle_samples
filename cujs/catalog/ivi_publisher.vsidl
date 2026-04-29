@@ -26,7 +26,8 @@ service_bundle {
 
     publisher {
         message: "com.android.sdv.sample.foo.FooMessage"
-        channel: "IVI"
+        topic: "ivi"
+        capacity: 50
     }
 
     build_cfg {

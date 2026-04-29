@@ -33,7 +33,7 @@ android_app {
     static_libs: [
         "google.sdv.telemetry.configurable_publisher-V2-java",
         "libprotobuf-java-lite",
-        "telemetry_binder_accessor",
+        "libsdv_telemetry_sdk_binder_accessor_java",
     ],
     proto: {
         type: "lite",
@@ -45,7 +45,7 @@ android_app {
         enabled: false,
     },
     privileged: true,
-    jni_libs: ["libbinder_accessor"],
+    jni_libs: ["libsdv_telemetry_sdk_binder_accessor_java_jni"],
     use_embedded_native_libs: true,
     jni_uses_platform_apis: true,
 }
@@ -65,7 +65,7 @@ android_app {
     static_libs: [
         "google.sdv.telemetry.configurable_publisher-V2-java",
         "libprotobuf-java-lite",
-        "telemetry_binder_accessor",
+        "libsdv_telemetry_sdk_binder_accessor_java",
     ],
     proto: {
         type: "lite",
@@ -77,7 +77,7 @@ android_app {
         enabled: false,
     },
     privileged: true,
-    jni_libs: ["libbinder_accessor"],
+    jni_libs: ["libsdv_telemetry_sdk_binder_accessor_java_jni"],
     use_embedded_native_libs: true,
     jni_uses_platform_apis: true,
 }
@@ -92,9 +92,11 @@ android_app {
     ],
     manifest: "sample_ivi_sdk_publisher/AndroidManifest.xml",
     static_libs: [
-        "libsdvconfigurablepublisher-java",
+        // keep-sorted start
         "error_report_publisher_schema",
         "libprotobuf-java-lite",
+        "libsdv_telemetry_sdk_configurable_publisher_registry_java",
+        // keep-sorted end
     ],
     proto: {
         type: "lite",
@@ -107,7 +109,7 @@ android_app {
     },
     privileged: true,
     vendor: true,
-    jni_libs: ["libbinder_accessor"],
+    jni_libs: ["libsdv_telemetry_sdk_binder_accessor_java_jni"],
     use_embedded_native_libs: true,
     jni_uses_platform_apis: true,
 }

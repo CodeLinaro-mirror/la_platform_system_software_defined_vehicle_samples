@@ -83,6 +83,16 @@ state {
   groups_states { started: "monitoring_and_monitored_bundles_started" }
 }
 
+state {
+  condition { custom_state { mode: "E2E-TESTS" state: "monitoring-and-monitored-bundles-start" } }
+  groups_states { started: "monitoring_and_monitored_bundles_started" }
+}
+
+state {
+  condition { custom_state { mode: "E2E-TESTS" state: "monitoring-and-recovering-bundles-start" } }
+  groups_states { started: "monitoring_and_recovering_bundle_started" }
+}
+
 service_bundle_config {
   instance: "sample-main-rust"
   service_bundle_name: "LifecycleRustSampleServiceBundle"

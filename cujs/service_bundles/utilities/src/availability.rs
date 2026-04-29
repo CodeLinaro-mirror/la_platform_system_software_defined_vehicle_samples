@@ -22,71 +22,63 @@
 ///
 /// # Arguments
 ///
-/// * `$bundle_mutex`: An `Arc<Mutex<T>>` where `T` is the middleware service bundle.
-/// * `$variant`: A reference to the publisher variant to monitor.
+/// * `$comms`: A `&dyn Communicate`.
+/// * `$descriptor`: A reference to the publisher descriptor to monitor.
 /// * `$subscribe_options`: The `SubscribeOptions` to use for creating the registration stream and the listener.
-/// * `$create_listener_fn`: The identifier of the method on the service bundle to create the listener (e.g., `create_subscriber`, `create_observer`).
+/// * `$create_listener_fn`: The identifier of the clientlib function to create the listener (e.g., `create_subscriber`, `create_observer`).
 /// * `$monitor_task_fn`: The identifier of the async function to spawn as the monitoring task. This function must accept the created listener as its only argument.
 #[macro_export]
 macro_rules! monitor_publisher_availability {
     (
-        $bundle_mutex:expr,
-        $variant:expr,
+        $comms:expr,
+        $descriptor:expr,
         $subscribe_options:expr,
         $create_listener_fn:ident,
         $monitor_task_fn:ident
     ) => {
         async move {
-            // The types can be complex, so let the compiler infer them.
-            let bundle_mutex = $bundle_mutex;
-            let variant = $variant;
+            let comms = $comms;
+            let descriptor = $descriptor;
             let subscribe_options = $subscribe_options;
 
-            let mut registration_event_stream = {
-                let mut bundle_guard = bundle_mutex.lock().await;
-                bundle_guard
-                    .create_registration_event_stream(variant, subscribe_options)
-                    .await
-                    .expect("unable to generate a registration event")
-            };
+            let mut registration_event_stream = ::sdv_mw_clientlib::create_registration_event_stream(comms, descriptor)
+                .await
+                .expect("unable to generate a registration event");
 
-            ::log::info!("Monitoring availability for publisher {variant:#?}");
+            ::log::info!("Monitoring availability for publisher {descriptor:#?}");
             let mut monitor_task_handle: Option<::tokio::task::JoinHandle<()>> = None;
 
             loop {
                 match ::futures::StreamExt::next(&mut registration_event_stream).await {
                     Some(::sdv::mw::Availability::Available) => {
-                        ::log::info!("Publisher for {variant:#?} became Available.");
+                        ::log::info!("Publisher for {descriptor:#?} became Available.");
                         if let Some(handle) = monitor_task_handle.take() {
-                            ::log::debug!("Aborting previous monitor task for {variant:#?}.");
+                            ::log::debug!("Aborting previous monitor task for {descriptor:#?}.");
                             handle.abort();
                         }
 
-                        let listener_result = {
-                            let mut bundle_guard = bundle_mutex.lock().await;
-                            bundle_guard.$create_listener_fn(variant, subscribe_options).await
-                        };
+                        let listener_result = ::sdv_mw_clientlib::$create_listener_fn(comms, descriptor, subscribe_options).await;
 
                         match listener_result {
                             Ok(listener) => {
-                                ::log::info!("Successfully created listener for {variant:#?}. Spawning new monitor task.");
+                                ::log::info!("Successfully created listener for {descriptor:#?}. Spawning new monitor task.");
                                 monitor_task_handle =
                                     Some(::tokio::spawn($monitor_task_fn(listener)));
                             }
                             Err(e) => {
-                                ::log::error!("Failed to create listener for {variant:#?} after availability: {e}. Will retry on next 'Available' event.");
+                                ::log::error!("Failed to create listener for {descriptor:#?} after availability: {e}. Will retry on next 'Available' event.");
                             }
                         }
                     }
                     Some(::sdv::mw::Availability::Unavailable) => {
-                        ::log::info!("Publisher for {variant:#?} became Unavailable.");
+                        ::log::info!("Publisher for {descriptor:#?} became Unavailable.");
                         if let Some(handle) = monitor_task_handle.take() {
-                            ::log::debug!("Aborting monitor task for {variant:#?} due to unavailability.");
+                            ::log::debug!("Aborting monitor task for {descriptor:#?} due to unavailability.");
                             handle.abort();
                         }
                     }
                     None => {
-                        ::log::warn!("Registration event stream for {variant:#?} terminated. Stopping monitoring for this variant.");
+                        ::log::warn!("Registration event stream for {descriptor:#?} terminated. Stopping monitoring for this variant.");
                         if let Some(handle) = monitor_task_handle.take() {
                             handle.abort();
                         }

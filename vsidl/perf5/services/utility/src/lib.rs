@@ -19,7 +19,7 @@ use futures::StreamExt;
 use log::debug;
 use sdv::mw::{clientlib, Availability, Communicate};
 
-/// Waits until a publisher for the given `channel` becomes available.
+/// Waits until a publisher for the given `descriptor` becomes available.
 ///
 /// This function creates a registration event stream and waits for the first
 /// `Availability::Available` event, indicating that a publisher is ready.
@@ -28,13 +28,13 @@ use sdv::mw::{clientlib, Availability, Communicate};
 ///
 /// # Arguments
 /// * `comms` - A reference to the `Communicate` trait object for middleware communication.
-/// * `channel` - The subscription channel to wait for.
-pub async fn wait_for_publisher_to_be_available<C: clientlib::subscriber::Channel>(
+/// * `descriptor` - The subscription descriptor to wait for.
+pub async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
     comms: &dyn Communicate,
-    channel: &C,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
 ) {
-    debug!("Waiting for publisher {channel:#?}");
-    let mut event_stream = clientlib::create_registration_event_stream(comms, channel)
+    debug!("Waiting for publisher {descriptor:#?}");
+    let mut event_stream = clientlib::create_registration_event_stream(comms, descriptor)
         .await
         .expect("unable to generate a registration event");
 

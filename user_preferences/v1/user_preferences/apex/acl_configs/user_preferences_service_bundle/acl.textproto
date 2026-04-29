@@ -15,43 +15,20 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ACL policies for User Preferences Unit Types.
-
-acls {
-  name: "PackagePublic"
-  include: "com.android.sdv.user_preferences.UserPreferencesAdminServiceClient"
-  include: "com.android.sdv.sample.user_preferences.*"
-  include: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp"
-}
-
-service_units {
-  name: "com-android-sdv-user-preferences-user-preferences-management-service"
-  acl_names: "PackagePublic"
-}
-
-service_units {
-  name: "com-android-sdv-user-preferences-user-preferences-registry-service"
-  acl_names: "PackagePublic"
-}
-
-service_units {
-  name: "com-android-sdv-user-preferences-user-preferences-admin-service"
-  acl_names: "PackagePublic"
-}
-
-# Permissions
-
 server {
   service: "com.android.sdv.user_preferences.UserPreferencesAdminService"
   channel: "com-android-sdv-user-preferences-user-preferences-admin-service"
 }
-
 server {
   service: "com.android.sdv.user_preferences.UserPreferencesManagementService"
   channel: "com-android-sdv-user-preferences-user-preferences-management-service"
 }
-
 server {
   service: "com.android.sdv.user_preferences.UserPreferencesRegistryService"
   channel: "com-android-sdv-user-preferences-user-preferences-registry-service"
+}
+client { service: "com.android.sdv.user_preferences.view.ChangeNotifier" allow_all_channels: true }
+client {
+  service: "com.android.sdv.user_preferences.user_controllable.UserControllableService"
+  allow_all_channels: true
 }

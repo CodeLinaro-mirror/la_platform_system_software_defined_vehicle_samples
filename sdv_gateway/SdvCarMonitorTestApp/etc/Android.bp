@@ -32,14 +32,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "allowed_dangerous_permissions_com.android.testapp.sdvcarmonitor_vendor",
-    sub_dir: "default-permissions",
-    src: "default-permissions_sdvcarmonitor.xml",
-    filename_from_src: true,
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "allowed_privapp_com.android.testapp.sdvcarmonitor",
     sub_dir: "permissions",
     src: "com.android.testapp.sdvcarmonitor.xml",
@@ -52,12 +44,4 @@ prebuilt_etc {
     src: "com.android.testapp.sdvcarmonitor.xml",
     filename_from_src: true,
     product_specific: true,
-}
-
-prebuilt_etc {
-    name: "allowed_privapp_com.android.testapp.sdvcarmonitor_vendor",
-    sub_dir: "permissions",
-    src: "com.android.testapp.sdvcarmonitor.xml",
-    filename_from_src: true,
-    vendor: true,
 }

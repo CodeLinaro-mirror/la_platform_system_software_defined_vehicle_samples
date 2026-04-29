@@ -24,4 +24,5 @@ sdv_service_bundle_metadata {
   native_library_path: "lib64/libsdv_apex_update_consumer_service_bundle_v2.so"
   orchestration_config_path: "etc/config/orchestration/orch_config_v2.textproto"
   vsidl_schemas_path: "etc/vsidl_provider/Consumer-vsidl-config-v2.binpb"
+  authorization_policy_path: "etc/permissions.textproto"
 }

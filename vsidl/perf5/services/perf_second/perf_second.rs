@@ -21,7 +21,9 @@ use log::{debug, error, info, warn};
 use sample::service_bundle_configuration::get_property;
 use sdv::mw::{clientlib, Communicate, SdvComms, SubscribeOptions};
 use sdv::status::SdvResult;
-use sdv_mw_rs_com_android_sdv_sample_perf5_perf_second::{publisher, subscriber};
+use sdv_mw_rs_com_android_sdv_sample_perf5_perf_second::{
+    PublisherDescriptors, SubscriberDescriptors,
+};
 use sdv_proto_test_messages::repeated_nested_test_message::RepeatedNestedTestMessage;
 use sdv_proto_test_messages::small_test_message::SmallTestMessage;
 use std::sync::Arc;
@@ -109,15 +111,25 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut subscriber_futures_join_set = tokio::task::JoinSet::new();
 
     if use_small_test_message {
-        let pub_channel = publisher::Channel::<SmallTestMessage>::SMALL_TWO;
-        let sub_channel = subscriber::Channel::<SmallTestMessage>::SMALL_ONE;
-        setup_pub_sub(pub_channel, sub_channel, comms.as_ref(), &mut subscriber_futures_join_set)
-            .await?;
+        let pub_descriptor = PublisherDescriptors::<SmallTestMessage>::SMALL_TWO;
+        let sub_descriptor = SubscriberDescriptors::<SmallTestMessage>::SMALL_ONE;
+        setup_pub_sub(
+            pub_descriptor,
+            sub_descriptor,
+            comms.as_ref(),
+            &mut subscriber_futures_join_set,
+        )
+        .await?;
     } else {
-        let pub_channel = publisher::Channel::<RepeatedNestedTestMessage>::REPEATED_TWO;
-        let sub_channel = subscriber::Channel::<RepeatedNestedTestMessage>::REPEATED_ONE;
-        setup_pub_sub(pub_channel, sub_channel, comms.as_ref(), &mut subscriber_futures_join_set)
-            .await?;
+        let pub_descriptor = PublisherDescriptors::<RepeatedNestedTestMessage>::REPEATED_TWO;
+        let sub_descriptor = SubscriberDescriptors::<RepeatedNestedTestMessage>::REPEATED_ONE;
+        setup_pub_sub(
+            pub_descriptor,
+            sub_descriptor,
+            comms.as_ref(),
+            &mut subscriber_futures_join_set,
+        )
+        .await?;
     }
 
     while let Some(e) = subscriber_futures_join_set.join_next().await {
@@ -128,37 +140,29 @@ async fn sdv_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     Ok(())
 }
 
-async fn setup_pub_sub<PubChannel, SubChannel>(
-    pub_channel: &PubChannel,
-    sub_channel: &SubChannel,
+async fn setup_pub_sub<Proto: protobuf::Message + std::fmt::Debug>(
+    pub_descriptor: &clientlib::PublisherDescriptor<Proto>,
+    sub_descriptor: &clientlib::SubscriberDescriptor<Proto>,
     comms: &dyn Communicate,
     subscriber_futures_join_set: &mut tokio::task::JoinSet<()>,
-) -> SdvResult<()>
-where
-    PubChannel: clientlib::publisher::Channel,
-    SubChannel: clientlib::subscriber::Channel,
-    // message type of publisher and subscriber must be the same:
-    PubChannel: clientlib::publisher::Identity<
-        ProtoMessage = <SubChannel as clientlib::subscriber::Identity>::ProtoMessage,
-    >,
-{
+) -> SdvResult<()> {
     let disable_pub = get_property::<bool>(SYS_PROP_DISABLE_PUB_SECOND, false);
     let disable_sub = get_property::<bool>(SYS_PROP_DISABLE_SUB_SECOND, false);
 
     let publisher = if !disable_pub {
-        Some(clientlib::create_publisher(comms, pub_channel).await.unwrap())
+        Some(clientlib::create_publisher(comms, pub_descriptor).await.unwrap())
     } else {
         None
     };
 
     if !disable_sub {
-        debug!("Waiting for publisher for variant '{sub_channel:?}'...");
-        sample_perf5_utils::wait_for_publisher_to_be_available(comms, sub_channel).await;
+        debug!("Waiting for publisher for variant '{sub_descriptor:?}'...");
+        sample_perf5_utils::wait_for_publisher_to_be_available(comms, sub_descriptor).await;
         let observer =
-            clientlib::create_observer(comms, sub_channel, &SubscribeOptions::default()).await?;
-        debug!("Created observer for subscriber for variant '{sub_channel:?}'");
+            clientlib::create_observer(comms, sub_descriptor, &SubscribeOptions::default()).await?;
+        debug!("Created observer for subscriber for variant '{sub_descriptor:?}'");
         subscriber_futures_join_set.spawn(read_test_message(observer, publisher));
-        debug!("Created future for subscriber for variant '{sub_channel:?}'");
+        debug!("Created future for subscriber for variant '{sub_descriptor:?}'");
     }
 
     Ok(())

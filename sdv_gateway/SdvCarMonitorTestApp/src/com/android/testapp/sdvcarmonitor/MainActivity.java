@@ -65,6 +65,9 @@ import google.sdv.gateway.client.SdvGatewayStatusCode;
 import google.sdv.gateway.client.ServiceUnitChangeEventType;
 import google.sdv.gateway.client.ServiceUnitChangeListener;
 import google.sdv.gateway.client.ServiceUnitDefinition;
+import google.sdv.gateway.client.Subscriber;
+import google.sdv.gateway.client.SubscriberDescriptor;
+import google.sdv.gateway.client.OnMessagesAvailableListener;
 import google.sdv.gateway.client.Subscription;
 import google.sdv.gateway.client.SubscriptionNotificationListener;
 import google.sdv.gateway.client.SubscriptionNotificationType;
@@ -196,10 +199,10 @@ public class MainActivity extends Activity {
   private Button mFooMessagePollingButton;
   private String mFooMessagePolledProtoRepresentation;
   private AtomicInteger mDtNotificationCounter;
-  private AutoCloseable mTirePressureDiscovery;
-  private AtomicReference<Subscription> mTirePressureSubscription = new AtomicReference();
-  private AutoCloseable mMirrorAdjustDiscovery;
-  private AtomicReference<Subscription> mMirrorAdjustSubscription = new AtomicReference();
+  private Subscriber<TirePressure> mTirePressureSubscriber;
+  private OnMessagesAvailableListener mTirePressureListener;
+  private Subscriber<MirrorPositionAdjust> mMirrorAdjustSubscriber;
+  private OnMessagesAvailableListener mMirrorAdjustListener;
   private AutoCloseable mFooMessageObserverDiscovery;
   private AtomicReference<Subscription> mFooMessageObserverSubscription = new AtomicReference();
   private AutoCloseable mFooMessagePolledDiscovery;
@@ -471,85 +474,36 @@ public class MainActivity extends Activity {
   }
 
   private void startSubscribers() {
-    if (mTirePressureDiscovery == null) {
-      mTirePressureDiscovery =
-          subscribeToPublicationWhenAvailable(
-              "com.android.sdv.samples.gateway",
-              "DtPublisher",
-              "tire",
-              mTirePressureSubscription,
-              new SubscriptionNotificationListener() {
-                @Override
-                public void onSubscriptionNotification(
-                    Subscription subscription, SubscriptionNotificationType notificationType) {
-                  if (notificationType != SubscriptionNotificationType.DataAvailable) {
-                    closeAndSetSubscription(mTirePressureSubscription, /* newSubscription= */ null);
-                    return;
-                  }
-                  byte[] content = tryReadMessageFromSubscription(subscription);
-                  if (content == null) {
-                    return;
-                  }
-                  String protoRepresentation;
-                  try {
-                    InputStream contentStream = new ByteArrayInputStream(content);
-                    TirePressure receivedProto = TirePressure.parseDelimitedFrom(contentStream);
-                    Log.d(TAG, "Message received: tire pressure = " + receivedProto.getPressure());
-                    protoRepresentation =
-                        String.format(
-                            "{\n\tpressure: %d\n} {\n\tlocation: %s\n} ",
-                            receivedProto.getPressure(), receivedProto.getLocation());
-                  } catch (IOException e) {
-                    String errorMessage = "Error when parsing proto:";
-                    logException(e, String.format("%s:%s", errorMessage, e.toString()));
-                    protoRepresentation = String.format("%s\n%s", errorMessage, e.toString());
-                  }
-
-                  updateTirePressureMessageText(protoRepresentation);
-                  updateDtNotificationCountText(mDtNotificationCounter.incrementAndGet());
-                }
-              });
+    if (mTirePressureSubscriber == null) {
+      SubscriberDescriptor<TirePressure> descriptor =
+          new SubscriberDescriptor.Builder<TirePressure>()
+              .setTopicName("tire-pressure-instances-native-test-app")
+              .setMessageName("com.android.sdv.samples.gateway.TirePressure")
+              .setParser(TirePressure.parser())
+              .build();
+      mTirePressureSubscriber = Subscriber.create(mGatewayClient, descriptor);
     }
 
-    if (mMirrorAdjustDiscovery == null) {
-      mMirrorAdjustDiscovery =
-          subscribeToPublicationWhenAvailable(
-              "com.android.sdv.samples.gateway",
-              "DtPublisher",
-              "mirror",
-              mMirrorAdjustSubscription,
-              new SubscriptionNotificationListener() {
-                @Override
-                public void onSubscriptionNotification(
-                    Subscription subscription, SubscriptionNotificationType notificationType) {
-                  if (notificationType != SubscriptionNotificationType.DataAvailable) {
-                    closeAndSetSubscription(mMirrorAdjustSubscription, /* newSubscription= */ null);
-                    return;
-                  }
-                  byte[] content = tryReadMessageFromSubscription(subscription);
-                  if (content == null) {
-                    return;
-                  }
-                  String protoRepresentation;
-                  try {
-                    InputStream contentStream = new ByteArrayInputStream(content);
-                    MirrorPositionAdjust receivedProto =
-                        MirrorPositionAdjust.parseDelimitedFrom(contentStream);
-                    Log.d(TAG, "Message received: Mirror adjust = " + receivedProto.getAxis());
-                    protoRepresentation =
-                        String.format(
-                            "{\n\taxis: %s\n} {\n\tintensity: %f\n}",
-                            receivedProto.getAxis(), receivedProto.getIntensity());
-                  } catch (IOException e) {
-                    String errorMessage = "Error when parsing proto:";
-                    logException(e, String.format("%s:%s", errorMessage, e.toString()));
-                    protoRepresentation = String.format("%s\n%s", errorMessage, e.toString());
-                  }
+    if (mTirePressureListener == null) {
+      mTirePressureListener = this::readAvailableTirePressureMessages;
+      mTirePressureSubscriber.registerOnMessagesAvailableListener(
+          mExecutorService, mTirePressureListener);
+    }
 
-                  updateMirrorAdjustMessageText(protoRepresentation);
-                  updateDtNotificationCountText(mDtNotificationCounter.incrementAndGet());
-                }
-              });
+    if (mMirrorAdjustSubscriber == null) {
+      SubscriberDescriptor<MirrorPositionAdjust> descriptor =
+          new SubscriberDescriptor.Builder<MirrorPositionAdjust>()
+              .setTopicName("mirror-position-adjust-instances-native-test-app")
+              .setMessageName("com.android.sdv.samples.gateway.MirrorPositionAdjust")
+              .setParser(MirrorPositionAdjust.parser())
+              .build();
+      mMirrorAdjustSubscriber = Subscriber.create(mGatewayClient, descriptor);
+    }
+
+    if (mMirrorAdjustListener == null) {
+      mMirrorAdjustListener = this::readAvailableMirrorAdjustMessages;
+      mMirrorAdjustSubscriber.registerOnMessagesAvailableListener(
+          mExecutorService, mMirrorAdjustListener);
     }
 
     subscribeToFooMessageObserver();
@@ -569,24 +523,82 @@ public class MainActivity extends Activity {
         });
   }
 
-  private void stopSubscribers() {
-    if (mTirePressureDiscovery != null) {
-      try {
-        mTirePressureDiscovery.close();
-      } catch (Exception e) {
-        logException(e, "Failed to close discovery listener");
+  /*
+   * Reads all TirePressure messages currently available.
+   */
+  private void readAvailableTirePressureMessages() {
+      if (mTirePressureSubscriber == null) {
+          return;
       }
-      mTirePressureDiscovery = null;
-      closeAndSetSubscription(mTirePressureSubscription, /* newSubscription= */ null);
+      try {
+          final int maxMessages = 10;
+          List<TirePressure> messages;
+          do {
+              messages = mTirePressureSubscriber.readNextMessages(maxMessages);
+              for (TirePressure receivedProto : messages) {
+                  Log.d(TAG, "Message received: tire pressure = " + receivedProto.getPressure());
+                  String protoRepresentation =
+                          String.format(
+                                  "{\n\tpressure: %d\n} {\n\tlocation: %s\n} ",
+                                  receivedProto.getPressure(), receivedProto.getLocation());
+                  updateTirePressureMessageText(protoRepresentation);
+                  updateDtNotificationCountText(mDtNotificationCounter.incrementAndGet());
+              }
+          } while (messages.size() == maxMessages);
+      } catch (Exception e) {
+          String errorMessage = "Error when reading TirePressure messages:";
+          logException(e, String.format("%s:%s", errorMessage, e.toString()));
+          String protoRepresentation = String.format("%s\n%s", errorMessage, e.toString());
+          updateTirePressureMessageText(protoRepresentation);
+      }
+  }
+
+  /*
+   * Reads all MirrorPositionAdjust messages currently available.
+   */
+  private void readAvailableMirrorAdjustMessages() {
+    if (mMirrorAdjustSubscriber == null) {
+      return;
     }
-    if (mMirrorAdjustDiscovery != null) {
-      try {
-        mMirrorAdjustDiscovery.close();
-      } catch (Exception e) {
-        logException(e, "Failed to close discovery listener");
+    try {
+      final int maxMessages = 10;
+      List<MirrorPositionAdjust> messages;
+      do {
+        messages = mMirrorAdjustSubscriber.readNextMessages(maxMessages);
+        for (MirrorPositionAdjust receivedProto : messages) {
+          Log.d(TAG, "Message received: Mirror adjust = " + receivedProto.getAxis());
+          String protoRepresentation =
+              String.format(
+                  "{\n\taxis: %s\n} {\n\tintensity: %f\n}",
+                  receivedProto.getAxis(), receivedProto.getIntensity());
+          updateMirrorAdjustMessageText(protoRepresentation);
+          updateDtNotificationCountText(mDtNotificationCounter.incrementAndGet());
+        }
+      } while (messages.size() == maxMessages);
+    } catch (Exception e) {
+      String errorMessage = "Error when reading MirrorAdjust messages:";
+      logException(e, String.format("%s:%s", errorMessage, e.toString()));
+      String protoRepresentation = String.format("%s\n%s", errorMessage, e.toString());
+      updateMirrorAdjustMessageText(protoRepresentation);
+    }
+  }
+
+  private void stopSubscribers() {
+    if (mTirePressureSubscriber != null) {
+      if (mTirePressureListener != null) {
+        mTirePressureSubscriber.unregisterOnMessagesAvailableListener(mTirePressureListener);
+        mTirePressureListener = null;
       }
-      mMirrorAdjustDiscovery = null;
-      closeAndSetSubscription(mMirrorAdjustSubscription, /* newSubscription= */ null);
+      mTirePressureSubscriber.dispose();
+      mTirePressureSubscriber = null;
+    }
+    if (mMirrorAdjustSubscriber != null) {
+      if (mMirrorAdjustListener != null) {
+        mMirrorAdjustSubscriber.unregisterOnMessagesAvailableListener(mMirrorAdjustListener);
+        mMirrorAdjustListener = null;
+      }
+      mMirrorAdjustSubscriber.dispose();
+      mMirrorAdjustSubscriber = null;
     }
     unsubscribeFromFooMessageObserver();
     unsubscribeFromFooMessagePolled();
@@ -797,6 +809,7 @@ public class MainActivity extends Activity {
       mTirePressurePublisher =
           registerPublication(
               "tire-pressure",
+              "tire-pressure-instances-car-monitor-app",
               new UnitType("com.android.sdv.samples.gateway", "DtPublisher", "TirePressure"),
               "TIRE_PRESSURE_TOPIC_VALUE_HOLDER".getBytes());
     }
@@ -805,6 +818,7 @@ public class MainActivity extends Activity {
       mMirrorAdjustPublisher =
           registerPublication(
               "mirror-position-adjust",
+              "mirror-position-adjust-instances-car-monitor-app",
               new UnitType(
                   "com.android.sdv.samples.gateway", "DtPublisher", "MirrorPositionAdjust"),
               "MIRROR_POSITION_ADJ_VALUE_HOLDER".getBytes());
@@ -812,7 +826,8 @@ public class MainActivity extends Activity {
     if (mFooMessagePublisher == null) {
       mFooMessagePublisher =
           registerPublication(
-              "com-android-sdv-sample-foo-foo-message-ivi",
+              /* service unit name */ "com-android-sdv-sample-foo-foo-message-ivi",
+              /* topicName= */ "ivi",
               new UnitType("com.android.sdv.sample.foo", "ServiceBundleFoo", "FooMessage"),
               "FOO_MESSAGE_VALUE_HOLDER".getBytes());
     }
@@ -1121,18 +1136,18 @@ public class MainActivity extends Activity {
   }
 
   private Publisher registerPublication(
-      String serviceUnitName, UnitType unitType, byte[] valueHolder) {
+      String serviceUnitName, String topicName, UnitType unitType, byte[] valueHolder) {
     final int VERSION = 1;
     final int MAX_MESSAGE_SIZE = 64;
     final int MAX_MESSAGECOUNT = 16;
 
     Publisher result = null;
     try {
+      PublisherUnitMetadata publisherUnitMetadata =
+          new PublisherUnitMetadata(VERSION, MAX_MESSAGE_SIZE, MAX_MESSAGECOUNT, valueHolder,
+              topicName);
       result =
-          mGatewayClient.createPublication(
-              serviceUnitName,
-              unitType,
-              new PublisherUnitMetadata(VERSION, MAX_MESSAGE_SIZE, MAX_MESSAGECOUNT, valueHolder));
+          mGatewayClient.createPublication(serviceUnitName, unitType, publisherUnitMetadata);
     } catch (RemoteException e) {
       logException(e, "Binder call to register publication failed");
     } catch (SdvGatewayRuntimeException e) {

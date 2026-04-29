@@ -1,0 +1,76 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Permissions policy for ServiceBundleBaz service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.baz.ServiceBundleBaz.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.baz.ServiceBundleBaz.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.baz.ServiceBundleBaz.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for ServiceBundleQux service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.qux.ServiceBundleQux.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.qux.ServiceBundleQux.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.qux.ServiceBundleQux.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for SdvCarMonitorTestApp service bundle.
+prebuilt_etc {
+    name: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.testapp.sdvcarmonitor.SdvCarMonitorTestApp.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for ServiceBundleFoo service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.foo.ServiceBundleFoo.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.foo.ServiceBundleFoo.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.foo.ServiceBundleFoo.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
+
+// Permissions policy for ServiceBundleBar service bundle.
+prebuilt_etc {
+    name: "com.android.sdv.sample.bar.ServiceBundleBar.permissions.config",
+    sub_dir: "permissions",
+    src: "com.android.sdv.sample.bar.ServiceBundleBar.permissions.textproto",
+    // Filename is used in sdv service bundle metadata manifest.
+    filename: "com.android.sdv.sample.bar.ServiceBundleBar.permissions",
+    // Disable direct installation of the manifest to one of the partitions.
+    // The manifest will be used only inside of service bundles registry apexes.
+    installable: false,
+}
