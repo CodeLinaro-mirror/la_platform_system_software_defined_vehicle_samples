@@ -49,7 +49,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --dependency-catalog-path system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/common/proto" +
-        " --package-name com.android.sdv.sample.diagnostics_update",
+        " --package-name com.android.sdv.sample.diagnostics_update" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -95,7 +96,8 @@ genrule {
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --dependency-catalog-path system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/common/proto" +
         " --package-name com.android.sdv.sample.diagnostics_update" +
-        " --service-bundle-name UpdatableDiagnosticsBundle",
+        " --service-bundle-name UpdatableDiagnosticsBundle" +
+        " --target-api pdk29",
     out: [
         "diagnostics-config.binpb",
         "vsidl-config.binpb",
@@ -127,7 +129,8 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/apex_v1" +
         " --dependency-catalog-path system/software_defined_vehicle/automotive_services/diagnostics/vsidl/v1" +
         " --dependency-catalog-path system/software_defined_vehicle/samples/diagnostics/cuj-apex-020/common/proto" +
-        " --output-path $(genDir) ",
+        " --output-path $(genDir) " +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],

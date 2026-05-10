@@ -28,7 +28,7 @@ prebuilt_etc {
     name: "vhal_service_acl_policy",
     filename_from_src: true,
     src: "VehicleService.textproto",
-    sub_dir: "sdv_authz_acls/com.google.sdv.vhal_proxy_emulated",
+    sub_dir: "sdv_authz_acls/com.android.sdv.sample.vhal_proxy_emulated",
     vendor: true,
 }
 

@@ -21,6 +21,8 @@ service_bundle {
 
   publisher {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessageMultiPub"
+    topic: "perf6-multi-pub"
+    capacity: 8
   }
 }
 
@@ -29,5 +31,6 @@ service_bundle {
 
   subscriber {
     message: "com.android.sdv.test_messages.RepeatedNestedTestMessageMultiPub"
+    topic: "perf6-multi-pub"
   }
 }

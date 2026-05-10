@@ -30,6 +30,8 @@ rust_defaults {
         "libcuj_sample_catalog_proto",
         // Contains all SDV libraries accessed from the user code.
         "libsdv_rs",
+        // SDV Middleware Clientlib.
+        "libsdv_mw_clientlib",
         // Rust Protobuf library.
         "libprotobuf",
         // Rust lightweight logging *facade*.

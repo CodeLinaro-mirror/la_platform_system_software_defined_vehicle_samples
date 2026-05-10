@@ -16,23 +16,14 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ACL policies for Update Manager Client Unit Types.
+# Permissions
 
-# ACL that defines the UpdateManagerAgent
-acls {
-  name: "update-manager-agent-acl"
-  include: "com.android.sdv.update_manager.UpdateManagerAgent"
+server {
+  service: "com.android.sdv.update_manager.client.UpdateManagerListenerService"
+  channel: "com-android-sdv-update-manager-client-update-manager-listener-service"
 }
 
-# ACL that defines the sample UpdateManagerClient
-acls {
-  name: "update-manager-client-acl"
-  include: "com.android.sdv.sample.update_manager.client.UpdateManagerClient"
-}
-
-# The UpdateManagerAgent should be allowed to use each client's UpdateManagerListnerService RPC
-# interface
-service_units {
-  name: "com-android-sdv-update-manager-client-update-manager-listener-service"
-  acl_names: "update-manager-agent-acl"
+client {
+  service: "com.android.sdv.update_manager.UpdateManagerService"
+  channel: "com-android-sdv-update-manager-update-manager-service"
 }

@@ -19,7 +19,7 @@ use com_android_sdv_health_health_monitor_service_rpc::Client as HealthMonitorSe
 use futures::StreamExt;
 use health_api::health_monitor_service::{
     ListAllServiceBundlesRequest, ListCrashingServiceBundlesRequest,
-    ListUnhealthyMonitoredServiceBundlesRequest,
+    ListRecoveringServiceBundlesRequest, ListUnhealthyMonitoredServiceBundlesRequest,
 };
 use health_api::health_topic::VmHealth;
 use log::{error, info};
@@ -138,6 +138,7 @@ impl VmHealthMonitoringServiceBundleRunner {
             Self::report_unhealthy_monitored_bundles(fqin, comms).await;
             Self::report_all_bundles(fqin, comms).await;
             Self::report_crashing_bundles(fqin, comms).await;
+            Self::report_recovering_bundles(fqin, comms).await;
         }
     }
 
@@ -175,6 +176,22 @@ impl VmHealthMonitoringServiceBundleRunner {
             "List of crashing services in VM {}: {:?}",
             fqin.get_sdv_vm_name(),
             crashing_services.fqin
+        );
+    }
+
+    async fn report_recovering_bundles(fqin: &ServiceFqin, comms: &Arc<HealthMonitorCommsChannel>) {
+        let recovering_services = comms
+            .client
+            .ListRecoveringServiceBundles(&ListRecoveringServiceBundlesRequest::new())
+            .await;
+        let Ok(recovering_services) = recovering_services else {
+            error!("Failed to call health monitor agent");
+            return;
+        };
+        info!(
+            "List of recovering services in VM {}: {:?}",
+            fqin.get_sdv_vm_name(),
+            recovering_services.fqin
         );
     }
 

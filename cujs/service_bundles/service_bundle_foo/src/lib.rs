@@ -31,17 +31,18 @@ use sample::service_bundle_configuration::{
 
 // SDV libraries.
 use sdv::comms::id::ServiceFqin;
-use sdv::mw::{SdvComms, SubscribeOptions};
-use sdv::status::{SdvStatus, SdvStatusCode};
+use sdv::mw::{Communicate, SdvComms, SubscribeOptions};
+use sdv::status::{SdvResult, SdvStatus, SdvStatusCode};
+use sdv_mw_clientlib as clientlib;
 
 // Generated code and libraries.
 use cuj_sample_catalog_proto::foo_message::FooMessage;
 use cuj_sample_catalog_proto::foo_rpc::GetFooRequest;
 use cuj_sample_catalog_proto::foo_rpc::GetFooResponse;
 use cuj_sample_catalog_proto::qux_message::QuxMessage;
-use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::publisher::Variant as MWPublisherVariant;
-use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::subscriber::Variant as MWSubscriberVariant;
+use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::PublisherDescriptors;
 use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::ServiceBundleFoo as MwServiceBundleFoo;
+use sdv_mw_rs_com_android_sdv_sample_foo_service_bundle_foo::SubscriberDescriptors;
 
 // System property name for publication interval in ms.
 const SYS_PROP_INTERVAL: &str = "persist.com.android.sdv.sample.foo.pub_interval_ms";
@@ -162,11 +163,13 @@ fn spawn_execution_thread(
         // to execute a service bundle inside a runtime (Tokio).
         runtime.block_on(async move {
             debug!("Starting {} execution loop", context.get_self_fqin());
+            let comms = Arc::new(SdvComms{context});
             // Create a middleware generated service bundle object.
-            let mw_service_bundle_foo =
-                match MwServiceBundleFoo::new(
-                    Arc::new(SdvComms{context}),
-                    (Arc::new(FooRPCImpl::new()), )).await {
+            let _mw_service_bundle_foo =
+                match MwServiceBundleFoo::builder()
+                    .set_comms(comms.clone())
+                    .set_server_main(Arc::new(FooRPCImpl::new()))
+                    .build().await {
                     Ok(service) => service,
                     Err(e) => panic!("Unable to create Middleware ServiceBundleFoo: {e}"),
                 };
@@ -175,7 +178,7 @@ fn spawn_execution_thread(
             // The execution must be halted only by `on_stop` request coming from the
             // lifecycle manager.
             let res = tokio::select! {
-                res = foo_main(mw_service_bundle_foo) => res,
+                res = foo_main(comms) => res,
                 () = cancellation_token.cancelled() => Err(SdvStatus::new(SdvStatusCode::Cancelled)),
             };
             debug!("Stopped {} execution loop with result: {res:?}.", context.get_self_fqin());
@@ -192,34 +195,27 @@ fn spawn_execution_thread(
 
 // 'foo_main' is supposed to serve as an entry point for all the business logic of a service.
 #[instrument(skip_all)]
-async fn foo_main(mut mw_service_bundle_foo: MwServiceBundleFoo) -> sdv::status::SdvResult<()> {
+async fn foo_main(comms: Arc<dyn Communicate>) -> sdv::status::SdvResult<()> {
     let mut futures_join_set = tokio::task::JoinSet::new();
     // -- Publication of FooMessages --
-    // Take ownership of publications from service bundle and put them in an array.
-    let publishers: Vec<sdv::mw::Publisher<FooMessage>> = [MWPublisherVariant::<FooMessage>::CORE]
-        .iter()
-        .map(|v| mw_service_bundle_foo.take_publisher(*v).expect("Must not be taken"))
-        .collect();
-    futures_join_set.spawn(publish_foo(publishers));
+    let publisher =
+        clientlib::create_publisher(comms.as_ref(), PublisherDescriptors::<FooMessage>::CORE)
+            .await?;
+    futures_join_set.spawn(publish_foo(vec![publisher]));
 
     // -- Subscription to QuxMessages --
-    let variants = MWSubscriberVariant::<QuxMessage>::ALL_VARIANTS;
-    // Create a vector of futures for every variant of a message.
-    for variant in variants {
-        wait_for_publisher_to_be_available(&mut mw_service_bundle_foo, variant).await;
-        match mw_service_bundle_foo
-            .create_observer(variant, &sdv::mw::SubscribeOptions::default())
-            .await
-        {
-            Ok(sub) => {
-                // Monitor any subscription event.
-                futures_join_set.spawn(monitor_topic(sub));
-            }
-            Err(e) => {
-                error!("Unable to create observer for variant {variant:#?}: {e}");
-            }
-        };
-    }
+    let descriptor = SubscriberDescriptors::<QuxMessage>::UNIQUE;
+    wait_for_publisher_to_be_available(comms.as_ref(), descriptor).await?;
+    match clientlib::create_observer(comms.as_ref(), descriptor, &SubscribeOptions::default()).await
+    {
+        Ok(sub) => {
+            // Monitor any subscription event.
+            futures_join_set.spawn(monitor_topic(sub));
+        }
+        Err(e) => {
+            error!("Unable to create observer for QuxMessage: {e}");
+        }
+    };
     debug!("QuxMessages publications observer started");
 
     let mut main_result = Ok(());
@@ -307,17 +303,17 @@ impl com_android_sdv_sample_foo_foo_rpc_rpc::Interface for FooRPCImpl {
     }
 }
 
-// Wait for the `variant` to become available on this or cross-VM.
+// Wait for the `descriptor` to become available on this or cross-VM.
 #[instrument(skip_all)]
-async fn wait_for_publisher_to_be_available(
-    service_bundle: &mut MwServiceBundleFoo,
-    variant: &MWSubscriberVariant<QuxMessage>,
-) {
-    let mut registration_event_stream = service_bundle
-        .create_registration_event_stream(variant, &SubscribeOptions::default())
-        .await
-        .expect("unable to generate a registration event");
-    debug!("Waiting for publisher {variant:#?}");
+async fn wait_for_publisher_to_be_available<Proto: protobuf::Message + std::fmt::Debug>(
+    comms: &dyn Communicate,
+    descriptor: &clientlib::SubscriberDescriptor<Proto>,
+) -> SdvResult<()> {
+    let mut registration_event_stream =
+        clientlib::create_registration_event_stream(comms, descriptor)
+            .await
+            .expect("unable to generate a registration event");
+    debug!("Waiting for publisher {descriptor:#?}");
     loop {
         match registration_event_stream.next().await {
             Some(sdv::mw::Availability::Available) => break, // Subscription topic registered.
@@ -326,6 +322,7 @@ async fn wait_for_publisher_to_be_available(
         }
     }
     debug!("Publisher found");
+    Ok(())
 }
 
 // Monitor QuxMessages and log received values.

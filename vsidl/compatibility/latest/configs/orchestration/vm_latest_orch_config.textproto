@@ -14,8 +14,8 @@
 #
 # See <https://source.android.com/docs/security/features/selinux/concepts#security_contexts>
 # proto-file:
-# system/software_defined_vehicle/orchestration/distributed_config/src/protos/service_bundle_config.proto
-# proto-message: ServiceBundleConfig
+# system/software_defined_vehicle/orchestration/src/distributed_config/protos/vm_config.proto
+# proto-message: VmConfig
 
 # Group all subgroups to be started on boot.
 group_mapping { group: "auto_start" subgroup: "vm_latest_auto_start" }

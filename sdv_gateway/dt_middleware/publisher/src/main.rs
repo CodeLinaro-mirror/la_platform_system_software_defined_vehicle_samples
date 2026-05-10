@@ -18,11 +18,12 @@ use log::{info, warn};
 use protobuf::Enum;
 use rand::Rng;
 use sdv::comms::{id::ServiceFqin, ContextRef};
+use sdv::mw::clientlib;
 use sdv::mw::SdvComms;
 use sdv_gateway_dt_samples_proto::mirror::{mirror_position_adjust, MirrorPositionAdjust};
 use sdv_gateway_dt_samples_proto::tire::{tire_pressure, TirePressure};
 use sdv_log::init_logger;
-use sdv_mw_rs_com_android_sdv_samples_gateway_dt_publisher::{publisher, DtPublisher};
+use sdv_mw_rs_com_android_sdv_samples_gateway_dt_publisher::PublisherDescriptors;
 use std::default::Default;
 use std::str::FromStr;
 use std::sync::Arc;
@@ -64,18 +65,22 @@ async fn main() {
     let context = ContextRef::create(fqin);
     let comms = Arc::new(SdvComms { context });
 
-    let mut publisher = DtPublisher::new(comms.clone()).await.unwrap();
-
     info!("Creating TirePressure Publisher");
-    let tire_publisher = publisher
-        .take_publisher(publisher::Variant::<TirePressure>::TIRE_PRESSURE_INSTANCES_NATIVE_TEST_APP)
-        .unwrap();
+    let tire_publisher = clientlib::create_publisher(
+        comms.as_ref(),
+        PublisherDescriptors::<TirePressure>::TIRE_PRESSURE_INSTANCES_NATIVE_TEST_APP,
+    )
+    .await
+    .unwrap();
     info!("TirePressure Publisher created!");
 
     info!("Creating MirrorPositionAdjust Publisher");
-    let mirror_publisher = publisher
-        .take_publisher(publisher::Variant::<MirrorPositionAdjust>::MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP)
-        .unwrap();
+    let mirror_publisher = clientlib::create_publisher(
+        comms.as_ref(),
+        PublisherDescriptors::<MirrorPositionAdjust>::MIRROR_POSITION_ADJUST_INSTANCES_NATIVE_TEST_APP,
+    )
+    .await
+    .unwrap();
     info!("MirrorPositionAdjust Publisher created!");
 
     loop {

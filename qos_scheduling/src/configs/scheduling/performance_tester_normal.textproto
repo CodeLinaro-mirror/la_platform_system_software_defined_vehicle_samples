@@ -1,0 +1,5 @@
+# proto-file:
+# system/software_defined_vehicle/lifecycle_management/proto/sdv_service_bundles_scheduling.proto
+# proto-message: DeadlineSchedulingConfiguration
+
+scheduling_preset_name: "NORMAL"

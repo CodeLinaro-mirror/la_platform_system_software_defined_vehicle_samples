@@ -28,3 +28,19 @@ sdv_service_bundle_metadata {
   # Path to the ACLs policy file.
   authorization_policy_path: "etc/acls/rpc1.acl"
 }
+
+sdv_service_bundle_metadata {
+  name: "RochambeauPlayer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/permissions/rochambeau_player.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "RochambeauJudge"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/permissions/rochambeau_judge.textproto"
+}

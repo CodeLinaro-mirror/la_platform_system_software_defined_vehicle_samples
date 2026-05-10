@@ -48,39 +48,8 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.android.sdv.sample.foo",
-    out: [
-        "vsidl-config.binpb",
-    ],
-}
-
-// Pre-compiled file with VSIDL schemas for com.android.sdv.someip.
-//
-// Usage: add the following line to com.android.sdv.someip manifest declaration
-// for each service bundle that is using this shared file:
-// + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
-prebuilt_etc {
-    name: "com.android.sdv.someip-vsidl-config.binpb",
-    filename: "vsidl-config.binpb",
-    sub_dir: "vsidl_provider",
-    src: ":generate_vsidl_files_single_apex_com.android.sdv.someip{vsidl-config.binpb}",
-    installable: false,
-}
-
-genrule {
-    name: "generate_vsidl_files_single_apex_com.android.sdv.someip",
-    tools: ["vsidl_rc_generator"],
-    srcs: [
-        ":sdv_v1_catalog_files",
-        ":sdv_vsidl_v1_protos",
-        ":someip_catalog_protos_with_bp_file",
-    ],
-    cmd: "$(location vsidl_rc_generator) " +
-        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
-        " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
-        " --output-path $(genDir) " +
-        " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.android.sdv.someip",
+        " --package-name com.android.sdv.sample.foo" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -112,7 +81,41 @@ genrule {
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --package-name com.android.sdv.sample.someip",
+        " --package-name com.android.sdv.sample.someip" +
+        " --target-api pdk29",
+    out: [
+        "vsidl-config.binpb",
+    ],
+}
+
+// Pre-compiled file with VSIDL schemas for com.android.sdv.someip.
+//
+// Usage: add the following line to com.android.sdv.someip manifest declaration
+// for each service bundle that is using this shared file:
+// + vsidl_schemas_path: "etc/vsidl_provider/vsidl-config.binpb"
+prebuilt_etc {
+    name: "com.android.sdv.someip-vsidl-config.binpb",
+    filename: "vsidl-config.binpb",
+    sub_dir: "vsidl_provider",
+    src: ":generate_vsidl_files_single_apex_com.android.sdv.someip{vsidl-config.binpb}",
+    installable: false,
+}
+
+genrule {
+    name: "generate_vsidl_files_single_apex_com.android.sdv.someip",
+    tools: ["vsidl_rc_generator"],
+    srcs: [
+        ":sdv_v1_catalog_files",
+        ":sdv_vsidl_v1_protos",
+        ":someip_catalog_protos_with_bp_file",
+    ],
+    cmd: "$(location vsidl_rc_generator) " +
+        " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
+        " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
+        " --output-path $(genDir) " +
+        " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
+        " --package-name com.android.sdv.someip" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -145,7 +148,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.someip" +
-        " --service-bundle-name SomeIpBroker",
+        " --service-bundle-name SomeIpBroker" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -178,7 +182,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name CarlaSomeipClient",
+        " --service-bundle-name CarlaSomeipClient" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -211,7 +216,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name ServiceBundleCuj23Foo",
+        " --service-bundle-name ServiceBundleCuj23Foo" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -244,7 +250,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name ServiceBundleCuj23Bar",
+        " --service-bundle-name ServiceBundleCuj23Bar" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -277,7 +284,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name ServiceBundleCuj26",
+        " --service-bundle-name ServiceBundleCuj26" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -310,7 +318,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name ObjectSensorConsumer",
+        " --service-bundle-name ObjectSensorConsumer" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -343,7 +352,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name SomeipGroupEventConsumer",
+        " --service-bundle-name SomeipGroupEventConsumer" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -376,7 +386,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name TestClient",
+        " --service-bundle-name TestClient" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -409,7 +420,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name HeyServiceClient",
+        " --service-bundle-name HeyServiceClient" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -442,7 +454,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name SideMirrorTestClient",
+        " --service-bundle-name SideMirrorTestClient" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -475,7 +488,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name TemperatureSensor",
+        " --service-bundle-name TemperatureSensor" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -508,7 +522,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name SdvIntegrationTestServer",
+        " --service-bundle-name SdvIntegrationTestServer" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -541,7 +556,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name SomeIpBenchmark",
+        " --service-bundle-name SomeIpBenchmark" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -574,7 +590,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.foo" +
-        " --service-bundle-name ServiceBundleFoo",
+        " --service-bundle-name ServiceBundleFoo" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -607,7 +624,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name RobustnessChecker",
+        " --service-bundle-name RobustnessChecker" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -640,7 +658,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name HelloService",
+        " --service-bundle-name HelloService" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -673,7 +692,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name SdvHelloService",
+        " --service-bundle-name SdvHelloService" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -706,7 +726,8 @@ genrule {
         " --output-path $(genDir) " +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
         " --package-name com.android.sdv.sample.someip" +
-        " --service-bundle-name RearTireService",
+        " --service-bundle-name RearTireService" +
+        " --target-api pdk29",
     out: [
         "vsidl-config.binpb",
     ],
@@ -748,7 +769,8 @@ genrule {
         " --vsidl-path  system/software_defined_vehicle/vsidl/language/src/protos" +
         " --catalog-path system/software_defined_vehicle/samples/some_ip/catalog" +
         " --dependency-catalog-path packages/services/display_safety/service/vehicledata/sdv_vehicledata_catalog_v1" +
-        " --output-path $(genDir) ",
+        " --output-path $(genDir) " +
+        " --target-api pdk29",
     out: [
         "someip-config.binpb",
         "vsidl-config.binpb",

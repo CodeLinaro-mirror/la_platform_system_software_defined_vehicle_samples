@@ -16,36 +16,6 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
-# ACL policies for Sample Apex Update With Service Bundles.
-
-acls { name: "Internal" include: "com.android.sdv.sample.apex.provider.Provider" }
-
-acls {
-  name: "ProviderClients"
-  include: "com.android.sdv.sample.apex.consumer.Consumer"
-  include: "com.google.sdv.telemetry.TelemetryService"
-  include: "com.android.sdv.sample.ivi.service.IVIServiceBundle"
-}
-
-unit_types { name: "TirePressure" acl_names: "Internal" }
-
-unit_types { name: "TireStatus" acl_names: "Internal" }
-
-service_units {
-  name: "com-android-sdv-sample-apex-provider-tire-status"
-  acl_names: "ProviderClients"
-}
-
-service_units {
-  name: "com-android-sdv-sample-apex-provider-tire-pressure-front-left"
-  acl_names: "ProviderClients"
-}
-
-service_units {
-  name: "com-android-sdv-sample-apex-provider-tire-pressure-front-right"
-  acl_names: "ProviderClients"
-}
-
 # Permissions
 
 publisher {

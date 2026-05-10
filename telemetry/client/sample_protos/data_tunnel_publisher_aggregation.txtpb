@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# proto-file: ../../proto/metrics_configuration/metrics_configuration.proto
+# proto-file: ../telemetry/proto/metrics_configuration/metrics_configuration.proto
 # proto-message: MetricsConfig
 
-uuid: "c6115cea-8fde-436a-9f29-c12f06a10c102510"
+uuid: "59340d61-62ee-4bb2-a5ba-347371dbff8b"
 version: 01
 descriptor_protos {
   name: "metrics.proto"
@@ -68,12 +68,8 @@ sources {
 }
 
 expression_nodes { field_leaf_node { source_name: "TestPublisher" field_names: "sample_data" } }
-expression_nodes {
-  field_leaf_node { source_name: "TestPublisher2" field_names: "sample_vector" }
-}
-expression_nodes {
-  field_leaf_node { source_name: "TestPublisher2" field_names: "sample_std_dev" }
-}
+expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_vector" } }
+expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_std_dev" } }
 expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_min" } }
 expression_nodes { field_leaf_node { source_name: "TestPublisher2" field_names: "sample_max" } }
 

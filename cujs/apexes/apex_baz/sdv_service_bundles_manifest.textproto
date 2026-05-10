@@ -28,4 +28,6 @@ sdv_service_bundle_metadata {
   native_library_path: "lib64/libsample_baz.so"
   # Path to the orchestration config file.
   orchestration_config_path: "etc/orch/baz.config"
+  # Path to the policy file.
+  authorization_policy_path: "etc/permissions/com.android.sdv.sample.baz.ServiceBundleBaz.permissions"
 }

@@ -16,6 +16,10 @@
 # //system/software_defined_vehicle/middleware/service_authz/proto/sdv/authz/policy/authz_policy.proto
 # proto-message: AuthzPolicy
 
+# -----------------------------------------------------------------
+# Legacy ACLs for compatibility
+# -----------------------------------------------------------------
+
 acls {
     name: "SunroofServer"
     include: "com.android.sdv.samples.gateway.NativeTestApp"

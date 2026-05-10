@@ -12,17 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-apex_key {
-    name: "com.android.sdv.sample.diagnostics_update.key",
-    public_key: "sample.diagnostics_update.avbpubkey",
-    private_key: "sample.diagnostics_update.pem",
-}
-
-android_app_certificate {
-    name: "com.android.sdv.sample.diagnostics_update.certificate",
-    certificate: "sample.diagnostics_update.certificate",
-}
-
 linker_config {
     name: "com.android.sdv.sample.diagnostics_update.linker_config_file",
     src: "linker.config.json",

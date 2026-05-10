@@ -29,7 +29,7 @@ sdv_service_bundle_metadata {
   vsidl_schemas_path: "etc/vsidl_provider/"
                       "ServiceBundleCuj26-vsidl-config.binpb"
   # Path to ACL policy path
-  authorization_policy_path: "etc/cuj26_acl.textproto"
+  authorization_policy_path: "etc/service_bundle_cuj26_permissions.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -60,7 +60,7 @@ sdv_service_bundle_metadata {
   vsidl_schemas_path: "etc/vsidl_provider/"
                       "ServiceBundleCuj23Foo-vsidl-config.binpb"
   # Path to ACL policy path
-  authorization_policy_path: "etc/access_control/cuj23_foo.textproto"
+  authorization_policy_path: "etc/service_bundle_cuj23_foo_permissions.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -76,6 +76,8 @@ sdv_service_bundle_metadata {
   # Path to VSIDL schemas used by this bundle.
   vsidl_schemas_path: "etc/vsidl_provider/"
                       "ServiceBundleCuj23Bar-vsidl-config.binpb"
+  # Path to ACL policy path
+  authorization_policy_path: "etc/service_bundle_cuj23_bar_permissions.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -90,6 +92,7 @@ sdv_service_bundle_metadata {
   native_library_path: "lib64/libsomeip_benchmark_sample.so"
   # Path to VSIDL schemas used by this bundle.
   vsidl_schemas_path: "etc/vsidl_provider/SomeIpBenchmark-vsidl-config.binpb"
+  authorization_policy_path: "etc/some_ip_benchmark_permissions.textproto"
 }
 
 sdv_service_bundle_metadata {
@@ -174,4 +177,60 @@ sdv_service_bundle_metadata {
   vsidl_schemas_path: "etc/vsidl_provider/RobustnessChecker-vsidl-config.binpb"
 
   authorization_policy_path: "etc/robustness_acl.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "SomeipGroupEventConsumer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/someip_group_event_consumer_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "SideMirrorTestClient"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/side_mirror_test_client_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "HeyServiceClient"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/hey_service_client_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "SdvIntegrationTestServer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/sdv_integration_test_server_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "ObjectSensorConsumer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/object_sensor_consumer_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "ServiceBundleFoo"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/service_bundle_foo_permissions.textproto"
+}
+
+sdv_service_bundle_metadata {
+  name: "ByteForwardingConsumer"
+  version_number: 1
+  version_name: "1.0"
+  native_library_path: "etc/sdv_service_bundles_manifest.textproto"
+  authorization_policy_path: "etc/byte_forwarding_consumer_permissions.textproto"
 }

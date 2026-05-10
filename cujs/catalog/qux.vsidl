@@ -26,7 +26,13 @@ service_bundle {
 
     publisher {
         message: "QuxMessage"
+        topic: "unique"
+        capacity: 50
     }
 
-    subscriber { message: "com.android.sdv.sample.foo.FooMessage" }
+    subscriber {
+        message: "com.android.sdv.sample.foo.FooMessage"
+        topic: "core"
+        topic: "ivi"
+    }
 }
